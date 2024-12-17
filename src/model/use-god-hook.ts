@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { sortByOrder } from "../lib/sort-by-order.ts";
 
 interface Card {
   id: string;
@@ -159,10 +160,6 @@ export const useGodHook = () => {
   const deleteCard = async (id: string) => {
     await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
     setCards(cards.filter((card) => card.id !== id));
-  };
-
-  const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
-    return [...items].sort((a, b) => a.order - b.order);
   };
 
   const filteredCards = cards.filter(
@@ -392,7 +389,6 @@ export const useGodHook = () => {
     setIsCardModalOpen,
     deleteCard,
     setActiveColumnId,
-    sortByOrder,
     filteredCards,
     columns,
     isColumnModalOpen,

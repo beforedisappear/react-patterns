@@ -1,20 +1,7 @@
 import { useGodHook } from "./model/use-god-hook.ts";
-
-const DragHandle = () => (
-  <svg
-    className="w-4 h-4 text-gray-400 cursor-move"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M4 8h16M4 16h16"
-    />
-  </svg>
-);
+import { UnassignedCard } from "./ui/unassigned-card.tsx";
+import { DragHandle } from "./ui/drag-handle.tsx";
+import { UnassignedCardsColumn } from "./ui/unassigned-cards-column.tsx";
 
 function App() {
   const {
@@ -43,7 +30,6 @@ function App() {
     setIsCardModalOpen,
     deleteCard,
     setActiveColumnId,
-    sortByOrder,
     filteredCards,
     columns,
     isColumnModalOpen,
@@ -219,58 +205,21 @@ function App() {
 
           {/* Unassigned Cards */}
           {showUnassigned && (
-            <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">Unassigned Cards</h2>
-              </div>
-              <div className="space-y-2">
-                {sortByOrder(
-                  filteredCards.filter(
-                    (card) =>
-                      card.columnId === null ||
-                      columns.every((col) => col.id !== card.columnId),
-                  ),
-                ).map((card) => (
-                  <div
-                    key={card.id}
-                    draggable
-                    onDragStart={(e) => handleCardDragStart(e, card)}
-                    className="bg-gray-50 p-3 rounded border border-gray-200"
-                  >
-                    <div className="flex justify-between items-start">
-                      <div className="flex gap-2">
-                        <div className="cursor-grab active:cursor-grabbing mt-1">
-                          <DragHandle />
-                        </div>
-                        <div>
-                          <h3 className="font-medium">{card.title}</h3>
-                          <p className="text-sm text-gray-600">
-                            {card.description}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex gap-2">
-                        <button
-                          onClick={() => {
-                            setEditingCard(card);
-                            setIsCardModalOpen(true);
-                          }}
-                          className="text-gray-600 hover:text-gray-800 text-sm"
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => deleteCard(card.id)}
-                          className="text-red-600 hover:text-red-800 text-sm"
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <UnassignedCardsColumn
+              cards={filteredCards}
+              columns={columns}
+              renderCard={(card) => (
+                <UnassignedCard
+                  card={card}
+                  onDelete={() => deleteCard(card.id)}
+                  onDragStart={(e) => handleCardDragStart(e, card)}
+                  onEdit={() => {
+                    setEditingCard(card);
+                    setIsCardModalOpen(true);
+                  }}
+                />
+              )}
+            />
           )}
         </div>
 
