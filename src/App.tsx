@@ -53,7 +53,7 @@ function App() {
     handleEditCardModalOpen,
     handleAddCardModalOpen,
     ...cardModalProps
-  } = useCardFormModal({ createCard, updateCard });
+  } = useCardFormModal();
 
   const {
     dragOverColumnId,
@@ -287,7 +287,12 @@ function App() {
       )}
 
       {isCardModalOpen && (
-        <CardFormModal columns={columns} {...cardModalProps} />
+        <CardFormModal
+          columns={columns}
+          createCard={createCard}
+          updateCard={updateCard}
+          {...cardModalProps}
+        />
       )}
     </>
   );

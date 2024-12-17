@@ -1,33 +1,74 @@
-import { FC, FormEventHandler } from "react";
+import { FC, FormEventHandler, useEffect, useState } from "react";
 import { Card, Column } from "../domain.ts";
 
 type CardFormModalProps = {
   editingCard: Card | null;
-  cardTitle: string;
-  cardDescription: string;
-  cardColumnId: string;
-  setCardTitle: (title: string) => void;
-  setCardDescription: (description: string) => void;
-  setCardColumnId: (cardColumnId: string) => void;
+  activeColumnId: string | null;
+  updateCard: (
+    id: string,
+    title: string,
+    description: string,
+    columnId: string | null,
+    order: number,
+  ) => Promise<void>;
+  createCard: (
+    columnId: string,
+    title: string,
+    description: string,
+  ) => Promise<void>;
   onClose: () => void;
-  onSubmit: FormEventHandler;
-  onCancel: () => void;
   columns: Column[];
 };
 
 export const CardFormModal: FC<CardFormModalProps> = ({
   editingCard,
-  cardDescription,
-  setCardColumnId,
-  setCardDescription,
-  cardTitle,
-  setCardTitle,
-  cardColumnId,
   onClose,
-  onSubmit,
-  onCancel,
+  createCard,
+  updateCard,
   columns,
+  activeColumnId,
 }) => {
+  const [cardTitle, setCardTitle] = useState("");
+  const [cardDescription, setCardDescription] = useState("");
+  const [cardColumnId, setCardColumnId] = useState<string>("");
+
+  const onSubmit: FormEventHandler = (e) => {
+    e.preventDefault();
+    const columnId = editingCard ? cardColumnId : activeColumnId;
+
+    if (editingCard) {
+      updateCard(
+        editingCard.id,
+        cardTitle,
+        cardDescription,
+        columnId === "" ? null : columnId,
+        editingCard.order,
+      );
+    } else {
+      if (!columnId) {
+        return;
+      }
+      createCard(columnId, cardTitle, cardDescription);
+    }
+
+    onClose();
+    setCardTitle("");
+    setCardDescription("");
+    setCardColumnId("");
+  };
+
+  useEffect(() => {
+    if (editingCard) {
+      setCardTitle(editingCard.title);
+      setCardDescription(editingCard.description);
+      setCardColumnId(editingCard.columnId ?? "");
+    } else {
+      setCardTitle("");
+      setCardDescription("");
+      setCardColumnId(activeColumnId || "");
+    }
+  }, [editingCard, activeColumnId]);
+
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md">
@@ -90,7 +131,7 @@ export const CardFormModal: FC<CardFormModalProps> = ({
           <div className="flex justify-end gap-2">
             <button
               type="button"
-              onClick={onCancel}
+              onClick={onClose}
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
             >
               Cancel
