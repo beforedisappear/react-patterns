@@ -1,19 +1,6 @@
 import { useEffect, useState } from "react";
 import { sortByOrder } from "../lib/sort-by-order.ts";
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { Card, Column } from "../domain.ts";
 
 const API_BASE_URL = "http://localhost:3001";
 
