@@ -11,6 +11,8 @@ import {
   DraggableWrapper1,
   DraggableWrapper2,
 } from "./ui/draggable-wrappers.tsx";
+import { useDraggableColumn } from "./model/use-draggable-column.ts";
+import { useDraggableCard } from "./model/use-draggable-card.ts";
 
 function App() {
   const {
@@ -33,20 +35,10 @@ function App() {
     setSearchQuery,
     searchQuery,
     sortedColumns,
-    handleColumnDragStart,
-    handleColumnDragOver,
-    handleColumnDrop,
-    handleDragEnd,
-    dragOverColumnId,
     setEditingColumn,
     columnSearchQueries,
     setColumnSearchQueries,
-    draggedCard,
     getColumnCards,
-    handleCardDragOver,
-    handleCardDrop,
-    handleCardDragStart,
-    dragOverCardId,
     setEditingCard,
     setIsCardModalOpen,
     setActiveColumnId,
@@ -64,7 +56,29 @@ function App() {
     setCardTitle,
     setCardDescription,
     setCardColumnId,
-  } = useGodHook({ columns, updateCard, cards, setColumns, setCards });
+  } = useGodHook({ columns, cards });
+
+  const {
+    dragOverColumnId,
+    handleColumnDragOver,
+    handleColumnDragStart,
+    handleColumnDrop,
+    handleColumnDragEnd,
+  } = useDraggableColumn({ columns, setColumns });
+
+  const {
+    draggedCard,
+    dragOverCardId,
+    handleCardDragStart,
+    handleCardDrop,
+    handleCardDragOver,
+    handleCardDragEnd,
+  } = useDraggableCard({ cards, updateCard, setCards });
+
+  const handleDragEnd = () => {
+    handleColumnDragEnd();
+    handleCardDragEnd();
+  };
 
   return (
     <>
