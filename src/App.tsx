@@ -1,4 +1,4 @@
-import { useGodHook } from "./model/use-god-hook.ts";
+import { useBoardFilters } from "./model/use-board-filters.ts";
 import { useBoardRepository } from "./model/use-board-repository.ts";
 
 import { Button } from "./ui/button.tsx";
@@ -17,6 +17,8 @@ import { CardFormModal } from "./ui/card-form-modal.tsx";
 import { useCardFormModal } from "./model/use-card-form-modal.ts";
 import { ColumnFormModal } from "./ui/column-form-modal.tsx";
 import { useColumnFormModal } from "./model/use-column-form-modal.ts";
+import { sortByOrder } from "./lib/sort-by-order.ts";
+import { useShowUnassigned } from "./model/use-show-unassigned.ts";
 
 function App() {
   const {
@@ -33,16 +35,13 @@ function App() {
   } = useBoardRepository();
 
   const {
-    setShowUnassigned,
-    showUnassigned,
-    setSearchQuery,
-    searchQuery,
-    sortedColumns,
+    setCardSearchQuery,
+    cardSearchQuery,
     columnSearchQueries,
     setColumnSearchQueries,
     getColumnCards,
     filteredCards,
-  } = useGodHook({ columns, cards });
+  } = useBoardFilters({ columns, cards });
 
   const {
     isColumnModalOpen,
@@ -80,6 +79,8 @@ function App() {
     handleCardDragEnd();
   };
 
+  const { showUnassigned, toggleShowUnassigned } = useShowUnassigned();
+
   return (
     <>
       <Layout
@@ -87,7 +88,7 @@ function App() {
           <>
             <Button onClick={onAddColumnModalOpen}>Add Column</Button>
             <Button
-              onClick={() => setShowUnassigned(!showUnassigned)}
+              onClick={toggleShowUnassigned}
               variant={showUnassigned ? "outline" : "secondary"}
             >
               {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
@@ -98,13 +99,13 @@ function App() {
           <SearchInput
             size={"md"}
             placeholder={"Search cards..."}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            value={cardSearchQuery}
+            onChange={(e) => setCardSearchQuery(e.target.value)}
           />
         }
       >
         <>
-          {sortedColumns.map((column) => (
+          {sortByOrder(columns).map((column) => (
             <div
               key={column.id}
               draggable
