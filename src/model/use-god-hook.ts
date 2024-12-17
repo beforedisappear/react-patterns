@@ -12,28 +12,15 @@ export const useGodHook = ({ columns, cards }: GodHookProps) => {
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
   >({});
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-
-  const [editingColumn, setEditingColumn] = useState<Column | null>(null);
 
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
     return saved ? JSON.parse(saved) : false;
   });
 
-  const [columnTitle, setColumnTitle] = useState("");
-
   useEffect(() => {
     localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
   }, [showUnassigned]);
-
-  useEffect(() => {
-    if (editingColumn) {
-      setColumnTitle(editingColumn.title);
-    } else {
-      setColumnTitle("");
-    }
-  }, [editingColumn]);
 
   const filteredCards = cards.filter(
     (card) =>
@@ -56,22 +43,15 @@ export const useGodHook = ({ columns, cards }: GodHookProps) => {
   };
 
   return {
-    setIsColumnModalOpen,
     setShowUnassigned,
     showUnassigned,
     searchQuery,
     setSearchQuery,
     sortedColumns,
-    setEditingColumn,
     columnSearchQueries,
     setColumnSearchQueries,
     getColumnCards,
-
     filteredCards,
     columns,
-    isColumnModalOpen,
-    editingColumn,
-    columnTitle,
-    setColumnTitle,
   };
 };
