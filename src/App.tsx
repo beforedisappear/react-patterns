@@ -1,16 +1,31 @@
 import { useGodHook } from "./model/use-god-hook.ts";
-import { DragHandle } from "./ui/drag-handle.tsx";
-import { UnassignedCardsColumn } from "./ui/unassigned-cards-column.tsx";
+import { useBoardRepository } from "./model/use-board-repository.ts";
+
 import { Button } from "./ui/button.tsx";
 import { SearchInput } from "./ui/search-input.tsx";
+import { DragHandle } from "./ui/drag-handle.tsx";
 import { Layout } from "./ui/layout.tsx";
 import { DraggableCardInner } from "./ui/draggable-card-inner.tsx";
+import { UnassignedCardsColumn } from "./ui/unassigned-cards-column.tsx";
 import {
   DraggableWrapper1,
   DraggableWrapper2,
 } from "./ui/draggable-wrappers.tsx";
 
 function App() {
+  const {
+    columns,
+    updateColumn,
+    updateCard,
+    cards,
+    deleteCard,
+    createCard,
+    createColumn,
+    deleteColumn,
+    setColumns,
+    setCards,
+  } = useBoardRepository();
+
   const {
     setIsColumnModalOpen,
     setShowUnassigned,
@@ -24,7 +39,6 @@ function App() {
     handleDragEnd,
     dragOverColumnId,
     setEditingColumn,
-    deleteColumn,
     columnSearchQueries,
     setColumnSearchQueries,
     draggedCard,
@@ -35,28 +49,22 @@ function App() {
     dragOverCardId,
     setEditingCard,
     setIsCardModalOpen,
-    deleteCard,
     setActiveColumnId,
     filteredCards,
-    columns,
     isColumnModalOpen,
     editingColumn,
-    updateColumn,
     columnTitle,
-    createColumn,
     setColumnTitle,
     isCardModalOpen,
     editingCard,
     cardColumnId,
     activeColumnId,
-    updateCard,
     cardTitle,
     cardDescription,
-    createCard,
     setCardTitle,
     setCardDescription,
     setCardColumnId,
-  } = useGodHook();
+  } = useGodHook({ columns, updateCard, cards, setColumns, setCards });
 
   return (
     <>
