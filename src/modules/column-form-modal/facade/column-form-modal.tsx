@@ -7,23 +7,14 @@ import { useUpsertColumn } from "../../../entities/board";
 
 import { getInitialData } from "../view-model/get-initial-data.ts";
 import { useColumnFormSubmit } from "../view-model/use-column-form-submit.ts";
-
-import { Column } from "../domain.ts";
+import { useColumnFormModalStore } from "../view-model/column-form-modal-store.ts";
 
 import { ColumnForm } from "./column-form.tsx";
 
-type ColumnFormModalProps = {
-  isOpen: boolean;
-  editingColumn: Column | null;
-  onClose: () => void;
-};
-
-export const ColumnFormModal: FC<ColumnFormModalProps> = ({
-  isOpen,
-  editingColumn,
-  onClose,
-}) => {
+export const ColumnFormModal: FC = () => {
   const store = useStore();
+  const { editingColumn, isColumnModalOpen, onClose } =
+    useColumnFormModalStore();
 
   const { createColumn, updateColumn } = useUpsertColumn(store);
 
@@ -36,7 +27,7 @@ export const ColumnFormModal: FC<ColumnFormModalProps> = ({
 
   return (
     <Modal
-      isOpen={isOpen}
+      isOpen={isColumnModalOpen}
       onClose={onClose}
       title={editingColumn ? "Edit column" : "Add column"}
     >

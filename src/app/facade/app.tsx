@@ -14,19 +14,11 @@ export const App = () => {
 
   useInitStore(store);
 
-  const {
-    isCardModalOpen,
-    handleEditCardModalOpen,
-    handleAddCardModalOpen,
-    ...cardFormModalProps
-  } = useCardFormModal();
+  const { handleEditCardModalOpen, handleAddCardModalOpen } =
+    useCardFormModal();
 
-  const {
-    isColumnModalOpen,
-    onAddColumnModalOpen,
-    handleEditColumnModalOpen,
-    ...columnFormModalProps
-  } = useColumnFormModal();
+  const { onAddColumnModalOpen, handleEditColumnModalOpen } =
+    useColumnFormModal();
 
   const { columns } = store;
 
@@ -38,12 +30,8 @@ export const App = () => {
         onAddColumnModalOpen={onAddColumnModalOpen}
         handleEditColumnModalOpen={handleEditColumnModalOpen}
       />
-      <CardFormModal
-        columns={columns}
-        isOpen={isCardModalOpen}
-        {...cardFormModalProps}
-      />
-      <ColumnFormModal isOpen={isColumnModalOpen} {...columnFormModalProps} />
+      <CardFormModal columns={columns} />
+      <ColumnFormModal />
     </>
   );
 };

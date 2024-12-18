@@ -1,15 +1,14 @@
-import { useState } from "react";
 import { Column } from "../domain.ts";
+import { useColumnFormModalStore } from "../view-model/column-form-modal-store.ts";
 
 export const useColumnFormModal = () => {
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
+  const setIsColumnModalOpen = useColumnFormModalStore(
+    ({ setIsColumnModalOpen }) => setIsColumnModalOpen,
+  );
 
-  const [editingColumn, setEditingColumn] = useState<Column | null>(null);
-
-  const onClose = () => {
-    setIsColumnModalOpen(false);
-    setEditingColumn(null);
-  };
+  const setEditingColumn = useColumnFormModalStore(
+    ({ setEditingColumn }) => setEditingColumn,
+  );
 
   const onAddColumnModalOpen = () => setIsColumnModalOpen(true);
 
@@ -19,10 +18,7 @@ export const useColumnFormModal = () => {
   };
 
   return {
-    isColumnModalOpen,
-    editingColumn,
     onAddColumnModalOpen,
     handleEditColumnModalOpen,
-    onClose,
   };
 };
