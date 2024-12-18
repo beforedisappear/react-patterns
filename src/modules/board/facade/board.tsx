@@ -3,7 +3,6 @@ import { FC } from "react";
 import { useStore } from "../../../shared/store";
 
 import { Button } from "../../../shared/ui/button.tsx";
-import { SearchInput } from "../../../shared/ui/search-input.tsx";
 import { sortByOrder } from "../../../shared/lib/sort-by-order.ts";
 
 import {
@@ -15,11 +14,13 @@ import {
 
 import { Card, Column } from "../domain.ts";
 
-import { useBoardFilters } from "../model/use-board-filters.ts";
+import { useColumnCardSearch } from "../model/use-column-card-search.ts";
 import { useDraggableColumn } from "../model/use-draggable-column.ts";
 import { useDraggableCard } from "../model/use-draggable-card.ts";
 import { useUnassignedToggler } from "../model/use-unassigned-toggler.ts";
 import { useDraggableBoard } from "../model/use-draggable-board.ts";
+import { useBoardCardSearch } from "../model/use-board-card-search.ts";
+import { getUnassignedCards } from "../model/get-unassigned-cards.ts";
 
 import { BoardLayout } from "../ui/board-layout.tsx";
 import {
@@ -32,9 +33,10 @@ import {
   DraggableColumn,
   DraggableColumnInner,
 } from "../ui/draggable-column.tsx";
+import { AddCardButton } from "../ui/add-card-button.tsx";
 import { ToggleUnassignedButton } from "../ui/toggle-unassigned-button.tsx";
 import { DeleteColumnButton, EditColumnButton } from "../ui/column-actions.tsx";
-import { AddCardButton } from "../ui/add-card-button.tsx";
+import { BoardSearchInput, ColumnSearchInput } from "../ui/search-inputs.tsx";
 
 type BoardProps = {
   handleEditCardModalOpen: (card: Card) => () => void;
@@ -57,14 +59,11 @@ export const Board: FC<BoardProps> = ({
   const { handleDeleteCard } = useDeleteCard(store);
   const { handleColumnDelete } = useDeleteColumn(store);
 
-  const {
-    setCardSearchQuery,
-    cardSearchQuery,
-    columnSearchQueries,
-    setColumnSearchQueries,
-    getColumnCards,
-    filteredCards,
-  } = useBoardFilters(store);
+  const { boardCardSearchInputProps, boardCards } = useBoardCardSearch(store);
+
+  const { getColumnCardSearchInputProps, getColumnCards } = useColumnCardSearch(
+    { boardCards },
+  );
 
   const unassignedToggler = useUnassignedToggler();
 
@@ -87,14 +86,7 @@ export const Board: FC<BoardProps> = ({
           <ToggleUnassignedButton {...unassignedToggler} />
         </>
       }
-      search={
-        <SearchInput
-          size={"md"}
-          placeholder={"Search cards..."}
-          value={cardSearchQuery}
-          onChange={(e) => setCardSearchQuery(e.target.value)}
-        />
-      }
+      search={<BoardSearchInput {...boardCardSearchInputProps} />}
     >
       {sortByOrder(columns).map((column) => (
         <DraggableColumn
@@ -107,17 +99,7 @@ export const Board: FC<BoardProps> = ({
             </>
           }
           search={
-            <SearchInput
-              size={"sm"}
-              placeholder="Search in column..."
-              value={columnSearchQueries[column.id] || ""}
-              onChange={(e) =>
-                setColumnSearchQueries((prev) => ({
-                  ...prev,
-                  [column.id]: e.target.value,
-                }))
-              }
-            />
+            <ColumnSearchInput {...getColumnCardSearchInputProps(column)} />
           }
           {...getDraggableColumnProps(column)}
         >
@@ -143,13 +125,7 @@ export const Board: FC<BoardProps> = ({
 
       {unassignedToggler.showUnassigned && (
         <StaticColumn title={"Unassigned Cards"}>
-          {sortByOrder(
-            filteredCards.filter(
-              (card) =>
-                card.columnId === null ||
-                columns.every((col) => col.id !== card.columnId),
-            ),
-          ).map((card) => (
+          {getUnassignedCards(boardCards, columns).map((card) => (
             <StartDraggableCardWrapper {...getStartDraggableCardProps(card)}>
               <DraggableCardInner
                 card={card}

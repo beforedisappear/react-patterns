@@ -13,12 +13,6 @@ type DraggableColumnProps = {
   onDragEnd: DragEventHandler;
 };
 
-// const isDraggedOver = dragOverColumnId === column.id
-// onDragStart={(e) => handleColumnDragStart(e, column)}
-// onDragOver={(e) => handleColumnDragOver(e, column.id)}
-// onDrop={(e) => handleColumnDrop(e, column.id)}
-// onDragEnd={handleDragEnd}
-
 export const DraggableColumn: FC<DraggableColumnProps> = ({
   title,
   actions,
@@ -48,10 +42,6 @@ export const DraggableColumn: FC<DraggableColumnProps> = ({
     {children}
   </div>
 );
-
-// const isDraggedOverEmpty =  draggedCard && getColumnCards(column.id).length === 0;
-// onDragOver={(e) => handleCardDragOver(e, column.id)}
-// onDrop={(e) => handleCardDrop(e, column.id)}
 
 type DraggableColumnInnerProps = PropsWithChildren<{
   isDraggedOverEmpty: boolean;
