@@ -1,12 +1,16 @@
 import { FC, ReactNode } from "react";
 
-type LayoutProps = {
+type BoardLayoutProps = {
   actions: ReactNode;
   search: ReactNode;
   children: ReactNode;
 };
 
-export const Layout: FC<LayoutProps> = ({ children, search, actions }) => (
+export const BoardLayout: FC<BoardLayoutProps> = ({
+  children,
+  search,
+  actions,
+}) => (
   <div className="min-h-screen bg-gray-100 p-8">
     <div className="mb-8">
       <div className="flex justify-between items-center mb-4">

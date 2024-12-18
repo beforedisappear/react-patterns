@@ -73,8 +73,8 @@ export const useDraggableColumn = (
   };
 
   return {
-    handleColumnDragStart,
     dragOverColumnId,
+    handleColumnDragStart,
     handleColumnDrop,
     handleColumnDragOver,
     handleColumnDragEnd,

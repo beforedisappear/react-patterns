@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export const useShowUnassigned = () => {
+export const useUnassignedToggler = () => {
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
     return saved ? !!JSON.parse(saved) : false;

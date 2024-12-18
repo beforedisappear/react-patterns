@@ -1,6 +1,6 @@
 import { DragEventHandler, FC, ReactNode } from "react";
 
-type DraggableCardWrapper1 = {
+type DraggableCardWrapper = {
   onDragStart: DragEventHandler;
   onDragOver: DragEventHandler;
   onDrop: DragEventHandler;
@@ -10,7 +10,7 @@ type DraggableCardWrapper1 = {
   children: ReactNode;
 };
 
-export const DraggableCardWrapper1: FC<DraggableCardWrapper1> = ({
+export const DraggableCardWrapper: FC<DraggableCardWrapper> = ({
   onDragStart,
   isDragged,
   isDraggedOver,
@@ -33,12 +33,12 @@ export const DraggableCardWrapper1: FC<DraggableCardWrapper1> = ({
   </div>
 );
 
-type DraggableCardWrapper2Props = {
+type StartDraggableCardWrapperProps = {
   onDragStart: DragEventHandler;
   children: ReactNode;
 };
 
-export const DraggableCardWrapper2: FC<DraggableCardWrapper2Props> = ({
+export const StartDraggableCardWrapper: FC<StartDraggableCardWrapperProps> = ({
   children,
   ...restProps
 }) => (

@@ -18,12 +18,13 @@ import { Card, Column } from "../domain.ts";
 import { useBoardFilters } from "../model/use-board-filters.ts";
 import { useDraggableColumn } from "../model/use-draggable-column.ts";
 import { useDraggableCard } from "../model/use-draggable-card.ts";
-import { useShowUnassigned } from "../model/use-show-unassigned.ts";
+import { useUnassignedToggler } from "../model/use-unassigned-toggler.ts";
+import { useDraggableBoard } from "../model/use-draggable-board.ts";
 
-import { Layout } from "../ui/layout.tsx";
+import { BoardLayout } from "../ui/board-layout.tsx";
 import {
-  DraggableCardWrapper1,
-  DraggableCardWrapper2,
+  DraggableCardWrapper,
+  StartDraggableCardWrapper,
 } from "../ui/draggable-card-wrappers.tsx";
 import { DraggableCardInner } from "../ui/draggable-card-inner.tsx";
 import { StaticColumn } from "../ui/static-column.tsx";
@@ -31,6 +32,9 @@ import {
   DraggableColumn,
   DraggableColumnInner,
 } from "../ui/draggable-column.tsx";
+import { ToggleUnassignedButton } from "../ui/toggle-unassigned-button.tsx";
+import { DeleteColumnButton, EditColumnButton } from "../ui/column-actions.tsx";
+import { AddCardButton } from "../ui/add-card-button.tsx";
 
 type BoardProps = {
   handleEditCardModalOpen: (card: Card) => () => void;
@@ -62,41 +66,25 @@ export const Board: FC<BoardProps> = ({
     filteredCards,
   } = useBoardFilters(store);
 
-  const {
-    dragOverColumnId,
-    handleColumnDragOver,
-    handleColumnDragStart,
-    handleColumnDrop,
-    handleColumnDragEnd,
-  } = useDraggableColumn(store, { patchApiColumn });
+  const unassignedToggler = useUnassignedToggler();
+
+  const draggableColumn = useDraggableColumn(store, { patchApiColumn });
+
+  const draggableCard = useDraggableCard(store, { updateCard });
 
   const {
-    draggedCard,
-    dragOverCardId,
-    handleCardDragStart,
-    handleCardDrop,
-    handleCardDragOver,
-    handleCardDragEnd,
-  } = useDraggableCard(store, { updateCard });
-
-  const handleDragEnd = () => {
-    handleColumnDragEnd();
-    handleCardDragEnd();
-  };
-
-  const { showUnassigned, toggleShowUnassigned } = useShowUnassigned();
+    getDraggableColumnProps,
+    getDraggableColumnInnerProps,
+    getDraggableCardProps,
+    getStartDraggableCardProps,
+  } = useDraggableBoard(draggableColumn, draggableCard);
 
   return (
-    <Layout
+    <BoardLayout
       actions={
         <>
           <Button onClick={onAddColumnModalOpen}>Add Column</Button>
-          <Button
-            onClick={toggleShowUnassigned}
-            variant={showUnassigned ? "outline" : "secondary"}
-          >
-            {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
-          </Button>
+          <ToggleUnassignedButton {...unassignedToggler} />
         </>
       }
       search={
@@ -114,18 +102,8 @@ export const Board: FC<BoardProps> = ({
           title={column.title}
           actions={
             <>
-              <Button
-                onClick={handleEditColumnModalOpen(column)}
-                variant={"flat-neutral"}
-              >
-                Edit
-              </Button>
-              <Button
-                onClick={handleColumnDelete(column.id)}
-                variant={"flat-destructive"}
-              >
-                Delete
-              </Button>
+              <EditColumnButton onClick={handleEditColumnModalOpen(column)} />
+              <DeleteColumnButton onClick={handleColumnDelete(column.id)} />
             </>
           }
           search={
@@ -141,49 +119,29 @@ export const Board: FC<BoardProps> = ({
               }
             />
           }
-          isDraggedOver={dragOverColumnId === column.id}
-          onDragStart={(e) => handleColumnDragStart(e, column)}
-          onDragOver={(e) => handleColumnDragOver(e, column.id)}
-          onDrop={(e) => handleColumnDrop(e, column.id)}
-          onDragEnd={handleDragEnd}
+          {...getDraggableColumnProps(column)}
         >
           <DraggableColumnInner
-            isDraggedOverEmpty={
-              !!draggedCard && getColumnCards(column.id).length === 0
-            }
-            onDragOver={(e) => handleCardDragOver(e, column.id)}
-            onDrop={(e) => handleCardDrop(e, column.id)}
+            {...getDraggableColumnInnerProps(column, getColumnCards(column.id))}
           >
             {getColumnCards(column.id).map((card) => (
-              <DraggableCardWrapper1
+              <DraggableCardWrapper
                 key={card.id}
-                onDragStart={(e) => handleCardDragStart(e, card)}
-                onDragOver={(e) => handleCardDragOver(e, card.id)}
-                onDrop={(e) => handleCardDrop(e, column.id, card.id)}
-                onDragEnd={handleDragEnd}
-                isDragged={draggedCard?.id === card.id}
-                isDraggedOver={dragOverCardId === card.id}
+                {...getDraggableCardProps(card, column)}
               >
                 <DraggableCardInner
+                  card={card}
                   onEdit={handleEditCardModalOpen(card)}
                   onDelete={handleDeleteCard(card.id)}
-                  card={card}
                 />
-              </DraggableCardWrapper1>
+              </DraggableCardWrapper>
             ))}
-            <Button
-              onClick={handleAddCardModalOpen(column.id)}
-              variant={"flat-neutral"}
-              size={"sm"}
-              className="w-full text-left mt-2"
-            >
-              + Add Card
-            </Button>
+            <AddCardButton onClick={handleAddCardModalOpen(column.id)} />
           </DraggableColumnInner>
         </DraggableColumn>
       ))}
 
-      {showUnassigned && (
+      {unassignedToggler.showUnassigned && (
         <StaticColumn title={"Unassigned Cards"}>
           {sortByOrder(
             filteredCards.filter(
@@ -192,18 +150,16 @@ export const Board: FC<BoardProps> = ({
                 columns.every((col) => col.id !== card.columnId),
             ),
           ).map((card) => (
-            <DraggableCardWrapper2
-              onDragStart={(e) => handleCardDragStart(e, card)}
-            >
+            <StartDraggableCardWrapper {...getStartDraggableCardProps(card)}>
               <DraggableCardInner
                 card={card}
                 onDelete={handleDeleteCard(card.id)}
                 onEdit={handleEditCardModalOpen(card)}
               />
-            </DraggableCardWrapper2>
+            </StartDraggableCardWrapper>
           ))}
         </StaticColumn>
       )}
-    </Layout>
+    </BoardLayout>
   );
 };
