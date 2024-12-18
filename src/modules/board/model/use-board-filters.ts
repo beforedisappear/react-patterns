@@ -1,15 +1,9 @@
 import { useState } from "react";
 
+import { Store } from "../../../shared/store";
 import { sortByOrder } from "../../../shared/lib/sort-by-order.ts";
 
-import { Card, Column } from "../domain.ts";
-
-type GodHookProps = {
-  cards: Card[];
-  columns: Column[];
-};
-
-export const useBoardFilters = ({ columns, cards }: GodHookProps) => {
+export const useBoardFilters = ({ columns, cards }: Store) => {
   const [cardSearchQuery, setCardSearchQuery] = useState("");
 
   const filteredCards = cards.filter(

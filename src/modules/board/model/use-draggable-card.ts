@@ -1,23 +1,21 @@
+import { useState } from "react";
+import { Store } from "../../../shared/store";
 import { Card } from "../domain.ts";
-import { Dispatch, SetStateAction, useState } from "react";
 
-type UseDraggableCardProps = {
-  cards: Card[];
-  setCards: Dispatch<SetStateAction<Card[]>>;
-  updateCard: (
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-  ) => Promise<void>;
-};
-
-export const useDraggableCard = ({
-  cards,
-  setCards,
-  updateCard,
-}: UseDraggableCardProps) => {
+export const useDraggableCard = (
+  { cards, setCards }: Store,
+  {
+    updateCard,
+  }: {
+    updateCard: (
+      id: string,
+      title: string,
+      description: string,
+      columnId: string | null,
+      order: number,
+    ) => Promise<void>;
+  },
+) => {
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
 
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);

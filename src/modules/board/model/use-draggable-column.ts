@@ -1,16 +1,18 @@
+import { useState } from "react";
+import { Store } from "../../../shared/store";
 import { Column } from "../domain.ts";
-import { Dispatch, SetStateAction, useState } from "react";
-import { patchApiColumn } from "../../../shared/api";
 
-type UseDraggableColumnProps = {
-  columns: Column[];
-  setColumns: Dispatch<SetStateAction<Column[]>>;
-};
-
-export const useDraggableColumn = ({
-  columns,
-  setColumns,
-}: UseDraggableColumnProps) => {
+export const useDraggableColumn = (
+  { columns, setColumns }: Store,
+  {
+    patchApiColumn,
+  }: {
+    patchApiColumn: (
+      columnId: string,
+      updateColumnDto: { order: number },
+    ) => Promise<unknown>;
+  },
+) => {
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
 

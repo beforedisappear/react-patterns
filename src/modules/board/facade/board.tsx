@@ -7,12 +7,16 @@ import { SearchInput } from "../../../shared/ui/search-input.tsx";
 import { DragHandle } from "../../../shared/ui/drag-handle.tsx";
 import { sortByOrder } from "../../../shared/lib/sort-by-order.ts";
 
-import { useUpsertCard } from "../../../entities/board";
+import {
+  patchApiColumn,
+  useDeleteCard,
+  useDeleteColumn,
+  useUpsertCard,
+} from "../../../entities/board";
 
 import { Card, Column } from "../domain.ts";
 
 import { useBoardFilters } from "../model/use-board-filters.ts";
-import { useBoardRepository } from "../model/use-board-repository.ts";
 import { useDraggableColumn } from "../model/use-draggable-column.ts";
 import { useDraggableCard } from "../model/use-draggable-card.ts";
 import { useShowUnassigned } from "../model/use-show-unassigned.ts";
@@ -43,8 +47,8 @@ export const Board: FC<BoardProps> = ({
   const { columns } = store;
 
   const { updateCard } = useUpsertCard(store);
-
-  const { deleteCard, deleteColumn } = useBoardRepository(store);
+  const { handleDeleteCard } = useDeleteCard(store);
+  const { handleColumnDelete } = useDeleteColumn(store);
 
   const {
     setCardSearchQuery,
@@ -61,7 +65,7 @@ export const Board: FC<BoardProps> = ({
     handleColumnDragStart,
     handleColumnDrop,
     handleColumnDragEnd,
-  } = useDraggableColumn(store);
+  } = useDraggableColumn(store, { patchApiColumn });
 
   const {
     draggedCard,
@@ -70,7 +74,7 @@ export const Board: FC<BoardProps> = ({
     handleCardDrop,
     handleCardDragOver,
     handleCardDragEnd,
-  } = useDraggableCard({ ...store, updateCard });
+  } = useDraggableCard(store, { updateCard });
 
   const handleDragEnd = () => {
     handleColumnDragEnd();
@@ -129,7 +133,7 @@ export const Board: FC<BoardProps> = ({
                   Edit
                 </Button>
                 <Button
-                  onClick={() => deleteColumn(column.id)}
+                  onClick={handleColumnDelete(column.id)}
                   variant={"flat-destructive"}
                 >
                   Delete
@@ -171,7 +175,7 @@ export const Board: FC<BoardProps> = ({
                 >
                   <DraggableCardInner
                     onEdit={handleEditCardModalOpen(card)}
-                    onDelete={() => deleteCard(card.id)}
+                    onDelete={handleDeleteCard(card.id)}
                     card={card}
                   />
                 </DraggableWrapper1>
@@ -199,7 +203,7 @@ export const Board: FC<BoardProps> = ({
               >
                 <DraggableCardInner
                   card={card}
-                  onDelete={() => deleteCard(card.id)}
+                  onDelete={handleDeleteCard(card.id)}
                   onEdit={handleEditCardModalOpen(card)}
                 />
               </DraggableWrapper2>

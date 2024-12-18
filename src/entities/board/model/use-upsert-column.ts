@@ -1,5 +1,5 @@
 import { Store } from "../../../shared/store";
-import { patchApiColumn, postApiCards } from "../../../shared/api";
+import { patchApiColumn, postApiCards } from "../api";
 
 export const useUpsertColumn = ({ columns, setColumns }: Store) => {
   const createColumn = async (title: string) => {

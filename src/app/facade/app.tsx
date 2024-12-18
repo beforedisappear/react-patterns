@@ -1,13 +1,19 @@
-import { useStore } from "./shared/store";
+import { useStore } from "../../shared/store";
 
-import { Board } from "./modules/board";
+import { useInitStore } from "../model/use-init-store.ts";
+
+import { Board } from "../../modules/board";
 import {
   ColumnFormModal,
   useColumnFormModal,
-} from "./modules/column-form-modal";
-import { CardFormModal, useCardFormModal } from "./modules/card-form-modal";
+} from "../../modules/column-form-modal";
+import { CardFormModal, useCardFormModal } from "../../modules/card-form-modal";
 
-function App() {
+export const App = () => {
+  const store = useStore();
+
+  useInitStore(store);
+
   const {
     isCardModalOpen,
     handleEditCardModalOpen,
@@ -22,7 +28,7 @@ function App() {
     ...columnFormModalProps
   } = useColumnFormModal();
 
-  const { columns } = useStore();
+  const { columns } = store;
 
   return (
     <>
@@ -40,6 +46,4 @@ function App() {
       <ColumnFormModal isOpen={isColumnModalOpen} {...columnFormModalProps} />
     </>
   );
-}
-
-export default App;
+};

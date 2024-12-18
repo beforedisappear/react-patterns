@@ -1,5 +1,5 @@
 import { Store } from "../../../shared/store";
-import { patchApiCard, postApiCard } from "../../../shared/api";
+import { patchApiCard, postApiCard } from "../api";
 
 export const useUpsertCard = ({ cards, setCards }: Store) => {
   const createCard = async (

@@ -1,18 +1,6 @@
-import { apiClient } from "./client.ts";
+import { apiClient } from "../../shared/api/client.ts";
 
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { Card, Column } from "./domain.ts";
 
 export const getApiColumns = (): Promise<Column[]> => apiClient.get(`/columns`);
 
