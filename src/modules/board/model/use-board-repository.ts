@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
 
-import { apiClient } from "../../../shared/api";
+import {
+  deleteApiCard,
+  deleteApiColumn,
+  getApiCards,
+  getApiColumns,
+  patchApiCard,
+  patchApiColumn,
+  postApiCard,
+  postApiCards,
+} from "../../../shared/api";
 
 import { Card, Column } from "../domain.ts";
 
@@ -9,13 +18,11 @@ export const useBoardRepository = () => {
   const [cards, setCards] = useState<Card[]>([]);
 
   const fetchColumns = async () => {
-    const data = await apiClient.get(`/columns`);
-    setColumns(data);
+    setColumns(await getApiColumns());
   };
 
   const fetchCards = async () => {
-    const data = await apiClient.get(`/cards`);
-    setCards(data);
+    setCards(await getApiCards());
   };
 
   const createColumn = async (title: string) => {
@@ -25,25 +32,25 @@ export const useBoardRepository = () => {
       order: columns.length,
     };
 
-    await apiClient.post(`/columns`, newColumn);
+    await postApiCards(newColumn);
 
     setColumns([...columns, newColumn]);
   };
 
   const updateColumn = async (id: string, title: string, order: number) => {
-    const updatedColumn = await apiClient.patch(`/columns/${id}`, {
+    const updatedColumn = await patchApiColumn(id, {
       title,
       order,
     });
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
-  const deleteColumn = async (id: string) => {
-    await apiClient.delete(`/columns/${id}`);
-    setColumns(columns.filter((col) => col.id !== id));
+  const deleteColumn = async (columnId: string) => {
+    await deleteApiColumn(columnId);
+    setColumns(columns.filter((col) => col.id !== columnId));
     setCards(
       cards.map((card) =>
-        card.columnId === id ? { ...card, columnId: null } : card,
+        card.columnId === columnId ? { ...card, columnId: null } : card,
       ),
     );
   };
@@ -61,7 +68,7 @@ export const useBoardRepository = () => {
       order: cards.filter((card) => card.columnId === columnId).length,
     };
 
-    await apiClient.post(`/cards`, newCard);
+    await postApiCard(newCard);
 
     setCards([...cards, newCard]);
   };
@@ -73,7 +80,7 @@ export const useBoardRepository = () => {
     columnId: string | null,
     order: number,
   ) => {
-    const updatedCard = await apiClient.patch(`/cards/${id}`, {
+    const updatedCard = await patchApiCard(id, {
       title,
       description,
       columnId,
@@ -82,9 +89,9 @@ export const useBoardRepository = () => {
     setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
   };
 
-  const deleteCard = async (id: string) => {
-    await apiClient.delete(`/cards/${id}`);
-    setCards(cards.filter((card) => card.id !== id));
+  const deleteCard = async (cardId: string) => {
+    await deleteApiCard(cardId);
+    setCards(cards.filter((card) => card.id !== cardId));
   };
 
   useEffect(() => {

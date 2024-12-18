@@ -1,6 +1,6 @@
 import { Column } from "../domain.ts";
 import { Dispatch, SetStateAction, useState } from "react";
-import { apiClient } from "../../../shared/api";
+import { patchApiColumn } from "../../../shared/api";
 
 type UseDraggableColumnProps = {
   columns: Column[];
@@ -62,7 +62,7 @@ export const useDraggableColumn = ({
     // Update all columns in the backend
     await Promise.all(
       updatedColumns.map((col) =>
-        apiClient.patch(`/columns/${col.id}`, { order: col.order }),
+        patchApiColumn(col.id, { order: col.order }),
       ),
     );
   };
