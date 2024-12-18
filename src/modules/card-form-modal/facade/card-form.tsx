@@ -1,14 +1,16 @@
-import { FC, FormEventHandler } from "react";
+import { FC } from "react";
 import { Input, Label, Select, Textarea } from "../../../shared/ui/form";
+import { handleSubmit } from "../../../shared/lib/form.ts";
 import { CardFormData, Column } from "../domain.ts";
 import { useCardForm } from "../view-model/use-card-form.ts";
 
 type CardFormProps = {
   isEdit: boolean;
+  columns: Column[];
   initialData: CardFormData;
   submit: (data: CardFormData) => void;
   cancel: () => void;
-  columns: Column[];
+  onSuccess: () => void;
 };
 
 export const CardForm: FC<CardFormProps> = ({
@@ -17,6 +19,7 @@ export const CardForm: FC<CardFormProps> = ({
   submit,
   cancel,
   isEdit,
+  onSuccess,
 }) => {
   const {
     data,
@@ -26,11 +29,12 @@ export const CardForm: FC<CardFormProps> = ({
     titleInputProps,
   } = useCardForm(initialData);
 
-  const onSubmit: FormEventHandler = (e) => {
-    e.preventDefault();
-    submit(data);
-    reset();
-  };
+  const onSubmit = handleSubmit({
+    data,
+    submit,
+    reset,
+    onSuccess,
+  });
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">

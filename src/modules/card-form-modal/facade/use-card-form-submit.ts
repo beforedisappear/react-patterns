@@ -1,22 +1,14 @@
+import { useStore } from "../../../shared/store";
+import { useUpsertCard } from "../../../entities/board";
 import { Card, CardFormData } from "../domain.ts";
 
 export const useCardFormSubmit = (
   editingCard: Card | null,
   activeColumnId: string | null,
-  createCard: (
-    columnId: string,
-    title: string,
-    description: string,
-  ) => Promise<void>,
-  updateCard: (
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-  ) => Promise<void>,
-  onClose: () => void,
 ) => {
+  const store = useStore();
+  const { createCard, updateCard } = useUpsertCard(store);
+
   const submit = (data: CardFormData) => {
     const { cardColumnId, cardTitle, cardDescription } = data;
 
@@ -30,14 +22,12 @@ export const useCardFormSubmit = (
         columnId === "" ? null : columnId,
         editingCard.order,
       );
-    } else {
-      if (!columnId) {
-        return;
-      }
-      createCard(columnId, cardTitle, cardDescription);
+      return;
     }
 
-    onClose();
+    if (columnId) {
+      createCard(columnId, cardTitle, cardDescription);
+    }
   };
 
   return submit;

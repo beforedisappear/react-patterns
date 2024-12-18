@@ -1,5 +1,6 @@
-import { FC, FormEventHandler } from "react";
+import { FC } from "react";
 import { Input, Label } from "../../../shared/ui/form";
+import { handleSubmit } from "../../../shared/lib/form.ts";
 import { ColumnFormData } from "../domain.ts";
 import { useColumnForm } from "../view-model/use-column-form.ts";
 
@@ -8,6 +9,7 @@ type ColumnFormProps = {
   initialData: ColumnFormData;
   submit: (data: ColumnFormData) => void;
   cancel: () => void;
+  onSuccess: () => void;
 };
 
 export const ColumnForm: FC<ColumnFormProps> = ({
@@ -15,14 +17,16 @@ export const ColumnForm: FC<ColumnFormProps> = ({
   submit,
   isEdit,
   cancel,
+  onSuccess,
 }) => {
   const { reset, data, titleInputProps } = useColumnForm(initialData);
 
-  const onSubmit: FormEventHandler = async (e) => {
-    e.preventDefault();
-    submit(data);
-    reset();
-  };
+  const onSubmit = handleSubmit({
+    data,
+    reset,
+    submit,
+    onSuccess,
+  });
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">

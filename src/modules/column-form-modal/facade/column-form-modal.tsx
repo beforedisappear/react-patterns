@@ -1,29 +1,18 @@
 import { FC } from "react";
 
-import { useStore } from "../../../shared/store";
 import { Modal } from "../../../shared/ui/modal.tsx";
 
-import { useUpsertColumn } from "../../../entities/board";
-
 import { getInitialData } from "../view-model/get-initial-data.ts";
-import { useColumnFormSubmit } from "../view-model/use-column-form-submit.ts";
 import { useColumnFormModalStore } from "../view-model/column-form-modal-store.ts";
 
 import { ColumnForm } from "./column-form.tsx";
+import { useColumnFormSubmit } from "./use-column-form-submit.ts";
 
 export const ColumnFormModal: FC = () => {
-  const store = useStore();
   const { editingColumn, isColumnModalOpen, onClose } =
     useColumnFormModalStore();
 
-  const { createColumn, updateColumn } = useUpsertColumn(store);
-
-  const submit = useColumnFormSubmit(
-    editingColumn,
-    createColumn,
-    updateColumn,
-    onClose,
-  );
+  const submit = useColumnFormSubmit(editingColumn);
 
   return (
     <Modal
@@ -36,6 +25,7 @@ export const ColumnFormModal: FC = () => {
         isEdit={!!editingColumn}
         submit={submit}
         cancel={onClose}
+        onSuccess={onClose}
       />
     </Modal>
   );
