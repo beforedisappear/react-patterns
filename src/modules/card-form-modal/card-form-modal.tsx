@@ -1,5 +1,5 @@
 import { FC, FormEventHandler, useEffect, useState } from "react";
-import { Card, Column } from "../domain.ts";
+import { Card, Column } from "./domain.ts";
 
 type CardFormModalProps = {
   editingCard: Card | null;

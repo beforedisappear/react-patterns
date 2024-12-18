@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card } from "../domain.ts";
+import { Card } from "./domain.ts";
 
 export const useCardFormModal = () => {
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);

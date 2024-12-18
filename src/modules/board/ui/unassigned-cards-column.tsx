@@ -1,6 +1,6 @@
 import { FC, Fragment, ReactNode } from "react";
+import { sortByOrder } from "../../../shared/lib/sort-by-order.ts";
 import { Card, Column } from "../domain.ts";
-import { sortByOrder } from "../lib/sort-by-order.ts";
 
 type UnassignedCardsColumnProps = {
   cards: Card[];

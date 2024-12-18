@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { API_BASE_URL } from "../config.ts";
+
+import { API_BASE_URL } from "../../../shared/config.ts";
+
 import { Card, Column } from "../domain.ts";
 
 export const useBoardRepository = () => {

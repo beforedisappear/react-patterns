@@ -1,5 +1,5 @@
 import { FC, FormEventHandler, useEffect, useState } from "react";
-import { Column } from "../domain.ts";
+import { Column } from "./domain.ts";
 
 type ColumnFormModalProps = {
   editingColumn: Column | null;

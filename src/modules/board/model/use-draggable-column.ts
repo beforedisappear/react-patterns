@@ -1,5 +1,5 @@
 import { Column } from "../domain.ts";
-import { API_BASE_URL } from "../config.ts";
+import { API_BASE_URL } from "../../../shared/config.ts";
 import { Dispatch, SetStateAction, useState } from "react";
 
 type UseDraggableColumnProps = {
