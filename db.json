@@ -13,12 +13,12 @@
     {
       "id": "col3",
       "title": "Done",
-      "order": 3
+      "order": 2
     },
     {
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
       "title": "Review",
-      "order": 2
+      "order": 3
     }
   ],
   "cards": [
@@ -97,7 +97,7 @@
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 4
+      "order": 6
     },
     {
       "id": "card-12",
@@ -105,13 +105,6 @@
       "description": "Setup email notifications for important events",
       "columnId": "col2",
       "order": 5
-    },
-    {
-      "id": "card-13",
-      "title": "Database Optimization",
-      "description": "Add indexes and optimize common queries",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 4
     },
     {
       "id": "card-14",
@@ -138,36 +131,22 @@
       "id": "card-17",
       "title": "Backup System",
       "description": "Implement automated backup and recovery system",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 3
+      "columnId": "col3",
+      "order": 5
     },
     {
       "id": "card-18",
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow",
       "columnId": "col3",
-      "order": 5
-    },
-    {
-      "id": "card-19",
-      "title": "Payment Integration",
-      "description": "Add support for multiple payment providers",
-      "columnId": "col3",
-      "order": 7
+      "order": 6
     },
     {
       "id": "card-20",
       "title": "Performance Monitoring",
       "description": "Setup monitoring and alerting for key metrics",
       "columnId": "col3",
-      "order": 6
-    },
-    {
-      "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
-      "columnId": "",
-      "title": "New card",
-      "description": "as;dlfjasdf\n",
-      "order": 0
+      "order": 7
     }
   ]
 }
