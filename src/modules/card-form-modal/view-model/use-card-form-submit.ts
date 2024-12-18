@@ -15,8 +15,9 @@ export const useCardFormSubmit = (
     columnId: string | null,
     order: number,
   ) => Promise<void>,
+  onClose: () => void,
 ) => {
-  const submit = async (data: CardFormData) => {
+  const submit = (data: CardFormData) => {
     const { cardColumnId, cardTitle, cardDescription } = data;
 
     const columnId = editingCard ? cardColumnId : activeColumnId;
@@ -35,6 +36,8 @@ export const useCardFormSubmit = (
       }
       createCard(columnId, cardTitle, cardDescription);
     }
+
+    onClose();
   };
 
   return submit;

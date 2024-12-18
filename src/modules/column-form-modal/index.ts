@@ -1,2 +1,2 @@
-export { ColumnFormModal } from "./column-form-modal.tsx";
-export { useColumnFormModal } from "./use-column-form-modal.ts";
+export { ColumnFormModal } from "./facade/column-form-modal.tsx";
+export { useColumnFormModal } from "./view-model/use-column-form-modal.ts";

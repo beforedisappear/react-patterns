@@ -4,7 +4,7 @@ import { Modal } from "../../../shared/ui/modal.tsx";
 
 import { useUpsertCard } from "../../../entities/board";
 
-import { getInitialData } from "../lib/get-initial-data.tsx";
+import { getInitialData } from "../view-model/get-initial-data.tsx";
 import { useCardFormSubmit } from "../view-model/use-card-form-submit.ts";
 import { Card, Column } from "../domain.ts";
 import { CardForm } from "./card-form.tsx";
@@ -31,6 +31,7 @@ export const CardFormModal: FC<CardFormModalProps> = ({
     activeColumnId,
     createCard,
     updateCard,
+    onClose,
   );
 
   return (

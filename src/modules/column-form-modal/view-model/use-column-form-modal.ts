@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Column } from "./domain.ts";
+import { Column } from "../domain.ts";
 
 export const useColumnFormModal = () => {
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);

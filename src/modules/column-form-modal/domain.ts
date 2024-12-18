@@ -3,3 +3,7 @@ export interface Column {
   title: string;
   order: number;
 }
+
+export type ColumnFormData = {
+  columnTitle: string;
+};
