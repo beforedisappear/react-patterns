@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import {
   deleteApiCard,
@@ -10,13 +10,14 @@ import {
   postApiCard,
   postApiCards,
 } from "../../../shared/api";
+import { Store } from "../../../shared/store";
 
-import { Card, Column } from "../domain.ts";
-
-export const useBoardRepository = () => {
-  const [columns, setColumns] = useState<Column[]>([]);
-  const [cards, setCards] = useState<Card[]>([]);
-
+export const useBoardRepository = ({
+  cards,
+  setCards,
+  setColumns,
+  columns,
+}: Store) => {
   const fetchColumns = async () => {
     setColumns(await getApiColumns());
   };

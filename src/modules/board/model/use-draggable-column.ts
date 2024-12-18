@@ -61,9 +61,7 @@ export const useDraggableColumn = ({
 
     // Update all columns in the backend
     await Promise.all(
-      updatedColumns.map((col) =>
-        patchApiColumn(col.id, { order: col.order }),
-      ),
+      updatedColumns.map((col) => patchApiColumn(col.id, { order: col.order })),
     );
   };
 

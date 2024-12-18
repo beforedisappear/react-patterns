@@ -19,8 +19,11 @@ import {
 } from "../ui/draggable-wrappers.tsx";
 import { DraggableCardInner } from "../ui/draggable-card-inner.tsx";
 import { UnassignedCardsColumn } from "../ui/unassigned-cards-column.tsx";
+import { useStore } from "../../../shared/store";
 
 export const Board = () => {
+  const store = useStore();
+
   const {
     columns,
     updateCard,
@@ -32,7 +35,7 @@ export const Board = () => {
     deleteColumn,
     setColumns,
     setCards,
-  } = useBoardRepository();
+  } = useBoardRepository(store);
 
   const {
     setCardSearchQuery,
