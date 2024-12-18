@@ -1,10 +1,17 @@
+import { FC } from "react";
+
+import { useStore } from "../../../shared/store";
+
 import { Button } from "../../../shared/ui/button.tsx";
 import { SearchInput } from "../../../shared/ui/search-input.tsx";
 import { DragHandle } from "../../../shared/ui/drag-handle.tsx";
 import { sortByOrder } from "../../../shared/lib/sort-by-order.ts";
 
-import { CardFormModal, useCardFormModal } from "../../card-form-modal";
+import { useUpsertCard } from "../../../entities/board";
+
 import { ColumnFormModal, useColumnFormModal } from "../../column-form-modal";
+
+import { Card } from "../domain.ts";
 
 import { useBoardFilters } from "../model/use-board-filters.ts";
 import { useBoardRepository } from "../model/use-board-repository.ts";
@@ -19,17 +26,24 @@ import {
 } from "../ui/draggable-wrappers.tsx";
 import { DraggableCardInner } from "../ui/draggable-card-inner.tsx";
 import { UnassignedCardsColumn } from "../ui/unassigned-cards-column.tsx";
-import { useStore } from "../../../shared/store";
 
-export const Board = () => {
+type BoardProps = {
+  handleEditCardModalOpen: (card: Card) => () => void;
+  handleAddCardModalOpen: (columnId: string) => () => void;
+};
+
+export const Board: FC<BoardProps> = ({
+  handleEditCardModalOpen,
+  handleAddCardModalOpen,
+}) => {
   const store = useStore();
+
+  const { updateCard } = useUpsertCard(store);
 
   const {
     columns,
-    updateCard,
     cards,
     deleteCard,
-    createCard,
     updateColumn,
     createColumn,
     deleteColumn,
@@ -52,13 +66,6 @@ export const Board = () => {
     handleEditColumnModalOpen,
     ...columnFormModalProps
   } = useColumnFormModal();
-
-  const {
-    isCardModalOpen,
-    handleEditCardModalOpen,
-    handleAddCardModalOpen,
-    ...cardFormModalProps
-  } = useCardFormModal();
 
   const {
     dragOverColumnId,
@@ -221,15 +228,6 @@ export const Board = () => {
           updateColumn={updateColumn}
           createColumn={createColumn}
           {...columnFormModalProps}
-        />
-      )}
-
-      {isCardModalOpen && (
-        <CardFormModal
-          columns={columns}
-          createCard={createCard}
-          updateCard={updateCard}
-          {...cardFormModalProps}
         />
       )}
     </>

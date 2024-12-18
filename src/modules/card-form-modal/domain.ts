@@ -11,3 +11,9 @@ export interface Column {
   title: string;
   order: number;
 }
+
+export type CardFormData = {
+  cardTitle: string;
+  cardDescription: string;
+  cardColumnId: string;
+};
