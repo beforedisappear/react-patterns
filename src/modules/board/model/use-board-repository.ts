@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { API_BASE_URL } from "../../../shared/config.ts";
+import { apiClient } from "../../../shared/api";
 
 import { Card, Column } from "../domain.ts";
 
@@ -9,14 +9,12 @@ export const useBoardRepository = () => {
   const [cards, setCards] = useState<Card[]>([]);
 
   const fetchColumns = async () => {
-    const response = await fetch(`${API_BASE_URL}/columns`);
-    const data = await response.json();
+    const data = await apiClient.get(`/columns`);
     setColumns(data);
   };
 
   const fetchCards = async () => {
-    const response = await fetch(`${API_BASE_URL}/cards`);
-    const data = await response.json();
+    const data = await apiClient.get(`/cards`);
     setCards(data);
   };
 
@@ -27,27 +25,21 @@ export const useBoardRepository = () => {
       order: columns.length,
     };
 
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
+    await apiClient.post(`/columns`, newColumn);
 
     setColumns([...columns, newColumn]);
   };
 
   const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
+    const updatedColumn = await apiClient.patch(`/columns/${id}`, {
+      title,
+      order,
     });
-    const updatedColumn = await response.json();
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
   const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
+    await apiClient.delete(`/columns/${id}`);
     setColumns(columns.filter((col) => col.id !== id));
     setCards(
       cards.map((card) =>
@@ -69,11 +61,7 @@ export const useBoardRepository = () => {
       order: cards.filter((card) => card.columnId === columnId).length,
     };
 
-    await fetch(`${API_BASE_URL}/cards`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newCard),
-    });
+    await apiClient.post(`/cards`, newCard);
 
     setCards([...cards, newCard]);
   };
@@ -85,17 +73,17 @@ export const useBoardRepository = () => {
     columnId: string | null,
     order: number,
   ) => {
-    const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, description, columnId, order }),
+    const updatedCard = await apiClient.patch(`/cards/${id}`, {
+      title,
+      description,
+      columnId,
+      order,
     });
-    const updatedCard = await response.json();
     setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
   };
 
   const deleteCard = async (id: string) => {
-    await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
+    await apiClient.delete(`/cards/${id}`);
     setCards(cards.filter((card) => card.id !== id));
   };
 
