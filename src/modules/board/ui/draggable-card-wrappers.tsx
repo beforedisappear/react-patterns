@@ -1,16 +1,17 @@
-import { DragEventHandler, FC, ReactNode } from "react";
+import { DragEventHandler, FC, PropsWithChildren, ReactNode } from "react";
 
-type DraggableCardWrapper = {
+export type DraggableCardWrapper = {
   onDragStart: DragEventHandler;
   onDragOver: DragEventHandler;
   onDrop: DragEventHandler;
   onDragEnd: DragEventHandler;
   isDragged: boolean;
   isDraggedOver: boolean;
-  children: ReactNode;
 };
 
-export const DraggableCardWrapper: FC<DraggableCardWrapper> = ({
+export const DraggableCardWrapper: FC<
+  PropsWithChildren<DraggableCardWrapper>
+> = ({
   onDragStart,
   isDragged,
   isDraggedOver,

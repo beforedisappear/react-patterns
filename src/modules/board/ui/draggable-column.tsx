@@ -1,7 +1,7 @@
 import { DragEventHandler, FC, PropsWithChildren, ReactNode } from "react";
 import { DragHandle } from "../../../shared/ui/drag-handle.tsx";
 
-type DraggableColumnProps = {
+export type DraggableColumnProps = {
   title: string;
   actions: ReactNode;
   search: ReactNode;
@@ -43,17 +43,15 @@ export const DraggableColumn: FC<DraggableColumnProps> = ({
   </div>
 );
 
-type DraggableColumnInnerProps = PropsWithChildren<{
+export type DraggableColumnInnerProps = {
   isDraggedOverEmpty: boolean;
   onDragOver: DragEventHandler;
   onDrop: DragEventHandler;
-}>;
+};
 
-export const DraggableColumnInner: FC<DraggableColumnInnerProps> = ({
-  children,
-  isDraggedOverEmpty,
-  ...restProps
-}) => (
+export const DraggableColumnInner: FC<
+  PropsWithChildren<DraggableColumnInnerProps>
+> = ({ children, isDraggedOverEmpty, ...restProps }) => (
   <div
     className={`space-y-2 min-h-[50px] ${
       isDraggedOverEmpty

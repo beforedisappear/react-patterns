@@ -20,7 +20,6 @@ import { useDraggableBoard } from "../model/use-draggable-board.ts";
 import { getUnassignedCards } from "../model/get-unassigned-cards.ts";
 
 import { useBoardCardSearch } from "../view-model/use-board-card-search.ts";
-import { useColumnCardSearch } from "../view-model/use-column-card-search.ts";
 import { useUnassignedToggler } from "../view-model/use-unassigned-toggler.ts";
 
 import { BoardLayout } from "../ui/board-layout.tsx";
@@ -30,14 +29,12 @@ import {
 } from "../ui/draggable-card-wrappers.tsx";
 import { DraggableCardInner } from "../ui/draggable-card-inner.tsx";
 import { StaticColumn } from "../ui/static-column.tsx";
-import {
-  DraggableColumn,
-  DraggableColumnInner,
-} from "../ui/draggable-column.tsx";
 import { AddCardButton } from "../ui/add-card-button.tsx";
+import { BoardSearchInput } from "../ui/search-inputs.tsx";
 import { ToggleUnassignedButton } from "../ui/toggle-unassigned-button.tsx";
 import { DeleteColumnButton, EditColumnButton } from "../ui/column-actions.tsx";
-import { BoardSearchInput, ColumnSearchInput } from "../ui/search-inputs.tsx";
+
+import { SortableColumn } from "./sortable-column.tsx";
 
 type BoardProps = {
   handleEditCardModalOpen: (card: Card) => () => void;
@@ -61,10 +58,6 @@ export const Board: FC<BoardProps> = ({
   const { handleColumnDelete } = useDeleteColumn(store);
 
   const { boardCardSearchInputProps, boardCards } = useBoardCardSearch(store);
-
-  const { getColumnCardSearchInputProps, getColumnCards } = useColumnCardSearch(
-    { boardCards },
-  );
 
   const unassignedToggler = useUnassignedToggler();
 
@@ -90,38 +83,34 @@ export const Board: FC<BoardProps> = ({
       search={<BoardSearchInput {...boardCardSearchInputProps} />}
     >
       {sortByOrder(columns).map((column) => (
-        <DraggableColumn
+        <SortableColumn
           key={column.id}
-          title={column.title}
-          actions={
+          boardCards={boardCards}
+          column={column}
+          headerActions={
             <>
               <EditColumnButton onClick={handleEditColumnModalOpen(column)} />
               <DeleteColumnButton onClick={handleColumnDelete(column.id)} />
             </>
           }
-          search={
-            <ColumnSearchInput {...getColumnCardSearchInputProps(column)} />
-          }
-          {...getDraggableColumnProps(column)}
-        >
-          <DraggableColumnInner
-            {...getDraggableColumnInnerProps(column, getColumnCards(column.id))}
-          >
-            {getColumnCards(column.id).map((card) => (
-              <DraggableCardWrapper
-                key={card.id}
-                {...getDraggableCardProps(card, column)}
-              >
-                <DraggableCardInner
-                  card={card}
-                  onEdit={handleEditCardModalOpen(card)}
-                  onDelete={handleDeleteCard(card.id)}
-                />
-              </DraggableCardWrapper>
-            ))}
+          footerActions={
             <AddCardButton onClick={handleAddCardModalOpen(column.id)} />
-          </DraggableColumnInner>
-        </DraggableColumn>
+          }
+          renderCard={(card) => (
+            <DraggableCardWrapper
+              key={card.id}
+              {...getDraggableCardProps(card, column)}
+            >
+              <DraggableCardInner
+                card={card}
+                onEdit={handleEditCardModalOpen(card)}
+                onDelete={handleDeleteCard(card.id)}
+              />
+            </DraggableCardWrapper>
+          )}
+          getDraggableColumnInnerProps={getDraggableColumnInnerProps}
+          {...getDraggableColumnProps(column)}
+        />
       ))}
 
       {unassignedToggler.showUnassigned && (
