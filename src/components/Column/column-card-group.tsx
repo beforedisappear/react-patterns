@@ -1,11 +1,12 @@
 import { ReactNode } from "react";
-import type { Card, Column } from "../../App";
+import type { Card, Column } from "../../types";
 
 interface Props {
-  cards: ReactNode;
   column: Column;
+  cards: Card[];
   cardsLength: number;
   draggedCard: Card | null;
+  renderCards: (card: Card) => ReactNode;
   handleCardDragOver: (e: React.DragEvent, cardId?: string) => void;
   handleCardDragStart: (e: React.DragEvent, card: Card) => void;
   handleCardDrop: (
@@ -13,12 +14,11 @@ interface Props {
     columnId: string,
     cardId?: string,
   ) => void;
-  setIsCardModalOpen: (show: boolean) => void;
-  setActiveColumnId: (columnId: string) => void;
+  onOpenModal: () => void;
 }
 
 export function ColumnCardGroup(props: Props) {
-  const { cards, column, cardsLength, draggedCard, handleCardDragOver, handleCardDrop, setIsCardModalOpen, setActiveColumnId } = props;
+  const { renderCards, column, cards,  cardsLength, draggedCard, handleCardDragOver, handleCardDrop, onOpenModal } = props;
   return (
     <div
       className={`space-y-2 min-h-[50px] ${
@@ -29,12 +29,9 @@ export function ColumnCardGroup(props: Props) {
       onDragOver={(e) => handleCardDragOver(e, column.id)}
       onDrop={(e) => handleCardDrop(e, column.id)}
     >
-      {cards}
+      {cards.map((card) => renderCards(card))}
       <button
-        onClick={() => {
-          setActiveColumnId(column.id);
-          setIsCardModalOpen(true);
-        }}
+        onClick={onOpenModal}
         className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
       >
         + Add Card

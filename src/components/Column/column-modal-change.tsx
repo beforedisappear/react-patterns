@@ -1,39 +1,20 @@
-import type { Column } from "../../App";
-
 interface Props {
-  editingColumn: Column | null;
+  changeButtonText: string;
   columnTitle: string;
-  setIsColumnModalOpen: (show: boolean) => void;
-  setEditingColumn: (column: Column | null) => void;
   setColumnTitle: (title: string) => void;
-  createColumn: (title: string) => void;
-  updateColumn: (id: string, title: string, order: number) => void;
+  onSubmit: () => void;
+  onCancel: () => void;
 }
 
 export function ColumnModalChange(props: Props) {
-  const {
-    setIsColumnModalOpen,
-    setEditingColumn,
-    editingColumn,
-    columnTitle,
-    setColumnTitle,
-    createColumn,
-    updateColumn,
-  } = props;
+  const { columnTitle, changeButtonText, setColumnTitle, onSubmit, onCancel } =
+    props;
 
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (editingColumn) {
-          updateColumn(editingColumn.id, columnTitle, editingColumn.order);
-        } else {
-          createColumn(columnTitle);
-        }
-
-        setIsColumnModalOpen(false);
-        setEditingColumn(null);
-        setColumnTitle("");
+        onSubmit();
       }}
       className="space-y-4"
     >
@@ -51,10 +32,7 @@ export function ColumnModalChange(props: Props) {
       <div className="flex justify-end gap-2">
         <button
           type="button"
-          onClick={() => {
-            setIsColumnModalOpen(false);
-            setEditingColumn(null);
-          }}
+          onClick={onCancel}
           className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
         >
           Cancel
@@ -63,7 +41,7 @@ export function ColumnModalChange(props: Props) {
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {editingColumn ? "Update" : "Create"}
+          {changeButtonText}
         </button>
       </div>
     </form>

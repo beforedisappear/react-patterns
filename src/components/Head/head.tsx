@@ -1,6 +1,6 @@
 
 interface Props {
-  setIsColumnModalOpen: (show: boolean) => void;
+  onOpenModal: () => void;
   showUnassigned: boolean;
   setShowUnassigned: (show: boolean) => void;
   searchQuery: string;
@@ -8,13 +8,13 @@ interface Props {
 }
 
 export function Head(props: Props) {
-  const { setIsColumnModalOpen, showUnassigned, setShowUnassigned, searchQuery, setSearchQuery } = props;
+  const { onOpenModal, showUnassigned, setShowUnassigned, searchQuery, setSearchQuery } = props;
 
   return (
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">
         <button
-          onClick={() => setIsColumnModalOpen(true)}
+          onClick={onOpenModal}
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Add Column

@@ -1,4 +1,4 @@
-import type { Card, Column } from "../../App";
+import type { Card, Column } from "../../types";
 import { DragHandleIcon } from "../../ui";
 
 interface Props {
@@ -14,13 +14,12 @@ interface Props {
     cardId?: string,
   ) => void;
   handleDragEnd: () => void;
-  setIsCardModalOpen: (show: boolean) => void;
-  setEditingCard: (card: Card | null) => void;
+  onOpenModal: () => void;
   deleteCard: (id: string) => void;
 }
 
 export function ColumnCardItem(props: Props) {
-  const { card, column, dragOverCardId, draggedCard, handleCardDragOver, handleCardDragStart, handleCardDrop, handleDragEnd, setIsCardModalOpen, setEditingCard, deleteCard } =
+  const { card, column, dragOverCardId, draggedCard, handleCardDragOver, handleCardDragStart, handleCardDrop, handleDragEnd, onOpenModal, deleteCard } =
     props;
 
   return (
@@ -46,10 +45,7 @@ export function ColumnCardItem(props: Props) {
         </div>
         <div className="flex gap-2">
           <button
-            onClick={() => {
-              setEditingCard(card);
-              setIsCardModalOpen(true);
-            }}
+            onClick={onOpenModal}
             className="text-gray-600 hover:text-gray-800 text-sm"
           >
             Edit

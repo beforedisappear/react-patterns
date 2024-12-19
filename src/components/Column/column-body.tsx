@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import type { Column } from "../../App";
+import type { Column } from "../../types";
 
 interface Props {
   column: Column;

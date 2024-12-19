@@ -1,16 +1,14 @@
-import type { Column } from "../../App";
+import type { Column } from "../../types";
 import { DragHandleIcon } from "../../ui";
 
 interface Props {
   column: Column;
-  setEditingColumn: (column: Column) => void;
-  setIsColumnModalOpen: (show: boolean) => void;
+  onOpenModal: () => void;
   deleteColumn: (id: string) => void;
 }
 
 export function ColumnHead(props: Props) {
-  const { column, setEditingColumn, setIsColumnModalOpen, deleteColumn } =
-    props;
+  const { column, onOpenModal, deleteColumn } = props;
   return (
     <div className="flex justify-between items-center mb-4">
       <div className="flex items-center gap-2">
@@ -21,10 +19,7 @@ export function ColumnHead(props: Props) {
       </div>
       <div className="flex gap-2">
         <button
-          onClick={() => {
-            setEditingColumn(column);
-            setIsColumnModalOpen(true);
-          }}
+          onClick={onOpenModal}
           className="text-gray-600 hover:text-gray-800"
         >
           Edit
