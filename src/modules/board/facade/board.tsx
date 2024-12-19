@@ -14,13 +14,14 @@ import {
 
 import { Card, Column } from "../domain.ts";
 
-import { useColumnCardSearch } from "../model/use-column-card-search.ts";
 import { useDraggableColumn } from "../model/use-draggable-column.ts";
 import { useDraggableCard } from "../model/use-draggable-card.ts";
-import { useUnassignedToggler } from "../model/use-unassigned-toggler.ts";
 import { useDraggableBoard } from "../model/use-draggable-board.ts";
-import { useBoardCardSearch } from "../model/use-board-card-search.ts";
 import { getUnassignedCards } from "../model/get-unassigned-cards.ts";
+
+import { useBoardCardSearch } from "../view-model/use-board-card-search.ts";
+import { useColumnCardSearch } from "../view-model/use-column-card-search.ts";
+import { useUnassignedToggler } from "../view-model/use-unassigned-toggler.ts";
 
 import { BoardLayout } from "../ui/board-layout.tsx";
 import {
