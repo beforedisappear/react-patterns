@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, DragEvent } from "react";
 import { Store } from "../../../shared/store";
 import { Column } from "../domain.ts";
 
@@ -16,13 +16,13 @@ export const useDraggableColumn = (
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
 
-  const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
+  const handleColumnDragStart = (e: DragEvent, column: Column) => {
     e.stopPropagation();
     setDraggedColumn(column);
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleColumnDragOver = (e: React.DragEvent, columnId: string) => {
+  const handleColumnDragOver = (e: DragEvent, columnId: string) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -31,10 +31,7 @@ export const useDraggableColumn = (
     }
   };
 
-  const handleColumnDrop = async (
-    e: React.DragEvent,
-    targetColumnId: string,
-  ) => {
+  const handleColumnDrop = async (e: DragEvent, targetColumnId: string) => {
     e.preventDefault();
     e.stopPropagation();
 

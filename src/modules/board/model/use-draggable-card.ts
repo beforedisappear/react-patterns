@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, DragEvent } from "react";
 import { Store } from "../../../shared/store";
 import { Card } from "../domain.ts";
 
@@ -20,14 +20,14 @@ export const useDraggableCard = (
 
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
 
-  const handleCardDragStart = (e: React.DragEvent, card: Card) => {
+  const handleCardDragStart = (e: DragEvent, card: Card) => {
     e.stopPropagation();
     setDraggedCard(card);
     e.dataTransfer.effectAllowed = "move";
   };
 
   const handleCardDragOver = (
-    e: React.DragEvent,
+    e: DragEvent,
 
     cardId?: string,
   ) => {
@@ -43,7 +43,7 @@ export const useDraggableCard = (
   };
 
   const handleCardDrop = async (
-    e: React.DragEvent,
+    e: DragEvent,
     targetColumnId: string,
     targetCardId?: string,
   ) => {
