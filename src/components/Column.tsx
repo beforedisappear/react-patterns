@@ -1,20 +1,20 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 
 interface Props {
   title: string;
-  children: ReactNode;
   dragHandle?: ReactNode;
   actions?: ReactNode;
-  search?: ReactNode;
+  renderContent: (searchQuery: string) => React.ReactNode;
 }
 
 export const TaskColumn = ({
-  children,
   dragHandle,
   title,
   actions,
-  search,
+  renderContent,
 }: Props) => {
+  const [searchQuery, setSearchQuery] = useState("");
+
   return (
     <>
       <div className="flex justify-between items-center mb-4">
@@ -28,8 +28,14 @@ export const TaskColumn = ({
         </div>
         {actions && <div className="flex gap-2">{actions}</div>}
       </div>
-      {search && <div className="mb-4">{search}</div>}
-      {children}
+      <input
+        type="text"
+        placeholder="Search in column..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+      />
+      {renderContent(searchQuery)}
     </>
   );
 };

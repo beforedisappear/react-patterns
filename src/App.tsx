@@ -41,9 +41,7 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
+
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -193,8 +191,7 @@ function App() {
   );
 
   const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+  const getColumnCards = (columnId: string, columnSearch: string) => {
     return sortByOrder(
       filteredCards.filter(
         (card) =>
@@ -447,105 +444,96 @@ function App() {
                     }}
                   />
                 }
-                search={
-                  <input
-                    type="text"
-                    placeholder="Search in column..."
-                    value={columnSearchQueries[column.id] || ""}
-                    onChange={(e) =>
-                      setColumnSearchQueries((prev) => ({
-                        ...prev,
-                        [column.id]: e.target.value,
-                      }))
-                    }
-                    className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
-                  />
-                }
-              >
-                <div
-                  className={`space-y-2 min-h-[50px] ${
-                    draggedCard && getColumnCards(column.id).length === 0
-                      ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-                      : ""
-                  }`}
-                  onDragOver={(e) => handleCardDragOver(e, column.id)}
-                  onDrop={(e) => handleCardDrop(e, column.id)}
-                >
-                  {getColumnCards(column.id).map((card) => (
-                    <div
-                      key={card.id}
-                      draggable
-                      onDragStart={(e) => handleCardDragStart(e, card)}
-                      onDragOver={(e) => handleCardDragOver(e, card.id)}
-                      onDrop={(e) => handleCardDrop(e, column.id, card.id)}
-                      onDragEnd={handleDragEnd}
-                      className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-                        draggedCard?.id === card.id ? "opacity-50" : ""
-                      } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
-                    >
-                      <TaskCard
-                        card={card}
-                        dragHandle={<DragHandle />}
-                        actions={
-                          <Actions
-                            onClickDelete={() => deleteCard(card.id)}
-                            onClickEdit={() => {
-                              setEditingCard(card);
-                              setIsCardModalOpen(true);
-                            }}
-                          />
-                        }
-                      />
-                    </div>
-                  ))}
-                  <button
-                    onClick={() => {
-                      setActiveColumnId(column.id);
-                      setIsCardModalOpen(true);
-                    }}
-                    className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
+                renderContent={(searchQuery) => (
+                  <div
+                    className={`space-y-2 min-h-[50px] ${
+                      draggedCard &&
+                      getColumnCards(column.id, searchQuery).length === 0
+                        ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
+                        : ""
+                    }`}
+                    onDragOver={(e) => handleCardDragOver(e, column.id)}
+                    onDrop={(e) => handleCardDrop(e, column.id)}
                   >
-                    + Add Card
-                  </button>
-                </div>
-              </TaskColumn>
+                    {getColumnCards(column.id, searchQuery).map((card) => (
+                      <div
+                        key={card.id}
+                        draggable
+                        onDragStart={(e) => handleCardDragStart(e, card)}
+                        onDragOver={(e) => handleCardDragOver(e, card.id)}
+                        onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+                        onDragEnd={handleDragEnd}
+                        className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
+                          draggedCard?.id === card.id ? "opacity-50" : ""
+                        } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
+                      >
+                        <TaskCard
+                          card={card}
+                          dragHandle={<DragHandle />}
+                          actions={
+                            <Actions
+                              onClickDelete={() => deleteCard(card.id)}
+                              onClickEdit={() => {
+                                setEditingCard(card);
+                                setIsCardModalOpen(true);
+                              }}
+                            />
+                          }
+                        />
+                      </div>
+                    ))}
+                    <button
+                      onClick={() => {
+                        setActiveColumnId(column.id);
+                        setIsCardModalOpen(true);
+                      }}
+                      className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
+                    >
+                      + Add Card
+                    </button>
+                  </div>
+                )}
+              ></TaskColumn>
             </div>
           ))}
           {/* Unassigned Cards */}
           {showUnassigned && (
             <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">
-              <TaskColumn title="Unassigned Cards">
-                <div className="space-y-2">
-                  {sortByOrder(
-                    filteredCards.filter(
-                      (card) =>
-                        card.columnId === null ||
-                        columns.every((col) => col.id !== card.columnId),
-                    ),
-                  ).map((card) => (
-                    <div
-                      key={card.id}
-                      draggable
-                      onDragStart={(e) => handleCardDragStart(e, card)}
-                      className="bg-gray-50 p-3 rounded border border-gray-200"
-                    >
-                      <TaskCard
-                        card={card}
-                        dragHandle={<DragHandle />}
-                        actions={
-                          <Actions
-                            onClickDelete={() => deleteCard(card.id)}
-                            onClickEdit={() => {
-                              setEditingCard(card);
-                              setIsCardModalOpen(true);
-                            }}
-                          />
-                        }
-                      />
-                    </div>
-                  ))}
-                </div>
-              </TaskColumn>
+              <TaskColumn
+                title="Unassigned Cards"
+                renderContent={() => (
+                  <div className="space-y-2">
+                    {sortByOrder(
+                      filteredCards.filter(
+                        (card) =>
+                          card.columnId === null ||
+                          columns.every((col) => col.id !== card.columnId),
+                      ),
+                    ).map((card) => (
+                      <div
+                        key={card.id}
+                        draggable
+                        onDragStart={(e) => handleCardDragStart(e, card)}
+                        className="bg-gray-50 p-3 rounded border border-gray-200"
+                      >
+                        <TaskCard
+                          card={card}
+                          dragHandle={<DragHandle />}
+                          actions={
+                            <Actions
+                              onClickDelete={() => deleteCard(card.id)}
+                              onClickEdit={() => {
+                                setEditingCard(card);
+                                setIsCardModalOpen(true);
+                              }}
+                            />
+                          }
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              ></TaskColumn>
             </div>
           )}
         </div>
