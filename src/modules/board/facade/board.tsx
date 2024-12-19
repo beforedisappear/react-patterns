@@ -3,9 +3,10 @@ import { FC } from "react";
 import { useStore } from "../../../shared/store";
 
 import { Button } from "../../../shared/ui/button.tsx";
-import { sortByOrder } from "../../../shared/lib/sort-by-order.ts";
 
 import {
+  getSortableBoardColumns,
+  getUnassignedCards,
   patchApiColumn,
   useDeleteCard,
   useDeleteColumn,
@@ -17,7 +18,6 @@ import { Card, Column } from "../domain.ts";
 import { useDraggableColumn } from "../model/use-draggable-column.ts";
 import { useDraggableCard } from "../model/use-draggable-card.ts";
 import { useDraggableBoard } from "../model/use-draggable-board.ts";
-import { getUnassignedCards } from "../model/get-unassigned-cards.ts";
 
 import { useBoardCardSearch } from "../view-model/use-board-card-search.ts";
 import { useUnassignedToggler } from "../view-model/use-unassigned-toggler.ts";
@@ -82,7 +82,7 @@ export const Board: FC<BoardProps> = ({
       }
       search={<BoardSearchInput {...boardCardSearchInputProps} />}
     >
-      {sortByOrder(columns).map((column) => (
+      {getSortableBoardColumns(columns).map((column) => (
         <SortableColumn
           key={column.id}
           boardCards={boardCards}
