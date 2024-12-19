@@ -1,37 +1,36 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useMemo, useState } from "react";
 
-import { sortByOrder } from "../../../shared/lib/sort-by-order.ts";
+import {
+  getCardFilterBySearchQuery,
+  getColumnCards,
+} from "../../../entities/board";
 
-import { Card, Column } from "../domain.ts";
+import { Card } from "../domain.ts";
 
-export const useColumnCardSearch = ({ boardCards }: { boardCards: Card[] }) => {
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
+export const useColumnCardSearch = ({
+  boardCards,
+  columnId,
+}: {
+  boardCards: Card[];
+  columnId: string;
+}) => {
+  const [columnSearchQuery, setColumnSearchQuery] = useState("");
 
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
-    return sortByOrder(
-      boardCards.filter(
-        (card) =>
-          card.columnId === columnId &&
-          (columnSearch === "" ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
-      ),
-    );
-  };
+  const columnCards = useMemo(
+    () => getColumnCards(columnId, boardCards),
+    [boardCards, columnId],
+  );
+
+  const filteredColumnCards = columnCards.filter(
+    getCardFilterBySearchQuery(columnSearchQuery),
+  );
 
   return {
-    getColumnCards,
-    getColumnCardSearchInputProps: (column: Column) => ({
-      value: columnSearchQueries[column.id] || "",
-      onChange: (e: ChangeEvent<HTMLInputElement>) => {
-        setColumnSearchQueries((prev) => ({
-          ...prev,
-          [column.id]: e.target.value,
-        }));
-      },
-    }),
+    columnCards: filteredColumnCards,
+    columnCardSearchInputProps: {
+      value: columnSearchQuery,
+      onChange: (e: ChangeEvent<HTMLInputElement>) =>
+        setColumnSearchQuery(e.target.value),
+    },
   };
 };

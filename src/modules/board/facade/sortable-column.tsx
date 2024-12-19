@@ -36,21 +36,22 @@ export const SortableColumn: FC<SortableColumnProps> = ({
   boardCards,
   ...restProps
 }) => {
-  const { getColumnCardSearchInputProps, getColumnCards } = useColumnCardSearch(
-    { boardCards },
-  );
+  const { columnCards, columnCardSearchInputProps } = useColumnCardSearch({
+    boardCards,
+    columnId: column.id,
+  });
 
   return (
     <DraggableColumn
       title={column.title}
       actions={headerActions}
-      search={<ColumnSearchInput {...getColumnCardSearchInputProps(column)} />}
+      search={<ColumnSearchInput {...columnCardSearchInputProps} />}
       {...restProps}
     >
       <DraggableColumnInner
-        {...getDraggableColumnInnerProps(column, getColumnCards(column.id))}
+        {...getDraggableColumnInnerProps(column, columnCards)}
       >
-        {getColumnCards(column.id).map((card) => (
+        {columnCards.map((card) => (
           <Fragment key={card.id}>{renderCard(card)}</Fragment>
         ))}
         {footerActions}
