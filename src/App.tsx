@@ -29,9 +29,6 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -181,8 +178,7 @@ function App() {
   );
 
   const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+  const getColumnCards = (columnId: string, columnSearch: string = "") => {
     return sortByOrder(
       filteredCards.filter(
         (card) =>
@@ -435,19 +431,12 @@ function App() {
               }
               isDraggble={true}
               isDragOver={dragOverColumnId === column.id}
-              searchValue={columnSearchQueries[column.id] || ""}
               handleCardDragOver={(e) => handleCardDragOver(e, column.id)}
               handleCardDrop={(e) => handleCardDrop(e, column.id)}
               handleDragStart={(e) => handleColumnDragStart(e, column)}
               handleDragOver={(e) => handleColumnDragOver(e, column.id)}
               handleDrop={(e) => handleColumnDrop(e, column.id)}
               handleDragEnd={handleDragEnd}
-              handleSearchValueChange={(e) =>
-                setColumnSearchQueries((prev) => ({
-                  ...prev,
-                  [column.id]: e.target.value,
-                }))
-              }
               handleAddCard={() => {
                 setActiveColumnId(column.id);
                 setIsCardModalOpen(true);
@@ -461,29 +450,31 @@ function App() {
                   handleDelete={() => deleteColumn(column.id)}
                 />
               }
-              cards={getColumnCards(column.id).map((card) => (
-                <Card
-                  key={card.id}
-                  title={card.title}
-                  description={card.description}
-                  isDragged={draggedCard?.id === card.id}
-                  isDragOver={dragOverCardId === card.id}
-                  handleDragStart={(e) => handleCardDragStart(e, card)}
-                  handleDragOver={(e) => handleCardDragOver(e, card.id)}
-                  handleDrop={(e) => handleCardDrop(e, column.id, card.id)}
-                  handleDragEnd={handleDragEnd}
-                  butttons={
-                    <ControlButtons
-                      small
-                      handleEdit={() => {
-                        setEditingCard(card);
-                        setIsCardModalOpen(true);
-                      }}
-                      handleDelete={() => deleteCard(card.id)}
-                    />
-                  }
-                />
-              ))}
+              renderCards={(searchValue: string) =>
+                getColumnCards(column.id, searchValue).map((card) => (
+                  <Card
+                    key={card.id}
+                    title={card.title}
+                    description={card.description}
+                    isDragged={draggedCard?.id === card.id}
+                    isDragOver={dragOverCardId === card.id}
+                    handleDragStart={(e) => handleCardDragStart(e, card)}
+                    handleDragOver={(e) => handleCardDragOver(e, card.id)}
+                    handleDrop={(e) => handleCardDrop(e, column.id, card.id)}
+                    handleDragEnd={handleDragEnd}
+                    butttons={
+                      <ControlButtons
+                        small
+                        handleEdit={() => {
+                          setEditingCard(card);
+                          setIsCardModalOpen(true);
+                        }}
+                        handleDelete={() => deleteCard(card.id)}
+                      />
+                    }
+                  />
+                ))
+              }
             />
           ))}
 

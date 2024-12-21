@@ -1,13 +1,13 @@
+import { useState } from "react";
 import { DragHandle } from "./DragHandle";
 
 interface ColumnProps {
   butttons: React.ReactNode;
-  cards: React.ReactNode;
   isAddCardButtonBordered: boolean;
   isDraggble: boolean;
   isDragOver: boolean;
-  searchValue: string;
   title: string;
+  renderCards: (searchValue: string) => React.ReactNode;
   handleAddCard: () => void;
   handleCardDragOver: (e: React.DragEvent) => void;
   handleCardDrop: (e: React.DragEvent) => void;
@@ -15,17 +15,15 @@ interface ColumnProps {
   handleDragOver: (e: React.DragEvent) => void;
   handleDrop: (e: React.DragEvent) => void;
   handleDragEnd: () => void;
-  handleSearchValueChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export function Column({
   butttons,
-  cards,
   isAddCardButtonBordered,
   isDraggble,
   isDragOver,
-  searchValue,
   title,
+  renderCards,
   handleAddCard,
   handleCardDragOver,
   handleCardDrop,
@@ -33,8 +31,9 @@ export function Column({
   handleDragOver,
   handleDrop,
   handleDragEnd,
-  handleSearchValueChange,
 }: ColumnProps) {
+  const [searchValue, setSearchValue] = useState<string>("");
+
   return (
     <div
       draggable={isDraggble}
@@ -60,7 +59,7 @@ export function Column({
           type="text"
           placeholder="Search in column..."
           value={searchValue}
-          onChange={handleSearchValueChange}
+          onChange={(e) => setSearchValue(e.target.value)}
           className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
         />
       </div>
@@ -74,7 +73,7 @@ export function Column({
         onDragOver={handleCardDragOver}
         onDrop={handleCardDrop}
       >
-        {cards}
+        {renderCards(searchValue)}
         <button
           onClick={handleAddCard}
           className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
