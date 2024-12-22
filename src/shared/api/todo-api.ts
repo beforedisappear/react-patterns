@@ -1,0 +1,74 @@
+const API_BASE_URL = "http://localhost:3001";
+
+export class TodoApi {
+  static async fetchColumns() {
+    const response = await fetch(`${API_BASE_URL}/columns`);
+    return await response.json();
+  }
+
+  static async fetchCards() {
+    const response = await fetch(`${API_BASE_URL}/cards`);
+    return await response.json();
+  }
+
+  static async createColumn(newColumn: {
+    id: string;
+    title: string;
+    order: number;
+  }) {
+    return await fetch(`${API_BASE_URL}/columns`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newColumn),
+    });
+  }
+
+  static async updateColumn(
+    id: string,
+    columnData: { order: number; title?: string },
+  ) {
+    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(columnData),
+    });
+    return await response.json();
+  }
+
+  static async deleteColumn(id: string) {
+    return await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
+  }
+
+  static async createCard(newCard: {
+    id: string;
+    columnId: string;
+    title: string;
+    description: string;
+    order: number;
+  }) {
+    return await fetch(`${API_BASE_URL}/cards`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newCard),
+    });
+  }
+
+  static async updateCard(
+    id: string,
+    title: string,
+    description: string,
+    columnId: string | null,
+    order: number,
+  ) {
+    const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, description, columnId, order }),
+    });
+    return await response.json();
+  }
+
+  static async deleteCard(id: string) {
+    return await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
+  }
+}

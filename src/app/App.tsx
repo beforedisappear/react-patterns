@@ -1,6 +1,13 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { TodoApi } from "../shared/api/todo-api.ts";
+import { DragHandle } from "../shared/ui/drag-handle.tsx";
+import { TaskModal } from "../features/todolist/ui/dialogs/task-modal.tsx";
+import { useCard } from "../features/todolist/model/use-card.ts";
+import { TitleInput } from "../shared/ui/title-input.tsx";
+import { DescriptionArea } from "../shared/ui/description-area.tsx";
+import { ColumnsSelect } from "../shared/ui/columns-select.tsx";
 
-interface Card {
+export interface Card {
   id: string;
   columnId: string | null;
   title: string;
@@ -8,41 +15,38 @@ interface Card {
   order: number;
 }
 
-interface Column {
+export interface Column {
   id: string;
   title: string;
   order: number;
 }
 
-const API_BASE_URL = "http://localhost:3001";
-
-const DragHandle = () => (
-  <svg
-    className="w-4 h-4 text-gray-400 cursor-move"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M4 8h16M4 16h16"
-    />
-  </svg>
-);
-
 function App() {
+  const {
+    cardDescription,
+    cardColumnId,
+    cardTitle,
+    cards,
+    editingCard,
+    isCardModalOpen,
+    createCard,
+    deleteCard,
+    updateCard,
+    setCards,
+    setIsCardModalOpen,
+    setCardDescription,
+    setEditingCard,
+    setCardColumnId,
+    setCardTitle,
+  } = useCard();
+
   const [columns, setColumns] = useState<Column[]>([]);
-  const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
   >({});
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
-  const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
@@ -53,9 +57,6 @@ function App() {
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
   const [columnTitle, setColumnTitle] = useState("");
-  const [cardTitle, setCardTitle] = useState("");
-  const [cardDescription, setCardDescription] = useState("");
-  const [cardColumnId, setCardColumnId] = useState<string>("");
 
   useEffect(() => {
     localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
@@ -87,14 +88,12 @@ function App() {
   }, [editingCard, activeColumnId]);
 
   const fetchColumns = async () => {
-    const response = await fetch(`${API_BASE_URL}/columns`);
-    const data = await response.json();
+    const data = await TodoApi.fetchColumns();
     setColumns(data);
   };
 
   const fetchCards = async () => {
-    const response = await fetch(`${API_BASE_URL}/cards`);
-    const data = await response.json();
+    const data = await TodoApi.fetchCards();
     setCards(data);
   };
 
@@ -104,77 +103,24 @@ function App() {
       title,
       order: columns.length,
     };
-
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
+    await TodoApi.createColumn(newColumn);
 
     setColumns([...columns, newColumn]);
   };
 
   const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
-    });
-    const updatedColumn = await response.json();
+    const updatedColumn = await TodoApi.updateColumn(id, { title, order });
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
   const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
+    await TodoApi.deleteColumn(id);
     setColumns(columns.filter((col) => col.id !== id));
     setCards(
       cards.map((card) =>
         card.columnId === id ? { ...card, columnId: null } : card,
       ),
     );
-  };
-
-  const createCard = async (
-    columnId: string,
-    title: string,
-    description: string,
-  ) => {
-    const newCard = {
-      id: crypto.randomUUID(),
-      columnId,
-      title,
-      description,
-      order: cards.filter((card) => card.columnId === columnId).length,
-    };
-
-    await fetch(`${API_BASE_URL}/cards`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newCard),
-    });
-
-    setCards([...cards, newCard]);
-  };
-
-  const updateCard = async (
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-  ) => {
-    const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, description, columnId, order }),
-    });
-    const updatedCard = await response.json();
-    setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
-  };
-
-  const deleteCard = async (id: string) => {
-    await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
-    setCards(cards.filter((card) => card.id !== id));
   };
 
   const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
@@ -249,11 +195,7 @@ function App() {
     // Update all columns in the backend
     await Promise.all(
       updatedColumns.map((col) =>
-        fetch(`${API_BASE_URL}/columns/${col.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order: col.order }),
-        }),
+        TodoApi.updateColumn(col.id, { order: col.order }),
       ),
     );
   };
@@ -264,11 +206,7 @@ function App() {
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleCardDragOver = (
-    e: React.DragEvent,
-
-    cardId?: string,
-  ) => {
+  const handleCardDragOver = (e: React.DragEvent, cardId?: string) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -380,6 +318,39 @@ function App() {
     setDraggedCard(null);
     setDragOverColumnId(null);
     setDragOverCardId(null);
+  };
+
+  const handleCloseTaskModal = () => {
+    setIsCardModalOpen(false);
+    setEditingCard(null);
+    setActiveColumnId(null);
+  };
+
+  const handleTaskSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const columnId = editingCard ? cardColumnId : activeColumnId;
+
+    if (editingCard) {
+      updateCard(
+        editingCard.id,
+        cardTitle,
+        cardDescription,
+        columnId === "" ? null : columnId,
+        editingCard.order,
+      );
+    } else {
+      if (!columnId) {
+        return;
+      }
+      createCard(columnId, cardTitle, cardDescription);
+    }
+
+    setIsCardModalOpen(false);
+    setEditingCard(null);
+    setActiveColumnId(null);
+    setCardTitle("");
+    setCardDescription("");
+    setCardColumnId("");
   };
 
   return (
@@ -665,118 +636,27 @@ function App() {
         )}
 
         {isCardModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-6 w-full max-w-md">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-semibold">
-                  {editingCard ? "Edit Card" : "Add Card"}
-                </h2>
-                <button
-                  onClick={() => {
-                    setIsCardModalOpen(false);
-                    setEditingCard(null);
-                    setActiveColumnId(null);
-                  }}
-                  className="text-gray-500 hover:text-gray-700"
-                >
-                  ✕
-                </button>
-              </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const columnId = editingCard ? cardColumnId : activeColumnId;
-
-                  if (editingCard) {
-                    updateCard(
-                      editingCard.id,
-                      cardTitle,
-                      cardDescription,
-                      columnId === "" ? null : columnId,
-                      editingCard.order,
-                    );
-                  } else {
-                    if (!columnId) {
-                      return;
-                    }
-                    createCard(columnId, cardTitle, cardDescription);
-                  }
-
-                  setIsCardModalOpen(false);
-                  setEditingCard(null);
-                  setActiveColumnId(null);
-                  setCardTitle("");
-                  setCardDescription("");
-                  setCardColumnId("");
-                }}
-                className="space-y-4"
-              >
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Title
-                  </label>
-                  <input
-                    type="text"
-                    value={cardTitle}
-                    onChange={(e) => setCardTitle(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    required
-                    autoFocus
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Description
-                  </label>
-                  <textarea
-                    value={cardDescription}
-                    onChange={(e) => setCardDescription(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    rows={3}
-                    required
-                  />
-                </div>
-                {editingCard && (
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Column
-                    </label>
-                    <select
-                      value={cardColumnId}
-                      onChange={(e) => setCardColumnId(e.target.value)}
-                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    >
-                      <option value="">No Column</option>
-                      {columns.map((column) => (
-                        <option key={column.id} value={column.id}>
-                          {column.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsCardModalOpen(false);
-                      setEditingCard(null);
-                      setActiveColumnId(null);
-                    }}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-                  >
-                    {editingCard ? "Update" : "Create"}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
+          <TaskModal
+            editingCard={editingCard}
+            onClose={handleCloseTaskModal}
+            onSubmit={handleTaskSubmit}
+            titleInput={
+              <TitleInput title={cardTitle} onChange={setCardTitle} />
+            }
+            description={
+              <DescriptionArea
+                description={cardDescription}
+                onChange={setCardDescription}
+              />
+            }
+            columnsSelect={
+              <ColumnsSelect
+                columns={columns}
+                cardColumnId={cardColumnId}
+                onChange={setCardColumnId}
+              />
+            }
+          />
         )}
       </div>
     </div>
