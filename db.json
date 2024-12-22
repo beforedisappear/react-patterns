@@ -100,13 +100,6 @@
       "order": 4
     },
     {
-      "id": "card-12",
-      "title": "Email Integration",
-      "description": "Setup email notifications for important events",
-      "columnId": "col2",
-      "order": 5
-    },
-    {
       "id": "card-13",
       "title": "Database Optimization",
       "description": "Add indexes and optimize common queries",
@@ -147,20 +140,6 @@
       "description": "Create interactive user onboarding flow",
       "columnId": "col3",
       "order": 5
-    },
-    {
-      "id": "card-19",
-      "title": "Payment Integration",
-      "description": "Add support for multiple payment providers",
-      "columnId": "col3",
-      "order": 7
-    },
-    {
-      "id": "card-20",
-      "title": "Performance Monitoring",
-      "description": "Setup monitoring and alerting for key metrics",
-      "columnId": "col3",
-      "order": 6
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
