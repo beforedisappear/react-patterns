@@ -47,43 +47,43 @@
       "id": "card-5",
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
-      "columnId": "col1",
-      "order": 4
+      "columnId": "col2",
+      "order": 5
     },
     {
       "id": "card-6",
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
       "columnId": "col1",
-      "order": 6
+      "order": 7
     },
     {
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
       "columnId": "col1",
-      "order": 5
+      "order": 10
     },
     {
       "id": "card-9",
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
       "columnId": "col2",
-      "order": 7
+      "order": 8
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
-      "columnId": "col2",
-      "order": 5
+      "columnId": "col1",
+      "order": 9
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
-      "columnId": "col2",
-      "order": 9
+      "columnId": "col1",
+      "order": 6
     },
     {
       "id": "card-12",
