@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import ControlActions from "./components/control-actions";
 import CardTtem from "./components/card-item";
+import ModalActions from "./components/modal-actions";
+import ModalForm from "./components/modal-form";
 
 export interface Card {
   id: string;
@@ -384,6 +386,50 @@ function App() {
     setDragOverCardId(null);
   };
 
+  const handleSubmitCardModal = (e: React.FormEvent) => {
+    e.preventDefault();
+    const columnId = editingCard ? cardColumnId : activeColumnId;
+
+    if (editingCard) {
+      updateCard(
+        editingCard.id,
+        cardTitle,
+        cardDescription,
+        columnId === "" ? null : columnId,
+        editingCard.order,
+      );
+    } else {
+      if (!columnId) {
+        return;
+      }
+      createCard(columnId, cardTitle, cardDescription);
+    }
+
+    setIsCardModalOpen(false);
+    setEditingCard(null);
+    setActiveColumnId(null);
+    setCardTitle("");
+    setCardDescription("");
+    setCardColumnId("");
+  }
+
+  const handleSubmitColumnModal = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (editingColumn) {
+      updateColumn(
+        editingColumn.id,
+        columnTitle,
+        editingColumn.order,
+      );
+    } else {
+      createColumn(columnTitle);
+    }
+
+    setIsColumnModalOpen(false);
+    setEditingColumn(null);
+    setColumnTitle("");
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="mb-8">
@@ -566,57 +612,19 @@ function App() {
                   ✕
                 </button>
               </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (editingColumn) {
-                    updateColumn(
-                      editingColumn.id,
-                      columnTitle,
-                      editingColumn.order,
-                    );
-                  } else {
-                    createColumn(columnTitle);
-                  }
-
-                  setIsColumnModalOpen(false);
-                  setEditingColumn(null);
-                  setColumnTitle("");
-                }}
-                className="space-y-4"
-              >
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Title
-                  </label>
-                  <input
-                    type="text"
-                    value={columnTitle}
-                    onChange={(e) => setColumnTitle(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    required
-                    autoFocus
-                  />
-                </div>
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsColumnModalOpen(false);
-                      setEditingColumn(null);
-                    }}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-                  >
-                    {editingColumn ? "Update" : "Create"}
-                  </button>
-                </div>
-              </form>
+              <ModalForm 
+              handleSubmitModal={handleSubmitColumnModal}
+              title={columnTitle}
+              setTitle={setColumnTitle}
+              actions={
+                <ModalActions
+                editing={editingColumn}
+                setModalOpen={setIsColumnModalOpen}
+                setEditing={setEditingColumn}
+              />
+              }
+              />
+           
             </div>
           </div>
         )}
@@ -639,99 +647,25 @@ function App() {
                   ✕
                 </button>
               </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const columnId = editingCard ? cardColumnId : activeColumnId;
-
-                  if (editingCard) {
-                    updateCard(
-                      editingCard.id,
-                      cardTitle,
-                      cardDescription,
-                      columnId === "" ? null : columnId,
-                      editingCard.order,
-                    );
-                  } else {
-                    if (!columnId) {
-                      return;
-                    }
-                    createCard(columnId, cardTitle, cardDescription);
-                  }
-
-                  setIsCardModalOpen(false);
-                  setEditingCard(null);
-                  setActiveColumnId(null);
-                  setCardTitle("");
-                  setCardDescription("");
-                  setCardColumnId("");
-                }}
-                className="space-y-4"
-              >
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Title
-                  </label>
-                  <input
-                    type="text"
-                    value={cardTitle}
-                    onChange={(e) => setCardTitle(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    required
-                    autoFocus
+              <ModalForm
+                columns={columns}
+                description={cardDescription}
+                editing={editingCard}
+                handleSubmitModal={handleSubmitCardModal}
+                setColumnId={setCardColumnId}
+                setDescription={setCardDescription}
+                setTitle={setCardTitle}
+                title={cardTitle}
+                columnId={cardColumnId}
+                actions={
+                  <ModalActions
+                    editing={editingCard}
+                    setEditing={setEditingCard}
+                    setModalOpen={setIsCardModalOpen}
+                    setActiveColumnId={setActiveColumnId}
                   />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Description
-                  </label>
-                  <textarea
-                    value={cardDescription}
-                    onChange={(e) => setCardDescription(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    rows={3}
-                    required
-                  />
-                </div>
-                {editingCard && (
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Column
-                    </label>
-                    <select
-                      value={cardColumnId}
-                      onChange={(e) => setCardColumnId(e.target.value)}
-                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    >
-                      <option value="">No Column</option>
-                      {columns.map((column) => (
-                        <option key={column.id} value={column.id}>
-                          {column.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsCardModalOpen(false);
-                      setEditingCard(null);
-                      setActiveColumnId(null);
-                    }}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-                  >
-                    {editingCard ? "Update" : "Create"}
-                  </button>
-                </div>
-              </form>
+                }
+              />
             </div>
           </div>
         )}
