@@ -1,4 +1,4 @@
-import { Card } from "../../../../app/App.tsx";
+import { Card } from "../../../../shared/api/todo-api.ts";
 
 type Props = {
   columnsSelect: React.ReactNode;
@@ -8,7 +8,7 @@ type Props = {
   onClose: () => void;
   onSubmit: (e: React.FormEvent) => void;
 };
-export const TaskModal = ({
+export const CardModal = ({
   editingCard,
   onClose,
   columnsSelect,
@@ -37,8 +37,20 @@ export const TaskModal = ({
             </label>
             {titleInput}
           </div>
-          <div>{description}</div>
-          {editingCard && <div>{columnsSelect}</div>}
+          <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Description
+            </label>
+            {description}
+          </div>
+          {editingCard && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Column
+              </label>
+              {columnsSelect}
+            </div>
+          )}
           <div className="flex justify-end gap-2">
             <button
               type="button"

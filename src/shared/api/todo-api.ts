@@ -1,5 +1,13 @@
 const API_BASE_URL = "http://localhost:3001";
 
+export interface Card {
+  id: string;
+  columnId: string | null;
+  title: string;
+  description: string;
+  order: number;
+}
+
 export class TodoApi {
   static async fetchColumns() {
     const response = await fetch(`${API_BASE_URL}/columns`);
@@ -39,31 +47,24 @@ export class TodoApi {
     return await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
   }
 
-  static async createCard(newCard: {
-    id: string;
-    columnId: string;
-    title: string;
-    description: string;
-    order: number;
-  }) {
+  static async createCard(data: Card) {
     return await fetch(`${API_BASE_URL}/cards`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newCard),
+      body: JSON.stringify(data),
     });
   }
 
-  static async updateCard(
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-  ) {
-    const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
+  static async updateCard(data: Card) {
+    const response = await fetch(`${API_BASE_URL}/cards/${data.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, description, columnId, order }),
+      body: JSON.stringify({
+        title: data.title,
+        description: data.description,
+        columnId: data.columnId,
+        order: data.order,
+      }),
     });
     return await response.json();
   }
