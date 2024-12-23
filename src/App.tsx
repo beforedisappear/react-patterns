@@ -1,36 +1,28 @@
 import { useState, useEffect } from "react";
+import { Card as CardComponent } from './components/Card'
+import { Column as ColumnComponent } from './components/Column'
+import { DragHandle } from './components/DragHandle';
+import { AddCardButton } from "./components/AddCardButton";
+import {Card, Column} from './types'
+import { EditCardButton } from "./components/EditCardButton";
+import { DeleteCardButton } from "./components/DeleteCardButton";
 
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+// export type Card = {
+//   id: string;
+//   columnId: string | null;
+//   title: string;
+//   description: string;
+//   order: number;
+// }
 
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+// export type Column = {
+//   id: string;
+//   title: string;
+//   order: number;
+// }
 
 const API_BASE_URL = "http://localhost:3001";
 
-const DragHandle = () => (
-  <svg
-    className="w-4 h-4 text-gray-400 cursor-move"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M4 8h16M4 16h16"
-    />
-  </svg>
-);
 
 function App() {
   const [columns, setColumns] = useState<Column[]>([]);
@@ -382,6 +374,26 @@ function App() {
     setDragOverCardId(null);
   };
 
+  const handleEditCard = (card: Card) => {
+    setEditingCard(card);
+    setIsCardModalOpen(true);
+  }
+
+  const handleDeleteCard = (id: string) => {
+    deleteCard(id)
+  }
+
+  const handleClickAddCardButton = (id: string) => {
+    setActiveColumnId(id);
+    setIsCardModalOpen(true);
+  }
+
+
+  const handleAddCard = (id: string) => {
+    setActiveColumnId(id);
+    setIsCardModalOpen(true);
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="mb-8">
@@ -395,11 +407,10 @@ function App() {
             </button>
             <button
               onClick={() => setShowUnassigned(!showUnassigned)}
-              className={`px-4 py-2 rounded border ${
-                showUnassigned
-                  ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
-                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-              }`}
+              className={`px-4 py-2 rounded border ${showUnassigned
+                ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
+                : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
+                }`}
             >
               {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
             </button>
@@ -424,9 +435,8 @@ function App() {
               onDragOver={(e) => handleColumnDragOver(e, column.id)}
               onDrop={(e) => handleColumnDrop(e, column.id)}
               onDragEnd={handleDragEnd}
-              className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
-                dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
-              }`}
+              className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
+                }`}
             >
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-2">
@@ -469,67 +479,30 @@ function App() {
               </div>
 
               <div
-                className={`space-y-2 min-h-[50px] ${
-                  draggedCard && getColumnCards(column.id).length === 0
+                className={`space-y-2 min-h-[50px] ${draggedCard && getColumnCards(column.id).length === 0
                     ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
                     : ""
-                }`}
+                  }`}
                 onDragOver={(e) => handleCardDragOver(e, column.id)}
                 onDrop={(e) => handleCardDrop(e, column.id)}
               >
                 {getColumnCards(column.id).map((card) => (
-                  <div
+                  <CardComponent 
                     key={card.id}
-                    draggable
-                    onDragStart={(e) => handleCardDragStart(e, card)}
-                    onDragOver={(e) => handleCardDragOver(e, card.id)}
-                    onDrop={(e) => handleCardDrop(e, column.id, card.id)}
-                    onDragEnd={handleDragEnd}
-                    className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-                      draggedCard?.id === card.id ? "opacity-50" : ""
-                    } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
-                  >
-                    <div className="flex justify-between items-start">
-                      <div className="flex gap-2">
-                        <div className="cursor-grab active:cursor-grabbing mt-1">
-                          <DragHandle />
-                        </div>
-                        <div>
-                          <h3 className="font-medium">{card.title}</h3>
-                          <p className="text-sm text-gray-600">
-                            {card.description}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex gap-2">
-                        <button
-                          onClick={() => {
-                            setEditingCard(card);
-                            setIsCardModalOpen(true);
-                          }}
-                          className="text-gray-600 hover:text-gray-800 text-sm"
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => deleteCard(card.id)}
-                          className="text-red-600 hover:text-red-800 text-sm"
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+                    card={card}
+                    dragHandle={<DragHandle />}
+                    columnId={column.id}
+                    draggedCard={draggedCard}
+                    dragOverCardId={dragOverCardId}
+                    editCardButton={<EditCardButton card={card} onClick={handleEditCard} />}
+                    deleteCardButton={<DeleteCardButton onClick={handleDeleteCard} id={card.id}/>}
+                    handleCardDragStart={handleCardDragStart}
+                    handleCardDragOver={handleCardDragOver}
+                    handleCardDrop={handleCardDrop}
+                    handleDragEnd={handleDragEnd}
+                  />
                 ))}
-                <button
-                  onClick={() => {
-                    setActiveColumnId(column.id);
-                    setIsCardModalOpen(true);
-                  }}
-                  className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
-                >
-                  + Add Card
-                </button>
+                <AddCardButton onClick={handleAddCard} id={column.id} />
               </div>
             </div>
           ))}
