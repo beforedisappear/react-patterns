@@ -1,28 +1,20 @@
 export function TodoColumnInput({
-  column,
-  columnSearchQueries,
-  setColumnSearchQueries,
+  value,
+  onChange,
 }: {
-  column: {
-    id: string;
-    title: string;
-  };
-  columnSearchQueries: Record<string, string>;
-  setColumnSearchQueries: React.Dispatch<
-    React.SetStateAction<Record<string, string>>
-  >;
+  value: string;
+  onChange: (value: string) => void;
 }) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    onChange(e.target.value);
+  };
+
   return (
     <input
       type="text"
       placeholder="Search in column..."
-      value={columnSearchQueries[column.id] || ""}
-      onChange={(e) =>
-        setColumnSearchQueries((prev) => ({
-          ...prev,
-          [column.id]: e.target.value,
-        }))
-      }
+      value={value}
+      onChange={handleChange}
       className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
     />
   );

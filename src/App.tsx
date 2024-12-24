@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { TodoAppAsctions } from './components/todo-app-actions';
 import { TodoColumn } from './components/todo-column';
 import { UnassignedCards } from './components/unassigned-cards';
@@ -22,6 +22,7 @@ import { useCardsFilters } from './hooks/use-cards-filters';
 import { useUnassignedCards } from './hooks/use-unassigned-cards';
 import { useColumnModal } from './hooks/use-column-modal';
 import { sortByOrder } from './shared/libs/sort-by-order';
+import { useDrageCard } from './hooks/use-drag-card';
 
 export type CardId = string;
 export interface Card {
@@ -58,15 +59,17 @@ export const DragHandle = () => (
 );
 
 export function App() {
+  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
+  const [editingCard, setEditingCard] = useState<Card | null>(null);
+
   const { cards, createCard, deleteCard, updateCard, fetchCards } = useCards();
   const { filteredCards, searchQuery, setSearchQuery } = useCardsFilters({
     cards: cards.cards,
   });
+
   const { columns, deleteColumn, updateColumn, createColumn } = useColumns({
     onSuccessDelete: fetchCards,
   });
-  const { handleShowUnassigned, showUnassigned } = useUnassignedCards();
-
   const {
     createColumnModal,
     isOpenColumnModal,
@@ -75,123 +78,25 @@ export function App() {
     editedColumn,
   } = useColumnModal();
 
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
-  const [editingCard, setEditingCard] = useState<Card | null>(null);
+  const { handleShowUnassigned, showUnassigned } = useUnassignedCards();
 
-  const [draggedCard, setDraggedCard] = useState<Card | null>(null);
-  const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
-  const [columnTitle, setColumnTitle] = useState('');
-
-  useEffect(() => {
-    if (editedColumn) {
-      setColumnTitle(editedColumn.title);
-    } else {
-      setColumnTitle('');
-    }
-  }, [editedColumn]);
+  const {
+    draggedCard,
+    setDraggedCard,
+    dragOverCardId,
+    handleCardDragOver,
+    handleCardDrop,
+    setDragOverCardId,
+  } = useDrageCard({
+    cards: filteredCards,
+    setCards: cards.setCards,
+    updateCard,
+  });
 
   const sortedColumns = sortByOrder(columns.columns);
 
   const handleCardDragStart = (card: Card) => {
     setDraggedCard(card);
-  };
-
-  const handleCardDragOver = (e: React.DragEvent, cardId?: string) => {
-    if (draggedCard) {
-      if (cardId && draggedCard.id !== cardId) {
-        setDragOverCardId(cardId);
-      }
-      e.dataTransfer.dropEffect = 'move';
-    }
-  };
-
-  const handleCardDrop = async (
-    targetColumnId: string,
-    targetCardId?: string
-  ) => {
-    if (!draggedCard) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    if (targetCardId === draggedCard.id) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    if (
-      targetColumnId === draggedCard.columnId &&
-      targetCardId === draggedCard.id
-    ) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    const targetCards = cards.cards.filter(
-      (card) => card.columnId === targetColumnId
-    );
-    let newOrder: number;
-
-    if (targetCardId) {
-      const targetCard = cards.cards.find((card) => card.id === targetCardId);
-      if (targetCard) {
-        newOrder = targetCard.order;
-        await Promise.all(
-          cards.cards
-            .filter(
-              (card) =>
-                card.columnId === targetColumnId &&
-                card.order >= newOrder &&
-                card.id !== draggedCard.id
-            )
-            .map((card) =>
-              updateCard(
-                card.id,
-                card.title,
-                card.description,
-                card.columnId,
-                card.order + 1
-              )
-            )
-        );
-      } else {
-        newOrder = targetCards.length;
-      }
-    } else {
-      newOrder = targetCards.length;
-    }
-
-    await updateCard(
-      draggedCard.id,
-      draggedCard.title,
-      draggedCard.description,
-      targetColumnId,
-      newOrder
-    );
-
-    cards.setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
-          return {
-            ...card,
-            columnId: targetColumnId,
-            order: newOrder,
-          };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCard.id
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
-      return updatedCards;
-    });
-
-    setDraggedCard(null);
-    setDragOverCardId(null);
   };
 
   return (
@@ -213,16 +118,18 @@ export function App() {
       renderColumn={(column) => (
         <TodoColumn
           key={column.id}
+          addCard={() => {
+            columns.setActiveColumnId(column.id);
+            setIsCardModalOpen(true);
+          }}
+          setEditingCard={setEditingCard}
           filteredCards={filteredCards}
           columns={columns.columns}
-          setColumns={columns.setColumns}
+          onSetColumns={columns.setColumns}
           setDraggedCard={setDraggedCard}
           setDragOverCardId={setDragOverCardId}
-          setIsCardModalOpen={setIsCardModalOpen}
           column={column}
-          setEditingCard={setEditingCard}
           deleteCard={deleteCard}
-          setActiveColumnId={columns.setActiveColumnId}
           dragOverCardId={dragOverCardId}
           draggedCard={draggedCard}
           handleCardDragOver={handleCardDragOver}
@@ -230,9 +137,13 @@ export function App() {
           icon={<DragHandle />}
           renderInput={(columnSearchQueries, setColumnSearchQueries) => (
             <TodoColumnInput
-              column={column}
-              columnSearchQueries={columnSearchQueries}
-              setColumnSearchQueries={setColumnSearchQueries}
+              value={columnSearchQueries[column.id] || ''}
+              onChange={(value) => {
+                setColumnSearchQueries((prev) => ({
+                  ...prev,
+                  [column.id]: value,
+                }));
+              }}
             />
           )}
           actions={
@@ -256,10 +167,12 @@ export function App() {
                 icon={<DragHandle />}
                 actions={
                   <TodoColumnCardActions
-                    setEditingCard={setEditingCard}
-                    setIsCardModalOpen={setIsCardModalOpen}
                     deleteCard={deleteCard}
                     card={card}
+                    onEditCard={() => {
+                      setEditingCard(card);
+                      setIsCardModalOpen(true);
+                    }}
                   />
                 }
               />
@@ -285,10 +198,12 @@ export function App() {
                 card={card}
                 actions={
                   <UnassignedCardActions
-                    setEditingCard={setEditingCard}
-                    setIsCardModalOpen={setIsCardModalOpen}
                     deleteCard={deleteCard}
                     card={card}
+                    onEditCard={() => {
+                      setEditingCard(card);
+                      setIsCardModalOpen(true);
+                    }}
                   />
                 }
               />
@@ -299,20 +214,11 @@ export function App() {
       columnModal={
         isOpenColumnModal && (
           <TodoColumnModal
-            onSubmit={() => {
-              if (editedColumn !== null) {
-                updateColumn(editedColumn.id, columnTitle, editedColumn.order);
-              } else {
-                createColumn(columnTitle);
-              }
-            }}
             isEditingColumn={editedColumn !== null}
-            columnTitle={columnTitle}
-            setColumnTitle={setColumnTitle}
-            onClose={() => {
-              closeColumnModal();
-              setColumnTitle('');
-            }}
+            createColumn={createColumn}
+            editedColumn={editedColumn}
+            updateColumn={updateColumn}
+            onClose={() => closeColumnModal()}
             actions={
               <TodoColumnModalActions
                 onCloseModal={closeColumnModal}
@@ -359,9 +265,11 @@ export function App() {
                 actions={
                   <TodoModalFormActions
                     editingCard={editingCard}
-                    setIsCardModalOpen={setIsCardModalOpen}
-                    setEditingCard={setEditingCard}
-                    setActiveColumnId={columns.setActiveColumnId}
+                    cancelForm={() => {
+                      setIsCardModalOpen(false);
+                      setEditingCard(null);
+                      columns.setActiveColumnId(null);
+                    }}
                   />
                 }
               />

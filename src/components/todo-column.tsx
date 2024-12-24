@@ -7,17 +7,16 @@ export function TodoColumn({
   handleCardDragOver,
   handleCardDrop,
   draggedCard,
-  setIsCardModalOpen,
-  setActiveColumnId,
   renderCards,
   actions,
   icon,
   renderInput,
   columns,
-  setColumns,
+  onSetColumns,
   setDraggedCard,
   setDragOverCardId,
   filteredCards,
+  addCard,
 }: {
   column: Column;
   filteredCards: Card[];
@@ -26,9 +25,7 @@ export function TodoColumn({
   dragOverCardId: string | null;
   draggedCard: Card | null;
   setEditingCard: React.Dispatch<React.SetStateAction<Card | null>>;
-  setIsCardModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   deleteCard: (id: string) => void;
-  setActiveColumnId: React.Dispatch<React.SetStateAction<string | null>>;
   renderCards: (handleDragEnd: () => void, cards: Card[]) => React.ReactNode;
   actions: React.ReactNode;
   icon?: React.ReactNode;
@@ -39,9 +36,10 @@ export function TodoColumn({
     >
   ) => React.ReactNode;
   columns: Column[];
-  setColumns: React.Dispatch<React.SetStateAction<Column[]>>;
+  onSetColumns: (columns: Column[]) => void;
   setDraggedCard: React.Dispatch<React.SetStateAction<Card | null>>;
   setDragOverCardId: React.Dispatch<React.SetStateAction<string | null>>;
+  addCard: () => void;
 }) {
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
@@ -55,7 +53,7 @@ export function TodoColumn({
     handleColumnDrop,
   } = useDragColumn({
     columns,
-    onSuccess: setColumns,
+    onSuccess: onSetColumns,
   });
 
   const handleDragEnd = () => {
@@ -137,10 +135,7 @@ export function TodoColumn({
           getColumnCards(column.id, filteredCards, columnSearchQueries)
         )}
         <button
-          onClick={() => {
-            setActiveColumnId(column.id);
-            setIsCardModalOpen(true);
-          }}
+          onClick={addCard}
           className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
         >
           + Add Card

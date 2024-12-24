@@ -1,24 +1,42 @@
+import { useEffect, useState } from 'react';
+import { Column } from '../App';
+
 export function TodoColumnModal({
   isEditingColumn,
-  columnTitle,
-  setColumnTitle,
-  onSubmit,
   actions,
   onClose,
+  editedColumn,
+  createColumn,
+  updateColumn,
 }: {
   isEditingColumn: boolean;
-  columnTitle: string;
-  setColumnTitle: React.Dispatch<React.SetStateAction<string>>;
   actions: React.ReactNode;
   onClose: () => void;
-  onSubmit: () => void;
+  editedColumn: Column | null;
+  updateColumn: (id: string, title: string, order: number) => void;
+  createColumn: (title: string) => void;
 }) {
+  const [columnTitle, setColumnTitle] = useState('');
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    onSubmit();
+    if (editedColumn !== null) {
+      updateColumn(editedColumn.id, columnTitle, editedColumn.order);
+    } else {
+      createColumn(columnTitle);
+    }
+
     onClose();
   };
+
+  useEffect(() => {
+    if (editedColumn) {
+      setColumnTitle(editedColumn.title);
+    } else {
+      setColumnTitle('');
+    }
+  }, [editedColumn]);
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">

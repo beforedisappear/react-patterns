@@ -1,23 +1,18 @@
-import { Card } from "../App";
+import { Card } from '../App';
 
 export function TodoColumnCardActions({
-  setEditingCard,
-  setIsCardModalOpen,
   deleteCard,
   card,
+  onEditCard,
 }: {
-  setEditingCard: (card: Card) => void;
-  setIsCardModalOpen: (isOpen: boolean) => void;
   deleteCard: (id: string) => void;
   card: Card;
+  onEditCard: () => void;
 }) {
   return (
     <>
       <button
-        onClick={() => {
-          setEditingCard(card);
-          setIsCardModalOpen(true);
-        }}
+        onClick={onEditCard}
         className="text-gray-600 hover:text-gray-800 text-sm"
       >
         Edit
