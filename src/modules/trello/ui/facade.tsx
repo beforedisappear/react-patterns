@@ -359,13 +359,13 @@ export const Facade = () => {
               onColumnDragStart={() => handleColumnDragStart(column)}
               onDragEnd={handleDragEnd}
               isDraggedColumn={dragOverColumnId === column.id}
-              search={
+              renderSearch={(column) => (
                 <ColumnSearch
-                  columnSearchQueries={columnSearchQueries}
                   column={column}
+                  columnSearchQueries={columnSearchQueries}
                   setColumnSearchQueries={setColumnSearchQueries}
                 />
-              }
+              )}
               additionalActions={
                 <AdditionalsColumnActions
                   onClickAdd={() => {

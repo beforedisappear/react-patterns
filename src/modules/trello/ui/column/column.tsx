@@ -1,5 +1,6 @@
 import { DragHandle } from "../shared/drag-handle.tsx";
 import { ReactNode } from "react";
+import { Column, ColumnId } from "../../domain";
 
 export const ColumnView = ({
   additionalActions,
@@ -9,15 +10,15 @@ export const ColumnView = ({
   onColumnDragOver,
   onColumnDragStart,
   onDragEnd,
-  search,
+  renderSearch,
   isDraggedColumn,
   column,
 }: {
-  column: { id: string; title: string };
+  column: { id: ColumnId; title: string };
   additionalActions: ReactNode;
   cards: ReactNode;
   actions: ReactNode;
-  search?: ReactNode;
+  renderSearch?: (column: Column) => ReactNode;
   onColumnDrop: () => void;
   onColumnDragOver: () => void;
   onColumnDragStart: () => void;
@@ -54,7 +55,7 @@ export const ColumnView = ({
         </div>
         {actions}
       </div>
-      <div className="mb-4">{search}</div>
+      <div className="mb-4">{renderSearch?.({ ...column })}</div>
       {cards}
       {additionalActions}
     </div>
