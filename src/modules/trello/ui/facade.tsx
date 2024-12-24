@@ -368,9 +368,10 @@ export const Facade = () => {
               }
               additionalActions={
                 <AdditionalsColumnActions
-                  column={column}
-                  setActiveColumnId={setActiveColumnId}
-                  setIsCardModalOpen={setIsCardModalOpen}
+                  onClickAdd={() => {
+                    setActiveColumnId(column.id);
+                    setIsCardModalOpen(true);
+                  }}
                 />
               }
               actions={
