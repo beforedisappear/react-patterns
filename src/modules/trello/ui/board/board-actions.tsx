@@ -2,11 +2,11 @@ export const BoardActions = ({
   searchQuery,
   setSearchQuery,
   showUnassigned,
-  setShowUnassigned,
+  onShowUnassigned,
   onAddColumn,
 }: {
   onAddColumn: () => void;
-  setShowUnassigned: (show: boolean) => void;
+  onShowUnassigned: () => void;
   showUnassigned: boolean;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
@@ -21,7 +21,7 @@ export const BoardActions = ({
           Add Column
         </button>
         <button
-          onClick={() => setShowUnassigned(!showUnassigned)}
+          onClick={onShowUnassigned}
           className={`px-4 py-2 rounded border ${
             showUnassigned
               ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"

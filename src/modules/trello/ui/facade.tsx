@@ -343,10 +343,10 @@ export const Facade = () => {
       actions={
         <BoardActions
           onAddColumn={() => setIsColumnModalOpen(true)}
+          showUnassigned={showUnassigned}
+          onShowUnassigned={() => setShowUnassigned(!showUnassigned)}
           setSearchQuery={setSearchQuery}
           searchQuery={searchQuery}
-          setShowUnassigned={setShowUnassigned}
-          showUnassigned={showUnassigned}
         />
       }
       columns={
