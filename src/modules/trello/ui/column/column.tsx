@@ -55,7 +55,9 @@ export const ColumnView = ({
         </div>
         {actions}
       </div>
-      <div className="mb-4">{renderSearch?.({ ...column })}</div>
+      <div className="mb-4">
+        {renderSearch?.({ id: column.id, title: column.title })}
+      </div>
       {cards}
       {additionalActions}
     </div>
