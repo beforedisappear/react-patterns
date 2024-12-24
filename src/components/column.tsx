@@ -1,5 +1,5 @@
-import { Column, DragHandle } from "../App";
-import { DragEvent } from "react";
+import { Card, Column, DragHandle } from "../App";
+import { DragEvent, useState } from "react";
 
 export function CColumn({
   column,
@@ -9,7 +9,9 @@ export function CColumn({
   handleColumnDrop,
   handleDragEnd,
   className,
-  children,
+  filteredCards,
+  sortByOrder,
+  renderSearchCards,
 }: {
   column: Column;
   actions: React.ReactNode;
@@ -18,8 +20,30 @@ export function CColumn({
   handleColumnDrop?: (e: DragEvent<HTMLDivElement>) => void;
   handleDragEnd?: () => void;
   className?: string;
-  children: React.ReactNode;
+  filteredCards: Card[];
+  sortByOrder: <T extends { order: number }>(items: T[]) => T[];
+  renderSearchCards: (
+    columnSearchQueries: Record<string, string>,
+    setColumnSearchQueries: React.Dispatch<React.SetStateAction<Record<string, string>>>,
+    getColumnCards: (columnId: string) => Card[],
+  ) => React.ReactNode;
 }) {
+  const [columnSearchQueries, setColumnSearchQueries] = useState<
+    Record<string, string>
+  >({});
+  const getColumnCards = (columnId: string) => {
+    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+    return sortByOrder(
+      filteredCards.filter(
+        (card) =>
+          card.columnId === columnId &&
+          (columnSearch === "" ||
+            card.title.toLowerCase().includes(columnSearch) ||
+            card.description.toLowerCase().includes(columnSearch)),
+      ),
+    );
+  };
+
   return (
     <div
       draggable
@@ -40,7 +64,7 @@ export function CColumn({
           {actions}
         </div>
       </div>
-      {children}
+      {renderSearchCards(columnSearchQueries, setColumnSearchQueries, getColumnCards)}
     </div>
   );
 }
