@@ -345,7 +345,7 @@ export const Facade = () => {
           onAddColumn={() => setIsColumnModalOpen(true)}
           showUnassigned={showUnassigned}
           onShowUnassigned={() => setShowUnassigned(!showUnassigned)}
-          setSearchQuery={setSearchQuery}
+          onChangeSearchQuery={setSearchQuery}
           searchQuery={searchQuery}
         />
       }
@@ -394,10 +394,11 @@ export const Facade = () => {
                   isDragOverCard={dragOverCardId === card.id}
                   actions={
                     <CardActions
-                      card={card}
-                      setIsCardModalOpen={setIsCardModalOpen}
-                      deleteCard={deleteCard}
-                      setEditingCard={setEditingCard}
+                      onDeleteCard={() => deleteCard(card.id)}
+                      onEdit={() => {
+                        setEditingCard(card);
+                        setIsCardModalOpen(true);
+                      }}
                     />
                   }
                 />

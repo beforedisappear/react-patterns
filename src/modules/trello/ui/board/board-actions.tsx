@@ -1,6 +1,6 @@
 export const BoardActions = ({
   searchQuery,
-  setSearchQuery,
+  onChangeSearchQuery,
   showUnassigned,
   onShowUnassigned,
   onAddColumn,
@@ -9,7 +9,7 @@ export const BoardActions = ({
   onShowUnassigned: () => void;
   showUnassigned: boolean;
   searchQuery: string;
-  setSearchQuery: (query: string) => void;
+  onChangeSearchQuery: (query: string) => void;
 }) => {
   return (
     <>
@@ -36,7 +36,7 @@ export const BoardActions = ({
           type="text"
           placeholder="Search cards..."
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={(e) => onChangeSearchQuery(e.target.value)}
           className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
