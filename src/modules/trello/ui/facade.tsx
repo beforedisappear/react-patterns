@@ -343,7 +343,7 @@ export const Facade = () => {
       actions={
         <BoardActions
           onAddColumn={() => setIsColumnModalOpen(true)}
-          showUnassigned={showUnassigned}
+          isShowUnassigned={showUnassigned}
           onShowUnassigned={() => setShowUnassigned(!showUnassigned)}
           onChangeSearchQuery={setSearchQuery}
           searchQuery={searchQuery}
@@ -353,12 +353,12 @@ export const Facade = () => {
         <>
           {sortedColumns.map((column) => (
             <ColumnView
+              column={column}
               onColumnDrop={() => handleColumnDrop(column.id)}
               onColumnDragOver={() => handleColumnDragOver(column.id)}
               onColumnDragStart={() => handleColumnDragStart(column)}
               onDragEnd={handleDragEnd}
               isDraggedColumn={dragOverColumnId === column.id}
-              column={column}
               search={
                 <ColumnSearch
                   columnSearchQueries={columnSearchQueries}

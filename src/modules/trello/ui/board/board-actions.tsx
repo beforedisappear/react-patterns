@@ -1,13 +1,13 @@
 export const BoardActions = ({
   searchQuery,
   onChangeSearchQuery,
-  showUnassigned,
+  isShowUnassigned,
   onShowUnassigned,
   onAddColumn,
 }: {
   onAddColumn: () => void;
   onShowUnassigned: () => void;
-  showUnassigned: boolean;
+  isShowUnassigned: boolean;
   searchQuery: string;
   onChangeSearchQuery: (query: string) => void;
 }) => {
@@ -23,12 +23,12 @@ export const BoardActions = ({
         <button
           onClick={onShowUnassigned}
           className={`px-4 py-2 rounded border ${
-            showUnassigned
+            isShowUnassigned
               ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
               : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
           }`}
         >
-          {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
+          {isShowUnassigned ? "Hide Unassigned" : "Show Unassigned"}
         </button>
       </div>
       <div className="w-64">
