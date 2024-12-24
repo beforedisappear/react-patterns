@@ -182,28 +182,17 @@ export const Facade = () => {
     );
   };
 
-  const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
-    e.stopPropagation();
+  const handleColumnDragStart = (column: Column) => {
     setDraggedColumn(column);
-    e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleColumnDragOver = (e: React.DragEvent, columnId: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-
+  const handleColumnDragOver = (columnId: string) => {
     if (draggedColumn && draggedColumn.id !== columnId) {
       setDragOverColumnId(columnId);
     }
   };
 
-  const handleColumnDrop = async (
-    e: React.DragEvent,
-    targetColumnId: string,
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-
+  const handleColumnDrop = async (targetColumnId: string) => {
     if (!draggedColumn || draggedColumn.id === targetColumnId) {
       setDraggedColumn(null);
       setDragOverColumnId(null);

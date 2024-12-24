@@ -18,9 +18,9 @@ export const ColumnView = ({
   cards: ReactNode;
   actions: ReactNode;
   search?: ReactNode;
-  onColumnDrop: (e: React.DragEvent, targetColumnId: string) => void;
-  onColumnDragOver: (e: React.DragEvent, columnId: string) => void;
-  onColumnDragStart: (e: React.DragEvent, column: Column) => void;
+  onColumnDrop: (targetColumnId: string) => void;
+  onColumnDragOver: (columnId: string) => void;
+  onColumnDragStart: (column: Column) => void;
   setEditingColumn: (column: Column) => void;
   onDragEnd: () => void;
   column: Column;
@@ -29,9 +29,19 @@ export const ColumnView = ({
   return (
     <div
       draggable
-      onDragStart={(e) => onColumnDragStart(e, column)}
-      onDragOver={(e) => onColumnDragOver(e, column.id)}
-      onDrop={(e) => onColumnDrop(e, column.id)}
+      onDragStart={(e) => {
+        e.stopPropagation();
+        onColumnDragStart(column);
+        e.dataTransfer.effectAllowed = "move";
+      }}
+      onDragOver={(e) => {
+        e.stopPropagation();
+        onColumnDragOver(column.id);
+      }}
+      onDrop={(e) => {
+        e.stopPropagation();
+        onColumnDrop(column.id);
+      }}
       onDragEnd={onDragEnd}
       className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
         dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
