@@ -353,13 +353,12 @@ export const Facade = () => {
         <>
           {sortedColumns.map((column) => (
             <ColumnView
-              column={column}
-              onColumnDrop={handleColumnDrop}
-              onColumnDragOver={handleColumnDragOver}
-              onColumnDragStart={handleColumnDragStart}
-              setEditingColumn={setEditingColumn}
+              onColumnDrop={() => handleColumnDrop(column.id)}
+              onColumnDragOver={() => handleColumnDragOver(column.id)}
+              onColumnDragStart={() => handleColumnDragStart(column)}
               onDragEnd={handleDragEnd}
-              dragOverColumnId={dragOverColumnId}
+              isDraggedColumn={dragOverColumnId === column.id}
+              column={column}
               search={
                 <ColumnSearch
                   columnSearchQueries={columnSearchQueries}

@@ -1,6 +1,5 @@
 import { DragHandle } from "../shared/drag-handle.tsx";
 import { ReactNode } from "react";
-import { Column } from "../../domain";
 
 export const ColumnView = ({
   additionalActions,
@@ -10,41 +9,40 @@ export const ColumnView = ({
   onColumnDragOver,
   onColumnDragStart,
   onDragEnd,
-  column,
   search,
-  dragOverColumnId,
+  isDraggedColumn,
+  column,
 }: {
+  column: { id: string; title: string };
   additionalActions: ReactNode;
   cards: ReactNode;
   actions: ReactNode;
   search?: ReactNode;
-  onColumnDrop: (targetColumnId: string) => void;
-  onColumnDragOver: (columnId: string) => void;
-  onColumnDragStart: (column: Column) => void;
-  setEditingColumn: (column: Column) => void;
+  onColumnDrop: () => void;
+  onColumnDragOver: () => void;
+  onColumnDragStart: () => void;
   onDragEnd: () => void;
-  column: Column;
-  dragOverColumnId: string | null;
+  isDraggedColumn: boolean;
 }) => {
   return (
     <div
       draggable
       onDragStart={(e) => {
         e.stopPropagation();
-        onColumnDragStart(column);
+        onColumnDragStart();
         e.dataTransfer.effectAllowed = "move";
       }}
       onDragOver={(e) => {
         e.stopPropagation();
-        onColumnDragOver(column.id);
+        onColumnDragOver();
       }}
       onDrop={(e) => {
         e.stopPropagation();
-        onColumnDrop(column.id);
+        onColumnDrop();
       }}
       onDragEnd={onDragEnd}
       className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
-        dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
+        isDraggedColumn ? "border-2 border-blue-500" : ""
       }`}
     >
       <div className="flex justify-between items-center mb-4">

@@ -15,8 +15,8 @@ export const CardView = ({
   card: Card;
   actions: ReactNode;
   onCardDragStart: () => void;
-  onCardDragOver?: (cardId?: string) => void;
-  onCardDrop?: (targetColumnId: string, targetCardId?: string) => void;
+  onCardDragOver?: () => void;
+  onCardDrop?: () => void;
   isDraggedCard: boolean;
   isDragOverCard: boolean;
   onDragEnd: () => void;
@@ -31,12 +31,12 @@ export const CardView = ({
       }}
       onDragOver={(e) => {
         e.preventDefault();
-        onCardDragOver?.(card?.id);
+        onCardDragOver?.();
         e.dataTransfer.dropEffect = "move";
       }}
       onDrop={(e) => {
         e.preventDefault();
-        onCardDrop?.(card.columnId, card?.id);
+        onCardDrop?.();
       }}
       onDragEnd={onDragEnd}
       className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
