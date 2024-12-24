@@ -8,17 +8,17 @@ export const CardView = ({
   onCardDragOver,
   onCardDrop,
   onDragEnd,
-  draggedCard,
-  dragOverCardId,
+  isDraggedCard,
+  isDragOverCard,
   actions,
 }: {
   card: Card;
   actions: ReactNode;
-  onCardDragStart: (card: Card) => void;
+  onCardDragStart: () => void;
   onCardDragOver?: (cardId?: string) => void;
   onCardDrop?: (targetColumnId: string, targetCardId?: string) => void;
-  draggedCard: Card | null;
-  dragOverCardId: string | null;
+  isDraggedCard: boolean;
+  isDragOverCard: boolean;
   onDragEnd: () => void;
 }) => {
   return (
@@ -26,7 +26,7 @@ export const CardView = ({
       draggable
       onDragStart={(e) => {
         e.stopPropagation();
-        onCardDragStart(card);
+        onCardDragStart();
         e.dataTransfer.effectAllowed = "move";
       }}
       onDragOver={(e) => {
@@ -40,8 +40,8 @@ export const CardView = ({
       }}
       onDragEnd={onDragEnd}
       className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-        draggedCard?.id === card.id ? "opacity-50" : ""
-      } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
+        isDraggedCard ? "opacity-50" : ""
+      } ${isDragOverCard ? "border-t-4 border-t-blue-500" : ""}`}
     >
       <div className="flex justify-between items-start">
         <div className="flex gap-2">

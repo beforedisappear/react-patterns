@@ -3,9 +3,9 @@ export const BoardActions = ({
   setSearchQuery,
   showUnassigned,
   setShowUnassigned,
-  setIsColumnModalOpen,
+  onAddColumn,
 }: {
-  setIsColumnModalOpen: (isOpen: boolean) => void;
+  onAddColumn: () => void;
   setShowUnassigned: (show: boolean) => void;
   showUnassigned: boolean;
   searchQuery: string;
@@ -15,7 +15,7 @@ export const BoardActions = ({
     <>
       <div className="flex gap-4 items-center">
         <button
-          onClick={() => setIsColumnModalOpen(true)}
+          onClick={onAddColumn}
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Add Column

@@ -342,7 +342,7 @@ export const Facade = () => {
     <Layout
       actions={
         <BoardActions
-          setIsColumnModalOpen={setIsColumnModalOpen}
+          onAddColumn={() => setIsColumnModalOpen(true)}
           setSearchQuery={setSearchQuery}
           searchQuery={searchQuery}
           setShowUnassigned={setShowUnassigned}
@@ -376,21 +376,23 @@ export const Facade = () => {
               }
               actions={
                 <ColumnActions
-                  column={column}
-                  setEditingColumn={setEditingColumn}
-                  deleteColumn={deleteColumn}
-                  setIsColumnModalOpen={setIsColumnModalOpen}
+                  onEditColumn={() => {
+                    setEditingColumn(column);
+                    setIsColumnModalOpen(true);
+                    setActiveColumnId(column.id);
+                  }}
+                  onDeleteColumn={() => deleteColumn(column.id)}
                 />
               }
               cards={getColumnCards(column.id).map((card) => (
                 <CardView
                   card={card}
-                  onCardDragStart={handleCardDragStart}
-                  onCardDragOver={handleCardDragOver}
-                  onCardDrop={handleCardDrop}
+                  onCardDragStart={() => handleCardDragStart(card)}
+                  onCardDragOver={() => handleCardDragOver(card.id)}
+                  onCardDrop={() => handleCardDrop(column.id, card.id)}
                   onDragEnd={handleDragEnd}
-                  draggedCard={draggedCard}
-                  dragOverCardId={dragOverCardId}
+                  isDraggedCard={draggedCard?.id === card.id}
+                  isDragOverCard={dragOverCardId === card.id}
                   actions={
                     <CardActions
                       card={card}
