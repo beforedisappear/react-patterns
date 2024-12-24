@@ -27,10 +27,11 @@ function App() {
   const { searchQuery, filteredCards, setSearchQuery, getColumnCards } =
     useFilterCards(cards);
 
-  const { showUnassignedCards, setShowUnassignedCards } = useUnassignedCards();
-
   const { columns, setColumns, createColumn, updateColumn, deleteColumn } =
     useColumns(cards, setCards);
+
+  const { unassignedCards, showUnassignedCards, setShowUnassignedCards } =
+    useUnassignedCards(columns, filteredCards);
 
   const {
     isCardModalOpen,
@@ -111,11 +112,11 @@ function App() {
               }}
               butttons={
                 <ControlButtons
+                  handleDelete={() => deleteColumn(column.id)}
                   handleEdit={() => {
                     setEditingColumn(column);
                     setIsColumnModalOpen(true);
                   }}
-                  handleDelete={() => deleteColumn(column.id)}
                 />
               }
               renderCards={(searchValue: string) =>
@@ -133,11 +134,11 @@ function App() {
                     butttons={
                       <ControlButtons
                         small
+                        handleDelete={() => deleteCard(card.id)}
                         handleEdit={() => {
                           setEditingCard(card);
                           setIsCardModalOpen(true);
                         }}
-                        handleDelete={() => deleteCard(card.id)}
                       />
                     }
                   />
@@ -149,13 +150,7 @@ function App() {
           {/* Unassigned Cards */}
           {showUnassignedCards && (
             <UnassignedCards
-              cards={sortByOrder(
-                filteredCards.filter(
-                  (card) =>
-                    card.columnId === null ||
-                    columns.every((col) => col.id !== card.columnId),
-                ),
-              ).map((card) => (
+              cards={unassignedCards.map((card) => (
                 <Card
                   key={card.id}
                   title={card.title}

@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
+import { Card } from "./use-cards";
+import { Column } from "./use-columns";
+import { sortByOrder } from "../utils";
 
-export function useUnassignedCards(): {
+export function useUnassignedCards(
+  columns: Column[],
+  filteredCards: Card[],
+): {
+  unassignedCards: Card[];
   showUnassignedCards: boolean;
   setShowUnassignedCards: (value: boolean) => void;
 } {
@@ -13,7 +20,16 @@ export function useUnassignedCards(): {
     localStorage.setItem("showUnassigned", JSON.stringify(showUnassignedCards));
   }, [showUnassignedCards]);
 
+  const unassignedCards = sortByOrder(
+    filteredCards.filter(
+      (card) =>
+        card.columnId === null ||
+        columns.every((col) => col.id !== card.columnId),
+    ),
+  );
+
   return {
+    unassignedCards,
     showUnassignedCards,
     setShowUnassignedCards,
   };
