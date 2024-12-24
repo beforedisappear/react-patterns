@@ -42,9 +42,6 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  // const [columnSearchQueries, setColumnSearchQueries] = useState<
-  //   Record<string, string>
-  // >({});
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -194,18 +191,6 @@ function App() {
   );
 
   const sortedColumns = sortByOrder(columns);
-  // const getColumnCards = (columnId: string) => {
-  //   const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
-  //   return sortByOrder(
-  //     filteredCards.filter(
-  //       (card) =>
-  //         card.columnId === columnId &&
-  //         (columnSearch === "" ||
-  //           card.title.toLowerCase().includes(columnSearch) ||
-  //           card.description.toLowerCase().includes(columnSearch)),
-  //     ),
-  //   );
-  // };
 
   const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
