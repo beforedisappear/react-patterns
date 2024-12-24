@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { TodoAppAsctions } from './components/todo-app-actions';
 import { TodoColumn } from './components/todo-column';
 import { UnassignedCards } from './components/unassigned-cards';
@@ -23,6 +22,7 @@ import { useUnassignedCards } from './hooks/use-unassigned-cards';
 import { useColumnModal } from './hooks/use-column-modal';
 import { sortByOrder } from './shared/libs/sort-by-order';
 import { useDrageCard } from './hooks/use-drag-card';
+import { useCardModal } from './hooks/use-card-modal';
 
 export type CardId = string;
 export interface Card {
@@ -59,8 +59,14 @@ export const DragHandle = () => (
 );
 
 export function App() {
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
-  const [editingCard, setEditingCard] = useState<Card | null>(null);
+  const {
+    isCardModalOpen,
+    onOpenCardModal,
+    onCloseCardModal,
+    editingCard,
+    clearEditingCard,
+    onChangeEditingCard,
+  } = useCardModal();
 
   const { cards, createCard, deleteCard, updateCard, fetchCards } = useCards();
   const { filteredCards, searchQuery, setSearchQuery } = useCardsFilters({
@@ -120,9 +126,8 @@ export function App() {
           key={column.id}
           addCard={() => {
             columns.setActiveColumnId(column.id);
-            setIsCardModalOpen(true);
+            onOpenCardModal();
           }}
-          setEditingCard={setEditingCard}
           filteredCards={filteredCards}
           columns={columns.columns}
           onSetColumns={columns.setColumns}
@@ -170,8 +175,8 @@ export function App() {
                     deleteCard={deleteCard}
                     card={card}
                     onEditCard={() => {
-                      setEditingCard(card);
-                      setIsCardModalOpen(true);
+                      onChangeEditingCard(card);
+                      onOpenCardModal();
                     }}
                   />
                 }
@@ -201,8 +206,8 @@ export function App() {
                     deleteCard={deleteCard}
                     card={card}
                     onEditCard={() => {
-                      setEditingCard(card);
-                      setIsCardModalOpen(true);
+                      onChangeEditingCard(card);
+                      onOpenCardModal();
                     }}
                   />
                 }
@@ -232,16 +237,16 @@ export function App() {
         isCardModalOpen && (
           <TodoCardModal
             onClose={() => {
-              setIsCardModalOpen(false);
-              setEditingCard(null);
+              onCloseCardModal();
+              clearEditingCard();
               columns.setActiveColumnId(null);
             }}
             editingCard={editingCard}
             form={
               <TodoModalForm
                 afterSubmitForm={() => {
-                  setIsCardModalOpen(false);
-                  setEditingCard(null);
+                  onCloseCardModal();
+                  clearEditingCard();
                   columns.setActiveColumnId(null);
                 }}
                 activeColumnId={columns.activeColumnId}
@@ -266,8 +271,8 @@ export function App() {
                   <TodoModalFormActions
                     editingCard={editingCard}
                     cancelForm={() => {
-                      setIsCardModalOpen(false);
-                      setEditingCard(null);
+                      onCloseCardModal();
+                      clearEditingCard();
                       columns.setActiveColumnId(null);
                     }}
                   />

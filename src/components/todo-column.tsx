@@ -24,7 +24,6 @@ export function TodoColumn({
   handleCardDrop: (columnId: string, cardId?: string) => void;
   dragOverCardId: string | null;
   draggedCard: Card | null;
-  setEditingCard: React.Dispatch<React.SetStateAction<Card | null>>;
   deleteCard: (id: string) => void;
   renderCards: (handleDragEnd: () => void, cards: Card[]) => React.ReactNode;
   actions: React.ReactNode;
