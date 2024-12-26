@@ -2,7 +2,7 @@ import { FC } from "react";
 
 import { Modal } from "@/shared/ui/modal.tsx";
 
-import { useBoardStore } from "@/entities/board";
+import { useBoardStoreColumns } from "@/entities/board";
 
 import { getInitialData } from "../view-model/get-initial-data.tsx";
 import { useCardFormModalStore } from "../view-model/use-card-form-modal-store.ts";
@@ -11,7 +11,7 @@ import { CardForm } from "./card-form.tsx";
 import { useCardFormSubmit } from "./use-card-form-submit.ts";
 
 export const CardFormModal: FC = () => {
-  const columns = useBoardStore(({ columns }) => columns);
+  const columns = useBoardStoreColumns();
 
   const { isCardModalOpen, onClose, editingCard, activeColumnId } =
     useCardFormModalStore();

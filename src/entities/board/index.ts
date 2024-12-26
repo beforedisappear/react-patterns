@@ -12,4 +12,10 @@ export {
   getSortableBoardColumns,
 } from "./domain.ts";
 
-export { useBoardStore, useInitBoardStore } from "./model/store";
+export {
+  useInitBoardStore,
+  useBoardStoreCards,
+  useSetBoardCards,
+  useBoardStoreColumns,
+  useSetBoardColumns,
+} from "./facade/board-store.ts";

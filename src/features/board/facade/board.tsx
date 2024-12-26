@@ -7,9 +7,12 @@ import { patchApiColumn } from "@/kernel/api.ts";
 import {
   getSortableBoardColumns,
   getUnassignedCards,
-  useBoardStore,
+  useBoardStoreCards,
+  useBoardStoreColumns,
   useDeleteCard,
   useDeleteColumn,
+  useSetBoardCards,
+  useSetBoardColumns,
   useUpsertCard,
 } from "@/entities/board";
 
@@ -49,10 +52,10 @@ export const Board: FC<BoardProps> = ({
   onAddColumnModalOpen,
   handleEditColumnModalOpen,
 }) => {
-  const columns = useBoardStore(({ columns }) => columns);
-  const setColumns = useBoardStore(({ setColumns }) => setColumns);
-  const cards = useBoardStore(({ cards }) => cards);
-  const setCards = useBoardStore(({ setCards }) => setCards);
+  const cards = useBoardStoreCards();
+  const setCards = useSetBoardCards();
+  const columns = useBoardStoreColumns();
+  const setColumns = useSetBoardColumns();
 
   const { updateCard } = useUpsertCard();
   const { handleDeleteCard } = useDeleteCard();
@@ -122,7 +125,10 @@ export const Board: FC<BoardProps> = ({
       {unassignedToggler.showUnassigned && (
         <StaticColumn title={"Unassigned Cards"}>
           {getUnassignedCards(boardCards, columns).map((card) => (
-            <StartDraggableCardWrapper key={card.id} {...getStartDraggableCardProps(card)}>
+            <StartDraggableCardWrapper
+              key={card.id}
+              {...getStartDraggableCardProps(card)}
+            >
               <DraggableCardInner
                 card={card}
                 onDelete={handleDeleteCard(card.id)}
