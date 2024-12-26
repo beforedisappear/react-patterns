@@ -76,35 +76,35 @@
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
       "columnId": "col2",
-      "order": 1
+      "order": 2
     },
     {
       "id": "card-9",
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
       "columnId": "col2",
-      "order": 4
+      "order": 1
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 6
+      "order": 7
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 8
+      "order": 9
     },
     {
       "id": "card-13",

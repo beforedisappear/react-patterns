@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
 import { Card as CardComponent } from './components/Card'
-import { Column as ColumnComponent } from './components/Column'
+import { ColumnComponent } from './components/Column'
 import { DragHandle } from './components/DragHandle';
-import { AddCardButton } from "./components/AddCardButton";
-import {Card, Column} from './types'
-import { EditCardButton } from "./components/EditCardButton";
-import { DeleteCardButton } from "./components/DeleteCardButton";
+import { Card, Column } from './types'
+import { Button } from "./components/Button";
+import { Cards } from "./components/Cards";
 
 // export type Card = {
 //   id: string;
@@ -394,6 +393,22 @@ function App() {
     setIsCardModalOpen(true);
   }
 
+
+  const renderInput = (columnId: string) => {
+    return (<input
+      type="text"
+      placeholder="Search in column..."
+      value={columnSearchQueries[columnId] || ""}
+      onChange={(e) =>
+        setColumnSearchQueries((prev) => ({
+          ...prev,
+          [columnId]: e.target.value,
+        }))
+      }
+      className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+    />)
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="mb-8">
@@ -428,83 +443,58 @@ function App() {
 
         <div className="flex gap-4 overflow-x-auto">
           {sortedColumns.map((column) => (
-            <div
-              key={column.id}
-              draggable
-              onDragStart={(e) => handleColumnDragStart(e, column)}
-              onDragOver={(e) => handleColumnDragOver(e, column.id)}
-              onDrop={(e) => handleColumnDrop(e, column.id)}
-              onDragEnd={handleDragEnd}
-              className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
-                }`}
+            <ColumnComponent
+              column={column}
+              deleteColumnButton={<button
+                onClick={() => {
+                    setEditingColumn(column);
+                    setIsColumnModalOpen(true);
+                }}
+                className="text-gray-600 hover:text-gray-800"
             >
-              <div className="flex justify-between items-center mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="cursor-grab active:cursor-grabbing">
-                    <DragHandle />
-                  </div>
-                  <h2 className="text-lg font-semibold">{column.title}</h2>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => {
-                      setEditingColumn(column);
-                      setIsColumnModalOpen(true);
-                    }}
-                    className="text-gray-600 hover:text-gray-800"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => deleteColumn(column.id)}
-                    className="text-red-600 hover:text-red-800"
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-              <div className="mb-4">
-                <input
-                  type="text"
-                  placeholder="Search in column..."
-                  value={columnSearchQueries[column.id] || ""}
-                  onChange={(e) =>
-                    setColumnSearchQueries((prev) => ({
-                      ...prev,
-                      [column.id]: e.target.value,
-                    }))
-                  }
-                  className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
-                />
-              </div>
+                Edit
+            </button>}
+              editColumnButton={<button
+                onClick={() => deleteColumn(column.id)}
+                className="text-red-600 hover:text-red-800"
+            >
+                Delete
+            </button>}
+              dragOverColumnId={dragOverColumnId}
+              handleColumnDragOver={handleColumnDragOver}
+              handleColumnDragStart={handleColumnDragStart}
+              handleColumnDrop={handleColumnDrop}
+              handleDragEnd={handleDragEnd}
+              dragHandle={<DragHandle />}
+              renderInput={() => renderInput(column.id)}
+              cards={
+                <Cards
+                  columnId={column.id}
+                  draggedCard={draggedCard}
+                  handleCardDragOver={handleCardDragOver}
+                  handleCardDrop={handleCardDrop}
+                  getColumnCards={getColumnCards}
+                  renderCard={(card: Card) => (
+                    <CardComponent
+                      key={card.id}
+                      card={card}
+                      dragHandle={<DragHandle />}
+                      columnId={column.id}
+                      draggedCard={draggedCard}
+                      dragOverCardId={dragOverCardId}
+                      editCardButton={<Button<Card> text={'Edit'} param={card} className="text-gray-600 hover:text-gray-800 text-sm" onClick={handleEditCard} />}
+                      deleteCardButton={<Button<string> className="text-red-600 hover:text-red-800 text-sm"
+                        text={'Delete'} param={card.id} onClick={handleDeleteCard} />}
+                      handleCardDragStart={handleCardDragStart}
+                      handleCardDragOver={handleCardDragOver}
+                      handleCardDrop={handleCardDrop}
+                      handleDragEnd={handleDragEnd}
+                    />
+                  )}
+                  addCardButton={<Button<string> className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2" onClick={handleAddCard} param={column.id} text="+ Add Card" />}
+                />}
 
-              <div
-                className={`space-y-2 min-h-[50px] ${draggedCard && getColumnCards(column.id).length === 0
-                    ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-                    : ""
-                  }`}
-                onDragOver={(e) => handleCardDragOver(e, column.id)}
-                onDrop={(e) => handleCardDrop(e, column.id)}
-              >
-                {getColumnCards(column.id).map((card) => (
-                  <CardComponent 
-                    key={card.id}
-                    card={card}
-                    dragHandle={<DragHandle />}
-                    columnId={column.id}
-                    draggedCard={draggedCard}
-                    dragOverCardId={dragOverCardId}
-                    editCardButton={<EditCardButton card={card} onClick={handleEditCard} />}
-                    deleteCardButton={<DeleteCardButton onClick={handleDeleteCard} id={card.id}/>}
-                    handleCardDragStart={handleCardDragStart}
-                    handleCardDragOver={handleCardDragOver}
-                    handleCardDrop={handleCardDrop}
-                    handleDragEnd={handleDragEnd}
-                  />
-                ))}
-                <AddCardButton onClick={handleAddCard} id={column.id} />
-              </div>
-            </div>
+            />
           ))}
 
           {/* Unassigned Cards */}
