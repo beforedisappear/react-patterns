@@ -1,11 +1,11 @@
 import { useStore } from "@/shared/store";
 
-import { Board } from "@/modules/board";
 import {
   ColumnFormModal,
   useColumnFormModal,
-} from "@/modules/column-form-modal";
-import { CardFormModal, useCardFormModal } from "@/modules/card-form-modal";
+} from "@/features/column-form-modal";
+import { Board } from "@/features/board";
+import { CardFormModal, useCardFormModal } from "@/features/card-form-modal";
 
 import { useInitStore } from "../model/use-init-store.ts";
 
