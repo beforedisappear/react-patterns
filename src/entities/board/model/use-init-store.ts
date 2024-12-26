@@ -1,8 +1,14 @@
 import { useEffect } from "react";
-import { Store } from "@/shared/store";
-import { getApiCards, getApiColumns } from "@/entities/board";
+import { getApiCards, getApiColumns } from "@/kernel/api";
+import { Column, Card } from "../domain.ts";
 
-export const useInitStore = ({ setColumns, setCards }: Store) => {
+export const useInitStore = ({
+  setColumns,
+  setCards,
+}: {
+  setColumns: (columns: Column[]) => void;
+  setCards: (cards: Card[]) => void;
+}) => {
   const fetchColumns = async () => {
     setColumns(await getApiColumns());
   };

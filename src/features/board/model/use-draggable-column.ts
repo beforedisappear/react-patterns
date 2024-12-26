@@ -1,9 +1,11 @@
 import { useState, DragEvent } from "react";
-import { Store } from "@/shared/store";
 import { Column } from "../domain.ts";
 
 export const useDraggableColumn = (
-  { columns, setColumns }: Store,
+  {
+    columns,
+    setColumns,
+  }: { columns: Column[]; setColumns: (columns: Column[]) => void },
   {
     patchApiColumn,
   }: {

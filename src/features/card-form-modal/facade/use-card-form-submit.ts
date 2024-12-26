@@ -1,4 +1,3 @@
-import { useStore } from "@/shared/store";
 import { useUpsertCard } from "@/entities/board";
 import { Card, CardFormData } from "../domain.ts";
 
@@ -6,8 +5,7 @@ export const useCardFormSubmit = (
   editingCard: Card | null,
   activeColumnId: string | null,
 ) => {
-  const store = useStore();
-  const { createCard, updateCard } = useUpsertCard(store);
+  const { createCard, updateCard } = useUpsertCard();
 
   const submit = (data: CardFormData) => {
     const { cardColumnId, cardTitle, cardDescription } = data;

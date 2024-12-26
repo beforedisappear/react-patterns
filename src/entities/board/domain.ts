@@ -1,18 +1,33 @@
 import { sortByOrder } from "@/shared/lib/sort-by-order.ts";
 
-export interface Card {
+export type Card = {
   id: string;
   columnId: string | null;
   title: string;
   description: string;
   order: number;
-}
+};
 
-export interface Column {
+export type Column = {
   id: string;
   title: string;
   order: number;
-}
+};
+
+export type BoardStore = {
+  cards: Card[];
+  columns: Column[];
+  setCards: (cards: Card[]) => void;
+  updateCard: (card: Card) => void;
+  updateColumn: (column: Column) => void;
+  setColumns: (columns: Column[]) => void;
+  getCardsCountByColumnId: (columnId: string) => number;
+  getColumnsCount: () => number;
+  addCard: (card: Card) => void;
+  addColumn: (column: Column) => void;
+  removeCardById: (cardId: string) => void;
+  removeColumnById: (columnId: string) => void;
+};
 
 export const getCardFilterBySearchQuery =
   (searchQuery: string) => (card: { title: string; description: string }) =>

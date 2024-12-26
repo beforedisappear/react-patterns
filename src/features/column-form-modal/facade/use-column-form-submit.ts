@@ -1,10 +1,8 @@
-import { useStore } from "@/shared/store";
 import { useUpsertColumn } from "@/entities/board";
 import { Column, ColumnFormData } from "../domain.ts";
 
 export const useColumnFormSubmit = (editingColumn: Column | null) => {
-  const store = useStore();
-  const { createColumn, updateColumn } = useUpsertColumn(store);
+  const { createColumn, updateColumn } = useUpsertColumn();
 
   const submit = ({ columnTitle }: ColumnFormData) => {
     if (editingColumn) {

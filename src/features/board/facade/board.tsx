@@ -1,12 +1,13 @@
 import { FC } from "react";
 
-import { useStore } from "@/shared/store";
 import { Button } from "@/shared/ui/button.tsx";
+
+import { patchApiColumn } from "@/kernel/api.ts";
 
 import {
   getSortableBoardColumns,
   getUnassignedCards,
-  patchApiColumn,
+  useBoardStore,
   useDeleteCard,
   useDeleteColumn,
   useUpsertCard,
@@ -48,21 +49,27 @@ export const Board: FC<BoardProps> = ({
   onAddColumnModalOpen,
   handleEditColumnModalOpen,
 }) => {
-  const store = useStore();
+  const columns = useBoardStore(({ columns }) => columns);
+  const setColumns = useBoardStore(({ setColumns }) => setColumns);
+  const cards = useBoardStore(({ cards }) => cards);
+  const setCards = useBoardStore(({ setCards }) => setCards);
 
-  const { columns } = store;
+  const { updateCard } = useUpsertCard();
+  const { handleDeleteCard } = useDeleteCard();
+  const { handleColumnDelete } = useDeleteColumn();
 
-  const { updateCard } = useUpsertCard(store);
-  const { handleDeleteCard } = useDeleteCard(store);
-  const { handleColumnDelete } = useDeleteColumn(store);
-
-  const { boardCardSearchInputProps, boardCards } = useBoardCardSearch(store);
+  const { boardCardSearchInputProps, boardCards } = useBoardCardSearch({
+    cards,
+  });
 
   const unassignedToggler = useUnassignedToggler();
 
-  const draggableColumn = useDraggableColumn(store, { patchApiColumn });
+  const draggableColumn = useDraggableColumn(
+    { columns, setColumns },
+    { patchApiColumn },
+  );
 
-  const draggableCard = useDraggableCard(store, { updateCard });
+  const draggableCard = useDraggableCard({ cards, setCards }, { updateCard });
 
   const {
     getDraggableColumnProps,

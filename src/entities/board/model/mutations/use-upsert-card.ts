@@ -1,7 +1,13 @@
-import { Store } from "@/shared/store";
-import { patchApiCard, postApiCard } from "../api";
+import { patchApiCard, postApiCard } from "@/kernel/api.ts";
+import { useBoardStore } from "../store";
 
-export const useUpsertCard = ({ cards, setCards }: Store) => {
+export const useUpsertCard = () => {
+  const addStoreCard = useBoardStore(({ addCard }) => addCard);
+  const updateStoreCard = useBoardStore(({ updateCard }) => updateCard);
+  const getCardsCountByColumnId = useBoardStore(
+    ({ getCardsCountByColumnId }) => getCardsCountByColumnId,
+  );
+
   const createCard = async (
     columnId: string,
     title: string,
@@ -12,12 +18,12 @@ export const useUpsertCard = ({ cards, setCards }: Store) => {
       columnId,
       title,
       description,
-      order: cards.filter((card) => card.columnId === columnId).length,
+      order: getCardsCountByColumnId(columnId),
     };
 
     await postApiCard(newCard);
 
-    setCards([...cards, newCard]);
+    addStoreCard(newCard);
   };
 
   const updateCard = async (
@@ -33,7 +39,8 @@ export const useUpsertCard = ({ cards, setCards }: Store) => {
       columnId,
       order,
     });
-    setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
+
+    updateStoreCard(updatedCard);
   };
 
   return {
