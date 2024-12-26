@@ -1,5 +1,5 @@
-import { useStore } from "../../../shared/store";
-import { useUpsertColumn } from "../../../entities/board";
+import { useStore } from "@/shared/store";
+import { useUpsertColumn } from "@/entities/board";
 import { Column, ColumnFormData } from "../domain.ts";
 
 export const useColumnFormSubmit = (editingColumn: Column | null) => {

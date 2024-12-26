@@ -1,7 +1,7 @@
 import { FC } from "react";
 
-import { Button } from "../../../shared/ui/button.tsx";
-import { DragHandle } from "../../../shared/ui/drag-handle.tsx";
+import { Button } from "@/shared/ui/button.tsx";
+import { DragHandle } from "@/shared/ui/drag-handle.tsx";
 
 type DraggableCardInnerProps = {
   onEdit: () => void;

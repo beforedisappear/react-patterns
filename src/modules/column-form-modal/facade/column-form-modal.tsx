@@ -1,6 +1,6 @@
 import { FC } from "react";
 
-import { Modal } from "../../../shared/ui/modal.tsx";
+import { Modal } from "@/shared/ui/modal.tsx";
 
 import { getInitialData } from "../view-model/get-initial-data.ts";
 import { useColumnFormModalStore } from "../view-model/column-form-modal-store.ts";

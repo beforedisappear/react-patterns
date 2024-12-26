@@ -3,7 +3,7 @@ import { ChangeEvent, useMemo, useState } from "react";
 import {
   getCardFilterBySearchQuery,
   getColumnCards,
-} from "../../../entities/board";
+} from "@/entities/board";
 
 import { Card } from "../domain.ts";
 

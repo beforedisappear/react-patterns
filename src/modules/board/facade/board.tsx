@@ -1,8 +1,7 @@
 import { FC } from "react";
 
-import { useStore } from "../../../shared/store";
-
-import { Button } from "../../../shared/ui/button.tsx";
+import { useStore } from "@/shared/store";
+import { Button } from "@/shared/ui/button.tsx";
 
 import {
   getSortableBoardColumns,
@@ -11,7 +10,7 @@ import {
   useDeleteCard,
   useDeleteColumn,
   useUpsertCard,
-} from "../../../entities/board";
+} from "@/entities/board";
 
 import { Card, Column } from "../domain.ts";
 

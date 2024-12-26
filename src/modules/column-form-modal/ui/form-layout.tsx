@@ -1,5 +1,5 @@
 import { FC, FormHTMLAttributes } from "react";
-import { cn } from "../../../shared/lib/css.ts";
+import { cn } from "@/shared/lib/css.ts";
 
 export const FormLayout: FC<FormHTMLAttributes<HTMLFormElement>> = ({
   children,

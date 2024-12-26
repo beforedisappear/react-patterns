@@ -1,5 +1,6 @@
 import { FC } from "react";
-import { Modal } from "../../../shared/ui/modal.tsx";
+
+import { Modal } from "@/shared/ui/modal.tsx";
 
 import { Column } from "../domain.ts";
 import { getInitialData } from "../view-model/get-initial-data.tsx";

@@ -1,5 +1,5 @@
 import { DragEventHandler, FC, PropsWithChildren, ReactNode } from "react";
-import { DragHandle } from "../../../shared/ui/drag-handle.tsx";
+import { DragHandle } from "@/shared/ui/drag-handle.tsx";
 
 export type DraggableColumnProps = {
   title: string;

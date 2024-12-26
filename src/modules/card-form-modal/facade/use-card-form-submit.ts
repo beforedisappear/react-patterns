@@ -1,5 +1,5 @@
-import { useStore } from "../../../shared/store";
-import { useUpsertCard } from "../../../entities/board";
+import { useStore } from "@/shared/store";
+import { useUpsertCard } from "@/entities/board";
 import { Card, CardFormData } from "../domain.ts";
 
 export const useCardFormSubmit = (

@@ -1,5 +1,5 @@
 import { FC, InputHTMLAttributes } from "react";
-import { Input, Label } from "../../../shared/ui/form";
+import { Input, Label } from "@/shared/ui/form";
 
 export const TitleField: FC<InputHTMLAttributes<HTMLInputElement>> = ({
   className,

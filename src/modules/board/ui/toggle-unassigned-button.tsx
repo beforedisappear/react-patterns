@@ -1,5 +1,5 @@
-import { Button } from "../../../shared/ui/button.tsx";
 import { FC } from "react";
+import { Button } from "@/shared/ui/button.tsx";
 
 type ToggleUnassignedButtonProps = {
   toggleShowUnassigned: () => void;

@@ -1,4 +1,4 @@
-import { Store } from "../../../shared/store";
+import { Store } from "@/shared/store";
 import { deleteApiColumn } from "../api";
 
 export const useDeleteColumn = ({

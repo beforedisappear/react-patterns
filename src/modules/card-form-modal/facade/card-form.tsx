@@ -1,6 +1,6 @@
 import { FC } from "react";
 
-import { handleSubmit } from "../../../shared/lib/form.ts";
+import { handleSubmit } from "@/shared/lib/form.ts";
 
 import { CardFormData, Column } from "../domain.ts";
 

@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from "react";
-import { Store } from "../../../shared/store";
-import { getCardFilterBySearchQuery } from "../../../entities/board";
+import { Store } from "@/shared/store";
+import { getCardFilterBySearchQuery } from "@/entities/board";
 
 export const useBoardCardSearch = ({ cards }: Store) => {
   const [cardSearchQuery, setCardSearchQuery] = useState("");

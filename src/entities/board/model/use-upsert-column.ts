@@ -1,4 +1,4 @@
-import { Store } from "../../../shared/store";
+import { Store } from "@/shared/store";
 import { patchApiColumn, postApiCards } from "../api";
 
 export const useUpsertColumn = ({ columns, setColumns }: Store) => {

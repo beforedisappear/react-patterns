@@ -1,13 +1,13 @@
-import { useStore } from "../../shared/store";
+import { useStore } from "@/shared/store";
 
-import { useInitStore } from "../model/use-init-store.ts";
-
-import { Board } from "../../modules/board";
+import { Board } from "@/modules/board";
 import {
   ColumnFormModal,
   useColumnFormModal,
-} from "../../modules/column-form-modal";
-import { CardFormModal, useCardFormModal } from "../../modules/card-form-modal";
+} from "@/modules/column-form-modal";
+import { CardFormModal, useCardFormModal } from "@/modules/card-form-modal";
+
+import { useInitStore } from "../model/use-init-store.ts";
 
 export const App = () => {
   const store = useStore();

@@ -1,4 +1,4 @@
-import { sortByOrder } from "../../shared/lib/sort-by-order.ts";
+import { sortByOrder } from "@/shared/lib/sort-by-order.ts";
 
 export interface Card {
   id: string;
