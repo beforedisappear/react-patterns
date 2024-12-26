@@ -169,5 +169,13 @@
       "description": "as;dlfjasdf\n",
       "order": 0
     }
+  ],
+  "users": [
+    {
+      "id": "8f41",
+      "name": "New user",
+      "email": "evgeny.paromov@gmail.com",
+      "role": "admin"
+    }
   ]
 }
