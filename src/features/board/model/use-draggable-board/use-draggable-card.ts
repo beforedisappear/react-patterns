@@ -1,5 +1,5 @@
 import { useState, DragEvent } from "react";
-import { Card } from "../domain.ts";
+import { Card } from "../../domain.ts";
 
 export const useDraggableCard = (
   { cards, setCards }: { cards: Card[]; setCards: (setCards: Card[]) => void },

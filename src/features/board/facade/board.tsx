@@ -18,9 +18,7 @@ import {
 
 import { Card, Column } from "../domain.ts";
 
-import { useDraggableColumn } from "../model/use-draggable-column.ts";
-import { useDraggableCard } from "../model/use-draggable-card.ts";
-import { useDraggableBoard } from "../model/use-draggable-board.ts";
+import { useDraggableBoard } from "../model/use-draggable-board";
 
 import { useBoardCardSearch } from "../view-model/use-board-card-search.ts";
 import { useUnassignedToggler } from "../view-model/use-unassigned-toggler.ts";
@@ -67,19 +65,15 @@ export const Board: FC<BoardProps> = ({
 
   const unassignedToggler = useUnassignedToggler();
 
-  const draggableColumn = useDraggableColumn(
-    { columns, setColumns },
-    { patchApiColumn },
-  );
-
-  const draggableCard = useDraggableCard({ cards, setCards }, { updateCard });
-
   const {
     getDraggableColumnProps,
     getDraggableColumnInnerProps,
     getDraggableCardProps,
     getStartDraggableCardProps,
-  } = useDraggableBoard(draggableColumn, draggableCard);
+  } = useDraggableBoard(
+    { cards, setCards, columns, setColumns },
+    { patchApiColumn, updateCard },
+  );
 
   return (
     <BoardLayout

@@ -1,44 +1,56 @@
 import { DragEvent } from "react";
-import { Card, Column } from "../domain.ts";
 
-type DraggableColumn = {
-  dragOverColumnId: string | null;
-  handleColumnDragStart: (e: DragEvent, column: Column) => void;
-  handleColumnDrop: (e: DragEvent, targetColumnId: string) => void;
-  handleColumnDragOver: (e: DragEvent, columnId: string) => void;
-  handleColumnDragEnd: () => void;
-};
+import { Card, Column } from "../../domain.ts";
 
-type DraggableCard = {
-  draggedCard: Card | null;
-  dragOverCardId: string | null;
-  handleCardDragStart: (e: DragEvent, card: Card) => void;
-  handleCardDrop: (
-    e: DragEvent,
-    targetColumnId: string,
-    targetCardId?: string,
-  ) => void;
-  handleCardDragOver: (e: DragEvent, cardId?: string) => void;
-  handleCardDragEnd: () => void;
-};
+import { useDraggableCard } from "./use-draggable-card.ts";
+import { useDraggableColumn } from "./use-draggable-column.ts";
 
 export const useDraggableBoard = (
   {
-    dragOverColumnId,
+    cards,
+    setCards,
+    columns,
+    setColumns,
+  }: {
+    cards: Card[];
+    setCards: (setCards: Card[]) => void;
+    columns: Column[];
+    setColumns: (columns: Column[]) => void;
+  },
+  {
+    patchApiColumn,
+    updateCard,
+  }: {
+    patchApiColumn: (
+      columnId: string,
+      updateColumnDto: { order: number },
+    ) => Promise<unknown>;
+    updateCard: (
+      id: string,
+      title: string,
+      description: string,
+      columnId: string | null,
+      order: number,
+    ) => Promise<void>;
+  },
+) => {
+  const {
+    handleColumnDragEnd,
+    handleColumnDragOver,
     handleColumnDragStart,
     handleColumnDrop,
-    handleColumnDragOver,
-    handleColumnDragEnd,
-  }: DraggableColumn,
-  {
-    draggedCard,
-    dragOverCardId,
+    dragOverColumnId,
+  } = useDraggableColumn({ columns, setColumns }, { patchApiColumn });
+
+  const {
+    handleCardDragEnd,
+    handleCardDragOver,
     handleCardDragStart,
     handleCardDrop,
-    handleCardDragOver,
-    handleCardDragEnd,
-  }: DraggableCard,
-) => {
+    dragOverCardId,
+    draggedCard,
+  } = useDraggableCard({ cards, setCards }, { updateCard });
+
   const handleDragEnd = () => {
     handleColumnDragEnd();
     handleCardDragEnd();
