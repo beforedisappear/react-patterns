@@ -114,23 +114,21 @@ export const useDraggableCard = (
       newOrder,
     );
 
-    // Update local state
-    setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
-          return { ...card, columnId: targetColumnId, order: newOrder };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCard.id
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
-      return updatedCards;
+    const updatedCards = cards.map((card) => {
+      if (card.id === draggedCard.id) {
+        return { ...card, columnId: targetColumnId, order: newOrder };
+      }
+      if (
+        card.columnId === targetColumnId &&
+        card.order >= newOrder &&
+        card.id !== draggedCard.id
+      ) {
+        return { ...card, order: card.order + 1 };
+      }
+      return card;
     });
+
+    setCards(updatedCards);
 
     setDraggedCard(null);
     setDragOverCardId(null);

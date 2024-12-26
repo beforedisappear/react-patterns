@@ -122,7 +122,7 @@ export const Board: FC<BoardProps> = ({
       {unassignedToggler.showUnassigned && (
         <StaticColumn title={"Unassigned Cards"}>
           {getUnassignedCards(boardCards, columns).map((card) => (
-            <StartDraggableCardWrapper {...getStartDraggableCardProps(card)}>
+            <StartDraggableCardWrapper key={card.id} {...getStartDraggableCardProps(card)}>
               <DraggableCardInner
                 card={card}
                 onDelete={handleDeleteCard(card.id)}
