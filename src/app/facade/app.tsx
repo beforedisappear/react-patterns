@@ -1,3 +1,5 @@
+import { useInitBoardStore } from "@/entities/board";
+
 import {
   ColumnFormModal,
   useColumnFormModal,
@@ -6,6 +8,8 @@ import { Board } from "@/features/board";
 import { CardFormModal, useCardFormModal } from "@/features/card-form-modal";
 
 export const App = () => {
+  useInitBoardStore();
+
   const { handleEditCardModalOpen, handleAddCardModalOpen } =
     useCardFormModal();
 
