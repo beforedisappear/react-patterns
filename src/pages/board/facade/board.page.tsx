@@ -7,7 +7,7 @@ import {
 import { Board } from "@/features/board";
 import { CardFormModal, useCardFormModal } from "@/features/card-form-modal";
 
-export const App = () => {
+export const BoardPage = () => {
   useInitBoardStore();
 
   const { handleEditCardModalOpen, handleAddCardModalOpen } =
