@@ -3,9 +3,12 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
+import boundaries from "eslint-plugin-boundaries";
 
 export default tseslint.config(
-  { ignores: ["dist"] },
+  {
+    ignores: ["dist"],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -22,6 +25,75 @@ export default tseslint.config(
       "react-refresh/only-export-components": [
         "warn",
         { allowConstantExport: true },
+      ],
+    },
+  },
+  {
+    plugins: {
+      boundaries,
+    },
+    settings: {
+      "import/resolver": {
+        typescript: {
+          alwaysTryTypes: true,
+        },
+      },
+      "boundaries/include": ["src/**/*"],
+      "boundaries/elements": [
+        {
+          type: "app",
+          pattern: "app",
+        },
+        {
+          type: "pages",
+          pattern: "pages/*",
+          capture: ["page"],
+        },
+        {
+          type: "features",
+          pattern: "features/*",
+          capture: ["feature"],
+        },
+        {
+          type: "entities",
+          pattern: "entities/*",
+          capture: ["entity"],
+        },
+        {
+          type: "kernel",
+          pattern: "kernel/*",
+          capture: ["segment"],
+        },
+        {
+          type: "shared",
+          pattern: "shared/*",
+          capture: ["segment"],
+        },
+      ],
+    },
+    rules: {
+      "boundaries/entry-point": [
+        2,
+        {
+          default: "disallow",
+          rules: [
+            {
+              target: ["pages", "features", "entities"],
+              allow: "public/index.ts",
+            },
+            {
+              target: ["app", "kernel", "shared"],
+              allow: "**/*.*",
+            },
+          ],
+        },
+      ],
+      "boundaries/element-types": [
+        2,
+        {
+          default: "disallow",
+          rules: [],
+        },
       ],
     },
   },
