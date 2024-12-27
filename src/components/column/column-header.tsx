@@ -1,10 +1,10 @@
-import { Column, DragHandle } from "../../App";
+import { DragHandle } from "../../App";
 
 export function ColumnHeader({
-  column,
+  columnTitle,
   columnActions,
 }: {
-  column: Column;
+  columnTitle: string;
   columnActions: React.ReactNode;
 }) {
   return (
@@ -13,7 +13,7 @@ export function ColumnHeader({
         <div className="cursor-grab active:cursor-grabbing">
           <DragHandle />
         </div>
-        <h2 className="text-lg font-semibold">{column.title}</h2>
+        <h2 className="text-lg font-semibold">{columnTitle}</h2>
       </div>
       {columnActions}
     </div>

@@ -2,28 +2,23 @@ import { Column } from "../../App";
 
 export function ColumnActions({
   column,
-  deleteColumn,
-  setEditingColumn,
-  setIsColumnModalOpen,
+  onDeleteColumn,
+  onEditColumn,
 }: {
   column: Column;
-  deleteColumn: (id: string) => void;
-  setEditingColumn: (column: Column) => void;
-  setIsColumnModalOpen: (isOpen: boolean) => void;
+  onDeleteColumn: (id: string) => void;
+  onEditColumn: (column: Column) => void;
 }) {
   return (
     <div className="flex gap-2">
       <button
-        onClick={() => {
-          setEditingColumn(column);
-          setIsColumnModalOpen(true);
-        }}
+        onClick={() => onEditColumn(column)}
         className="text-gray-600 hover:text-gray-800"
       >
         Edit
       </button>
       <button
-        onClick={() => deleteColumn(column.id)}
+        onClick={() => onDeleteColumn(column.id)}
         className="text-red-600 hover:text-red-800"
       >
         Delete

@@ -1,11 +1,9 @@
-import { Column } from "../../App";
-
 export function ColumnSearch({
-  column,
+  columnId,
   columnSearchQueries,
   setColumnSearchQueries,
 }: {
-  column: Column;
+  columnId: string;
   columnSearchQueries: Record<string, string>;
   setColumnSearchQueries: React.Dispatch<
     React.SetStateAction<Record<string, string>>
@@ -16,11 +14,11 @@ export function ColumnSearch({
       <input
         type="text"
         placeholder="Search in column..."
-        value={columnSearchQueries[column.id] || ""}
+        value={columnSearchQueries[columnId] || ""}
         onChange={(e) =>
           setColumnSearchQueries((prev) => ({
             ...prev,
-            [column.id]: e.target.value,
+            [columnId]: e.target.value,
           }))
         }
         className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
