@@ -8,11 +8,15 @@ export const useUpsertCard = () => {
     ({ getCardsCountByColumnId }) => getCardsCountByColumnId,
   );
 
-  const createCard = async (
-    columnId: string,
-    title: string,
-    description: string,
-  ) => {
+  const createCard = async ({
+    columnId,
+    description,
+    title,
+  }: {
+    columnId: string;
+    title: string;
+    description: string;
+  }) => {
     const newCard = {
       id: crypto.randomUUID(),
       columnId,
@@ -26,13 +30,19 @@ export const useUpsertCard = () => {
     addStoreCard(newCard);
   };
 
-  const updateCard = async (
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-  ) => {
+  const updateCard = async ({
+    id,
+    description,
+    title,
+    columnId,
+    order,
+  }: {
+    id: string;
+    title: string;
+    description: string;
+    columnId: string | null;
+    order: number;
+  }) => {
     const updatedCard = await patchApiCard(id, {
       title,
       description,

@@ -25,13 +25,13 @@ export const useDraggableBoard = (
       columnId: string,
       updateColumnDto: { order: number },
     ) => Promise<unknown>;
-    updateCard: (
-      id: string,
-      title: string,
-      description: string,
-      columnId: string | null,
-      order: number,
-    ) => Promise<void>;
+    updateCard: (updateCardDto: {
+      id: string;
+      title: string;
+      description: string;
+      columnId: string | null;
+      order: number;
+    }) => Promise<void>;
   },
 ) => {
   const {

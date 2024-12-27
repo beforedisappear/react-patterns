@@ -6,13 +6,13 @@ export const useDraggableCard = (
   {
     updateCard,
   }: {
-    updateCard: (
-      id: string,
-      title: string,
-      description: string,
-      columnId: string | null,
-      order: number,
-    ) => Promise<void>;
+    updateCard: (updateCardDto: {
+      id: string;
+      title: string;
+      description: string;
+      columnId: string | null;
+      order: number;
+    }) => Promise<void>;
   },
 ) => {
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
@@ -88,13 +88,13 @@ export const useDraggableCard = (
                 card.id !== draggedCard.id,
             )
             .map((card) =>
-              updateCard(
-                card.id,
-                card.title,
-                card.description,
-                card.columnId,
-                card.order + 1,
-              ),
+              updateCard({
+                id: card.id,
+                title: card.title,
+                description: card.description,
+                columnId: card.columnId,
+                order: card.order + 1,
+              }),
             ),
         );
       } else {
@@ -106,13 +106,13 @@ export const useDraggableCard = (
     }
 
     // Update the dragged card
-    await updateCard(
-      draggedCard.id,
-      draggedCard.title,
-      draggedCard.description,
-      targetColumnId,
-      newOrder,
-    );
+    await updateCard({
+      id: draggedCard.id,
+      title: draggedCard.title,
+      description: draggedCard.description,
+      columnId: targetColumnId,
+      order: newOrder,
+    });
 
     const updatedCards = cards.map((card) => {
       if (card.id === draggedCard.id) {

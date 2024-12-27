@@ -13,18 +13,22 @@ export const useCardFormSubmit = (
     const columnId = editingCard ? cardColumnId : activeColumnId;
 
     if (editingCard) {
-      updateCard(
-        editingCard.id,
-        cardTitle,
-        cardDescription,
-        columnId === "" ? null : columnId,
-        editingCard.order,
-      );
+      updateCard({
+        id: editingCard.id,
+        title: cardTitle,
+        description: cardDescription,
+        columnId: columnId === "" ? null : columnId,
+        order: editingCard.order,
+      });
       return;
     }
 
     if (columnId) {
-      createCard(columnId, cardTitle, cardDescription);
+      createCard({
+        columnId,
+        title: cardTitle,
+        description: cardDescription,
+      });
     }
   };
 

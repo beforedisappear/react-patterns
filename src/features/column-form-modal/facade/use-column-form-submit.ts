@@ -6,10 +6,14 @@ export const useColumnFormSubmit = (editingColumn: Column | null) => {
 
   const submit = ({ columnTitle }: ColumnFormData) => {
     if (editingColumn) {
-      updateColumn(editingColumn.id, columnTitle, editingColumn.order);
+      updateColumn({
+        id: editingColumn.id,
+        title: columnTitle,
+        order: editingColumn.order,
+      });
       return;
     }
-    createColumn(columnTitle);
+    createColumn({ title: columnTitle });
   };
 
   return submit;

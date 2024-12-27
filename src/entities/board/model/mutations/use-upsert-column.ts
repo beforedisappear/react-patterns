@@ -8,7 +8,7 @@ export const useUpsertColumn = () => {
   const addStoreColumn = useBoardStore(({ addColumn }) => addColumn);
   const updateStoreColumn = useBoardStore(({ updateColumn }) => updateColumn);
 
-  const createColumn = async (title: string) => {
+  const createColumn = async ({ title }: { title: string }) => {
     const newColumn = {
       id: crypto.randomUUID(),
       title,
@@ -20,7 +20,15 @@ export const useUpsertColumn = () => {
     addStoreColumn(newColumn);
   };
 
-  const updateColumn = async (id: string, title: string, order: number) => {
+  const updateColumn = async ({
+    id,
+    title,
+    order,
+  }: {
+    id: string;
+    title: string;
+    order: number;
+  }) => {
     const updatedColumn = await patchApiColumn(id, {
       title,
       order,
