@@ -5,14 +5,24 @@ import { ColumnActions } from "./components/column/column-actions";
 import { ColumnSearch } from "./components/column/column-search";
 import { ColumnHeader } from "./components/column/column-header";
 import { AddCardButton } from "./components/card/add-card-button";
-import { CardItem } from "./components/card/card-item";
-import { CardsList } from "./components/card/cards-list";
-import { ColumnItem } from "./components/column/column-item";
+import { AssignedCard } from "./components/card/assigned-card";
+import { DraggableCardsList } from "./components/card/draggable-cards-list";
+import { DraggableColumn } from "./components/column/draggable-column";
 import { ModalFormActions } from "./components/modals/modal-form-actions";
-import { ModalControls } from "./components/modals/modal-controls";
+import { ModalHeader } from "./components/modals/modal-header";
 import { ModalForm } from "./components/modals/modal-form";
 import { ModalContent } from "./components/modals/modal-content";
 import { Modal } from "./components/modals/modal";
+import { Header } from "./components/layout/header";
+import { HeaderActions } from "./components/layout/header-actions";
+import { HeaderSearch } from "./components/layout/header-search";
+import { Root } from "./components/layout/root";
+import { StaticColumn } from "./components/column/static-column";
+import { StaticCardsList } from "./components/card/static-cards-list";
+import { UnassignedCard } from "./components/card/unassigned-card";
+import { Columns } from "./components/column/columns";
+import { CardFormFields } from "./components/modals/forms-fields/card-form-fields";
+import { ColumnFormFields } from "./components/modals/forms-fields/column-form-fields";
 
 export interface Card {
   id: string;
@@ -396,6 +406,23 @@ function App() {
     setDragOverCardId(null);
   };
 
+  const handleEditColumn = (column: Column) => {
+    setEditingColumn(column);
+    setIsColumnModalOpen(true);
+  };
+  const handleEditCard = (card: Card) => {
+    setEditingCard(card);
+    setIsCardModalOpen(true);
+  };
+
+  const toggleUnassignedColumn = () => setShowUnassigned(!showUnassigned);
+
+  const handleOpenColumnModal = () => setIsColumnModalOpen(true);
+  const handleOpenCardModal = (columnId: string) => {
+    setActiveColumnId(columnId);
+    setIsCardModalOpen(true);
+  };
+
   const handleCloseColumnModal = () => {
     setIsColumnModalOpen(false);
     setEditingColumn(null);
@@ -445,196 +472,108 @@ function App() {
     setCardColumnId("");
   };
 
-  const columnFormFields = [
-    {
-      id: 1,
-      title: "Title",
-      input: (
-        <input
-          type="text"
-          value={columnTitle}
-          onChange={(e) => setColumnTitle(e.target.value)}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-          required
-          autoFocus
-        />
-      ),
-    },
-  ];
-  const cardFormFields = [
-    {
-      id: 1,
-      title: "Title",
-      input: (
-        <input
-          type="text"
-          value={cardTitle}
-          onChange={(e) => setCardTitle(e.target.value)}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-          required
-          autoFocus
-        />
-      ),
-    },
-    {
-      id: 2,
-      title: "Description",
-      input: (
-        <textarea
-          value={cardDescription}
-          onChange={(e) => setCardDescription(e.target.value)}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-          rows={3}
-          required
-        />
-      ),
-    },
-    ...(editingCard
-      ? [
-          {
-            id: 3,
-            title: "Column",
-            input: (
-              <select
-                value={cardColumnId}
-                onChange={(e) => setCardColumnId(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-              >
-                <option value="">No Column</option>
-                {columns.map((column) => (
-                  <option key={column.id} value={column.id}>
-                    {column.title}
-                  </option>
-                ))}
-              </select>
-            ),
-          },
-        ]
-      : []),
-  ];
-
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex gap-4 items-center">
-            <button
-              onClick={() => setIsColumnModalOpen(true)}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-            >
-              Add Column
-            </button>
-            <button
-              onClick={() => setShowUnassigned(!showUnassigned)}
-              className={`px-4 py-2 rounded border ${
-                showUnassigned
-                  ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
-                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-              }`}
-            >
-              {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
-            </button>
-          </div>
-          <div className="w-64">
-            <input
-              type="text"
-              placeholder="Search cards..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-        </div>
+    <Root>
+      <Header
+        headerActions={
+          <HeaderActions
+            showUnassigned={showUnassigned}
+            onOpenColumnModal={handleOpenColumnModal}
+            toggleUnassignedColumn={toggleUnassignedColumn}
+          />
+        }
+        headerSearch={
+          <HeaderSearch
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+          />
+        }
+      />
 
-        <div className="flex gap-4 overflow-x-auto">
-          {sortedColumns.map((column) => (
-            <ColumnItem
-              key={column.id}
-              className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
-                dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
-              }`}
-              column={column}
-              columnHeader={
-                <ColumnHeader
-                  column={column}
-                  columnActions={
-                    <ColumnActions
-                      column={column}
-                      deleteColumn={deleteColumn}
-                      setEditingColumn={setEditingColumn}
-                      setIsColumnModalOpen={setIsColumnModalOpen}
-                    />
-                  }
-                />
-              }
-              columnSearch={
-                <ColumnSearch
-                  column={column}
-                  columnSearchQueries={columnSearchQueries}
-                  setColumnSearchQueries={setColumnSearchQueries}
-                />
-              }
+      <Columns
+        assignedColumns={sortedColumns.map((column) => (
+          <DraggableColumn
+            key={column.id}
+            column={column}
+            isDraggingOverColumn={dragOverColumnId === column.id}
+            columnHeader={
+              <ColumnHeader
+                columnTitle={column.title}
+                columnActions={
+                  <ColumnActions
+                    column={column}
+                    onDeleteColumn={deleteColumn}
+                    onEditColumn={handleEditColumn}
+                  />
+                }
+              />
+            }
+            columnSearch={
+              <ColumnSearch
+                columnId={column.id}
+                columnSearchQueries={columnSearchQueries}
+                setColumnSearchQueries={setColumnSearchQueries}
+              />
+            }
+            cards={
+              <DraggableCardsList
+                isEmptyListWhileDragging={
+                  !!draggedCard && getColumnCards(column.id).length === 0
+                }
+                columnId={column.id}
+                list={getColumnCards(column.id).map((card) => (
+                  <AssignedCard
+                    key={card.id}
+                    isDraggedCard={draggedCard?.id === card.id}
+                    isDragOverCard={dragOverCardId === card.id}
+                    card={card}
+                    columnId={column.id}
+                    cardContent={
+                      <CardContent
+                        title={card.title}
+                        description={card.description}
+                      />
+                    }
+                    cardActions={
+                      <CardActions
+                        card={card}
+                        onEditCard={handleEditCard}
+                        onDeleteCard={deleteCard}
+                      />
+                    }
+                    dragHandlers={{
+                      handleCardDragStart,
+                      handleCardDragOver,
+                      handleCardDrop,
+                      handleDragEnd,
+                    }}
+                  />
+                ))}
+                dragHandlers={{
+                  handleCardDragOver,
+                  handleCardDrop,
+                }}
+              />
+            }
+            addCardButton={
+              <AddCardButton
+                onCreateCard={() => handleOpenCardModal(column.id)}
+              />
+            }
+            dragHandlers={{
+              handleColumnDragStart,
+              handleColumnDragOver,
+              handleColumnDrop,
+              handleDragEnd,
+            }}
+          />
+        ))}
+        unassignedColumn={
+          showUnassigned && (
+            <StaticColumn
+              title="Unassigned Cards"
               cards={
-                <CardsList
-                  className={`space-y-2 min-h-[50px] ${
-                    draggedCard && getColumnCards(column.id).length === 0
-                      ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-                      : ""
-                  }`}
-                  column={column}
-                  list={getColumnCards(column.id).map((card) => (
-                    <CardItem
-                      key={card.id}
-                      card={card}
-                      column={column}
-                      className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-                        draggedCard?.id === card.id ? "opacity-50" : ""
-                      } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
-                      cardContent={<CardContent card={card} />}
-                      cardActions={
-                        <CardActions
-                          card={card}
-                          setEditingCard={setEditingCard}
-                          setIsCardModalOpen={setIsCardModalOpen}
-                          deleteCard={deleteCard}
-                        />
-                      }
-                      handleCardDragStart={handleCardDragStart}
-                      handleCardDragOver={handleCardDragOver}
-                      handleCardDrop={handleCardDrop}
-                      handleDragEnd={handleDragEnd}
-                    />
-                  ))}
-                  handleCardDragOver={handleCardDragOver}
-                  handleCardDrop={handleCardDrop}
-                />
-              }
-              addCardButton={
-                <AddCardButton
-                  column={column}
-                  setActiveColumnId={setActiveColumnId}
-                  setIsCardModalOpen={setIsCardModalOpen}
-                />
-              }
-              handleColumnDragStart={handleColumnDragStart}
-              handleColumnDragOver={handleColumnDragOver}
-              handleColumnDrop={handleColumnDrop}
-              handleDragEnd={handleDragEnd}
-            />
-          ))}
-
-          {/* Unassigned Cards */}
-          {showUnassigned && (
-            <ColumnItem
-              className="bg-white rounded-lg shadow-md p-4 min-w-[300px]"
-              columnHeader={
-                <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-lg font-semibold">Unassigned Cards</h2>
-                </div>
-              }
-              cards={
-                <CardsList
-                  className="space-y-2"
+                <StaticCardsList
                   list={sortByOrder(
                     filteredCards.filter(
                       (card) =>
@@ -642,18 +581,23 @@ function App() {
                         columns.every((col) => col.id !== card.columnId),
                     ),
                   ).map((card) => (
-                    <CardItem
+                    <UnassignedCard
                       key={card.id}
-                      handleCardDragStart={(e) => handleCardDragStart(e, card)}
-                      className="bg-gray-50 p-3 rounded border border-gray-200"
-                      card={card}
-                      cardContent={<CardContent card={card} />}
+                      dragHandlers={{
+                        onDragStart: (e) => handleCardDragStart(e, card),
+                        onDragEnd: handleDragEnd,
+                      }}
+                      cardContent={
+                        <CardContent
+                          title={card.title}
+                          description={card.description}
+                        />
+                      }
                       cardActions={
                         <CardActions
                           card={card}
-                          setEditingCard={setEditingCard}
-                          setIsCardModalOpen={setIsCardModalOpen}
-                          deleteCard={deleteCard}
+                          onEditCard={handleEditCard}
+                          onDeleteCard={deleteCard}
                         />
                       }
                     />
@@ -661,64 +605,81 @@ function App() {
                 />
               }
             />
-          )}
-        </div>
+          )
+        }
+      />
 
-        {/* Modals */}
-        {isColumnModalOpen && (
-          <Modal>
-            <ModalContent
-              modalControls={
-                <ModalControls
-                  isEditing={!!editingColumn}
-                  handleClose={handleCloseColumnModal}
-                />
-              }
-              modalForm={
-                <ModalForm
-                  formFields={columnFormFields}
-                  formActions={
-                    <ModalFormActions
-                      isEditing={!!editingColumn}
-                      handleClose={() => {
-                        setIsColumnModalOpen(false);
-                        setEditingColumn(null);
-                      }}
-                    />
-                  }
-                  handleFormSubmit={columnFormSubmit}
-                />
-              }
-            />
-          </Modal>
-        )}
+      {/* Modals */}
+      {isColumnModalOpen && (
+        <Modal>
+          <ModalContent
+            modalHeader={
+              <ModalHeader
+                title={editingColumn ? "Edit Column" : "Add Column"}
+                handleClose={handleCloseColumnModal}
+              />
+            }
+            modalForm={
+              <ModalForm
+                formFields={
+                  <ColumnFormFields
+                    formData={{ columnTitle }}
+                    setFormData={{ setColumnTitle }}
+                  />
+                }
+                formActions={
+                  <ModalFormActions
+                    isEditing={!!editingColumn}
+                    handleClose={handleCloseColumnModal}
+                  />
+                }
+                handleFormSubmit={columnFormSubmit}
+              />
+            }
+          />
+        </Modal>
+      )}
 
-        {isCardModalOpen && (
-          <Modal>
-            <ModalContent
-              modalControls={
-                <ModalControls
-                  isEditing={!!editingCard}
-                  handleClose={handleCloseCardModal}
-                />
-              }
-              modalForm={
-                <ModalForm
-                  formFields={cardFormFields}
-                  formActions={
-                    <ModalFormActions
-                      isEditing={!!editingCard}
-                      handleClose={handleCloseCardModal}
-                    />
-                  }
-                  handleFormSubmit={cardFormSubmit}
-                />
-              }
-            />
-          </Modal>
-        )}
-      </div>
-    </div>
+      {isCardModalOpen && (
+        <Modal>
+          <ModalContent
+            modalHeader={
+              <ModalHeader
+                title={editingCard ? "Edit Card" : "Add Card"}
+                handleClose={handleCloseCardModal}
+              />
+            }
+            modalForm={
+              <ModalForm
+                formFields={
+                  <CardFormFields
+                    isEditing={!!editingCard}
+                    formData={{
+                      cardTitle,
+                      cardDescription,
+                      cardColumnId,
+                    }}
+                    setFormData={{
+                      setCardTitle,
+                      setCardDescription,
+                      setCardColumnId,
+                    }}
+                    columns={columns}
+                  />
+                }
+                formActions={
+                  <ModalFormActions
+                    isEditing={!!editingCard}
+                    handleClose={handleCloseCardModal}
+                  />
+                }
+                handleFormSubmit={cardFormSubmit}
+              />
+            }
+          />
+        </Modal>
+      )}
+    </Root>
   );
 }
 
