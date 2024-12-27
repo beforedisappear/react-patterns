@@ -73,13 +73,13 @@ export default tseslint.config(
     },
     rules: {
       "boundaries/entry-point": [
-        2,
+        "error",
         {
           default: "disallow",
           rules: [
             {
               target: ["pages", "features", "entities"],
-              allow: "public/index.ts",
+              allow: "index.ts",
             },
             {
               target: ["app", "kernel", "shared"],
@@ -89,10 +89,64 @@ export default tseslint.config(
         },
       ],
       "boundaries/element-types": [
-        2,
+        "error",
         {
-          default: "disallow",
-          rules: [],
+          default: "allow",
+          rules: [
+            {
+              from: ["pages"],
+              message: "Page must not import upper layers (${dependency.type})",
+              disallow: ["app"],
+            },
+            {
+              from: "features",
+              disallow: ["app", "pages"],
+              message:
+                "Feature must not import upper layers (${dependency.type})",
+            },
+            {
+              from: ["entities"],
+              disallow: ["app", "pages", "features"],
+              message:
+                "Entity must not import upper layers (${dependency.type})",
+            },
+            {
+              from: ["kernel"],
+              disallow: ["app", "pages", "features", "entities"],
+              message:
+                "Kernel must not import upper layers (${dependency.type})",
+            },
+            {
+              from: ["shared"],
+              disallow: ["app", "pages", "features", "entities", "kernel"],
+              message:
+                "Shared must not import upper layers (${dependency.type})",
+            },
+            {
+              from: ["pages"],
+              message: "Page must not import other page",
+              disallow: [
+                [
+                  "pages",
+                  {
+                    module: "!${page}",
+                  },
+                ],
+              ],
+            },
+            {
+              from: ["features"],
+              message: "Feature must not import other feature",
+              disallow: [
+                [
+                  "features",
+                  {
+                    module: "!${feature}",
+                  },
+                ],
+              ],
+            },
+          ],
         },
       ],
     },
