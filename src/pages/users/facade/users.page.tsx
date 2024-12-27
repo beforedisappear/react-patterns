@@ -1,3 +1,7 @@
-import { UsersList } from "@/features/users-list";
+import { UsersList } from "@/features/users-table";
 
-export const UsersPage = () => <UsersList />;
+export const UsersPage = () => (
+  <div>
+    <UsersList />
+  </div>
+);
