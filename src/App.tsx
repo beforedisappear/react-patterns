@@ -33,6 +33,7 @@ const DragHandle = () => (
 );
 
 function App() {
+  // Инициализация приложения паттерн Slot
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
