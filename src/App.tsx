@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { CardActions } from "./components/card/card-actions";
 import { CardContent } from "./components/card/card-content";
 import { ColumnActions } from "./components/column/column-actions";
-import { ColumnSearch } from "./components/column/column-search";
 import { ColumnHeader } from "./components/column/column-header";
 import { AddCardButton } from "./components/card/add-card-button";
 import { AssignedCard } from "./components/card/assigned-card";
@@ -23,6 +22,7 @@ import { UnassignedCard } from "./components/card/unassigned-card";
 import { Columns } from "./components/column/columns";
 import { CardFormFields } from "./components/modals/forms-fields/card-form-fields";
 import { ColumnFormFields } from "./components/modals/forms-fields/column-form-fields";
+import { sortByOrder } from "./shared/utils/sort-by-order";
 
 export interface Card {
   id: string;
@@ -60,9 +60,6 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -201,19 +198,13 @@ function App() {
     setCards(cards.filter((card) => card.id !== id));
   };
 
-  const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
-    return [...items].sort((a, b) => a.order - b.order);
-  };
-
   const filteredCards = cards.filter(
     (card) =>
       card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       card.description.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
-  const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+  const getColumnCards = (columnId: string, columnSearch: string) => {
     return sortByOrder(
       filteredCards.filter(
         (card) =>
@@ -491,7 +482,8 @@ function App() {
       />
 
       <Columns
-        assignedColumns={sortedColumns.map((column) => (
+        columns={columns}
+        renderColumns={(column) => (
           <DraggableColumn
             key={column.id}
             column={column}
@@ -508,20 +500,14 @@ function App() {
                 }
               />
             }
-            columnSearch={
-              <ColumnSearch
-                columnId={column.id}
-                columnSearchQueries={columnSearchQueries}
-                setColumnSearchQueries={setColumnSearchQueries}
-              />
-            }
-            cards={
+            renderCards={(columnSearch) => (
               <DraggableCardsList
                 isEmptyListWhileDragging={
-                  !!draggedCard && getColumnCards(column.id).length === 0
+                  !!draggedCard &&
+                  getColumnCards(column.id, columnSearch).length === 0
                 }
                 columnId={column.id}
-                list={getColumnCards(column.id).map((card) => (
+                list={getColumnCards(column.id, columnSearch).map((card) => (
                   <AssignedCard
                     key={card.id}
                     isDraggedCard={draggedCard?.id === card.id}
@@ -554,7 +540,7 @@ function App() {
                   handleCardDrop,
                 }}
               />
-            }
+            )}
             addCardButton={
               <AddCardButton
                 onCreateCard={() => handleOpenCardModal(column.id)}
@@ -567,7 +553,7 @@ function App() {
               handleDragEnd,
             }}
           />
-        ))}
+        )}
         unassignedColumn={
           showUnassigned && (
             <StaticColumn
