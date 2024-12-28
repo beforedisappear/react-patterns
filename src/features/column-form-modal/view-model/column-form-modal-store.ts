@@ -9,13 +9,13 @@ export const useColumnFormModalStore = create<{
   setEditingColumn: (editingColumn: Column | null) => void;
 }>((set) => ({
   isColumnModalOpen: false,
-  setIsColumnModalOpen: (isColumnModalOpen: boolean) => {
+  setIsColumnModalOpen: (isColumnModalOpen) => {
     set({
       isColumnModalOpen,
     });
   },
   editingColumn: null,
-  setEditingColumn: (editingColumn: Column | null) => {
+  setEditingColumn: (editingColumn) => {
     set({
       editingColumn,
     });

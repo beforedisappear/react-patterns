@@ -1,9 +1,23 @@
+import { FC } from "react";
+
 import { Button } from "@/shared/ui/button.tsx";
 import { SearchInput } from "@/shared/ui/search-input.tsx";
+
 import { useUsers, useDeleteUser } from "@/entities/users";
+
 import { useTableUsersSearch } from "../view-model/use-table-users-search";
 
-export function UsersList() {
+import { User } from "../domain.ts";
+
+type UsersListProps = {
+  onAddUserModalOpen: () => void;
+  handleEditUserModalOpen: (user: User) => () => void;
+};
+
+export const UsersList: FC<UsersListProps> = ({
+  onAddUserModalOpen,
+  handleEditUserModalOpen,
+}) => {
   const users = useUsers();
 
   const { tableUsers, usersTableSearchInputProps } = useTableUsersSearch({
@@ -22,12 +36,7 @@ export function UsersList() {
           {...usersTableSearchInputProps}
         />
 
-        <Button
-          variant="primary"
-          onClick={() => {
-            // setIsModalOpen(true)
-          }}
-        >
+        <Button variant="primary" onClick={onAddUserModalOpen}>
           Add User
         </Button>
       </div>
@@ -52,10 +61,7 @@ export function UsersList() {
                   <Button
                     variant="flat-neutral"
                     className="mr-2"
-                    onClick={() => {
-                      // setEditingUser(user);
-                      // setIsModalOpen(true);
-                    }}
+                    onClick={handleEditUserModalOpen(user)}
                   >
                     Edit
                   </Button>
@@ -73,4 +79,4 @@ export function UsersList() {
       </div>
     </div>
   );
-}
+};
