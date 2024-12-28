@@ -1,13 +1,21 @@
+import { Column } from "../../App";
+import { sortByOrder } from "../../shared/utils/sort-by-order";
+
 export function Columns({
-  assignedColumns,
+  columns,
+  renderColumns,
   unassignedColumn,
 }: {
-  assignedColumns: React.ReactNode;
+  columns: Column[];
+  renderColumns: (column: Column) => React.ReactNode;
   unassignedColumn: React.ReactNode;
 }) {
+  const sortedColumns = sortByOrder(columns);
+
   return (
     <div className="flex gap-4 overflow-x-auto">
-      {assignedColumns}
+      {sortedColumns.map((column) => renderColumns(column))}
+
       {unassignedColumn}
     </div>
   );
