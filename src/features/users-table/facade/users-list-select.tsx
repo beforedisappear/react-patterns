@@ -1,43 +1,24 @@
-import { useEffect, useState } from "react";
+import { FC, useState } from "react";
+import { getUserFilterBySearchQuery, useUsers } from "@/entities/users";
 import { User } from "../domain.ts";
 
-const API_BASE_URL = "http://localhost:3001";
-
-interface UsersListSelectProps {
+type UsersListSelectProps = {
   onSelect: (user: User) => void;
   selectedUserId?: string;
-}
+};
 
-export function UsersListSelect({
+export const UsersListSelect: FC<UsersListSelectProps> = ({
   onSelect,
   selectedUserId,
-}: UsersListSelectProps) {
-  const [users, setUsers] = useState<User[]>([]);
+}) => {
+  const users = useUsers();
+
   const [searchQuery, setSearchQuery] = useState("");
+  const filteredUsers = users.filter(getUserFilterBySearchQuery(searchQuery));
+
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  useEffect(() => {
-    fetchUsers();
-  }, []);
-
-  const fetchUsers = async () => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/users`);
-      const data = await response.json();
-      setUsers(data);
-    } catch (error) {
-      console.error("Error fetching users:", error);
-    }
-  };
-
   const selectedUser = users.find((user) => user.id === selectedUserId);
-
-  const filteredUsers = users.filter(
-    (user) =>
-      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.role.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
 
   return (
     <div className="relative">
@@ -92,4 +73,4 @@ export function UsersListSelect({
       )}
     </div>
   );
-}
+};
