@@ -1,4 +1,4 @@
-import { UsersList } from "@/features/users-table";
+import { UsersTable } from "@/features/users-table";
 import { useUserFormModal, UserFormModal } from "@/features/user-form-modal";
 
 export const UsersPage = () => {
@@ -6,7 +6,7 @@ export const UsersPage = () => {
 
   return (
     <>
-      <UsersList
+      <UsersTable
         onAddUserModalOpen={onAddUserModalOpen}
         handleEditUserModalOpen={handleEditUserModalOpen}
       />
