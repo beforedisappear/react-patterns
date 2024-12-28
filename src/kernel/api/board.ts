@@ -14,28 +14,33 @@ type Column = {
   order: number;
 };
 
-export const getApiColumns = (): Promise<Column[]> => apiClient.get(`/columns`);
+const COLUMNS_ENDPOINT = "/columns";
 
-export const getApiCards = (): Promise<Card[]> => apiClient.get(`/cards`);
+const CARDS_ENDPOINT = "/cards";
 
-export const postApiCards = async (createColumnDto: {
+export const getApiColumns = (): Promise<Column[]> =>
+  apiClient.get(COLUMNS_ENDPOINT);
+
+export const postApiColumn = async (createColumnDto: {
   id: string;
   title: string;
   order: number;
 }): Promise<void> => {
-  await apiClient.post(`/columns`, createColumnDto);
+  await apiClient.post(COLUMNS_ENDPOINT, createColumnDto);
 };
 
 export const patchApiColumn = (
   columnId: string,
   updateColumnDto: { title?: string; order: number },
 ): Promise<Column> => {
-  return apiClient.patch(`/columns/${columnId}`, updateColumnDto);
+  return apiClient.patch(`${COLUMNS_ENDPOINT}/${columnId}`, updateColumnDto);
 };
 
 export const deleteApiColumn = async (columnId: string): Promise<void> => {
-  await apiClient.delete(`/columns/${columnId}`);
+  await apiClient.delete(`${COLUMNS_ENDPOINT}/${columnId}`);
 };
+
+export const getApiCards = (): Promise<Card[]> => apiClient.get(CARDS_ENDPOINT);
 
 export const postApiCard = async (createCardDto: {
   id: string;
@@ -44,7 +49,7 @@ export const postApiCard = async (createCardDto: {
   description: string;
   order: number;
 }): Promise<void> => {
-  await apiClient.post(`/cards`, createCardDto);
+  await apiClient.post(CARDS_ENDPOINT, createCardDto);
 };
 
 export const patchApiCard = async (
@@ -56,9 +61,9 @@ export const patchApiCard = async (
     order: number;
   },
 ): Promise<Card> => {
-  return apiClient.patch(`/cards/${cardId}`, updateCardDto);
+  return apiClient.patch(`${CARDS_ENDPOINT}/${cardId}`, updateCardDto);
 };
 
 export const deleteApiCard = async (cardId: string): Promise<void> => {
-  await apiClient.delete(`/cards/${cardId}`);
+  await apiClient.delete(`${CARDS_ENDPOINT}/${cardId}`);
 };

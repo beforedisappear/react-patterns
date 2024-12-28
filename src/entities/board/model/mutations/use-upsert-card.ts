@@ -1,4 +1,4 @@
-import { patchApiCard, postApiCard } from "@/kernel/api.ts";
+import { patchApiCard, postApiCard } from "@/kernel/api";
 import { useBoardStore } from "../store";
 
 export const useUpsertCard = () => {

@@ -1,4 +1,4 @@
-import { patchApiColumn, postApiCards } from "@/kernel/api.ts";
+import { patchApiColumn, postApiColumn } from "@/kernel/api";
 import { useBoardStore } from "../store";
 
 export const useUpsertColumn = () => {
@@ -15,7 +15,7 @@ export const useUpsertColumn = () => {
       order: getColumnsCount(),
     };
 
-    await postApiCards(newColumn);
+    await postApiColumn(newColumn);
 
     addStoreColumn(newColumn);
   };

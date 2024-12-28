@@ -1,4 +1,4 @@
-import { deleteApiCard } from "@/kernel/api.ts";
+import { deleteApiCard } from "@/kernel/api";
 import { useBoardStore } from "../store";
 
 export const useDeleteCard = () => {

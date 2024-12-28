@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
+import {
+  deleteApiUser,
+  getApiUsers,
+  postApiUser,
+  putApiUser,
+} from "@/kernel/api";
 import { User } from "../domain.ts";
-
-const API_BASE_URL = "http://localhost:3001";
 
 export function UsersList() {
   const [users, setUsers] = useState<User[]>([]);
@@ -30,8 +34,7 @@ export function UsersList() {
 
   const fetchUsers = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/users`);
-      const data = await response.json();
+      const data = await getApiUsers();
       setUsers(data);
     } catch (error) {
       console.error("Error fetching users:", error);
@@ -40,12 +43,7 @@ export function UsersList() {
 
   const createUser = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/users`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, role }),
-      });
-      const newUser = await response.json();
+      const newUser = await postApiUser({ name, email, role });
       setUsers([...users, newUser]);
       setIsModalOpen(false);
       resetForm();
@@ -57,12 +55,11 @@ export function UsersList() {
   const updateUser = async () => {
     if (!editingUser) return;
     try {
-      const response = await fetch(`${API_BASE_URL}/users/${editingUser.id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, role }),
+      const updatedUser = await putApiUser(editingUser.id, {
+        name,
+        email,
+        role,
       });
-      const updatedUser = await response.json();
       setUsers(
         users.map((user) => (user.id === editingUser.id ? updatedUser : user)),
       );
@@ -75,7 +72,7 @@ export function UsersList() {
 
   const deleteUser = async (id: string) => {
     try {
-      await fetch(`${API_BASE_URL}/users/${id}`, { method: "DELETE" });
+      await deleteApiUser(id);
       setUsers(users.filter((user) => user.id !== id));
     } catch (error) {
       console.error("Error deleting user:", error);

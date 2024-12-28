@@ -2,7 +2,7 @@ import { FC } from "react";
 
 import { Button } from "@/shared/ui/button.tsx";
 
-import { patchApiColumn } from "@/kernel/api.ts";
+import { patchApiColumn } from "@/kernel/api";
 
 import {
   getSortableBoardColumns,

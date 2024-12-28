@@ -1,4 +1,4 @@
-import { deleteApiColumn } from "@/kernel/api.ts";
+import { deleteApiColumn } from "@/kernel/api";
 import { useBoardStore } from "../store";
 
 export const useDeleteColumn = () => {
