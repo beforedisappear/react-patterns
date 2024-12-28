@@ -1,5 +1,6 @@
-import { Header } from "./header";
 import { Outlet } from "react-router-dom";
+import { Header } from "./header";
+import { InitStores } from "./init-stores";
 
 export const Layout = () => {
   return (
@@ -7,6 +8,7 @@ export const Layout = () => {
       <Header />
       <main className="flex-grow w-full mx-auto p-8 bg-gray-100">
         <Outlet />
+        <InitStores />
       </main>
     </div>
   );
