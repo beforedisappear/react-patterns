@@ -1,14 +1,98 @@
 import { FC } from "react";
 
 import { Modal } from "@/shared/ui/modal.tsx";
+import { handleSubmit } from "@/shared/lib/form.ts";
 
-import { useBoardStoreColumns } from "@/entities/board";
+import { useBoardStoreColumns, useUpsertCard } from "@/entities/board";
 
+import { Card, CardFormData, Column } from "../domain.ts";
+
+import { useCardForm } from "../view-model/use-card-form.ts";
 import { getInitialData } from "../view-model/get-initial-data.tsx";
+import { getSubmitLabel } from "../view-model/get-submit-label.tsx";
 import { useCardFormModalStore } from "../view-model/use-card-form-modal-store.ts";
 
-import { CardForm } from "./card-form.tsx";
-import { useCardFormSubmit } from "./use-card-form-submit.ts";
+import { FormLayout } from "../ui/form-layout.tsx";
+import { TitleField } from "../ui/title-field.tsx";
+import { DescriptionField } from "../ui/description-field.tsx";
+import { ColumnSelect } from "../ui/column-select.tsx";
+import { FormActions } from "../ui/form-actions.tsx";
+
+const useCardFormSubmit = (
+  editingCard: Card | null,
+  activeColumnId: string | null,
+) => {
+  const { createCard, updateCard } = useUpsertCard();
+
+  const submit = (data: CardFormData) => {
+    const { cardColumnId, cardTitle, cardDescription } = data;
+
+    const columnId = editingCard ? cardColumnId : activeColumnId;
+
+    if (editingCard) {
+      updateCard({
+        id: editingCard.id,
+        title: cardTitle,
+        description: cardDescription,
+        columnId: columnId === "" ? null : columnId,
+        order: editingCard.order,
+      });
+      return;
+    }
+
+    if (columnId) {
+      createCard({
+        columnId,
+        title: cardTitle,
+        description: cardDescription,
+      });
+    }
+  };
+
+  return submit;
+};
+
+type CardFormProps = {
+  isEdit: boolean;
+  columns: Column[];
+  initialData: CardFormData;
+  submit: (data: CardFormData) => void;
+  cancel: () => void;
+  onSuccess: () => void;
+};
+
+const CardForm: FC<CardFormProps> = ({
+  initialData,
+  columns,
+  submit,
+  cancel,
+  isEdit,
+  onSuccess,
+}) => {
+  const {
+    data,
+    reset,
+    descriptionTextareaProps,
+    columnIdSelectProps,
+    titleInputProps,
+  } = useCardForm(initialData);
+
+  const onSubmit = handleSubmit({
+    data,
+    submit,
+    reset,
+    onSuccess,
+  });
+
+  return (
+    <FormLayout onSubmit={onSubmit}>
+      <TitleField {...titleInputProps} />
+      <DescriptionField {...descriptionTextareaProps} />
+      {isEdit && <ColumnSelect columns={columns} {...columnIdSelectProps} />}
+      <FormActions onCancel={cancel} submitLabel={getSubmitLabel({ isEdit })} />
+    </FormLayout>
+  );
+};
 
 export const CardFormModal: FC = () => {
   const columns = useBoardStoreColumns();
