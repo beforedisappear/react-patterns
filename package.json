@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css,html,json,md}\" eslint.config.js",
-    "check-types": "tsc --noEmit",
+    "check-types": "tsc -p tsconfig.app.json  --noEmit",
     "preview": "vite preview",
     "server": "json-server --watch db.json --port 3001"
   },
