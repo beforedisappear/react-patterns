@@ -36,6 +36,9 @@ export const useCardForm = (initialData: CardFormData) => {
         setCardDescription(e.target.value),
     },
     userIdSelectProps: {
+      onRemove: () => {
+        setCardUserId(null);
+      },
       onSelect: (user: { id: string }) => {
         setCardUserId(user.id);
       },

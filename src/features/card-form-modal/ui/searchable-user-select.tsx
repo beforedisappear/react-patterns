@@ -1,20 +1,23 @@
 import { FC } from "react";
 
+import { Label } from "@/shared/ui/form";
+import { Button } from "@/shared/ui/button.tsx";
 import { SearchableSelect } from "@/shared/ui/searchable-select.tsx";
 
 import { User } from "../domain.ts";
-import { Label } from "@/shared/ui/form";
 
 type SearchableUserSelectProps = {
   users: User[];
   onSelect: (user: { id: string }) => void;
   selectedUserId: string | null;
+  onRemove: () => void;
   getUserFilterBySearchQuery: (searchQuery: string) => (user: User) => boolean;
   className?: string;
 };
 
 export const SearchableUserSelect: FC<SearchableUserSelectProps> = ({
   onSelect,
+  onRemove,
   selectedUserId,
   users,
   getUserFilterBySearchQuery,
@@ -36,5 +39,16 @@ export const SearchableUserSelect: FC<SearchableUserSelectProps> = ({
         </>
       )}
     />
+    {selectedUserId && (
+      <Button
+        className="mt-2"
+        type="button"
+        variant="destructive"
+        size="sm"
+        onClick={onRemove}
+      >
+        Unassign user
+      </Button>
+    )}
   </div>
 );

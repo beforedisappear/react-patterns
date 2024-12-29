@@ -129,7 +129,7 @@ export const Board: FC<BoardProps> = ({
             >
               <DraggableCardInner
                 card={card}
-                user={getUserById(card)}
+                user={getUserById(card.id)}
                 onDelete={handleDeleteCard(card.id)}
                 onEdit={handleEditCardModalOpen(card)}
               />
