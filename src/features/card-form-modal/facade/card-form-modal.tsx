@@ -3,9 +3,10 @@ import { FC } from "react";
 import { Modal } from "@/shared/ui/modal.tsx";
 import { handleSubmit } from "@/shared/lib/form.ts";
 
+import { getUserFilterBySearchQuery, useUsers } from "@/entities/users";
 import { useBoardStoreColumns, useUpsertCard } from "@/entities/board";
 
-import { Card, CardFormData, Column } from "../domain.ts";
+import { Card, CardFormData, Column, User } from "../domain.ts";
 
 import { useCardForm } from "../view-model/use-card-form.ts";
 import { getInitialData } from "../view-model/get-initial-data.tsx";
@@ -17,6 +18,7 @@ import { TitleField } from "../ui/title-field.tsx";
 import { DescriptionField } from "../ui/description-field.tsx";
 import { ColumnSelect } from "../ui/column-select.tsx";
 import { FormActions } from "../ui/form-actions.tsx";
+import { SearchableUserSelect } from "../ui/searchable-user-select.tsx";
 
 const useCardFormSubmit = (
   editingCard: Card | null,
@@ -55,6 +57,7 @@ const useCardFormSubmit = (
 type CardFormProps = {
   isEdit: boolean;
   columns: Column[];
+  users: User[];
   initialData: CardFormData;
   submit: (data: CardFormData) => void;
   cancel: () => void;
@@ -64,6 +67,7 @@ type CardFormProps = {
 const CardForm: FC<CardFormProps> = ({
   initialData,
   columns,
+  users,
   submit,
   cancel,
   isEdit,
@@ -88,6 +92,12 @@ const CardForm: FC<CardFormProps> = ({
     <FormLayout onSubmit={onSubmit}>
       <TitleField {...titleInputProps} />
       <DescriptionField {...descriptionTextareaProps} />
+      <SearchableUserSelect
+        onSelect={console.log}
+        users={users}
+        selectedUserId={null}
+        getUserFilterBySearchQuery={getUserFilterBySearchQuery}
+      />
       {isEdit && <ColumnSelect columns={columns} {...columnIdSelectProps} />}
       <FormActions onCancel={cancel} submitLabel={getSubmitLabel({ isEdit })} />
     </FormLayout>
@@ -95,6 +105,7 @@ const CardForm: FC<CardFormProps> = ({
 };
 
 export const CardFormModal: FC = () => {
+  const users = useUsers();
   const columns = useBoardStoreColumns();
 
   const { isCardModalOpen, onClose, editingCard, activeColumnId } =
@@ -112,6 +123,7 @@ export const CardFormModal: FC = () => {
         isEdit={!!editingCard}
         initialData={getInitialData(editingCard, activeColumnId)}
         columns={columns}
+        users={users}
         submit={submit}
         cancel={onClose}
         onSuccess={onClose}
