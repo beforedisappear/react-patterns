@@ -173,9 +173,27 @@
   "users": [
     {
       "id": "8f41",
-      "name": "New user",
+      "name": "Eugene Paromov",
       "email": "evgeny.paromov@gmail.com",
       "role": "admin"
+    },
+    {
+      "id": "3665",
+      "name": "John Doe",
+      "email": "jonh.doe@gmail.com",
+      "role": "user"
+    },
+    {
+      "id": "061b",
+      "name": "Ivan Ivanov",
+      "email": "ivan.ivanov@gmail.com",
+      "role": "user"
+    },
+    {
+      "id": "892d",
+      "name": "Peter Petrov",
+      "email": "peter.petrov@gmail.com",
+      "role": "user"
     }
   ]
 }
