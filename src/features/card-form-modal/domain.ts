@@ -4,6 +4,7 @@ export interface Card {
   title: string;
   description: string;
   order: number;
+  userId?: string | null;
 }
 
 export interface Column {
@@ -16,6 +17,7 @@ export type CardFormData = {
   cardTitle: string;
   cardDescription: string;
   cardColumnId: string;
+  cardUserId: string | null;
 };
 
 export type User = {

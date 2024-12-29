@@ -27,7 +27,7 @@ const useCardFormSubmit = (
   const { createCard, updateCard } = useUpsertCard();
 
   const submit = (data: CardFormData) => {
-    const { cardColumnId, cardTitle, cardDescription } = data;
+    const { cardColumnId, cardTitle, cardDescription, cardUserId } = data;
 
     const columnId = editingCard ? cardColumnId : activeColumnId;
 
@@ -38,6 +38,7 @@ const useCardFormSubmit = (
         description: cardDescription,
         columnId: columnId === "" ? null : columnId,
         order: editingCard.order,
+        userId: cardUserId,
       });
       return;
     }
@@ -47,6 +48,7 @@ const useCardFormSubmit = (
         columnId,
         title: cardTitle,
         description: cardDescription,
+        userId: cardUserId,
       });
     }
   };
@@ -79,6 +81,7 @@ const CardForm: FC<CardFormProps> = ({
     descriptionTextareaProps,
     columnIdSelectProps,
     titleInputProps,
+    userIdSelectProps,
   } = useCardForm(initialData);
 
   const onSubmit = handleSubmit({
@@ -93,10 +96,9 @@ const CardForm: FC<CardFormProps> = ({
       <TitleField {...titleInputProps} />
       <DescriptionField {...descriptionTextareaProps} />
       <SearchableUserSelect
-        onSelect={console.log}
         users={users}
-        selectedUserId={null}
         getUserFilterBySearchQuery={getUserFilterBySearchQuery}
+        {...userIdSelectProps}
       />
       {isEdit && <ColumnSelect columns={columns} {...columnIdSelectProps} />}
       <FormActions onCancel={cancel} submitLabel={getSubmitLabel({ isEdit })} />

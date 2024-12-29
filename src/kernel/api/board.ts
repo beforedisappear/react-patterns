@@ -6,6 +6,7 @@ type Card = {
   title: string;
   description: string;
   order: number;
+  userId?: string | null;
 };
 
 type Column = {
@@ -59,6 +60,7 @@ export const patchApiCard = async (
     description: string;
     columnId: string | null;
     order: number;
+    userId: string | null;
   },
 ): Promise<Card> => {
   return apiClient.patch(`${CARDS_ENDPOINT}/${cardId}`, updateCardDto);

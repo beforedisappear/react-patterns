@@ -12,10 +12,12 @@ export const useUpsertCard = () => {
     columnId,
     description,
     title,
+    userId,
   }: {
     columnId: string;
     title: string;
     description: string;
+    userId: string | null;
   }) => {
     const newCard = {
       id: crypto.randomUUID(),
@@ -23,6 +25,7 @@ export const useUpsertCard = () => {
       title,
       description,
       order: getCardsCountByColumnId(columnId),
+      userId,
     };
 
     await postApiCard(newCard);
@@ -36,18 +39,21 @@ export const useUpsertCard = () => {
     title,
     columnId,
     order,
+    userId,
   }: {
     id: string;
     title: string;
     description: string;
     columnId: string | null;
     order: number;
+    userId: string | null;
   }) => {
     const updatedCard = await patchApiCard(id, {
       title,
       description,
       columnId,
       order,
+      userId,
     });
 
     updateStoreCard(updatedCard);

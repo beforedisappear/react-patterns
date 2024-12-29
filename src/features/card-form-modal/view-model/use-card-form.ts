@@ -9,12 +9,16 @@ export const useCardForm = (initialData: CardFormData) => {
   const [cardColumnId, setCardColumnId] = useState<string>(
     initialData.cardColumnId,
   );
+  const [cardUserId, setCardUserId] = useState<string | null>(
+    initialData.cardUserId,
+  );
 
   return {
     data: {
       cardTitle,
       cardDescription,
       cardColumnId,
+      cardUserId,
     },
     reset: () => {
       setCardTitle("");
@@ -30,6 +34,12 @@ export const useCardForm = (initialData: CardFormData) => {
       value: cardDescription,
       onChange: (e: ChangeEvent<HTMLTextAreaElement>) =>
         setCardDescription(e.target.value),
+    },
+    userIdSelectProps: {
+      onSelect: (user: { id: string }) => {
+        setCardUserId(user.id);
+      },
+      selectedUserId: cardUserId,
     },
     columnIdSelectProps: {
       value: cardColumnId,

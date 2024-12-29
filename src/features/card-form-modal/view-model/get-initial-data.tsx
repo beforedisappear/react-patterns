@@ -9,9 +9,11 @@ export const getInitialData = (
         cardTitle: editingCard.title,
         cardDescription: editingCard.description,
         cardColumnId: editingCard.columnId || "",
+        cardUserId: editingCard.userId ?? null,
       }
     : {
         cardTitle: "",
         cardDescription: "",
         cardColumnId: activeColumnId || "",
+        cardUserId: null,
       };
