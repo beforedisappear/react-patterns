@@ -12,6 +12,7 @@ export const useDraggableCard = (
       description: string;
       columnId: string | null;
       order: number;
+      userId: string | null;
     }) => Promise<void>;
   },
 ) => {
@@ -94,6 +95,7 @@ export const useDraggableCard = (
                 description: card.description,
                 columnId: card.columnId,
                 order: card.order + 1,
+                userId: card.userId ?? null,
               }),
             ),
         );
@@ -112,6 +114,7 @@ export const useDraggableCard = (
       description: draggedCard.description,
       columnId: targetColumnId,
       order: newOrder,
+      userId: draggedCard.userId ?? null,
     });
 
     const updatedCards = cards.map((card) => {

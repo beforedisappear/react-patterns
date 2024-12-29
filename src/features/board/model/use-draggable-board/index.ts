@@ -31,6 +31,7 @@ export const useDraggableBoard = (
       description: string;
       columnId: string | null;
       order: number;
+      userId: string | null;
     }) => Promise<void>;
   },
 ) => {

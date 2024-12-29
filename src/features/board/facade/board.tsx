@@ -15,6 +15,7 @@ import {
   useSetBoardColumns,
   useUpsertCard,
 } from "@/entities/board";
+import { useGetUserById } from "@/entities/users";
 
 import { Card, Column } from "../domain.ts";
 
@@ -50,6 +51,8 @@ export const Board: FC<BoardProps> = ({
   onAddColumnModalOpen,
   handleEditColumnModalOpen,
 }) => {
+  const { getUserById } = useGetUserById();
+
   const cards = useBoardStoreCards();
   const setCards = useSetBoardCards();
   const columns = useBoardStoreColumns();
@@ -106,6 +109,7 @@ export const Board: FC<BoardProps> = ({
             >
               <DraggableCardInner
                 card={card}
+                user={getUserById(card.userId)}
                 onEdit={handleEditCardModalOpen(card)}
                 onDelete={handleDeleteCard(card.id)}
               />
@@ -125,6 +129,7 @@ export const Board: FC<BoardProps> = ({
             >
               <DraggableCardInner
                 card={card}
+                user={getUserById(card)}
                 onDelete={handleDeleteCard(card.id)}
                 onEdit={handleEditCardModalOpen(card)}
               />
