@@ -1,4 +1,12 @@
-import { useState, useEffect } from "react";
+import { Modal } from '@/shared/ui/modal';
+import { API_BASE_URL } from '@/shared/api';
+import { DragHandle } from '@/shared/assets/drag-handle';
+import { useState, useEffect } from 'react';
+import { Label } from '@/shared/ui/label';
+import { Input } from '@/shared/ui/input';
+import { TextArea } from '@/shared/ui/textarea';
+import { Select } from '@/shared/ui/select';
+import { Button } from '@/shared/ui/button';
 
 interface Card {
   id: string;
@@ -14,28 +22,10 @@ interface Column {
   order: number;
 }
 
-const API_BASE_URL = "http://localhost:3001";
-
-const DragHandle = () => (
-  <svg
-    className="w-4 h-4 text-gray-400 cursor-move"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M4 8h16M4 16h16"
-    />
-  </svg>
-);
-
 function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
   >({});
@@ -45,20 +35,20 @@ function App() {
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
   const [showUnassigned, setShowUnassigned] = useState(() => {
-    const saved = localStorage.getItem("showUnassigned");
+    const saved = localStorage.getItem('showUnassigned');
     return saved ? JSON.parse(saved) : false;
   });
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
-  const [columnTitle, setColumnTitle] = useState("");
-  const [cardTitle, setCardTitle] = useState("");
-  const [cardDescription, setCardDescription] = useState("");
-  const [cardColumnId, setCardColumnId] = useState<string>("");
+  const [columnTitle, setColumnTitle] = useState('');
+  const [cardTitle, setCardTitle] = useState('');
+  const [cardDescription, setCardDescription] = useState('');
+  const [cardColumnId, setCardColumnId] = useState<string>('');
 
   useEffect(() => {
-    localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
+    localStorage.setItem('showUnassigned', JSON.stringify(showUnassigned));
   }, [showUnassigned]);
 
   useEffect(() => {
@@ -70,7 +60,7 @@ function App() {
     if (editingColumn) {
       setColumnTitle(editingColumn.title);
     } else {
-      setColumnTitle("");
+      setColumnTitle('');
     }
   }, [editingColumn]);
 
@@ -78,11 +68,11 @@ function App() {
     if (editingCard) {
       setCardTitle(editingCard.title);
       setCardDescription(editingCard.description);
-      setCardColumnId(editingCard.columnId ?? "");
+      setCardColumnId(editingCard.columnId ?? '');
     } else {
-      setCardTitle("");
-      setCardDescription("");
-      setCardColumnId(activeColumnId || "");
+      setCardTitle('');
+      setCardDescription('');
+      setCardColumnId(activeColumnId || '');
     }
   }, [editingCard, activeColumnId]);
 
@@ -106,8 +96,8 @@ function App() {
     };
 
     await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newColumn),
     });
 
@@ -116,8 +106,8 @@ function App() {
 
   const updateColumn = async (id: string, title: string, order: number) => {
     const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title, order }),
     });
     const updatedColumn = await response.json();
@@ -125,19 +115,19 @@ function App() {
   };
 
   const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
+    await fetch(`${API_BASE_URL}/columns/${id}`, { method: 'DELETE' });
     setColumns(columns.filter((col) => col.id !== id));
     setCards(
       cards.map((card) =>
-        card.columnId === id ? { ...card, columnId: null } : card,
-      ),
+        card.columnId === id ? { ...card, columnId: null } : card
+      )
     );
   };
 
   const createCard = async (
     columnId: string,
     title: string,
-    description: string,
+    description: string
   ) => {
     const newCard = {
       id: crypto.randomUUID(),
@@ -148,8 +138,8 @@ function App() {
     };
 
     await fetch(`${API_BASE_URL}/cards`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newCard),
     });
 
@@ -161,11 +151,11 @@ function App() {
     title: string,
     description: string,
     columnId: string | null,
-    order: number,
+    order: number
   ) => {
     const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title, description, columnId, order }),
     });
     const updatedCard = await response.json();
@@ -173,7 +163,7 @@ function App() {
   };
 
   const deleteCard = async (id: string) => {
-    await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
+    await fetch(`${API_BASE_URL}/cards/${id}`, { method: 'DELETE' });
     setCards(cards.filter((card) => card.id !== id));
   };
 
@@ -184,27 +174,27 @@ function App() {
   const filteredCards = cards.filter(
     (card) =>
       card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      card.description.toLowerCase().includes(searchQuery.toLowerCase()),
+      card.description.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const sortedColumns = sortByOrder(columns);
   const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || '';
     return sortByOrder(
       filteredCards.filter(
         (card) =>
           card.columnId === columnId &&
-          (columnSearch === "" ||
+          (columnSearch === '' ||
             card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
-      ),
+            card.description.toLowerCase().includes(columnSearch))
+      )
     );
   };
 
   const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
     setDraggedColumn(column);
-    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.effectAllowed = 'move';
   };
 
   const handleColumnDragOver = (e: React.DragEvent, columnId: string) => {
@@ -218,7 +208,7 @@ function App() {
 
   const handleColumnDrop = async (
     e: React.DragEvent,
-    targetColumnId: string,
+    targetColumnId: string
   ) => {
     e.preventDefault();
     e.stopPropagation();
@@ -250,24 +240,24 @@ function App() {
     await Promise.all(
       updatedColumns.map((col) =>
         fetch(`${API_BASE_URL}/columns/${col.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ order: col.order }),
-        }),
-      ),
+        })
+      )
     );
   };
 
   const handleCardDragStart = (e: React.DragEvent, card: Card) => {
     e.stopPropagation();
     setDraggedCard(card);
-    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.effectAllowed = 'move';
   };
 
   const handleCardDragOver = (
     e: React.DragEvent,
 
-    cardId?: string,
+    cardId?: string
   ) => {
     e.preventDefault();
     e.stopPropagation();
@@ -276,14 +266,14 @@ function App() {
       if (cardId && draggedCard.id !== cardId) {
         setDragOverCardId(cardId);
       }
-      e.dataTransfer.dropEffect = "move";
+      e.dataTransfer.dropEffect = 'move';
     }
   };
 
   const handleCardDrop = async (
     e: React.DragEvent,
     targetColumnId: string,
-    targetCardId?: string,
+    targetCardId?: string
   ) => {
     e.preventDefault();
     e.stopPropagation();
@@ -309,7 +299,7 @@ function App() {
     }
 
     const targetCards = cards.filter(
-      (card) => card.columnId === targetColumnId,
+      (card) => card.columnId === targetColumnId
     );
     let newOrder: number;
 
@@ -324,7 +314,7 @@ function App() {
               (card) =>
                 card.columnId === targetColumnId &&
                 card.order >= newOrder &&
-                card.id !== draggedCard.id,
+                card.id !== draggedCard.id
             )
             .map((card) =>
               updateCard(
@@ -332,9 +322,9 @@ function App() {
                 card.title,
                 card.description,
                 card.columnId,
-                card.order + 1,
-              ),
-            ),
+                card.order + 1
+              )
+            )
         );
       } else {
         newOrder = targetCards.length;
@@ -350,7 +340,7 @@ function App() {
       draggedCard.title,
       draggedCard.description,
       targetColumnId,
-      newOrder,
+      newOrder
     );
 
     // Update local state
@@ -387,30 +377,22 @@ function App() {
       <div className="mb-8">
         <div className="flex justify-between items-center mb-4">
           <div className="flex gap-4 items-center">
-            <button
-              onClick={() => setIsColumnModalOpen(true)}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-            >
+            <Button onClick={() => setIsColumnModalOpen(true)}>
               Add Column
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={() => setShowUnassigned(!showUnassigned)}
-              className={`px-4 py-2 rounded border ${
-                showUnassigned
-                  ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
-                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-              }`}
+              variant="outline"
+              className={showUnassigned && 'bg-gray-200 hover:bg-gray-300'}
             >
-              {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
-            </button>
+              {showUnassigned ? 'Hide Unassigned' : 'Show Unassigned'}
+            </Button>
           </div>
           <div className="w-64">
-            <input
-              type="text"
+            <Input
               placeholder="Search cards..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onChange={(v) => setSearchQuery(v)}
             />
           </div>
         </div>
@@ -425,7 +407,7 @@ function App() {
               onDrop={(e) => handleColumnDrop(e, column.id)}
               onDragEnd={handleDragEnd}
               className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
-                dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
+                dragOverColumnId === column.id ? 'border-2 border-blue-500' : ''
               }`}
             >
               <div className="flex justify-between items-center mb-4">
@@ -436,43 +418,41 @@ function App() {
                   <h2 className="text-lg font-semibold">{column.title}</h2>
                 </div>
                 <div className="flex gap-2">
-                  <button
+                  <Button
                     onClick={() => {
                       setEditingColumn(column);
                       setIsColumnModalOpen(true);
                     }}
-                    className="text-gray-600 hover:text-gray-800"
+                    variant="ghost-secondary"
                   >
                     Edit
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => deleteColumn(column.id)}
-                    className="text-red-600 hover:text-red-800"
+                    variant="ghost-destructive"
                   >
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </div>
               <div className="mb-4">
-                <input
-                  type="text"
+                <Input
                   placeholder="Search in column..."
-                  value={columnSearchQueries[column.id] || ""}
-                  onChange={(e) =>
+                  value={columnSearchQueries[column.id] || ''}
+                  onChange={(v) =>
                     setColumnSearchQueries((prev) => ({
                       ...prev,
-                      [column.id]: e.target.value,
+                      [column.id]: v,
                     }))
                   }
-                  className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
               </div>
 
               <div
                 className={`space-y-2 min-h-[50px] ${
                   draggedCard && getColumnCards(column.id).length === 0
-                    ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-                    : ""
+                    ? 'border-2 border-dashed border-gray-300 rounded-lg p-2'
+                    : ''
                 }`}
                 onDragOver={(e) => handleCardDragOver(e, column.id)}
                 onDrop={(e) => handleCardDrop(e, column.id)}
@@ -486,8 +466,8 @@ function App() {
                     onDrop={(e) => handleCardDrop(e, column.id, card.id)}
                     onDragEnd={handleDragEnd}
                     className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-                      draggedCard?.id === card.id ? "opacity-50" : ""
-                    } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
+                      draggedCard?.id === card.id ? 'opacity-50' : ''
+                    } ${dragOverCardId === card.id ? 'border-t-4 border-t-blue-500' : ''}`}
                   >
                     <div className="flex justify-between items-start">
                       <div className="flex gap-2">
@@ -502,34 +482,34 @@ function App() {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <button
+                        <Button
+                          variant="ghost-secondary"
                           onClick={() => {
                             setEditingCard(card);
                             setIsCardModalOpen(true);
                           }}
-                          className="text-gray-600 hover:text-gray-800 text-sm"
                         >
                           Edit
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="ghost-destructive"
                           onClick={() => deleteCard(card.id)}
-                          className="text-red-600 hover:text-red-800 text-sm"
                         >
                           Delete
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>
                 ))}
-                <button
+                <Button
                   onClick={() => {
                     setActiveColumnId(column.id);
                     setIsCardModalOpen(true);
                   }}
-                  className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
+                  variant="ghost-secondary"
                 >
                   + Add Card
-                </button>
+                </Button>
               </div>
             </div>
           ))}
@@ -545,8 +525,8 @@ function App() {
                   filteredCards.filter(
                     (card) =>
                       card.columnId === null ||
-                      columns.every((col) => col.id !== card.columnId),
-                  ),
+                      columns.every((col) => col.id !== card.columnId)
+                  )
                 ).map((card) => (
                   <div
                     key={card.id}
@@ -567,21 +547,21 @@ function App() {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <button
+                        <Button
                           onClick={() => {
                             setEditingCard(card);
                             setIsCardModalOpen(true);
                           }}
-                          className="text-gray-600 hover:text-gray-800 text-sm"
+                          variant="ghost-secondary"
                         >
                           Edit
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="ghost-destructive"
                           onClick={() => deleteCard(card.id)}
-                          className="text-red-600 hover:text-red-800 text-sm"
                         >
                           Delete
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>
@@ -592,192 +572,153 @@ function App() {
         </div>
 
         {/* Modals */}
-        {isColumnModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-6 w-full max-w-md">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-semibold">
-                  {editingColumn ? "Edit Column" : "Add Column"}
-                </h2>
-                <button
-                  onClick={() => {
-                    setIsColumnModalOpen(false);
-                    setEditingColumn(null);
-                  }}
-                  className="text-gray-500 hover:text-gray-700"
-                >
-                  ✕
-                </button>
-              </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (editingColumn) {
-                    updateColumn(
-                      editingColumn.id,
-                      columnTitle,
-                      editingColumn.order,
-                    );
-                  } else {
-                    createColumn(columnTitle);
-                  }
+        <Modal
+          title={
+            <h2 className="text-xl font-semibold">
+              {editingColumn ? 'Edit Column' : 'Add Column'}
+            </h2>
+          }
+          onOpenChange={(open) => setIsColumnModalOpen(open)}
+          open={isColumnModalOpen}
+        >
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (editingColumn) {
+                updateColumn(
+                  editingColumn.id,
+                  columnTitle,
+                  editingColumn.order
+                );
+              } else {
+                createColumn(columnTitle);
+              }
 
+              setIsColumnModalOpen(false);
+              setEditingColumn(null);
+              setColumnTitle('');
+            }}
+            className="space-y-4"
+          >
+            <Label>
+              Title
+              <Input
+                value={columnTitle}
+                onChange={(v) => setColumnTitle(v)}
+                required
+                autoFocus
+              />
+            </Label>
+
+            <div className="flex justify-end gap-2">
+              <Button
+                onClick={() => {
                   setIsColumnModalOpen(false);
                   setEditingColumn(null);
-                  setColumnTitle("");
                 }}
-                className="space-y-4"
+                variant="secondary"
               >
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Title
-                  </label>
-                  <input
-                    type="text"
-                    value={columnTitle}
-                    onChange={(e) => setColumnTitle(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    required
-                    autoFocus
-                  />
-                </div>
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsColumnModalOpen(false);
-                      setEditingColumn(null);
-                    }}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-                  >
-                    {editingColumn ? "Update" : "Create"}
-                  </button>
-                </div>
-              </form>
+                Cancel
+              </Button>
+              <Button type="submit">
+                {editingColumn ? 'Update' : 'Create'}
+              </Button>
             </div>
-          </div>
-        )}
+          </form>
+        </Modal>
 
-        {isCardModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-6 w-full max-w-md">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-semibold">
-                  {editingCard ? "Edit Card" : "Add Card"}
-                </h2>
-                <button
-                  onClick={() => {
-                    setIsCardModalOpen(false);
-                    setEditingCard(null);
-                    setActiveColumnId(null);
-                  }}
-                  className="text-gray-500 hover:text-gray-700"
+        <Modal
+          title={
+            <h2 className="text-xl font-semibold">
+              {editingCard ? 'Edit Card' : 'Add Card'}
+            </h2>
+          }
+          onOpenChange={(open) => setIsCardModalOpen(open)}
+          open={isCardModalOpen}
+        >
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const columnId = editingCard ? cardColumnId : activeColumnId;
+
+              if (editingCard) {
+                updateCard(
+                  editingCard.id,
+                  cardTitle,
+                  cardDescription,
+                  columnId === '' ? null : columnId,
+                  editingCard.order
+                );
+              } else {
+                if (!columnId) {
+                  return;
+                }
+                createCard(columnId, cardTitle, cardDescription);
+              }
+
+              setIsCardModalOpen(false);
+              setEditingCard(null);
+              setActiveColumnId(null);
+              setCardTitle('');
+              setCardDescription('');
+              setCardColumnId('');
+            }}
+            className="space-y-4"
+          >
+            <Label>
+              Title
+              <Input
+                value={cardTitle}
+                onChange={(v) => setCardTitle(v)}
+                required
+                autoFocus
+              />
+            </Label>
+
+            <Label>
+              Description
+              <TextArea
+                onChange={(v) => setCardDescription(v)}
+                value={cardDescription}
+                rows={3}
+                required
+              />
+            </Label>
+
+            {editingCard && (
+              <Label>
+                Column
+                <Select
+                  value={cardColumnId}
+                  onChange={(v) => setCardColumnId(v)}
                 >
-                  ✕
-                </button>
-              </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const columnId = editingCard ? cardColumnId : activeColumnId;
+                  <Select.Option value="">No Column</Select.Option>
+                  {columns.map((column) => (
+                    <Select.Option key={column.id} value={column.id}>
+                      {column.title}
+                    </Select.Option>
+                  ))}
+                </Select>
+              </Label>
+            )}
 
-                  if (editingCard) {
-                    updateCard(
-                      editingCard.id,
-                      cardTitle,
-                      cardDescription,
-                      columnId === "" ? null : columnId,
-                      editingCard.order,
-                    );
-                  } else {
-                    if (!columnId) {
-                      return;
-                    }
-                    createCard(columnId, cardTitle, cardDescription);
-                  }
-
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="secondary"
+                onClick={() => {
                   setIsCardModalOpen(false);
                   setEditingCard(null);
                   setActiveColumnId(null);
-                  setCardTitle("");
-                  setCardDescription("");
-                  setCardColumnId("");
                 }}
-                className="space-y-4"
               >
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Title
-                  </label>
-                  <input
-                    type="text"
-                    value={cardTitle}
-                    onChange={(e) => setCardTitle(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    required
-                    autoFocus
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Description
-                  </label>
-                  <textarea
-                    value={cardDescription}
-                    onChange={(e) => setCardDescription(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    rows={3}
-                    required
-                  />
-                </div>
-                {editingCard && (
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Column
-                    </label>
-                    <select
-                      value={cardColumnId}
-                      onChange={(e) => setCardColumnId(e.target.value)}
-                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    >
-                      <option value="">No Column</option>
-                      {columns.map((column) => (
-                        <option key={column.id} value={column.id}>
-                          {column.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsCardModalOpen(false);
-                      setEditingCard(null);
-                      setActiveColumnId(null);
-                    }}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-                  >
-                    {editingCard ? "Update" : "Create"}
-                  </button>
-                </div>
-              </form>
+                Cancel
+              </Button>
+              <Button type="submit" variant="primary">
+                {editingCard ? 'Update' : 'Create'}
+              </Button>
             </div>
-          </div>
-        )}
+          </form>
+        </Modal>
       </div>
     </div>
   );
