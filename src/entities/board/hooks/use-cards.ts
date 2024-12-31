@@ -40,6 +40,11 @@ export const useCards = () => {
     setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
   };
 
+  const deleteCard = async (id: string) => {
+    await BoardService.deleteCard(id);
+    setCards(cards.filter((card) => card.id !== id));
+  };
+
   useEffect(() => {
     BoardService.getCards().then((res) => {
       setCards(res);
@@ -51,5 +56,6 @@ export const useCards = () => {
     setCards,
     createCard,
     updateCard,
+    deleteCard,
   };
 };
