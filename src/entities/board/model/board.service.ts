@@ -15,6 +15,11 @@ export class BoardService {
     return response.data;
   }
 
+  static async deleteCard(id: string) {
+    const response = await $api.delete(`cards/${id}`);
+    return response.data;
+  }
+
   static async getCards() {
     const response = await $api.get<Card[]>('cards');
     return response.data;
@@ -32,6 +37,11 @@ export class BoardService {
 
   static async getColumns() {
     const response = await $api.get('columns');
+    return response.data;
+  }
+
+  static async deleteColumn(id: string) {
+    const response = await $api.delete(`columns/${id}`);
     return response.data;
   }
 }

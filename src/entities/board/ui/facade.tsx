@@ -10,6 +10,7 @@ import { ColumnModal } from './column-modal';
 import { useColumnModal } from '../hooks/use-column-modal';
 import { useCards } from '../hooks/use-cards';
 import { useColumns } from '../hooks/use-columns';
+import { sortByOrder } from '../lib/sort-by-order';
 
 export const BoardFacade = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -25,9 +26,12 @@ export const BoardFacade = () => {
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
 
-  const { columns, setColumns, createColumn, updateColumn } = useColumns();
+  const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
 
-  const { cards, setCards, createCard, updateCard } = useCards();
+  const { columns, setColumns, createColumn, updateColumn, deleteColumn } =
+    useColumns({
+      setCards,
+    });
 
   const {
     cardColumnId,
@@ -42,7 +46,6 @@ export const BoardFacade = () => {
     setCardDescription,
     setCardTitle,
     setEditingCard,
-    // TODO: props
   } = useCardModal({
     createCard,
     updateCard,
@@ -56,48 +59,11 @@ export const BoardFacade = () => {
     handleColumnModalSubmit,
     editingColumn,
     setEditingColumn,
-    // TODO: props
   } = useColumnModal({ createColumn, updateColumn });
 
   useEffect(() => {
     localStorage.setItem('showUnassigned', JSON.stringify(showUnassigned));
   }, [showUnassigned]);
-
-  useEffect(() => {
-    fetchColumns();
-  }, []);
-
-  useEffect(() => {
-    if (editingColumn) {
-      setColumnTitle(editingColumn.title);
-    } else {
-      setColumnTitle('');
-    }
-  }, [editingColumn]);
-
-  const fetchColumns = async () => {
-    const response = await $api.get(`columns`);
-    setColumns(response.data);
-  };
-
-  const deleteColumn = async (id: string) => {
-    await $api.delete(`/columns/${id}`);
-    setColumns(columns.filter((col) => col.id !== id));
-    setCards(
-      cards.map((card) =>
-        card.columnId === id ? { ...card, columnId: null } : card
-      )
-    );
-  };
-
-  const deleteCard = async (id: string) => {
-    await $api.delete(`cards/${id}`);
-    setCards(cards.filter((card) => card.id !== id));
-  };
-
-  const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
-    return [...items].sort((a, b) => a.order - b.order);
-  };
 
   const filteredCards = cards.filter(
     (card) =>

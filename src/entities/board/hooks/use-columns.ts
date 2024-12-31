@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Column } from '../model/types';
+import { Card, Column } from '../model/types';
 import { BoardService } from '../model/board.service';
 
-export const useColumns = () => {
+export const useColumns = ({
+  setCards,
+}: {
+  setCards: (cards: Card[] | ((prevCards: Card[]) => Card[])) => void;
+}) => {
   const [columns, setColumns] = useState<Column[]>([]);
 
   const createColumn = async (title: string) => {
@@ -25,6 +29,16 @@ export const useColumns = () => {
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
+  const deleteColumn = async (id: string) => {
+    await BoardService.deleteColumn(id);
+    setColumns(columns.filter((col) => col.id !== id));
+    setCards((cards) =>
+      cards.map((card) =>
+        card.columnId === id ? { ...card, columnId: null } : card
+      )
+    );
+  };
+
   useEffect(() => {
     BoardService.getColumns().then((res) => {
       setColumns(res);
@@ -36,5 +50,6 @@ export const useColumns = () => {
     setColumns,
     createColumn,
     updateColumn,
+    deleteColumn,
   };
 };
