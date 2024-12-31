@@ -1,7 +1,7 @@
-import { Board } from '@/entities/board';
+import { BoardFacade } from '@/entities/board';
 
 function App() {
-  return <Board />;
+  return <BoardFacade />;
 }
 
 export default App;

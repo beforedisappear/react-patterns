@@ -1,15 +1,15 @@
 import { ReactNode } from 'react';
 import { cn } from '../lib';
 
-type Props = {
+export type ModalProps = {
   className?: string;
   open?: boolean;
   onOpenChange: (open: boolean) => void;
-  children: ReactNode;
-  title: ReactNode;
+  children?: ReactNode;
+  title?: ReactNode;
 };
 
-export const Modal = (props: Props) => {
+export const Modal = (props: ModalProps) => {
   const { className, onOpenChange, open, children, title } = props;
 
   if (!open) return null;

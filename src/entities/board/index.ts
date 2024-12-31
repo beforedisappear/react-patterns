@@ -1,1 +1,1 @@
-export { Board } from './ui/board';
+export { BoardFacade } from './ui/facade';
