@@ -31,7 +31,7 @@
     },
     {
       "id": "card-2",
-      "title": "Fix Navigation Bug",
+      "title": "Fsadsadasdsasdsad",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "col1",
       "order": 3
@@ -52,8 +52,8 @@
     },
     {
       "id": "card-5",
-      "title": "Implement Dark Mode",
-      "description": "Add system-wide dark theme support with user preference",
+      "title": "Implement Dark Modedsa",
+      "description": "Add system-wide dark theme support with user preferencedsa",
       "columnId": "col1",
       "order": 7
     },
@@ -61,7 +61,7 @@
       "id": "card-6",
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
-      "columnId": "col1",
+      "columnId": "col2",
       "order": 8
     },
     {
@@ -111,7 +111,7 @@
       "title": "Database Optimization",
       "description": "Add indexes and optimize common queries",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 4
+      "order": 5
     },
     {
       "id": "card-14",
@@ -168,6 +168,41 @@
       "title": "New card",
       "description": "as;dlfjasdf\n",
       "order": 0
+    },
+    {
+      "id": "bbf332c1-0fd6-47bc-9ea4-0a5769c0c8b0",
+      "columnId": "col2",
+      "title": "fds",
+      "description": "fds",
+      "order": 5
+    },
+    {
+      "id": "f9071cc7-bc2e-4b56-af16-06e689af5b80",
+      "columnId": "col1",
+      "title": "asd",
+      "description": "sad",
+      "order": 5
+    },
+    {
+      "id": "6f7213ac-2338-432b-a501-2ea64c889b94",
+      "columnId": "col1",
+      "title": "dsa",
+      "description": "dsa",
+      "order": 8
+    },
+    {
+      "id": "1edd1b46-4c34-4248-986f-453d36c3ee8c",
+      "columnId": "col2",
+      "title": "asd",
+      "description": "asd",
+      "order": 7
+    },
+    {
+      "id": "91bf2ae1-292e-4dfb-8d78-d582fcec0739",
+      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "title": "sad",
+      "description": "sad",
+      "order": 4
     }
   ]
 }
