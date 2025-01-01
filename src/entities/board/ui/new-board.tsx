@@ -78,7 +78,21 @@ export const NewBoard = () => {
               key={c.id}
               title={<Column.Title>{c.title}</Column.Title>}
               cards={getColumnCards(c.id, filteredCards)}
-              renderCard={(c) => <Card key={c.id} card={c} />}
+              renderCard={(c) => (
+                <Card
+                  key={c.id}
+                  card={c}
+                  actions={
+                    <Card.Actions
+                      onDeleteClick={() => deleteCard(c.id)}
+                      onEditClick={() => {
+                        setEditingCard(c);
+                        handleCardModalOpenChange(true);
+                      }}
+                    />
+                  }
+                />
+              )}
               renderSearch={({ searchQuery, setSearchQuery }) => (
                 <Column.Search
                   searchQuery={searchQuery}
