@@ -175,6 +175,20 @@
       "title": "sad",
       "description": "sad",
       "order": 1
+    },
+    {
+      "id": "77752561-0fbe-4f46-b0bf-897217c96ed0",
+      "columnId": "col3",
+      "title": "asd",
+      "description": "asd",
+      "order": 4
+    },
+    {
+      "id": "166df330-5764-46cc-a692-f2f9538b3a94",
+      "columnId": "col3",
+      "title": "asd",
+      "description": "asd",
+      "order": 5
     }
   ]
 }
