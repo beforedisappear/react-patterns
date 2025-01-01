@@ -73,20 +73,20 @@ export const NewBoard = () => {
       }
       columns={
         <>
-          {sortedColumns.map((c) => (
+          {sortedColumns.map((column) => (
             <Column
-              key={c.id}
-              title={<Column.Title>{c.title}</Column.Title>}
-              cards={getColumnCards(c.id, filteredCards)}
-              renderCard={(c) => (
+              key={column.id}
+              title={<Column.Title>{column.title}</Column.Title>}
+              cards={getColumnCards(column.id, filteredCards)}
+              renderCard={(card) => (
                 <Card
-                  key={c.id}
-                  card={c}
+                  key={column.id}
+                  card={card}
                   actions={
                     <Card.Actions
-                      onDeleteClick={() => deleteCard(c.id)}
+                      onDeleteClick={() => deleteCard(card.id)}
                       onEditClick={() => {
-                        setEditingCard(c);
+                        setEditingCard(card);
                         handleCardModalOpenChange(true);
                       }}
                     />
@@ -99,14 +99,22 @@ export const NewBoard = () => {
                   setSearchQuery={setSearchQuery}
                 />
               )}
+              addCard={
+                <Column.AddCardButton
+                  onClick={() => {
+                    setActiveColumnId(column.id);
+                    handleCardModalOpenChange(true);
+                  }}
+                />
+              }
               actions={
                 <Column.Actions
                   onEditClick={() => {
-                    setEditingColumn(c);
+                    setEditingColumn(column);
                     setIsColumnModalOpen(true);
                   }}
                   onDeleteClick={() => {
-                    deleteColumn(c.id);
+                    deleteColumn(column.id);
                   }}
                 />
               }
