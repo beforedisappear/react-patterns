@@ -12,6 +12,7 @@ import { sortByOrder } from '../lib/sort-by-order';
 import { Column } from './column';
 import { getColumnCards } from '../lib/get-column-cards';
 import { Card } from './card';
+import { useUnassigned } from '../hooks/use-unassigned';
 
 export const NewBoard = () => {
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
@@ -53,25 +54,43 @@ export const NewBoard = () => {
     cards,
   });
 
+  const { showUnassigned, toggleUnassigned, unassigned } = useUnassigned({
+    cards,
+    columns,
+  });
+
   const sortedColumns = sortByOrder(columns);
 
   return (
     <Board
       header={
         <BoardHeader
+          toggleUnassigned={toggleUnassigned}
+          showUnassigned={showUnassigned}
           searchQuery={searchQuery}
           onChangeSearchQuery={setSearchQuery}
           onAddColClick={() => setIsColumnModalOpen(true)}
         />
       }
-      columns={sortedColumns.map((c) => (
-        <Column
-          key={c.id}
-          title={<Column.Title>{c.title}</Column.Title>}
-          cards={getColumnCards(c.id, filteredCards)}
-          renderCard={(c) => <Card key={c.id} card={c} />}
-        />
-      ))}
+      columns={
+        <>
+          {sortedColumns.map((c) => (
+            <Column
+              key={c.id}
+              title={<Column.Title>{c.title}</Column.Title>}
+              cards={getColumnCards(c.id, filteredCards)}
+              renderCard={(c) => <Card key={c.id} card={c} />}
+            />
+          ))}
+          {showUnassigned && (
+            <Column
+              title={<Column.Title>Unassigned</Column.Title>}
+              cards={unassigned}
+              renderCard={(c) => <Card key={c.id} card={c} />}
+            />
+          )}
+        </>
+      }
       modals={
         <>
           <ColumnModal

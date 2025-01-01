@@ -271,7 +271,7 @@ export const BoardFacade = () => {
         {/* header */}
         <BoardHeader
           showUnassigned={showUnassigned}
-          onShowUnassignedClick={() => setShowUnassigned((prev) => !prev)}
+          toggleUnassigned={() => setShowUnassigned((prev) => !prev)}
           onChangeSearchQuery={(v) => setSearchQuery(v)}
           onAddColClick={() => setIsColumnModalOpen(true)}
           searchQuery={searchQuery}
