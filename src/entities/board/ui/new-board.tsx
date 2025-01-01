@@ -12,6 +12,7 @@ import { Column } from './column';
 import { getColumnCards } from '../lib/get-column-cards';
 import { Card } from './card';
 import { useUnassigned } from '../hooks/use-unassigned';
+import { useDragColumns } from '../hooks/use-drag-columns';
 
 export const NewBoard = () => {
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
@@ -58,7 +59,22 @@ export const NewBoard = () => {
     columns,
   });
 
+  const {
+    dragOverColumnId,
+    draggedColumn,
+    handleColDragEnd,
+    handleColumnDragOver,
+    handleColumnDragStart,
+    handleColumnDrop,
+  } = useDragColumns({
+    columns,
+    setColumns,
+  });
+
   const sortedColumns = sortByOrder(columns);
+  const handleDragEnd = () => {
+    handleColDragEnd();
+  };
 
   return (
     <Board
@@ -75,9 +91,17 @@ export const NewBoard = () => {
         <>
           {sortedColumns.map((column) => (
             <Column
+              draggable
+              onDragStart={(e) => handleColumnDragStart(e, column)}
+              onDragOver={(e) => handleColumnDragOver(e, column.id)}
+              onDrop={(e) => handleColumnDrop(e, column.id)}
+              onDragEnd={handleDragEnd}
               key={column.id}
               title={<Column.Title>{column.title}</Column.Title>}
               cards={getColumnCards(column.id, filteredCards)}
+              className={
+                dragOverColumnId === column.id ? 'border-2 border-blue-500' : ''
+              }
               renderCard={(card) => (
                 <Card
                   key={column.id}
