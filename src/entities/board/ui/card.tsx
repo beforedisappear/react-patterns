@@ -2,6 +2,7 @@ import { DragHandle } from '@/shared/assets/drag-handle';
 import { cn } from '@/shared/lib';
 import { ComponentProps, ReactNode } from 'react';
 import { Card as TCard } from '../model/types';
+import { Button } from '@/shared/ui/button';
 
 type Props = {
   card: TCard;
@@ -36,3 +37,24 @@ export const Card = (props: Props) => {
     </div>
   );
 };
+
+const CardActions = ({
+  onEditClick,
+  onDeleteClick,
+}: {
+  onEditClick: () => void;
+  onDeleteClick: () => void;
+}) => {
+  return (
+    <>
+      <Button onClick={onEditClick} variant="ghost-secondary">
+        Edit
+      </Button>
+      <Button onClick={onDeleteClick} variant="ghost-destructive">
+        Delete
+      </Button>
+    </>
+  );
+};
+
+Card.Actions = CardActions;
