@@ -8,12 +8,12 @@ type BtnVar =
   | 'ghost-destructive'
   | 'outline';
 
-type Props = {
+export type ButtonProps = {
   className?: string;
   variant?: BtnVar;
 } & ComponentProps<'button'>;
 
-export const Button = (props: Props) => {
+export const Button = (props: ButtonProps) => {
   const { className, variant = 'primary', type = 'button', ...rest } = props;
 
   return (
