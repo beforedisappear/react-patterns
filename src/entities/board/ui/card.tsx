@@ -18,6 +18,7 @@ export const Card = (props: Props) => {
         'bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px]',
         className
       )}
+      draggable={draggable}
       {...rest}
     >
       <div className="flex justify-between items-start">
