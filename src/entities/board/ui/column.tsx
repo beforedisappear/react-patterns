@@ -108,6 +108,30 @@ const AddCardButton = (props: ButtonProps) => {
   );
 };
 
+const ColumnActions = ({
+  onDeleteClick,
+  onEditClick,
+}: {
+  onEditClick?: () => void;
+  onDeleteClick?: () => void;
+}) => {
+  return (
+    <>
+      <Button onClick={onEditClick} variant="ghost-secondary">
+        Edit
+      </Button>
+      <Button onClick={onDeleteClick} variant="ghost-destructive">
+        Delete
+      </Button>
+    </>
+  );
+};
+
+/**
+ * Базовые реализации компонент, которые тесно связаны с Column  решил запихнуть прямо в Column,
+ * чтобы не создавать лишнее дробление на файлы там, где это не нужно
+ */
 Column.Title = Title;
 Column.Search = Search;
 Column.AddCardButton = AddCardButton;
+Column.Actions = ColumnActions;
