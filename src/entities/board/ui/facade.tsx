@@ -1,32 +1,22 @@
-import { $api } from '@/shared/api';
-import { DragHandle } from '@/shared/assets/drag-handle';
-import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
-import { useState, useEffect } from 'react';
-import { Card, Column } from '../model/types';
-import { CardModal } from './card-modal';
 import { useCardModal } from '../hooks/use-card-modal';
-import { ColumnModal } from './column-modal';
-import { useColumnModal } from '../hooks/use-column-modal';
 import { useCards } from '../hooks/use-cards';
+import { useColumnModal } from '../hooks/use-column-modal';
 import { useColumns } from '../hooks/use-columns';
-import { sortByOrder } from '../lib/sort-by-order';
+import { Board } from './board';
 import { BoardHeader } from './header';
+import { CardModal } from './card-modal';
+import { ColumnModal } from './column-modal';
+import { useFilteredCards } from '../hooks/use-filtered-cards';
+import { sortByOrder } from '../lib/sort-by-order';
+import { Column } from './column';
+import { getColumnCards } from '../lib/get-column-cards';
+import { Card } from './card';
+import { useUnassigned } from '../hooks/use-unassigned';
+import { useDragColumns } from '../hooks/use-drag-columns';
+import { useCardDrag } from '../hooks/use-card-drag';
+import { cn } from '@/shared/lib';
 
 export const BoardFacade = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
-  const [showUnassigned, setShowUnassigned] = useState<boolean>(() => {
-    const saved = localStorage.getItem('showUnassigned');
-    return saved ? JSON.parse(saved) : false;
-  });
-  const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
-  const [draggedCard, setDraggedCard] = useState<Card | null>(null);
-  const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
-  const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
-
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
 
   const { columns, setColumns, createColumn, updateColumn, deleteColumn } =
@@ -62,420 +52,157 @@ export const BoardFacade = () => {
     setEditingColumn,
   } = useColumnModal({ createColumn, updateColumn });
 
-  useEffect(() => {
-    localStorage.setItem('showUnassigned', JSON.stringify(showUnassigned));
-  }, [showUnassigned]);
+  const { filteredCards, searchQuery, setSearchQuery } = useFilteredCards({
+    cards,
+  });
 
-  const filteredCards = cards.filter(
-    (card) =>
-      card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      card.description.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const { showUnassigned, toggleUnassigned, unassigned } = useUnassigned({
+    cards,
+    columns,
+  });
+
+  const {
+    dragOverColumnId,
+    handleColDragEnd,
+    handleColumnDragOver,
+    handleColumnDragStart,
+    handleColumnDrop,
+  } = useDragColumns({
+    columns,
+    setColumns,
+  });
+
+  const {
+    dragOverCardId,
+    draggedCard,
+    handleCardDragEnd,
+    handleCardDragOver,
+    handleCardDragStart,
+    handleCardDrop,
+  } = useCardDrag({
+    cards,
+    setCards,
+    updateCard,
+  });
 
   const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || '';
-    return sortByOrder(
-      filteredCards.filter(
-        (card) =>
-          card.columnId === columnId &&
-          (columnSearch === '' ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch))
-      )
-    );
-  };
-
-  const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
-    e.stopPropagation();
-    setDraggedColumn(column);
-    e.dataTransfer.effectAllowed = 'move';
-  };
-
-  const handleColumnDragOver = (e: React.DragEvent, columnId: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (draggedColumn && draggedColumn.id !== columnId) {
-      setDragOverColumnId(columnId);
-    }
-  };
-
-  const handleColumnDrop = async (
-    e: React.DragEvent,
-    targetColumnId: string
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (!draggedColumn || draggedColumn.id === targetColumnId) {
-      setDraggedColumn(null);
-      setDragOverColumnId(null);
-      return;
-    }
-
-    const sourceIndex = columns.findIndex((col) => col.id === draggedColumn.id);
-    const targetIndex = columns.findIndex((col) => col.id === targetColumnId);
-
-    const newColumns = [...columns];
-    const [movedColumn] = newColumns.splice(sourceIndex, 1);
-    newColumns.splice(targetIndex, 0, movedColumn);
-
-    // Update orders
-    const updatedColumns = newColumns.map((col, index) => ({
-      ...col,
-      order: index,
-    }));
-
-    setColumns(updatedColumns);
-    setDraggedColumn(null);
-    setDragOverColumnId(null);
-
-    // Update all columns in the backend
-    await Promise.all(
-      updatedColumns.map((col) =>
-        $api.patch(`columns/${col.id}`, {
-          order: col.order,
-        })
-      )
-    );
-  };
-
-  const handleCardDragStart = (e: React.DragEvent, card: Card) => {
-    e.stopPropagation();
-    setDraggedCard(card);
-    e.dataTransfer.effectAllowed = 'move';
-  };
-
-  const handleCardDragOver = (
-    e: React.DragEvent,
-
-    cardId?: string
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (draggedCard) {
-      if (cardId && draggedCard.id !== cardId) {
-        setDragOverCardId(cardId);
-      }
-      e.dataTransfer.dropEffect = 'move';
-    }
-  };
-
-  const handleCardDrop = async (
-    e: React.DragEvent,
-    targetColumnId: string,
-    targetCardId?: string
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (!draggedCard) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    // If dropping on the same card, do nothing
-    if (targetCardId === draggedCard.id) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    // If dropping in the same column and position, do nothing
-    if (
-      targetColumnId === draggedCard.columnId &&
-      targetCardId === draggedCard.id
-    ) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    const targetCards = cards.filter(
-      (card) => card.columnId === targetColumnId
-    );
-    let newOrder: number;
-
-    if (targetCardId) {
-      const targetCard = cards.find((card) => card.id === targetCardId);
-      if (targetCard) {
-        newOrder = targetCard.order;
-        // Update orders of other cards in the column
-        await Promise.all(
-          cards
-            .filter(
-              (card) =>
-                card.columnId === targetColumnId &&
-                card.order >= newOrder &&
-                card.id !== draggedCard.id
-            )
-            .map((card) =>
-              updateCard(
-                card.id,
-                card.title,
-                card.description,
-                card.columnId,
-                card.order + 1
-              )
-            )
-        );
-      } else {
-        newOrder = targetCards.length;
-      }
-    } else {
-      // When dropping in an empty column or at the end of a column
-      newOrder = targetCards.length;
-    }
-
-    // Update the dragged card
-    await updateCard(
-      draggedCard.id,
-      draggedCard.title,
-      draggedCard.description,
-      targetColumnId,
-      newOrder
-    );
-
-    // Update local state
-    setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
-          return { ...card, columnId: targetColumnId, order: newOrder };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCard.id
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
-      return updatedCards;
-    });
-
-    setDraggedCard(null);
-    setDragOverCardId(null);
-  };
 
   const handleDragEnd = () => {
-    setDraggedColumn(null);
-    setDraggedCard(null);
-    setDragOverColumnId(null);
-    setDragOverCardId(null);
+    handleColDragEnd();
+    handleCardDragEnd();
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <div className="mb-8">
-        {/* header */}
+    <Board
+      header={
         <BoardHeader
+          toggleUnassigned={toggleUnassigned}
           showUnassigned={showUnassigned}
-          toggleUnassigned={() => setShowUnassigned((prev) => !prev)}
-          onChangeSearchQuery={(v) => setSearchQuery(v)}
-          onAddColClick={() => setIsColumnModalOpen(true)}
           searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          onAddColClick={() => setIsColumnModalOpen(true)}
         />
-        {/* --- */}
-
-        {/* columns */}
-        <div className="flex gap-4 overflow-x-auto">
+      }
+      columns={
+        <>
           {sortedColumns.map((column) => (
-            <div
-              key={column.id}
+            <Column
               draggable
               onDragStart={(e) => handleColumnDragStart(e, column)}
               onDragOver={(e) => handleColumnDragOver(e, column.id)}
               onDrop={(e) => handleColumnDrop(e, column.id)}
               onDragEnd={handleDragEnd}
-              className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
+              key={column.id}
+              title={<Column.Title>{column.title}</Column.Title>}
+              cards={getColumnCards(column.id, filteredCards)}
+              className={
                 dragOverColumnId === column.id ? 'border-2 border-blue-500' : ''
-              }`}
-            >
-              <div className="flex justify-between items-center mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="cursor-grab active:cursor-grabbing">
-                    <DragHandle />
-                  </div>
-                  <h2 className="text-lg font-semibold">{column.title}</h2>
-                </div>
-                <div className="flex gap-2">
-                  <Button
-                    onClick={() => {
-                      setEditingColumn(column);
-                      setIsColumnModalOpen(true);
-                    }}
-                    variant="ghost-secondary"
-                  >
-                    Edit
-                  </Button>
-                  <Button
-                    onClick={() => deleteColumn(column.id)}
-                    variant="ghost-destructive"
-                  >
-                    Delete
-                  </Button>
-                </div>
-              </div>
-              <div className="mb-4">
-                <Input
-                  placeholder="Search in column..."
-                  value={columnSearchQueries[column.id] || ''}
-                  onChange={(v) =>
-                    setColumnSearchQueries((prev) => ({
-                      ...prev,
-                      [column.id]: v,
-                    }))
+              }
+              renderCard={(card) => (
+                <Card
+                  key={column.id}
+                  card={card}
+                  draggable
+                  onDragStart={(e) => handleCardDragStart(e, card)}
+                  onDragOver={(e) => handleCardDragOver(e, card.id)}
+                  onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+                  onDragEnd={handleDragEnd}
+                  className={cn({
+                    'opacity-50': draggedCard?.id === card.id,
+                    'border-t-4 border-t-blue-500': dragOverCardId === card.id,
+                  })}
+                  actions={
+                    <Card.Actions
+                      onDeleteClick={() => deleteCard(card.id)}
+                      onEditClick={() => {
+                        setEditingCard(card);
+                        handleCardModalOpenChange(true);
+                      }}
+                    />
                   }
                 />
-              </div>
-
-              <div
-                className={`space-y-2 min-h-[50px] ${
-                  draggedCard && getColumnCards(column.id).length === 0
-                    ? 'border-2 border-dashed border-gray-300 rounded-lg p-2'
-                    : ''
-                }`}
-                onDragOver={(e) => handleCardDragOver(e, column.id)}
-                onDrop={(e) => handleCardDrop(e, column.id)}
-              >
-                {getColumnCards(column.id).map((card) => (
-                  <div
-                    key={card.id}
-                    draggable
-                    onDragStart={(e) => handleCardDragStart(e, card)}
-                    onDragOver={(e) => handleCardDragOver(e, card.id)}
-                    onDrop={(e) => handleCardDrop(e, column.id, card.id)}
-                    onDragEnd={handleDragEnd}
-                    className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-                      draggedCard?.id === card.id ? 'opacity-50' : ''
-                    } ${dragOverCardId === card.id ? 'border-t-4 border-t-blue-500' : ''}`}
-                  >
-                    <div className="flex justify-between items-start">
-                      <div className="flex gap-2">
-                        <div className="cursor-grab active:cursor-grabbing mt-1">
-                          <DragHandle />
-                        </div>
-                        <div>
-                          <h3 className="font-medium">{card.title}</h3>
-                          <p className="text-sm text-gray-600">
-                            {card.description}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex gap-2">
-                        <Button
-                          variant="ghost-secondary"
-                          onClick={() => {
-                            setEditingCard(card);
-                            handleCardModalOpenChange(true);
-                          }}
-                        >
-                          Edit
-                        </Button>
-                        <Button
-                          variant="ghost-destructive"
-                          onClick={() => deleteCard(card.id)}
-                        >
-                          Delete
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-                <Button
+              )}
+              renderSearch={({ searchQuery, setSearchQuery }) => (
+                <Column.Search
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                />
+              )}
+              addCard={
+                <Column.AddCardButton
                   onClick={() => {
                     setActiveColumnId(column.id);
                     handleCardModalOpenChange(true);
                   }}
-                  variant="ghost-secondary"
-                >
-                  + Add Card
-                </Button>
-              </div>
-            </div>
+                />
+              }
+              actions={
+                <Column.Actions
+                  onEditClick={() => {
+                    setEditingColumn(column);
+                    setIsColumnModalOpen(true);
+                  }}
+                  onDeleteClick={() => {
+                    deleteColumn(column.id);
+                  }}
+                />
+              }
+            />
           ))}
-
-          {/* Unassigned Cards */}
           {showUnassigned && (
-            <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">Unassigned Cards</h2>
-              </div>
-              <div className="space-y-2">
-                {sortByOrder(
-                  filteredCards.filter(
-                    (card) =>
-                      card.columnId === null ||
-                      columns.every((col) => col.id !== card.columnId)
-                  )
-                ).map((card) => (
-                  <div
-                    key={card.id}
-                    draggable
-                    onDragStart={(e) => handleCardDragStart(e, card)}
-                    className="bg-gray-50 p-3 rounded border border-gray-200"
-                  >
-                    <div className="flex justify-between items-start">
-                      <div className="flex gap-2">
-                        <div className="cursor-grab active:cursor-grabbing mt-1">
-                          <DragHandle />
-                        </div>
-                        <div>
-                          <h3 className="font-medium">{card.title}</h3>
-                          <p className="text-sm text-gray-600">
-                            {card.description}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex gap-2">
-                        <Button
-                          onClick={() => {
-                            setEditingCard(card);
-                            handleCardModalOpenChange(true);
-                          }}
-                          variant="ghost-secondary"
-                        >
-                          Edit
-                        </Button>
-                        <Button
-                          variant="ghost-destructive"
-                          onClick={() => deleteCard(card.id)}
-                        >
-                          Delete
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Column
+              title={<Column.Title>Unassigned</Column.Title>}
+              cards={unassigned}
+              renderCard={(c) => <Card key={c.id} card={c} />}
+            />
           )}
-        </div>
-
-        <ColumnModal
-          open={isColumnModalOpen}
-          editingColumn={editingColumn}
-          onSubmit={handleColumnModalSubmit}
-          setColumnTitle={setColumnTitle}
-          columnTitle={columnTitle}
-          onOpenChange={setIsColumnModalOpen}
-        />
-
-        <CardModal
-          columns={columns}
-          open={isCardModalOpen}
-          editingCard={editingCard}
-          onSubmit={handleSubmit}
-          onOpenChange={handleCardModalOpenChange}
-          cardTitle={cardTitle}
-          setCardTitle={setCardTitle}
-          cardDescription={cardDescription}
-          setCardDescription={setCardDescription}
-          cardColumnId={cardColumnId}
-          setCardColumnId={setCardColumnId}
-        />
-      </div>
-    </div>
+        </>
+      }
+      modals={
+        <>
+          <ColumnModal
+            open={isColumnModalOpen}
+            editingColumn={editingColumn}
+            onSubmit={handleColumnModalSubmit}
+            setColumnTitle={setColumnTitle}
+            columnTitle={columnTitle}
+            onOpenChange={setIsColumnModalOpen}
+          />
+          <CardModal
+            columns={columns}
+            open={isCardModalOpen}
+            editingCard={editingCard}
+            onSubmit={handleSubmit}
+            onOpenChange={handleCardModalOpenChange}
+            cardTitle={cardTitle}
+            setCardTitle={setCardTitle}
+            cardDescription={cardDescription}
+            setCardDescription={setCardDescription}
+            cardColumnId={cardColumnId}
+            setCardColumnId={setCardColumnId}
+          />
+        </>
+      }
+    />
   );
 };
