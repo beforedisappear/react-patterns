@@ -6,7 +6,7 @@ type Props = {
   showUnassigned: boolean;
   onChangeSearchQuery: (v: string) => void;
   onAddColClick: () => void;
-  onShowUnassignedClick: () => void;
+  toggleUnassigned: () => void;
 };
 
 export const BoardHeader = (props: Props) => {
@@ -14,7 +14,7 @@ export const BoardHeader = (props: Props) => {
     searchQuery,
     onAddColClick,
     onChangeSearchQuery,
-    onShowUnassignedClick,
+    toggleUnassigned,
     showUnassigned,
   } = props;
   return (
@@ -22,7 +22,7 @@ export const BoardHeader = (props: Props) => {
       <div className="flex gap-4 items-center">
         <Button onClick={onAddColClick}>Add Column</Button>
         <Button
-          onClick={onShowUnassignedClick}
+          onClick={toggleUnassigned}
           variant="outline"
           className={showUnassigned ? 'bg-gray-200 hover:bg-gray-300' : ''}
         >

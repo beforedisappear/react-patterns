@@ -62,7 +62,7 @@
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
       "columnId": "col2",
-      "order": 10
+      "order": 13
     },
     {
       "id": "card-7",
@@ -132,7 +132,7 @@
       "title": "Backup System",
       "description": "Implement automated backup and recovery system",
       "columnId": "col2",
-      "order": 8
+      "order": 10
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
@@ -167,7 +167,7 @@
       "columnId": "col2",
       "title": "asd",
       "description": "asd",
-      "order": 9
+      "order": 12
     },
     {
       "id": "91bf2ae1-292e-4dfb-8d78-d582fcec0739",
