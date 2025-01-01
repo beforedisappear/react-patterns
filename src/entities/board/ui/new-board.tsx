@@ -13,6 +13,8 @@ import { getColumnCards } from '../lib/get-column-cards';
 import { Card } from './card';
 import { useUnassigned } from '../hooks/use-unassigned';
 import { useDragColumns } from '../hooks/use-drag-columns';
+import { useCardDrag } from '../hooks/use-card-drag';
+import { cn } from '@/shared/lib';
 
 export const NewBoard = () => {
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
@@ -61,7 +63,6 @@ export const NewBoard = () => {
 
   const {
     dragOverColumnId,
-    draggedColumn,
     handleColDragEnd,
     handleColumnDragOver,
     handleColumnDragStart,
@@ -71,9 +72,23 @@ export const NewBoard = () => {
     setColumns,
   });
 
+  const {
+    dragOverCardId,
+    draggedCard,
+    handleCardDragEnd,
+    handleCardDragOver,
+    handleCardDragStart,
+    handleCardDrop,
+  } = useCardDrag({
+    cards,
+    setCards,
+    updateCard,
+  });
+
   const sortedColumns = sortByOrder(columns);
   const handleDragEnd = () => {
     handleColDragEnd();
+    handleCardDragEnd();
   };
 
   return (
@@ -106,6 +121,15 @@ export const NewBoard = () => {
                 <Card
                   key={column.id}
                   card={card}
+                  draggable
+                  onDragStart={(e) => handleCardDragStart(e, card)}
+                  onDragOver={(e) => handleCardDragOver(e, card.id)}
+                  onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+                  onDragEnd={handleDragEnd}
+                  className={cn({
+                    'opacity-50': draggedCard?.id === card.id,
+                    'border-t-4 border-t-blue-500': dragOverCardId === card.id,
+                  })}
                   actions={
                     <Card.Actions
                       onDeleteClick={() => deleteCard(card.id)}

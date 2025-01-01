@@ -26,7 +26,7 @@
       "id": "card-1",
       "title": "Implement Login Feature",
       "description": "Add user authentication with JWT tokens and social login options",
-      "columnId": "col1",
+      "columnId": null,
       "order": 4
     },
     {
@@ -62,7 +62,7 @@
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
       "columnId": "col2",
-      "order": 13
+      "order": 14
     },
     {
       "id": "card-7",
@@ -97,7 +97,7 @@
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-12",
@@ -125,14 +125,14 @@
       "title": "Security Audit",
       "description": "Perform security audit and fix vulnerabilities",
       "columnId": "col2",
-      "order": 7
+      "order": 8
     },
     {
       "id": "card-17",
       "title": "Backup System",
       "description": "Implement automated backup and recovery system",
       "columnId": "col2",
-      "order": 10
+      "order": 11
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
@@ -146,7 +146,7 @@
       "columnId": "col2",
       "title": "fds",
       "description": "fds",
-      "order": 5
+      "order": 6
     },
     {
       "id": "f9071cc7-bc2e-4b56-af16-06e689af5b80",
@@ -167,14 +167,14 @@
       "columnId": "col2",
       "title": "asd",
       "description": "asd",
-      "order": 12
+      "order": 13
     },
     {
       "id": "91bf2ae1-292e-4dfb-8d78-d582fcec0739",
-      "columnId": "col3",
+      "columnId": "col2",
       "title": "sad",
       "description": "sad",
-      "order": 1
+      "order": 5
     },
     {
       "id": "77752561-0fbe-4f46-b0bf-897217c96ed0",
