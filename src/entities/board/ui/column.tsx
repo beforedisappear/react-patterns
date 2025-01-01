@@ -46,6 +46,7 @@ export const Column = (props: Props) => {
         'bg-white rounded-lg shadow-md p-4 min-w-[300px]',
         className
       )}
+      draggable={draggable}
       {...rest}
     >
       <div className="flex justify-between items-center mb-4">
