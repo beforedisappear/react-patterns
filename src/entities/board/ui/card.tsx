@@ -1,0 +1,38 @@
+import { DragHandle } from '@/shared/assets/drag-handle';
+import { cn } from '@/shared/lib';
+import { ComponentProps, ReactNode } from 'react';
+import { Card as TCard } from '../model/types';
+
+type Props = {
+  card: TCard;
+  className?: string;
+  actions?: ReactNode;
+} & ComponentProps<'div'>;
+
+export const Card = (props: Props) => {
+  const { className, draggable, card, actions, ...rest } = props;
+  return (
+    <div
+      className={cn(
+        'bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px]',
+        className
+      )}
+      {...rest}
+    >
+      <div className="flex justify-between items-start">
+        <div className="flex gap-2">
+          {draggable && (
+            <div className="cursor-grab active:cursor-grabbing mt-1">
+              <DragHandle />
+            </div>
+          )}
+          <div>
+            <h3 className="font-medium">{card.title}</h3>
+            <p className="text-sm text-gray-600">{card.description}</p>
+          </div>
+        </div>
+        {actions && <div className="flex gap-2">{actions}</div>}
+      </div>
+    </div>
+  );
+};

@@ -3,22 +3,22 @@
     {
       "id": "col1",
       "title": "To Do",
-      "order": 0
+      "order": 3
     },
     {
       "id": "col2",
       "title": "In Progress",
-      "order": 3
+      "order": 1
     },
     {
       "id": "col3",
       "title": "Done",
-      "order": 2
+      "order": 0
     },
     {
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
       "title": "Review",
-      "order": 1
+      "order": 2
     }
   ],
   "cards": [
@@ -62,7 +62,7 @@
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
       "columnId": "col2",
-      "order": 8
+      "order": 10
     },
     {
       "id": "card-7",
@@ -75,22 +75,22 @@
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
-      "columnId": "col2",
-      "order": 2
+      "columnId": "col3",
+      "order": 3
     },
     {
       "id": "card-9",
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
-      "columnId": "col2",
-      "order": 3
+      "columnId": "col3",
+      "order": 0
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
-      "columnId": "col2",
-      "order": 4
+      "columnId": "col3",
+      "order": 2
     },
     {
       "id": "card-11",
@@ -103,64 +103,36 @@
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
-      "columnId": "col2",
-      "order": 6
+      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "order": 1
     },
     {
       "id": "card-13",
       "title": "Database Optimization",
       "description": "Add indexes and optimize common queries",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 5
-    },
-    {
-      "id": "card-14",
-      "title": "Analytics Dashboard",
-      "description": "Create analytics dashboard with key metrics",
-      "columnId": "col3",
-      "order": 1
+      "order": 6
     },
     {
       "id": "card-15",
       "title": "Mobile Responsiveness",
       "description": "Ensure all pages work well on mobile devices",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 2
+      "order": 3
     },
     {
       "id": "card-16",
       "title": "Security Audit",
       "description": "Perform security audit and fix vulnerabilities",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 1
+      "columnId": "col2",
+      "order": 7
     },
     {
       "id": "card-17",
       "title": "Backup System",
       "description": "Implement automated backup and recovery system",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 3
-    },
-    {
-      "id": "card-18",
-      "title": "User Onboarding",
-      "description": "Create interactive user onboarding flow",
-      "columnId": "col3",
-      "order": 5
-    },
-    {
-      "id": "card-19",
-      "title": "Payment Integration",
-      "description": "Add support for multiple payment providers",
-      "columnId": "col3",
-      "order": 7
-    },
-    {
-      "id": "card-20",
-      "title": "Performance Monitoring",
-      "description": "Setup monitoring and alerting for key metrics",
-      "columnId": "col3",
-      "order": 6
+      "columnId": "col2",
+      "order": 8
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
@@ -195,14 +167,14 @@
       "columnId": "col2",
       "title": "asd",
       "description": "asd",
-      "order": 7
+      "order": 9
     },
     {
       "id": "91bf2ae1-292e-4dfb-8d78-d582fcec0739",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "columnId": "col3",
       "title": "sad",
       "description": "sad",
-      "order": 4
+      "order": 1
     }
   ],
   "users": [

@@ -3,26 +3,26 @@ import { Input } from '@/shared/ui/input';
 
 type Props = {
   searchQuery: string;
-  setSearchQuery: (v: string) => void;
   showUnassigned: boolean;
-  setShowUnassigned: (v: boolean) => void;
-  setIsColumnModalOpen: (v: boolean) => void;
+  onChangeSearchQuery: (v: string) => void;
+  onAddColClick: () => void;
+  onShowUnassignedClick: () => void;
 };
 
 export const BoardHeader = (props: Props) => {
   const {
     searchQuery,
-    setSearchQuery,
+    onAddColClick,
+    onChangeSearchQuery,
+    onShowUnassignedClick,
     showUnassigned,
-    setShowUnassigned,
-    setIsColumnModalOpen,
   } = props;
   return (
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">
-        <Button onClick={() => setIsColumnModalOpen(true)}>Add Column</Button>
+        <Button onClick={onAddColClick}>Add Column</Button>
         <Button
-          onClick={() => setShowUnassigned(!showUnassigned)}
+          onClick={onShowUnassignedClick}
           variant="outline"
           className={showUnassigned ? 'bg-gray-200 hover:bg-gray-300' : ''}
         >
@@ -33,7 +33,7 @@ export const BoardHeader = (props: Props) => {
         <Input
           placeholder="Search cards..."
           value={searchQuery}
-          onChange={(v) => setSearchQuery(v)}
+          onChange={onChangeSearchQuery}
         />
       </div>
     </div>

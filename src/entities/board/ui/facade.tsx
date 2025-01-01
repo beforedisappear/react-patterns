@@ -11,13 +11,14 @@ import { useColumnModal } from '../hooks/use-column-modal';
 import { useCards } from '../hooks/use-cards';
 import { useColumns } from '../hooks/use-columns';
 import { sortByOrder } from '../lib/sort-by-order';
+import { BoardHeader } from './header';
 
 export const BoardFacade = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
   >({});
-  const [showUnassigned, setShowUnassigned] = useState(() => {
+  const [showUnassigned, setShowUnassigned] = useState<boolean>(() => {
     const saved = localStorage.getItem('showUnassigned');
     return saved ? JSON.parse(saved) : false;
   });
@@ -268,27 +269,13 @@ export const BoardFacade = () => {
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="mb-8">
         {/* header */}
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex gap-4 items-center">
-            <Button onClick={() => setIsColumnModalOpen(true)}>
-              Add Column
-            </Button>
-            <Button
-              onClick={() => setShowUnassigned(!showUnassigned)}
-              variant="outline"
-              className={showUnassigned && 'bg-gray-200 hover:bg-gray-300'}
-            >
-              {showUnassigned ? 'Hide Unassigned' : 'Show Unassigned'}
-            </Button>
-          </div>
-          <div className="w-64">
-            <Input
-              placeholder="Search cards..."
-              value={searchQuery}
-              onChange={(v) => setSearchQuery(v)}
-            />
-          </div>
-        </div>
+        <BoardHeader
+          showUnassigned={showUnassigned}
+          onShowUnassignedClick={() => setShowUnassigned((prev) => !prev)}
+          onChangeSearchQuery={(v) => setSearchQuery(v)}
+          onAddColClick={() => setIsColumnModalOpen(true)}
+          searchQuery={searchQuery}
+        />
         {/* --- */}
 
         {/* columns */}
