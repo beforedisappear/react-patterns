@@ -1,4 +1,3 @@
-import { Props } from '@dnd-kit/core/dist/components/DragOverlay';
 import { useCardModal } from '../hooks/use-card-modal';
 import { useCards } from '../hooks/use-cards';
 import { useColumnModal } from '../hooks/use-column-modal';
@@ -80,6 +79,23 @@ export const NewBoard = () => {
               title={<Column.Title>{c.title}</Column.Title>}
               cards={getColumnCards(c.id, filteredCards)}
               renderCard={(c) => <Card key={c.id} card={c} />}
+              renderSearch={({ searchQuery, setSearchQuery }) => (
+                <Column.Search
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                />
+              )}
+              actions={
+                <Column.Actions
+                  onEditClick={() => {
+                    setEditingColumn(c);
+                    setIsColumnModalOpen(true);
+                  }}
+                  onDeleteClick={() => {
+                    deleteColumn(c.id);
+                  }}
+                />
+              }
             />
           ))}
           {showUnassigned && (
