@@ -1,1 +1,1 @@
-export { BoardPage } from "./facade/board.page.tsx";
+export { BoardPage } from "./facade/board.page";

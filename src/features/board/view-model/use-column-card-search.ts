@@ -2,7 +2,7 @@ import { ChangeEvent, useMemo, useState } from "react";
 
 import { getCardFilterBySearchQuery, getColumnCards } from "@/entities/board";
 
-import { Card } from "../domain.ts";
+import { Card } from "../domain";
 
 export const useColumnCardSearch = ({
   boardCards,

@@ -1,1 +1,1 @@
-export { useBoardStore } from "./board-store.ts";
+export { useBoardStore } from "./board-store";

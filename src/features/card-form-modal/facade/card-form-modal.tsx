@@ -1,24 +1,24 @@
 import { FC } from "react";
 
-import { Modal } from "@/shared/ui/modal.tsx";
-import { handleSubmit } from "@/shared/lib/form.ts";
+import { Modal } from "@/shared/ui/modal";
+import { handleSubmit } from "@/shared/lib/form";
 
 import { getUserFilterBySearchQuery, useUsers } from "@/entities/users";
 import { useBoardStoreColumns, useUpsertCard } from "@/entities/board";
 
-import { Card, CardFormData, Column, User } from "../domain.ts";
+import { Card, CardFormData, Column, User } from "../domain";
 
-import { useCardForm } from "../view-model/use-card-form.ts";
-import { getInitialData } from "../view-model/get-initial-data.tsx";
-import { getSubmitLabel } from "../view-model/get-submit-label.tsx";
-import { useCardFormModalStore } from "../view-model/use-card-form-modal-store.ts";
+import { useCardForm } from "../view-model/use-card-form";
+import { getInitialData } from "../view-model/get-initial-data";
+import { getSubmitLabel } from "../view-model/get-submit-label";
+import { useCardFormModalStore } from "../view-model/use-card-form-modal-store";
 
-import { FormLayout } from "../ui/form-layout.tsx";
-import { TitleField } from "../ui/title-field.tsx";
-import { DescriptionField } from "../ui/description-field.tsx";
-import { ColumnSelect } from "../ui/column-select.tsx";
-import { FormActions } from "../ui/form-actions.tsx";
-import { SearchableUserSelect } from "../ui/searchable-user-select.tsx";
+import { FormLayout } from "../ui/form-layout";
+import { TitleField } from "../ui/title-field";
+import { DescriptionField } from "../ui/description-field";
+import { ColumnSelect } from "../ui/column-select";
+import { FormActions } from "../ui/form-actions";
+import { SearchableUserSelect } from "../ui/searchable-user-select";
 
 const useCardFormSubmit = (
   editingCard: Card | null,

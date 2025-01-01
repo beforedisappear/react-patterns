@@ -1,5 +1,5 @@
 import { ChangeEvent, useState } from "react";
-import { CardFormData } from "../domain.ts";
+import { CardFormData } from "../domain";
 
 export const useCardForm = (initialData: CardFormData) => {
   const [cardTitle, setCardTitle] = useState(initialData.cardTitle);

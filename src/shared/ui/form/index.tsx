@@ -5,7 +5,7 @@ import {
   SelectHTMLAttributes,
   TextareaHTMLAttributes,
 } from "react";
-import { cn } from "../../lib/css.ts";
+import { cn } from "../../lib/css";
 
 export const Label = forwardRef<
   HTMLLabelElement,

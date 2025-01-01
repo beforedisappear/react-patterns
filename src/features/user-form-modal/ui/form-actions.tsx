@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { cn } from "@/shared/lib/css.ts";
+import { cn } from "@/shared/lib/css";
 
 type FormActionsProps = {
   className?: string;

@@ -1,6 +1,6 @@
 import { FC, SelectHTMLAttributes } from "react";
 import { Label, Select } from "@/shared/ui/form";
-import { Column } from "../domain.ts";
+import { Column } from "../domain";
 
 type ColumnSelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
   columns: Column[];

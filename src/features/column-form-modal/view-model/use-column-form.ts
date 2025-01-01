@@ -1,5 +1,5 @@
 import { ChangeEvent, useState } from "react";
-import { ColumnFormData } from "../domain.ts";
+import { ColumnFormData } from "../domain";
 
 export const useColumnForm = (initialData: ColumnFormData) => {
   const [columnTitle, setColumnTitle] = useState(initialData.columnTitle);

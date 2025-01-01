@@ -1,1 +1,1 @@
-export { useUsersStore } from "./users-store.ts";
+export { useUsersStore } from "./users-store";

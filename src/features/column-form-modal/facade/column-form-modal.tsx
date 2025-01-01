@@ -1,20 +1,20 @@
 import { FC } from "react";
 
-import { Modal } from "@/shared/ui/modal.tsx";
-import { handleSubmit } from "@/shared/lib/form.ts";
+import { Modal } from "@/shared/ui/modal";
+import { handleSubmit } from "@/shared/lib/form";
 
 import { useUpsertColumn } from "@/entities/board";
 
-import { Column, ColumnFormData } from "../domain.ts";
+import { Column, ColumnFormData } from "../domain";
 
-import { getInitialData } from "../view-model/get-initial-data.ts";
-import { useColumnForm } from "../view-model/use-column-form.ts";
-import { getSubmitLabel } from "../view-model/get-submit-label.tsx";
-import { useColumnFormModalStore } from "../view-model/column-form-modal-store.ts";
+import { getInitialData } from "../view-model/get-initial-data";
+import { useColumnForm } from "../view-model/use-column-form";
+import { getSubmitLabel } from "../view-model/get-submit-label";
+import { useColumnFormModalStore } from "../view-model/column-form-modal-store";
 
-import { FormLayout } from "../ui/form-layout.tsx";
-import { TitleField } from "../ui/title-field.tsx";
-import { FormActions } from "../ui/form-actions.tsx";
+import { FormLayout } from "../ui/form-layout";
+import { TitleField } from "../ui/title-field";
+import { FormActions } from "../ui/form-actions";
 
 const useColumnFormSubmit = (editingColumn: Column | null) => {
   const { createColumn, updateColumn } = useUpsertColumn();

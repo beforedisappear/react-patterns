@@ -1,5 +1,5 @@
 import { ChangeEvent, useState } from "react";
-import { UserFormData } from "../domain.ts";
+import { UserFormData } from "../domain";
 
 export const useUserForm = (initialData: UserFormData) => {
   const [name, setName] = useState(initialData.name);

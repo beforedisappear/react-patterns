@@ -1,5 +1,5 @@
-import { Card } from "../domain.ts";
-import { useCardFormModalStore } from "../view-model/use-card-form-modal-store.ts";
+import { Card } from "../domain";
+import { useCardFormModalStore } from "../view-model/use-card-form-modal-store";
 
 export const useCardFormModal = () => {
   const setIsCardModalOpen = useCardFormModalStore(

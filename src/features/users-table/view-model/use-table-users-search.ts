@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from "react";
 import { getUserFilterBySearchQuery } from "@/entities/users";
-import { User } from "../domain.ts";
+import { User } from "../domain";
 
 export const useTableUsersSearch = ({ users }: { users: User[] }) => {
   const [searchQuery, setSearchQuery] = useState("");

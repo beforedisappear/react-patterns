@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Column } from "../domain.ts";
+import { Column } from "../domain";
 
 export const useColumnFormModalStore = create<{
   isColumnModalOpen: boolean;

@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import { ROOT_ROUTE, USERS_ROUTE } from "@/kernel/routing.ts";
+import { ROOT_ROUTE, USERS_ROUTE } from "@/kernel/routing";
 
 import { BoardPage } from "@/pages/board";
 import { UsersPage } from "@/pages/users";

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Card } from "../domain.ts";
+import { Card } from "../domain";
 
 export const useCardFormModalStore = create<{
   isCardModalOpen: boolean;

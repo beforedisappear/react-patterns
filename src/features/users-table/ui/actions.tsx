@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { Button } from "@/shared/ui/button.tsx";
+import { Button } from "@/shared/ui/button";
 
 export const AddUserAction: FC<{ onClick: () => void }> = (props) => (
   <Button variant="primary" {...props}>

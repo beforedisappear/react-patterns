@@ -1,5 +1,5 @@
 import { FC, InputHTMLAttributes } from "react";
-import { SearchInput } from "@/shared/ui/search-input.tsx";
+import { SearchInput } from "@/shared/ui/search-input";
 
 export const BoardSearchInput: FC<
   Omit<InputHTMLAttributes<HTMLInputElement>, "size">

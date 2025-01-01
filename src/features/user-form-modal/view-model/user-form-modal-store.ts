@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { User } from "../domain.ts";
+import { User } from "../domain";
 
 export const useUserFormModalStore = create<{
   isUserModalOpen: boolean;

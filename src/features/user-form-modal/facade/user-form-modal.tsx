@@ -1,20 +1,20 @@
 import { FC } from "react";
 
-import { Modal } from "@/shared/ui/modal.tsx";
-import { handleSubmit } from "@/shared/lib/form.ts";
+import { Modal } from "@/shared/ui/modal";
+import { handleSubmit } from "@/shared/lib/form";
 
 import { useUpsertUser } from "@/entities/users";
 
-import { User, UserFormData } from "../domain.ts";
+import { User, UserFormData } from "../domain";
 
-import { useUserForm } from "../view-model/use-user-form.ts";
-import { getSubmitLabel } from "../view-model/get-submit-label.tsx";
-import { getInitialData } from "../view-model/get-initial-data.ts";
-import { useUserFormModalStore } from "../view-model/user-form-modal-store.ts";
+import { useUserForm } from "../view-model/use-user-form";
+import { getSubmitLabel } from "../view-model/get-submit-label";
+import { getInitialData } from "../view-model/get-initial-data";
+import { useUserFormModalStore } from "../view-model/user-form-modal-store";
 
-import { FormLayout } from "../ui/form-layout.tsx";
-import { FormActions } from "../ui/form-actions.tsx";
-import { EmailField, NameField, RoleField } from "../ui/form-fields.tsx";
+import { FormLayout } from "../ui/form-layout";
+import { FormActions } from "../ui/form-actions";
+import { EmailField, NameField, RoleField } from "../ui/form-fields";
 
 const useUserFormSubmit = (editingUser: User | null) => {
   const { createUser, updateUser } = useUpsertUser();

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { UsersStore } from "../../domain.ts";
+import { UsersStore } from "../../domain";
 
 export const useUsersStore = create<UsersStore>((setState, getState) => ({
   users: [],

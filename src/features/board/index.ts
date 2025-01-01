@@ -1,1 +1,1 @@
-export { Board } from "./facade/board.tsx";
+export { Board } from "./facade/board";

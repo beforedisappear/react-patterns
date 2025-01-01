@@ -1,5 +1,5 @@
 import { useState, DragEvent } from "react";
-import { Column } from "../../domain.ts";
+import { Column } from "../../domain";
 
 export const useDraggableColumn = (
   {

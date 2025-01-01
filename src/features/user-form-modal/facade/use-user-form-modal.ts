@@ -1,5 +1,5 @@
-import { User } from "../domain.ts";
-import { useUserFormModalStore } from "../view-model/user-form-modal-store.ts";
+import { User } from "../domain";
+import { useUserFormModalStore } from "../view-model/user-form-modal-store";
 
 export const useUserFormModal = () => {
   const setIsUserModalOpen = useUserFormModalStore(

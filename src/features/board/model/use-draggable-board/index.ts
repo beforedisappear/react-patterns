@@ -1,9 +1,9 @@
 import { DragEvent } from "react";
 
-import { Card, Column } from "../../domain.ts";
+import { Card, Column } from "../../domain";
 
-import { useDraggableCard } from "./use-draggable-card.ts";
-import { useDraggableColumn } from "./use-draggable-column.ts";
+import { useDraggableCard } from "./use-draggable-card";
+import { useDraggableColumn } from "./use-draggable-column";
 
 export const useDraggableBoard = (
   {

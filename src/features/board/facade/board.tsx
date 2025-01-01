@@ -1,6 +1,6 @@
 import { FC } from "react";
 
-import { Button } from "@/shared/ui/button.tsx";
+import { Button } from "@/shared/ui/button";
 
 import { patchApiColumn } from "@/kernel/api";
 
@@ -17,26 +17,26 @@ import {
 } from "@/entities/board";
 import { useGetUserById } from "@/entities/users";
 
-import { Card, Column } from "../domain.ts";
+import { Card, Column } from "../domain";
 
 import { useDraggableBoard } from "../model/use-draggable-board";
 
-import { useBoardCardSearch } from "../view-model/use-board-card-search.ts";
-import { useUnassignedToggler } from "../view-model/use-unassigned-toggler.ts";
+import { useBoardCardSearch } from "../view-model/use-board-card-search";
+import { useUnassignedToggler } from "../view-model/use-unassigned-toggler";
 
-import { BoardLayout } from "../ui/board-layout.tsx";
+import { BoardLayout } from "../ui/board-layout";
 import {
   DraggableCardWrapper,
   StartDraggableCardWrapper,
-} from "../ui/draggable-card-wrappers.tsx";
-import { DraggableCardInner } from "../ui/draggable-card-inner.tsx";
-import { StaticColumn } from "../ui/static-column.tsx";
-import { AddCardButton } from "../ui/add-card-button.tsx";
-import { BoardSearchInput } from "../ui/search-inputs.tsx";
-import { ToggleUnassignedButton } from "../ui/toggle-unassigned-button.tsx";
-import { DeleteColumnButton, EditColumnButton } from "../ui/column-actions.tsx";
+} from "../ui/draggable-card-wrappers";
+import { DraggableCardInner } from "../ui/draggable-card-inner";
+import { StaticColumn } from "../ui/static-column";
+import { AddCardButton } from "../ui/add-card-button";
+import { BoardSearchInput } from "../ui/search-inputs";
+import { ToggleUnassignedButton } from "../ui/toggle-unassigned-button";
+import { DeleteColumnButton, EditColumnButton } from "../ui/column-actions";
 
-import { SortableColumn } from "./sortable-column.tsx";
+import { SortableColumn } from "./sortable-column";
 
 type BoardProps = {
   handleEditCardModalOpen: (card: Card) => () => void;

@@ -10,7 +10,7 @@ export {
   getColumnCards,
   getUnassignedCards,
   getSortableBoardColumns,
-} from "./domain.ts";
+} from "./domain";
 
 export {
   useInitBoardStore,
@@ -18,4 +18,4 @@ export {
   useSetBoardCards,
   useBoardStoreColumns,
   useSetBoardColumns,
-} from "./facade/board-store.ts";
+} from "./facade/board-store";

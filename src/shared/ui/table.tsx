@@ -1,5 +1,5 @@
 import { FC, PropsWithChildren } from "react";
-import { cn } from "@/shared/lib/css.ts";
+import { cn } from "@/shared/lib/css";
 
 export const Table: FC<PropsWithChildren & { className?: string }> = ({
   children,

@@ -1,5 +1,5 @@
 import { forwardRef, InputHTMLAttributes } from "react";
-import { cn } from "../lib/css.ts";
+import { cn } from "../lib/css";
 
 type SearchInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
   size?: "sm" | "md";

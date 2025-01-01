@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { Button } from "@/shared/ui/button.tsx";
+import { Button } from "@/shared/ui/button";
 
 export const AddCardButton: FC<{ onClick: () => void }> = ({ onClick }) => (
   <Button

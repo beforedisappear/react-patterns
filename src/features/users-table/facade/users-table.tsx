@@ -2,18 +2,14 @@ import { FC } from "react";
 
 import { useUsers, useDeleteUser } from "@/entities/users";
 
-import { User } from "../domain.ts";
+import { User } from "../domain";
 
 import { useTableUsersSearch } from "../view-model/use-table-users-search";
 
-import { Layout } from "../ui/layout.tsx";
-import {
-  AddUserAction,
-  DeleteUserAction,
-  EditUserAction,
-} from "../ui/actions.tsx";
-import { SearchUserInput } from "../ui/search-user-input.tsx";
-import { UsersTable as UsersTableView, UserTableRow } from "../ui/table.tsx";
+import { Layout } from "../ui/layout";
+import { AddUserAction, DeleteUserAction, EditUserAction } from "../ui/actions";
+import { SearchUserInput } from "../ui/search-user-input";
+import { UsersTable as UsersTableView, UserTableRow } from "../ui/table";
 
 type UsersListProps = {
   onAddUserModalOpen: () => void;

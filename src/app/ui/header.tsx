@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
-import { ROOT_ROUTE, USERS_ROUTE } from "@/kernel/routing.ts";
-import { cn } from "@/shared/lib/css.ts";
+import { ROOT_ROUTE, USERS_ROUTE } from "@/kernel/routing";
+import { cn } from "@/shared/lib/css";
 
 export const Header = () => {
   const location = useLocation();

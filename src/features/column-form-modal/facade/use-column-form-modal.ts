@@ -1,5 +1,5 @@
-import { Column } from "../domain.ts";
-import { useColumnFormModalStore } from "../view-model/column-form-modal-store.ts";
+import { Column } from "../domain";
+import { useColumnFormModalStore } from "../view-model/column-form-modal-store";
 
 export const useColumnFormModal = () => {
   const setIsColumnModalOpen = useColumnFormModalStore(

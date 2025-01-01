@@ -1,4 +1,4 @@
-import { UserFormData, User } from "../domain.ts";
+import { UserFormData, User } from "../domain";
 
 export const getInitialData = (editingUser: User | null): UserFormData =>
   editingUser

@@ -1,16 +1,16 @@
 import { FC, Fragment, ReactNode } from "react";
 
-import { Card, Column } from "../domain.ts";
+import { Card, Column } from "../domain";
 
-import { useColumnCardSearch } from "../view-model/use-column-card-search.ts";
+import { useColumnCardSearch } from "../view-model/use-column-card-search";
 
 import {
   DraggableColumn,
   DraggableColumnInner,
   DraggableColumnInnerProps,
   DraggableColumnProps,
-} from "../ui/draggable-column.tsx";
-import { ColumnSearchInput } from "../ui/search-inputs.tsx";
+} from "../ui/draggable-column";
+import { ColumnSearchInput } from "../ui/search-inputs";
 
 type SortableColumnProps = {
   column: Column;

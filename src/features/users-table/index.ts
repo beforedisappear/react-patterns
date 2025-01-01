@@ -1,1 +1,1 @@
-export { UsersTable } from "./facade/users-table.tsx";
+export { UsersTable } from "./facade/users-table";

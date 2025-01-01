@@ -7,11 +7,6 @@ export {
   postApiColumn,
   patchApiColumn,
   deleteApiColumn,
-} from "./board.ts";
+} from "./board";
 
-export {
-  getApiUsers,
-  postApiUser,
-  putApiUser,
-  deleteApiUser,
-} from "./users.ts";
+export { getApiUsers, postApiUser, putApiUser, deleteApiUser } from "./users";

@@ -1,4 +1,4 @@
-import { Card, CardFormData } from "../domain.ts";
+import { Card, CardFormData } from "../domain";
 
 export const getInitialData = (
   editingCard: Card | null,

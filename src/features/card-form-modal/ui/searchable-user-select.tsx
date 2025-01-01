@@ -1,10 +1,10 @@
 import { FC } from "react";
 
 import { Label } from "@/shared/ui/form";
-import { Button } from "@/shared/ui/button.tsx";
-import { SearchableSelect } from "@/shared/ui/searchable-select.tsx";
+import { Button } from "@/shared/ui/button";
+import { SearchableSelect } from "@/shared/ui/searchable-select";
 
-import { User } from "../domain.ts";
+import { User } from "../domain";
 
 type SearchableUserSelectProps = {
   users: User[];

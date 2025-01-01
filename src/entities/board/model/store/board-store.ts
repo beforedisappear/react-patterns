@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { BoardStore } from "../../domain.ts";
+import { BoardStore } from "../../domain";
 
 export const useBoardStore = create<BoardStore>((setState, getState) => ({
   cards: [],

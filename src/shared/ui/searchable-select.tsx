@@ -1,5 +1,5 @@
 import { ReactNode, useState } from "react";
-import { cn } from "@/shared/lib/css.ts";
+import { cn } from "@/shared/lib/css";
 
 type SearchableSelectProps<
   Id extends string | number,
