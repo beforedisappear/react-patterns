@@ -2,7 +2,7 @@ import { FC, Fragment, ReactNode } from "react";
 
 import { Card, Column } from "../domain";
 
-import { useColumnCardSearch } from "../view-model/use-column-card-search";
+import { useColumnCardSearch } from "../model/use-column-card-search";
 
 import {
   DraggableColumn,

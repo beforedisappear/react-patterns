@@ -19,10 +19,10 @@ import { useGetUserById } from "@/entities/users";
 
 import { Card, Column } from "../domain";
 
-import { useDraggableBoard } from "../model/use-draggable-board";
+import { useBoardCardSearch } from "../model/use-board-card-search";
+import { useUnassignedToggler } from "../model/use-unassigned-toggler";
 
-import { useBoardCardSearch } from "../view-model/use-board-card-search";
-import { useUnassignedToggler } from "../view-model/use-unassigned-toggler";
+import { useDraggableBoard } from "../view-model/use-draggable-board";
 
 import { BoardLayout } from "../ui/board-layout";
 import {
