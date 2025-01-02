@@ -1,5 +1,5 @@
 import { patchApiCard, postApiCard } from "@/kernel/api";
-import { useBoardStore } from "../store";
+import { useBoardStore } from "../board-store";
 
 export const useUpsertCard = () => {
   const addStoreCard = useBoardStore(({ addCard }) => addCard);

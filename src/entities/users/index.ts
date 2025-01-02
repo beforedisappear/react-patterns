@@ -3,5 +3,6 @@ export {
   useUsers,
   useGetUserById,
 } from "./facade/users-store";
-export { useUpsertUser, useDeleteUser } from "./model/mutations";
+export { useUpsertUser } from "./model/mutations/use-upsert-user";
+export { useDeleteUser } from "./model/mutations/use-delete-user";
 export { getUserFilterBySearchQuery } from "./domain";

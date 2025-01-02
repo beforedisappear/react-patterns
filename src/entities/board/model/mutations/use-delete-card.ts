@@ -1,5 +1,5 @@
 import { deleteApiCard } from "@/kernel/api";
-import { useBoardStore } from "../store";
+import { useBoardStore } from "../board-store";
 
 export const useDeleteCard = () => {
   const removeCardById = useBoardStore(({ removeCardById }) => removeCardById);

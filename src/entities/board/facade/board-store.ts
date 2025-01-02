@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { getApiCards, getApiColumns } from "@/kernel/api";
-import { useBoardStore } from "../model/store";
+import { useBoardStore } from "../model/board-store";
 
 export const useBoardStoreColumns = () =>
   useBoardStore(({ columns }) => columns);

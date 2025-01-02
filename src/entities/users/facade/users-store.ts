@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { getApiUsers } from "@/kernel/api";
-import { useUsersStore } from "../model/store";
 import { User } from "../domain";
+import { useUsersStore } from "../model/users-store";
 
 export const useUsers = () => {
   return useUsersStore(({ users }) => users);

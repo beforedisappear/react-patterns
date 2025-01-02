@@ -1,5 +1,5 @@
-import { useUsersStore } from "../store";
 import { postApiUser, putApiUser } from "@/kernel/api";
+import { useUsersStore } from "../users-store";
 
 export const useUpsertUser = () => {
   const addStoreUser = useUsersStore(({ addUser }) => addUser);

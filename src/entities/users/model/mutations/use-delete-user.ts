@@ -1,5 +1,5 @@
 import { deleteApiUser } from "@/kernel/api";
-import { useUsersStore } from "../store";
+import { useUsersStore } from "../users-store";
 
 export const useDeleteUser = () => {
   const removeUser = useUsersStore(({ removeUser }) => removeUser);

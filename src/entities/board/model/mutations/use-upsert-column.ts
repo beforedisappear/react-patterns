@@ -1,5 +1,5 @@
 import { patchApiColumn, postApiColumn } from "@/kernel/api";
-import { useBoardStore } from "../store";
+import { useBoardStore } from "../board-store";
 
 export const useUpsertColumn = () => {
   const getColumnsCount = useBoardStore(

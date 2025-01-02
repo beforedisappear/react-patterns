@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { UsersStore } from "../../domain";
+import { addItem, removeItemById, updateItemById } from "@/shared/lib/items";
+import { UsersStore } from "../domain";
 
 export const useUsersStore = create<UsersStore>((setState, getState) => ({
   users: [],
@@ -12,23 +13,25 @@ export const useUsersStore = create<UsersStore>((setState, getState) => ({
     const { users } = getState();
 
     setState({
-      users: [...users, user],
+      users: addItem({ items: users, item: user }),
     });
   },
   updateUser: (updatedUser) => {
     const { users } = getState();
 
     setState({
-      users: users.map((user) =>
-        user.id === updatedUser.id ? updatedUser : user,
-      ),
+      users: updateItemById({
+        items: users,
+        id: updatedUser.id,
+        updateItem: updatedUser,
+      }),
     });
   },
   removeUser: (userId) => {
     const { users } = getState();
 
     setState({
-      users: users.filter((user) => user.id !== userId),
+      users: removeItemById({ items: users, id: userId }),
     });
   },
 }));
