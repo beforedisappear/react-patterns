@@ -30,11 +30,15 @@ export const postApiColumn = async (createColumnDto: {
   await apiClient.post(COLUMNS_ENDPOINT, createColumnDto);
 };
 
-export const patchApiColumn = (
-  columnId: string,
-  updateColumnDto: { title?: string; order: number },
-): Promise<Column> => {
-  return apiClient.patch(`${COLUMNS_ENDPOINT}/${columnId}`, updateColumnDto);
+export const patchApiColumn = (updateColumnDto: {
+  id: string;
+  title: string;
+  order: number;
+}): Promise<Column> => {
+  return apiClient.patch(
+    `${COLUMNS_ENDPOINT}/${updateColumnDto.id}`,
+    updateColumnDto,
+  );
 };
 
 export const deleteApiColumn = async (columnId: string): Promise<void> => {
@@ -53,17 +57,18 @@ export const postApiCard = async (createCardDto: {
   await apiClient.post(CARDS_ENDPOINT, createCardDto);
 };
 
-export const patchApiCard = async (
-  cardId: string,
-  updateCardDto: {
-    title: string;
-    description: string;
-    columnId: string | null;
-    order: number;
-    userId: string | null;
-  },
-): Promise<Card> => {
-  return apiClient.patch(`${CARDS_ENDPOINT}/${cardId}`, updateCardDto);
+export const patchApiCard = async (updateCardDto: {
+  id: string;
+  title: string;
+  description: string;
+  columnId: string | null;
+  order: number;
+  userId: string | null;
+}): Promise<Card> => {
+  return apiClient.patch(
+    `${CARDS_ENDPOINT}/${updateCardDto.id}`,
+    updateCardDto,
+  );
 };
 
 export const deleteApiCard = async (cardId: string): Promise<void> => {

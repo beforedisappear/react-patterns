@@ -1,19 +1,20 @@
 import { useState, DragEvent } from "react";
 import { Card } from "../../domain";
+import { dropCardService } from "../../model/draggable-board/drop-card-service";
 
 export const useDraggableCard = (
   { cards, setCards }: { cards: Card[]; setCards: (setCards: Card[]) => void },
   {
-    updateCard,
+    updateApiCard,
   }: {
-    updateCard: (updateCardDto: {
+    updateApiCard: (updateCardDto: {
       id: string;
       title: string;
       description: string;
       columnId: string | null;
       order: number;
       userId: string | null;
-    }) => Promise<void>;
+    }) => Promise<unknown>;
   },
 ) => {
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
@@ -26,11 +27,7 @@ export const useDraggableCard = (
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleCardDragOver = (
-    e: DragEvent,
-
-    cardId?: string,
-  ) => {
+  const handleCardDragOver = (e: DragEvent, cardId?: string) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -70,68 +67,45 @@ export const useDraggableCard = (
       return;
     }
 
-    const targetCards = cards.filter(
-      (card) => card.columnId === targetColumnId,
+    const targetCard = dropCardService.getTargetCard({
+      cards,
+      targetCardId,
+    });
+
+    const newOrder = dropCardService.getNewOrder({
+      cards,
+      targetCard,
+      targetColumnId,
+    });
+
+    Promise.all(
+      dropCardService
+        .getNonDraggedCardsUpdateDtos({
+          cards,
+          draggedCard,
+          targetColumnId,
+          newOrder,
+          targetCard,
+        })
+        .map(updateApiCard),
     );
-    let newOrder: number;
 
-    if (targetCardId) {
-      const targetCard = cards.find((card) => card.id === targetCardId);
-      if (targetCard) {
-        newOrder = targetCard.order;
-        // Update orders of other cards in the column
-        await Promise.all(
-          cards
-            .filter(
-              (card) =>
-                card.columnId === targetColumnId &&
-                card.order >= newOrder &&
-                card.id !== draggedCard.id,
-            )
-            .map((card) =>
-              updateCard({
-                id: card.id,
-                title: card.title,
-                description: card.description,
-                columnId: card.columnId,
-                order: card.order + 1,
-                userId: card.userId ?? null,
-              }),
-            ),
-        );
-      } else {
-        newOrder = targetCards.length;
-      }
-    } else {
-      // When dropping in an empty column or at the end of a column
-      newOrder = targetCards.length;
-    }
+    updateApiCard(
+      dropCardService.getDraggedCardUpdateDto({
+        draggedCard,
+        targetColumnId,
+        newOrder,
+      }),
+    );
 
-    // Update the dragged card
-    await updateCard({
-      id: draggedCard.id,
-      title: draggedCard.title,
-      description: draggedCard.description,
-      columnId: targetColumnId,
-      order: newOrder,
-      userId: draggedCard.userId ?? null,
-    });
-
-    const updatedCards = cards.map((card) => {
-      if (card.id === draggedCard.id) {
-        return { ...card, columnId: targetColumnId, order: newOrder };
-      }
-      if (
-        card.columnId === targetColumnId &&
-        card.order >= newOrder &&
-        card.id !== draggedCard.id
-      ) {
-        return { ...card, order: card.order + 1 };
-      }
-      return card;
-    });
-
-    setCards(updatedCards);
+    setCards(
+      dropCardService.getOptimisticCards({
+        cards,
+        draggedCard,
+        targetColumnId,
+        newOrder,
+      }),
+    );
 
     setDraggedCard(null);
     setDragOverCardId(null);

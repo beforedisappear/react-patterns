@@ -29,7 +29,8 @@ export const useUpsertColumn = () => {
     title: string;
     order: number;
   }) => {
-    const updatedColumn = await patchApiColumn(id, {
+    const updatedColumn = await patchApiColumn({
+      id,
       title,
       order,
     });

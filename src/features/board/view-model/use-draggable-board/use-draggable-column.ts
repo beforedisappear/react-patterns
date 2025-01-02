@@ -7,12 +7,13 @@ export const useDraggableColumn = (
     setColumns,
   }: { columns: Column[]; setColumns: (columns: Column[]) => void },
   {
-    patchApiColumn,
+    updateApiColumn,
   }: {
-    patchApiColumn: (
-      columnId: string,
-      updateColumnDto: { order: number },
-    ) => Promise<unknown>;
+    updateApiColumn: (updateColumnDto: {
+      id: string;
+      title: string;
+      order: number;
+    }) => Promise<unknown>;
   },
 ) => {
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
@@ -62,7 +63,9 @@ export const useDraggableColumn = (
 
     // Update all columns in the backend
     await Promise.all(
-      updatedColumns.map((col) => patchApiColumn(col.id, { order: col.order })),
+      updatedColumns.map((col) =>
+        updateApiColumn({ ...col, id: col.id, order: col.order }),
+      ),
     );
   };
 

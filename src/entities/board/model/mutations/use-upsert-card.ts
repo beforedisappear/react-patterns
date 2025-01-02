@@ -48,7 +48,8 @@ export const useUpsertCard = () => {
     order: number;
     userId: string | null;
   }) => {
-    const updatedCard = await patchApiCard(id, {
+    const updatedCard = await patchApiCard({
+      id,
       title,
       description,
       columnId,

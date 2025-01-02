@@ -2,7 +2,7 @@ import { FC } from "react";
 
 import { Button } from "@/shared/ui/button";
 
-import { patchApiColumn } from "@/kernel/api";
+import { patchApiColumn, patchApiCard } from "@/kernel/api";
 
 import {
   getSortableBoardColumns,
@@ -13,7 +13,6 @@ import {
   useDeleteColumn,
   useSetBoardCards,
   useSetBoardColumns,
-  useUpsertCard,
 } from "@/entities/board";
 import { useGetUserById } from "@/entities/users";
 
@@ -58,7 +57,6 @@ export const Board: FC<BoardProps> = ({
   const columns = useBoardStoreColumns();
   const setColumns = useSetBoardColumns();
 
-  const { updateCard } = useUpsertCard();
   const { handleDeleteCard } = useDeleteCard();
   const { handleColumnDelete } = useDeleteColumn();
 
@@ -75,7 +73,7 @@ export const Board: FC<BoardProps> = ({
     getStartDraggableCardProps,
   } = useDraggableBoard(
     { cards, setCards, columns, setColumns },
-    { patchApiColumn, updateCard },
+    { updateApiColumn: patchApiColumn, updateApiCard: patchApiCard },
   );
 
   return (

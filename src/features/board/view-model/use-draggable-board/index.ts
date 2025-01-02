@@ -18,21 +18,22 @@ export const useDraggableBoard = (
     setColumns: (columns: Column[]) => void;
   },
   {
-    patchApiColumn,
-    updateCard,
+    updateApiColumn,
+    updateApiCard,
   }: {
-    patchApiColumn: (
-      columnId: string,
-      updateColumnDto: { order: number },
-    ) => Promise<unknown>;
-    updateCard: (updateCardDto: {
+    updateApiColumn: (updateColumnDto: {
+      id: string;
+      title: string;
+      order: number;
+    }) => Promise<unknown>;
+    updateApiCard: (updateCardDto: {
       id: string;
       title: string;
       description: string;
       columnId: string | null;
       order: number;
       userId: string | null;
-    }) => Promise<void>;
+    }) => Promise<unknown>;
   },
 ) => {
   const {
@@ -41,7 +42,7 @@ export const useDraggableBoard = (
     handleColumnDragStart,
     handleColumnDrop,
     dragOverColumnId,
-  } = useDraggableColumn({ columns, setColumns }, { patchApiColumn });
+  } = useDraggableColumn({ columns, setColumns }, { updateApiColumn });
 
   const {
     handleCardDragEnd,
@@ -50,7 +51,7 @@ export const useDraggableBoard = (
     handleCardDrop,
     dragOverCardId,
     draggedCard,
-  } = useDraggableCard({ cards, setCards }, { updateCard });
+  } = useDraggableCard({ cards, setCards }, { updateApiCard });
 
   const handleDragEnd = () => {
     handleColumnDragEnd();
