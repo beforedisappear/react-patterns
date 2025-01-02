@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Card } from "../../domain";
-import { dropCardService } from "../../model/draggable-board/drop-card-service";
+import { dropCardService } from "./drop-card-service";
 
 export const useDraggableCard = (
   { cards, setCards }: { cards: Card[]; setCards: (setCards: Card[]) => void },

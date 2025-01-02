@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Column } from "../../domain";
-import { dropColumnService } from "../../model/draggable-board/drop-column-service";
+import { dropColumnService } from "./drop-column-service";
 
 export const useDraggableColumn = (
   {
