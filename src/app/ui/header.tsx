@@ -1,10 +1,13 @@
-import { Link, useLocation } from "react-router-dom";
-import { ROOT_ROUTE, USERS_ROUTE } from "@/kernel/routing";
+import { FC } from "react";
+import { Link } from "react-router-dom";
 import { cn } from "@/shared/lib/css";
+import { ROOT_ROUTE, USERS_ROUTE } from "@/kernel/routing";
 
-export const Header = () => {
-  const location = useLocation();
+type HeaderProps = {
+  pathname: string;
+};
 
+export const Header: FC<HeaderProps> = ({ pathname }) => {
   return (
     <header className="sticky top-0 z-[1000] bg-white shadow">
       <div className="max-w-[1200px] mx-auto px-8 py-4 flex items-center justify-between">
@@ -15,8 +18,7 @@ export const Header = () => {
             className={cn(
               "relative py-2 text-gray-500 hover:text-blue-500 transition-colors",
               "after:opacity-0 after:absolute after:h-[2px] after:right-0 after:left-0 after:bottom-0 after:bg-blue-500",
-              location.pathname === ROOT_ROUTE &&
-                "text-blue-500 after:opacity-1",
+              pathname === ROOT_ROUTE && "text-blue-500 after:opacity-1",
             )}
           >
             Home
@@ -26,8 +28,7 @@ export const Header = () => {
             className={cn(
               "relative py-2 text-gray-500 hover:text-blue-500 transition-colors",
               "after:opacity-0 after:absolute after:h-[2px] after:right-0 after:left-0 after:bottom-0 after:bg-blue-500",
-              location.pathname === USERS_ROUTE &&
-                "text-blue-500 after:opacity-1",
+              pathname === USERS_ROUTE && "text-blue-500 after:opacity-1",
             )}
           >
             Users

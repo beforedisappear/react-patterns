@@ -5,12 +5,12 @@ import { ROOT_ROUTE, USERS_ROUTE } from "@/kernel/routing";
 import { BoardPage } from "@/pages/board";
 import { UsersPage } from "@/pages/users";
 
-import { Layout } from "./ui/layout";
+import { AppLayout } from "./facade/app-layout";
 
 export const router = createBrowserRouter([
   {
     path: ROOT_ROUTE,
-    element: <Layout />,
+    element: <AppLayout />,
     children: [
       {
         index: true,
