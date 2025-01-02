@@ -1,66 +1,54 @@
-import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
-import { Label } from '@/shared/ui/label';
-import { Modal, ModalProps } from '@/shared/ui/modal';
+import { Modal } from '@/shared/ui/modal';
 
-import { Column } from '../model/types';
+import { useColumnForm } from '../hooks/use-column-form';
+import { useColumnModalContext } from '../model/context';
+import { ColumnForm } from './column-form';
 
 type Props = {
-  className?: string;
-  editingColumn: Column | null;
-  onSubmit: (columnTitle: string) => void;
-  columnTitle: string;
-  setColumnTitle: (v: string) => void;
-} & ModalProps;
+  createColumn?: (columnTitle: string) => void;
+  updateColumn?: (id: string, columnTitle: string, order: number) => void;
+};
 
 export const ColumnModal = (props: Props) => {
-  const {
-    open,
-    onOpenChange,
+  const { createColumn, updateColumn } = props;
+
+  const { editingColumn, isColumnModalOpen, setEditingColumn, setIsColumnModalOpen } =
+    useColumnModalContext();
+
+  const { columnTitle, handleColumnModalSubmit, setColumnTitle } = useColumnForm({
+    createColumn,
+    updateColumn,
     editingColumn,
-    onSubmit,
-    columnTitle,
-    setColumnTitle,
-  } = props;
+  });
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      setColumnTitle('');
+      setEditingColumn(null);
+    }
+    setIsColumnModalOpen(open);
+  };
+
+  const handleSubmit = () => {
+    handleColumnModalSubmit(columnTitle);
+    handleOpenChange(false);
+  };
+
   return (
     <Modal
       title={
-        <h2 className="text-xl font-semibold">
-          {editingColumn ? 'Edit Column' : 'Add Column'}
-        </h2>
+        <h2 className="text-xl font-semibold">{editingColumn ? 'Edit Column' : 'Add Column'}</h2>
       }
-      onOpenChange={onOpenChange}
-      open={open}
+      onOpenChange={handleOpenChange}
+      open={isColumnModalOpen}
     >
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          onSubmit?.(columnTitle);
-        }}
-        className="space-y-4"
-      >
-        <Label>
-          Title
-          <Input
-            value={columnTitle}
-            onChange={(v) => setColumnTitle(v)}
-            required
-            autoFocus
-          />
-        </Label>
-
-        <div className="flex justify-end gap-2">
-          <Button
-            onClick={() => {
-              onOpenChange(false);
-            }}
-            variant="secondary"
-          >
-            Cancel
-          </Button>
-          <Button type="submit">{editingColumn ? 'Update' : 'Create'}</Button>
-        </div>
-      </form>
+      <ColumnForm
+        editingColumn={editingColumn}
+        onChangeTitle={setColumnTitle}
+        title={columnTitle}
+        onSubmit={handleSubmit}
+        onCancelClick={() => handleOpenChange(false)}
+      />
     </Modal>
   );
 };

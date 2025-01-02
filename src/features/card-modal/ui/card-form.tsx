@@ -8,6 +8,7 @@ import { TextArea } from '@/shared/ui/textarea';
 
 type Props = {
   formData?: Omit<TCard, 'id' | 'order'>;
+  editingCard?: TCard;
   onChangeTitle?: (v: string) => void;
   onChangeDescription?: (v: string) => void;
   onChangeColumn?: (v: string) => void;
@@ -25,17 +26,13 @@ export const CardForm = (props: Props) => {
     onChangeTitle,
     columns,
     onSubmit,
+    editingCard,
   } = props;
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <Label>
         Title
-        <Input
-          value={formData?.title ?? ''}
-          onChange={onChangeTitle}
-          required
-          autoFocus
-        />
+        <Input value={formData?.title ?? ''} onChange={onChangeTitle} required autoFocus />
       </Label>
 
       <Label>
@@ -48,13 +45,10 @@ export const CardForm = (props: Props) => {
         />
       </Label>
 
-      {formData && (
+      {editingCard && (
         <Label>
           Column
-          <Select
-            value={formData.columnId ?? undefined}
-            onChange={onChangeColumn}
-          >
+          <Select value={formData?.columnId ?? undefined} onChange={onChangeColumn}>
             <Select.Option value="">Без колонки</Select.Option>
             {columns?.map((column) => (
               <Select.Option key={column.id} value={column.id}>

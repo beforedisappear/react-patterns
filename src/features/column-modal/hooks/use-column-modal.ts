@@ -1,30 +1,12 @@
-import { Column } from '../model/types';
+import { TColumn } from '@/entities/board';
+
 import { useState } from 'react';
 
-export const useColumnModal = ({
-  createColumn,
-  updateColumn,
-}: {
-  createColumn?: (columnTitle: string) => void;
-  updateColumn?: (id: string, columnTitle: string, order: number) => void;
-}) => {
+export const useColumnModal = () => {
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [columnTitle, setColumnTitle] = useState('');
-  const [editingColumn, setEditingColumn] = useState<Column | null>(null);
+  const [editingColumn, setEditingColumn] = useState<TColumn | null>(null);
 
-  const handleColumnModalSubmit = (columnTitle: string) => {
-    if (editingColumn) {
-      updateColumn?.(editingColumn.id, columnTitle, editingColumn.order);
-    } else {
-      createColumn?.(columnTitle);
-    }
-    setIsColumnModalOpen(false);
-    setEditingColumn(null);
-    setColumnTitle('');
-  };
-
-  const handleSetEditingColumn = (c: Column | null) => {
-    setColumnTitle(c?.title ?? '');
+  const handleSetEditingColumn = (c: TColumn | null) => {
     setEditingColumn(c);
   };
 
@@ -37,11 +19,8 @@ export const useColumnModal = ({
 
   return {
     isColumnModalOpen,
-    columnTitle,
     editingColumn,
     setEditingColumn: handleSetEditingColumn,
     setIsColumnModalOpen: handleOpenChange,
-    setColumnTitle,
-    handleColumnModalSubmit,
   };
 };

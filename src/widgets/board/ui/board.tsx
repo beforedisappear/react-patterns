@@ -1,6 +1,5 @@
 import { CardModal, useCardModalOpen } from '@/features/card-modal';
-import { ColumnModal } from '@/features/column-modal';
-import { useColumnModal } from '@/features/column-modal/hooks/use-column-modal';
+import { ColumnModal, useColumnModalOpen } from '@/features/column-modal';
 
 import {
   Board,
@@ -25,16 +24,6 @@ export const BoardWidget = () => {
   const { columns, setColumns, createColumn, updateColumn, deleteColumn } = useColumns({
     setCards,
   });
-
-  const {
-    columnTitle,
-    isColumnModalOpen,
-    setColumnTitle,
-    setIsColumnModalOpen,
-    handleColumnModalSubmit,
-    editingColumn,
-    setEditingColumn,
-  } = useColumnModal({ createColumn, updateColumn });
 
   const { filteredCards, searchQuery, setSearchQuery } = useFilteredCards({
     cards,
@@ -77,6 +66,7 @@ export const BoardWidget = () => {
   };
 
   const { addCard, editCard } = useCardModalOpen();
+  const { openCreateColumn, openEditColumn } = useColumnModalOpen();
 
   return (
     <Board
@@ -86,7 +76,7 @@ export const BoardWidget = () => {
           showUnassigned={showUnassigned}
           searchQuery={searchQuery}
           onChangeSearchQuery={setSearchQuery}
-          onAddColClick={() => setIsColumnModalOpen(true)}
+          onAddColClick={openCreateColumn}
         />
       }
       columns={
@@ -129,10 +119,7 @@ export const BoardWidget = () => {
               addCard={<Column.AddCardButton onClick={() => addCard(column.id)} />}
               actions={
                 <Column.Actions
-                  onEditClick={() => {
-                    setEditingColumn(column);
-                    setIsColumnModalOpen(true);
-                  }}
+                  onEditClick={() => openEditColumn(column)}
                   onDeleteClick={() => {
                     deleteColumn(column.id);
                   }}
@@ -151,14 +138,7 @@ export const BoardWidget = () => {
       }
       modals={
         <>
-          <ColumnModal
-            open={isColumnModalOpen}
-            editingColumn={editingColumn}
-            onSubmit={handleColumnModalSubmit}
-            setColumnTitle={setColumnTitle}
-            columnTitle={columnTitle}
-            onOpenChange={setIsColumnModalOpen}
-          />
+          <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
           <CardModal columns={columns} createCard={createCard} updateCard={updateCard} />
         </>
       }
