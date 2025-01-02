@@ -2,6 +2,7 @@ import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Modal, ModalProps } from '@/shared/ui/modal';
+
 import { Column } from '../model/types';
 
 type Props = {

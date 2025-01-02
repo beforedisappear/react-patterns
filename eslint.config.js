@@ -1,8 +1,9 @@
-import globals from 'globals';
 import pluginJs from '@eslint/js';
-import tseslint from 'typescript-eslint';
-import pluginReact from 'eslint-plugin-react';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import pluginReact from 'eslint-plugin-react';
+import simpleImportSort from 'eslint-plugin-simple-import-sort'; // Import the plugin
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 /** @type {import('eslint').Linter.FlatConfig[]} */
 export default [
@@ -13,8 +14,26 @@ export default [
   pluginReact.configs.flat.recommended,
   eslintPluginPrettierRecommended,
   {
+    plugins: {
+      'simple-import-sort': simpleImportSort,
+    },
     rules: {
       'react/react-in-jsx-scope': 'off',
+      'simple-import-sort/exports': 'error',
+      'simple-import-sort/imports': [
+        'error',
+        {
+          groups: [
+            ['^@/test.*'],
+            ['^@/app.*'],
+            ['^@/pages.*'],
+            ['^@/widgets.*'],
+            ['^@/feature.*'],
+            ['^@/entities.*'],
+            ['^@/shared.*', '^~/styles/colors.module.scss'],
+          ],
+        },
+      ],
     },
   },
 ];

@@ -1,7 +1,13 @@
-import { BoardFacade } from '@/entities/board';
+import { BoardWidget } from '@/widgets/board';
+
+import { CardModalContextProvider } from '@/features/card-modal';
 
 function App() {
-  return <BoardFacade />;
+  return (
+    <CardModalContextProvider>
+      <BoardWidget />
+    </CardModalContextProvider>
+  );
 }
 
 export default App;

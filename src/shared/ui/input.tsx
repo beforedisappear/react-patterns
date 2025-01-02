@@ -1,5 +1,5 @@
-import { ComponentProps } from 'react';
 import { cn } from '../lib';
+import { ComponentProps } from 'react';
 
 export type InputProps<T extends string> = Omit<
   ComponentProps<'input'>,

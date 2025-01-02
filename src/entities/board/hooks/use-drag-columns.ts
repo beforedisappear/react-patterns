@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Column } from '../model/types';
 import { BoardService } from '../model/board.service';
+import { Column } from '../model/types';
+import { useState } from 'react';
 
 export const useDragColumns = ({
   columns,

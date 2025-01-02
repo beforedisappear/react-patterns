@@ -1,8 +1,9 @@
 import { DragHandle } from '@/shared/assets/drag-handle';
 import { cn } from '@/shared/lib';
-import { ComponentProps, ReactNode } from 'react';
-import { Card as TCard } from '../model/types';
 import { Button } from '@/shared/ui/button';
+
+import { Card as TCard } from '../model/types';
+import { ComponentProps, ReactNode } from 'react';
 
 type Props = {
   card: TCard;
