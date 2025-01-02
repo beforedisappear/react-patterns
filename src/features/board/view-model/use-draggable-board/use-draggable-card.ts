@@ -21,13 +21,11 @@ export const useDraggableCard = (
 
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
 
-  const handleCardDragStart = (e: DragEvent, card: Card) => {
-    e.stopPropagation();
+  const handleCardDragStart = (card: Card) => {
     setDraggedCard(card);
-    e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleCardDragOver = (e: DragEvent, cardId?: string) => {
+  const handleCardDragOver = (e: DragEvent, cardId: string | undefined) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -39,14 +37,13 @@ export const useDraggableCard = (
     }
   };
 
-  const handleCardDrop = async (
-    e: DragEvent,
-    targetColumnId: string,
-    targetCardId?: string,
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-
+  const handleCardDrop = ({
+    targetColumnId,
+    targetCardId,
+  }: {
+    targetColumnId: string;
+    targetCardId: string | null;
+  }) => {
     if (!draggedCard) {
       setDragOverCardId(null);
       return;

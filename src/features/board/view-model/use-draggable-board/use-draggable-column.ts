@@ -20,10 +20,8 @@ export const useDraggableColumn = (
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
 
-  const handleColumnDragStart = (e: DragEvent, column: Column) => {
-    e.stopPropagation();
+  const handleColumnDragStart = (column: Column) => {
     setDraggedColumn(column);
-    e.dataTransfer.effectAllowed = "move";
   };
 
   const handleColumnDragOver = (e: DragEvent, columnId: string) => {
@@ -35,10 +33,7 @@ export const useDraggableColumn = (
     }
   };
 
-  const handleColumnDrop = async (e: DragEvent, targetColumnId: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-
+  const handleColumnDrop = ({ targetColumnId }: { targetColumnId: string }) => {
     if (!draggedColumn || draggedColumn.id === targetColumnId) {
       setDraggedColumn(null);
       setDragOverColumnId(null);

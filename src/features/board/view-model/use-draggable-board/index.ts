@@ -2,6 +2,8 @@ import { DragEvent } from "react";
 
 import { Card, Column } from "../../domain";
 
+import { handleDrop, handleDragStart } from "../../lib/drag-n-drop";
+
 import { useDraggableCard } from "./use-draggable-card";
 import { useDraggableColumn } from "./use-draggable-column";
 
@@ -59,11 +61,11 @@ export const useDraggableBoard = (
   };
 
   const getDraggableColumnProps = (column: Column) => ({
-    isDraggedOver: dragOverColumnId === column.id,
-    onDragStart: (e: DragEvent) => handleColumnDragStart(e, column),
+    onDragStart: handleDragStart(() => handleColumnDragStart(column)),
     onDragOver: (e: DragEvent) => handleColumnDragOver(e, column.id),
-    onDrop: (e: DragEvent) => handleColumnDrop(e, column.id),
+    onDrop: handleDrop(() => handleColumnDrop({ targetColumnId: column.id })),
     onDragEnd: handleDragEnd,
+    isDraggedOver: dragOverColumnId === column.id,
   });
 
   const getDraggableColumnInnerProps = (
@@ -73,20 +75,30 @@ export const useDraggableBoard = (
     isDraggedOverEmpty: !!draggedCard && columnCards.length === 0,
 
     onDragOver: (e: DragEvent) => handleCardDragOver(e, column.id),
-    onDrop: (e: DragEvent) => handleCardDrop(e, column.id),
+    onDrop: handleDrop(() =>
+      handleCardDrop({
+        targetColumnId: column.id,
+        targetCardId: null,
+      }),
+    ),
   });
 
   const getDraggableCardProps = (card: Card, column: Column) => ({
-    onDragStart: (e: DragEvent) => handleCardDragStart(e, card),
+    onDragStart: handleDragStart(() => handleCardDragStart(card)),
     onDragOver: (e: DragEvent) => handleCardDragOver(e, card.id),
-    onDrop: (e: DragEvent) => handleCardDrop(e, column.id, card.id),
+    onDrop: handleDrop(() =>
+      handleCardDrop({
+        targetColumnId: column.id,
+        targetCardId: card.id,
+      }),
+    ),
     onDragEnd: handleDragEnd,
     isDragged: draggedCard?.id === card.id,
     isDraggedOver: dragOverCardId === card.id,
   });
 
   const getStartDraggableCardProps = (card: Card) => ({
-    onDragStart: (e: DragEvent) => handleCardDragStart(e, card),
+    onDragStart: handleDragStart(() => handleCardDragStart(card)),
   });
 
   return {

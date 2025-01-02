@@ -5,7 +5,7 @@ const getTargetCard = ({
   targetCardId,
 }: {
   cards: Card[];
-  targetCardId: string | undefined;
+  targetCardId: string | null;
 }): Card | null => {
   if (!targetCardId) {
     return null;
