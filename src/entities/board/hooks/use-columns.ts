@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Card, Column } from '../model/types';
 import { BoardService } from '../model/board.service';
+import { Card, Column } from '../model/types';
+import { useEffect, useState } from 'react';
 
 export const useColumns = ({
   setCards,

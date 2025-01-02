@@ -1,11 +1,12 @@
 import { DragHandle } from '@/shared/assets/drag-handle';
 import { cn } from '@/shared/lib';
-import { Input, InputProps } from '@/shared/ui/input';
-import { ComponentProps, ReactNode } from 'react';
-import { Card } from '../model/types';
-import { useFilteredCards } from '../hooks/use-filtered-cards';
 import { Button, ButtonProps } from '@/shared/ui/button';
+import { Input, InputProps } from '@/shared/ui/input';
+
+import { useFilteredCards } from '../hooks/use-filtered-cards';
 import { sortByOrder } from '../lib/sort-by-order';
+import { Card } from '../model/types';
+import { ComponentProps, ReactNode } from 'react';
 
 type Props = Omit<ComponentProps<'div'>, 'title'> & {
   className?: string;

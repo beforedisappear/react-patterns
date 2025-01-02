@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
 import { cn } from '../lib';
+import { ReactNode } from 'react';
 
 export type ModalProps = {
   className?: string;

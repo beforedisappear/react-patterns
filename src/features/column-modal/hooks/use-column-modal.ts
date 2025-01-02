@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { Column } from '../model/types';
+import { useState } from 'react';
 
 export const useColumnModal = ({
   createColumn,

@@ -1,4 +1,5 @@
 import { cn } from '@/shared/lib';
+
 import { ReactNode } from 'react';
 
 type Props = {
