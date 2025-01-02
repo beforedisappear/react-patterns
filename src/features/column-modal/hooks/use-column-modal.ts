@@ -17,10 +17,22 @@ export const useColumnModal = () => {
     setIsColumnModalOpen(o);
   };
 
+  const openEditColumnModal = (column: TColumn) => {
+    setEditingColumn(column);
+    setIsColumnModalOpen(true);
+  };
+
+  const openCreateColumnModal = () => {
+    setIsColumnModalOpen(true);
+    setEditingColumn(null);
+  };
+
   return {
     isColumnModalOpen,
     editingColumn,
     setEditingColumn: handleSetEditingColumn,
     setIsColumnModalOpen: handleOpenChange,
+    openEditColumnModal,
+    openCreateColumnModal,
   };
 };

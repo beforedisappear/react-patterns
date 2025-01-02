@@ -65,8 +65,8 @@ export const BoardWidget = () => {
     handleCardDragEnd();
   };
 
-  const { addCard, editCard } = useCardModalOpen();
-  const { openCreateColumn, openEditColumn } = useColumnModalOpen();
+  const { openCreateCardModal, openEditCardModal } = useCardModalOpen();
+  const { openCreateColumnModal, openEditColumnModal } = useColumnModalOpen();
 
   return (
     <Board
@@ -76,7 +76,7 @@ export const BoardWidget = () => {
           showUnassigned={showUnassigned}
           searchQuery={searchQuery}
           onChangeSearchQuery={setSearchQuery}
-          onAddColClick={openCreateColumn}
+          onAddColClick={openCreateColumnModal}
         />
       }
       columns={
@@ -108,7 +108,7 @@ export const BoardWidget = () => {
                   actions={
                     <Card.Actions
                       onDeleteClick={() => deleteCard(card.id)}
-                      onEditClick={() => editCard(card)}
+                      onEditClick={() => openEditCardModal(card)}
                     />
                   }
                 />
@@ -116,10 +116,10 @@ export const BoardWidget = () => {
               renderSearch={({ searchQuery, setSearchQuery }) => (
                 <Column.Search searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
               )}
-              addCard={<Column.AddCardButton onClick={() => addCard(column.id)} />}
+              addCard={<Column.AddCardButton onClick={() => openCreateCardModal(column.id)} />}
               actions={
                 <Column.Actions
-                  onEditClick={() => openEditColumn(column)}
+                  onEditClick={() => openEditColumnModal(column)}
                   onDeleteClick={() => {
                     deleteColumn(column.id);
                   }}
