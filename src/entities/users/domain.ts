@@ -1,3 +1,5 @@
+import { includesCaseInsensitive } from "@/shared/lib/string";
+
 export type User = {
   id: string;
   name: string;
@@ -15,7 +17,7 @@ export type UsersStore = {
 
 export const getUserFilterBySearchQuery =
   (searchQuery: string) =>
-  (user: { name: string; email: string; role: string }) =>
-    user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.role.toLowerCase().includes(searchQuery.toLowerCase());
+  ({ name, email, role }: { name: string; email: string; role: string }) =>
+    includesCaseInsensitive({ string: name, searchString: searchQuery }) ||
+    includesCaseInsensitive({ string: email, searchString: searchQuery }) ||
+    includesCaseInsensitive({ string: role, searchString: searchQuery });
