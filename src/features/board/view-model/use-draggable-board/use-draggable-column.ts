@@ -1,5 +1,6 @@
 import { useState, DragEvent } from "react";
 import { Column } from "../../domain";
+import { dropColumnService } from "../../model/draggable-board/drop-column-service";
 
 export const useDraggableColumn = (
   {
@@ -44,29 +45,17 @@ export const useDraggableColumn = (
       return;
     }
 
-    const sourceIndex = columns.findIndex((col) => col.id === draggedColumn.id);
-    const targetIndex = columns.findIndex((col) => col.id === targetColumnId);
+    const updatedColumns = dropColumnService.getUpdatedColumns({
+      columns,
+      targetColumnId,
+      draggedColumnId: draggedColumn.id,
+    });
 
-    const newColumns = [...columns];
-    const [movedColumn] = newColumns.splice(sourceIndex, 1);
-    newColumns.splice(targetIndex, 0, movedColumn);
-
-    // Update orders
-    const updatedColumns = newColumns.map((col, index) => ({
-      ...col,
-      order: index,
-    }));
+    Promise.all(updatedColumns.map(updateApiColumn));
 
     setColumns(updatedColumns);
     setDraggedColumn(null);
     setDragOverColumnId(null);
-
-    // Update all columns in the backend
-    await Promise.all(
-      updatedColumns.map((col) =>
-        updateApiColumn({ ...col, id: col.id, order: col.order }),
-      ),
-    );
   };
 
   const handleColumnDragEnd = () => {
