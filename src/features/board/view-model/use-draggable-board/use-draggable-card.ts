@@ -1,4 +1,4 @@
-import { useState, DragEvent } from "react";
+import { useState } from "react";
 import { Card } from "../../domain";
 import { dropCardService } from "../../model/draggable-board/drop-card-service";
 
@@ -21,19 +21,19 @@ export const useDraggableCard = (
 
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
 
-  const handleCardDragStart = (card: Card) => {
+  const handleCardDragStart = ({ card }: { card: Card }) => {
     setDraggedCard(card);
   };
 
-  const handleCardDragOver = (e: DragEvent, cardId: string | undefined) => {
-    e.preventDefault();
-    e.stopPropagation();
-
+  const handleCardDragOver = (cardId: string | undefined) => {
     if (draggedCard) {
       if (cardId && draggedCard.id !== cardId) {
         setDragOverCardId(cardId);
       }
-      e.dataTransfer.dropEffect = "move";
+
+      return {
+        dropEffect: "move" as const,
+      };
     }
   };
 

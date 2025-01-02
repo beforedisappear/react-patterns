@@ -1,4 +1,4 @@
-import { useState, DragEvent } from "react";
+import { useState } from "react";
 import { Column } from "../../domain";
 import { dropColumnService } from "../../model/draggable-board/drop-column-service";
 
@@ -20,14 +20,11 @@ export const useDraggableColumn = (
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
 
-  const handleColumnDragStart = (column: Column) => {
+  const handleColumnDragStart = ({ column }: { column: Column }) => {
     setDraggedColumn(column);
   };
 
-  const handleColumnDragOver = (e: DragEvent, columnId: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-
+  const handleColumnDragOver = ({ columnId }: { columnId: string }) => {
     if (draggedColumn && draggedColumn.id !== columnId) {
       setDragOverColumnId(columnId);
     }

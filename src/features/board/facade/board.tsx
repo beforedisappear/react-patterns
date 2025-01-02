@@ -103,7 +103,7 @@ export const Board: FC<BoardProps> = ({
           renderCard={(card) => (
             <DraggableCardWrapper
               key={card.id}
-              {...getDraggableCardProps(card, column)}
+              {...getDraggableCardProps({ card, column })}
             >
               <DraggableCardInner
                 card={card}
@@ -114,7 +114,7 @@ export const Board: FC<BoardProps> = ({
             </DraggableCardWrapper>
           )}
           getDraggableColumnInnerProps={getDraggableColumnInnerProps}
-          {...getDraggableColumnProps(column)}
+          {...getDraggableColumnProps({ column })}
         />
       ))}
 
@@ -123,7 +123,7 @@ export const Board: FC<BoardProps> = ({
           {getUnassignedCards(boardCards, columns).map((card) => (
             <StartDraggableCardWrapper
               key={card.id}
-              {...getStartDraggableCardProps(card)}
+              {...getStartDraggableCardProps({ card })}
             >
               <DraggableCardInner
                 card={card}

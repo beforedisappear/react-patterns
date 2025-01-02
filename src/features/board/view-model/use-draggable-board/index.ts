@@ -1,8 +1,10 @@
-import { DragEvent } from "react";
-
 import { Card, Column } from "../../domain";
 
-import { handleDrop, handleDragStart } from "../../lib/drag-n-drop";
+import {
+  handleDrop,
+  handleDragStart,
+  handleDragOver,
+} from "../../lib/drag-n-drop";
 
 import { useDraggableCard } from "./use-draggable-card";
 import { useDraggableColumn } from "./use-draggable-column";
@@ -60,9 +62,11 @@ export const useDraggableBoard = (
     handleCardDragEnd();
   };
 
-  const getDraggableColumnProps = (column: Column) => ({
-    onDragStart: handleDragStart(() => handleColumnDragStart(column)),
-    onDragOver: (e: DragEvent) => handleColumnDragOver(e, column.id),
+  const getDraggableColumnProps = ({ column }: { column: Column }) => ({
+    onDragStart: handleDragStart(() => handleColumnDragStart({ column })),
+    onDragOver: handleDragOver(() =>
+      handleColumnDragOver({ columnId: column.id }),
+    ),
     onDrop: handleDrop(() => handleColumnDrop({ targetColumnId: column.id })),
     onDragEnd: handleDragEnd,
     isDraggedOver: dragOverColumnId === column.id,
@@ -74,7 +78,7 @@ export const useDraggableBoard = (
   ) => ({
     isDraggedOverEmpty: !!draggedCard && columnCards.length === 0,
 
-    onDragOver: (e: DragEvent) => handleCardDragOver(e, column.id),
+    onDragOver: handleDragOver(() => handleCardDragOver(column.id)),
     onDrop: handleDrop(() =>
       handleCardDrop({
         targetColumnId: column.id,
@@ -83,9 +87,15 @@ export const useDraggableBoard = (
     ),
   });
 
-  const getDraggableCardProps = (card: Card, column: Column) => ({
-    onDragStart: handleDragStart(() => handleCardDragStart(card)),
-    onDragOver: (e: DragEvent) => handleCardDragOver(e, card.id),
+  const getDraggableCardProps = ({
+    card,
+    column,
+  }: {
+    card: Card;
+    column: Column;
+  }) => ({
+    onDragStart: handleDragStart(() => handleCardDragStart({ card })),
+    onDragOver: handleDragOver(() => handleCardDragOver(card.id)),
     onDrop: handleDrop(() =>
       handleCardDrop({
         targetColumnId: column.id,
@@ -97,8 +107,8 @@ export const useDraggableBoard = (
     isDraggedOver: dragOverCardId === card.id,
   });
 
-  const getStartDraggableCardProps = (card: Card) => ({
-    onDragStart: handleDragStart(() => handleCardDragStart(card)),
+  const getStartDraggableCardProps = ({ card }: { card: Card }) => ({
+    onDragStart: handleDragStart(() => handleCardDragStart({ card })),
   });
 
   return {
