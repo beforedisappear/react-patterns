@@ -95,7 +95,7 @@ export default tseslint.config(
           rules: [
             {
               target: ["pages", "features", "entities"],
-              allow: "index.ts",
+              allow: "index.(ts|tsx)",
             },
             {
               target: ["app", "kernel", "shared"],
