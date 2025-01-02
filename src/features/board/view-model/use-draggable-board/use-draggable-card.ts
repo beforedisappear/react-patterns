@@ -25,7 +25,7 @@ export const useDraggableCard = (
     setDraggedCard(card);
   };
 
-  const handleCardDragOver = (cardId: string | undefined) => {
+  const handleCardDragOver = ({ cardId }: { cardId: string | null }) => {
     if (draggedCard) {
       if (cardId && draggedCard.id !== cardId) {
         setDragOverCardId(cardId);

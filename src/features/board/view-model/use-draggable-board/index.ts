@@ -76,15 +76,14 @@ export const useDraggableBoard = (
     column: Column,
     columnCards: unknown[],
   ) => ({
-    isDraggedOverEmpty: !!draggedCard && columnCards.length === 0,
-
-    onDragOver: handleDragOver(() => handleCardDragOver(column.id)),
+    onDragOver: handleDragOver(() => handleCardDragOver({ cardId: null })),
     onDrop: handleDrop(() =>
       handleCardDrop({
         targetColumnId: column.id,
         targetCardId: null,
       }),
     ),
+    isDraggedOverEmpty: !!draggedCard && columnCards.length === 0,
   });
 
   const getDraggableCardProps = ({
@@ -95,7 +94,7 @@ export const useDraggableBoard = (
     column: Column;
   }) => ({
     onDragStart: handleDragStart(() => handleCardDragStart({ card })),
-    onDragOver: handleDragOver(() => handleCardDragOver(card.id)),
+    onDragOver: handleDragOver(() => handleCardDragOver({ cardId: card.id })),
     onDrop: handleDrop(() =>
       handleCardDrop({
         targetColumnId: column.id,
