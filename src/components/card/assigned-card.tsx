@@ -1,8 +1,9 @@
-import { Card } from "../../App";
+import { Card } from "../../hooks/use-cards";
 
 export function AssignedCard({
   isDraggedCard,
   isDragOverCard,
+  cards,
   card,
   columnId,
   cardContent,
@@ -11,19 +12,16 @@ export function AssignedCard({
 }: {
   isDraggedCard: boolean;
   isDragOverCard: boolean;
+  cards: Card[];
   card: Card;
   columnId: string;
   cardContent: React.ReactNode;
   cardActions: React.ReactNode;
   dragHandlers: {
-    handleCardDragStart: (e: React.DragEvent, card: Card) => void;
-    handleCardDragOver: (e: React.DragEvent, cardId: string) => void;
-    handleCardDrop: (
-      e: React.DragEvent,
-      columnId: string,
-      cardId: string,
-    ) => void;
-    handleDragEnd: () => void;
+    onDragStart: (card: Card) => void;
+    onDragOver: (cardId: string) => void;
+    onDrop: (cards: Card[], columnId: string, cardId: string) => void;
+    onDragEnd: () => void;
   };
 }) {
   return (
@@ -32,10 +30,22 @@ export function AssignedCard({
         isDraggedCard ? "opacity-50" : ""
       } ${isDragOverCard ? "border-t-4 border-t-blue-500" : ""}`}
       draggable
-      onDragStart={(e) => dragHandlers.handleCardDragStart(e, card)}
-      onDragOver={(e) => dragHandlers.handleCardDragOver(e, card.id)}
-      onDrop={(e) => dragHandlers.handleCardDrop(e, columnId, card.id)}
-      onDragEnd={dragHandlers.handleDragEnd}
+      onDragStart={(e) => {
+        e.stopPropagation();
+        dragHandlers.onDragStart(card);
+        e.dataTransfer.effectAllowed = "move";
+      }}
+      onDragOver={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragHandlers.onDragOver(card.id);
+      }}
+      onDrop={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragHandlers.onDrop(cards, columnId, card.id);
+      }}
+      onDragEnd={dragHandlers.onDragEnd}
     >
       <div className="flex justify-between items-start">
         {cardContent}

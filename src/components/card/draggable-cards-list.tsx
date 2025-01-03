@@ -1,19 +1,19 @@
+import { Card } from "../../hooks/use-cards";
+
 export function DraggableCardsList({
   isEmptyListWhileDragging,
+  cards,
   columnId,
   list,
   dragHandlers,
 }: {
   isEmptyListWhileDragging: boolean;
+  cards: Card[];
   columnId: string;
   list: React.ReactNode;
   dragHandlers: {
-    handleCardDragOver: (e: React.DragEvent, columnId: string) => void;
-    handleCardDrop: (
-      e: React.DragEvent,
-      columnId: string,
-      cardId?: string,
-    ) => void;
+    onDragOver: (columnId: string) => void;
+    onDrop: (cards: Card[], columnId: string, cardId?: string) => void;
   };
 }) {
   return (
@@ -23,8 +23,16 @@ export function DraggableCardsList({
           ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
           : ""
       }`}
-      onDragOver={(e) => dragHandlers.handleCardDragOver(e, columnId)}
-      onDrop={(e) => dragHandlers.handleCardDrop(e, columnId)}
+      onDragOver={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragHandlers.onDragOver(columnId);
+      }}
+      onDrop={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragHandlers.onDrop(cards, columnId);
+      }}
     >
       {list}
     </div>

@@ -6,7 +6,7 @@ export function UnassignedCard({
   cardContent: React.ReactNode;
   cardActions: React.ReactNode;
   dragHandlers: {
-    onDragStart: (e: React.DragEvent) => void;
+    onDragStart: () => void;
     onDragEnd: () => void;
   };
 }) {
@@ -14,7 +14,11 @@ export function UnassignedCard({
     <div
       draggable
       className="bg-gray-50 p-3 rounded border border-gray-200"
-      onDragStart={(e) => dragHandlers.onDragStart(e)}
+      onDragStart={(e) => {
+        e.stopPropagation();
+        dragHandlers.onDragStart();
+        e.dataTransfer.effectAllowed = "move";
+      }}
       onDragEnd={dragHandlers.onDragEnd}
     >
       <div className="flex justify-between items-start">
