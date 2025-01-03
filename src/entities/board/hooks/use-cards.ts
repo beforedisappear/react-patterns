@@ -5,11 +5,7 @@ import { useEffect, useState } from 'react';
 export const useCards = () => {
   const [cards, setCards] = useState<Card[]>([]);
 
-  const createCard = async (
-    columnId: string,
-    title: string,
-    description: string
-  ) => {
+  const createCard = async (columnId: string, title: string, description: string) => {
     const newCard = {
       id: crypto.randomUUID(),
       columnId,

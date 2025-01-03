@@ -15,6 +15,7 @@ type Props = {
   columns?: TColumn[];
   onCancelClick?: () => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  submitText?: string;
 };
 
 export const CardForm = (props: Props) => {
@@ -27,12 +28,18 @@ export const CardForm = (props: Props) => {
     columns,
     onSubmit,
     editingCard,
+    submitText,
   } = props;
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <Label>
         Title
-        <Input value={formData?.title ?? ''} onChange={onChangeTitle} required autoFocus />
+        <Input
+          value={formData?.title ?? ''}
+          onChange={onChangeTitle}
+          required
+          autoFocus
+        />
       </Label>
 
       <Label>
@@ -64,7 +71,7 @@ export const CardForm = (props: Props) => {
           Cancel
         </Button>
         <Button type="submit" variant="primary">
-          {formData ? 'Обновить' : 'Создать'}
+          {submitText}
         </Button>
       </div>
     </form>

@@ -1,31 +1,12 @@
-import { TCard } from '@/entities/board';
-
-import { useState } from 'react';
+import { useAddCardModal } from './use-add-card-modal';
+import { useEditCardModal } from './use-edit-card-modal';
 
 export const useCardModal = () => {
-  const [isCardModalOpen, setIsCardModalModalOpen] = useState(false);
-  const [editingCard, setEditingCard] = useState<TCard | null>(null);
-  const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
-
-  const openCreateCardModal = (colId: string) => {
-    setActiveColumnId(colId);
-    setEditingCard(null);
-    setIsCardModalModalOpen(true);
-  };
-
-  const openEditCardModal = (card: TCard) => {
-    setEditingCard(card);
-    setIsCardModalModalOpen(true);
-  };
+  const addCardModal = useAddCardModal();
+  const editCardModal = useEditCardModal();
 
   return {
-    isCardModalOpen,
-    setActiveColumnId,
-    setEditingCard,
-    setIsCardModalModalOpen,
-    editingCard,
-    activeColumnId,
-    openCreateCardModal,
-    openEditCardModal,
+    ...addCardModal,
+    ...editCardModal,
   };
 };
