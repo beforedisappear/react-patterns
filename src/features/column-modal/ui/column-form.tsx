@@ -1,5 +1,3 @@
-import { TColumn } from '@/entities/board';
-
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
@@ -9,11 +7,11 @@ type Props = {
   onChangeTitle: (v: string) => void;
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
   onCancelClick?: () => void;
-  editingColumn?: TColumn | null;
+  submitText?: string;
 };
 
 export const ColumnForm = (props: Props) => {
-  const { onCancelClick, editingColumn, title, onSubmit, onChangeTitle } = props;
+  const { onCancelClick, submitText, title, onSubmit, onChangeTitle } = props;
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <Label>
@@ -24,7 +22,7 @@ export const ColumnForm = (props: Props) => {
         <Button onClick={onCancelClick} variant="secondary">
           Cancel
         </Button>
-        <Button type="submit">{editingColumn ? 'Update' : 'Create'}</Button>
+        <Button type="submit">{submitText}</Button>
       </div>
     </form>
   );

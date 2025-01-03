@@ -1,5 +1,9 @@
 import { AddCardModal, EditCardModal, useCardModalOpen } from '@/features/card-modal';
-import { ColumnModal, useColumnModalOpen } from '@/features/column-modal';
+import {
+  AddColumnModal,
+  EditColumnModal,
+  useColumnModalOpen,
+} from '@/features/column-modal';
 
 import {
   Board,
@@ -143,7 +147,8 @@ export const BoardWidget = () => {
       }
       modals={
         <>
-          <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
+          <EditColumnModal updateColumn={updateColumn} />
+          <AddColumnModal createColumn={createColumn} />
           <EditCardModal columns={columns} updateCard={updateCard} />
           <AddCardModal createCard={createCard} />
         </>
