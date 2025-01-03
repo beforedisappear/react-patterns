@@ -37,13 +37,6 @@
       "order": 25
     },
     {
-      "id": "card-3",
-      "title": "Update Dependencies",
-      "description": "Update all npm packages to latest versions and fix security issues",
-      "columnId": "col1",
-      "order": 5
-    },
-    {
       "id": "card-4",
       "title": "Write API Documentation",
       "description": "Create comprehensive API documentation with examples",
@@ -142,20 +135,6 @@
       "order": 10
     },
     {
-      "id": "f9071cc7-bc2e-4b56-af16-06e689af5b80",
-      "columnId": "col1",
-      "title": "asdasd",
-      "description": "sadasd",
-      "order": 5
-    },
-    {
-      "id": "6f7213ac-2338-432b-a501-2ea64c889b94",
-      "columnId": "col1",
-      "title": "dsa",
-      "description": "dsa",
-      "order": 8
-    },
-    {
       "id": "1edd1b46-4c34-4248-986f-453d36c3ee8c",
       "columnId": "col2",
       "title": "asd",
@@ -170,18 +149,39 @@
       "order": 11
     },
     {
-      "id": "77752561-0fbe-4f46-b0bf-897217c96ed0",
+      "id": "856742e6-1bd1-426c-b09b-2b3f33d558c3",
       "columnId": "col3",
       "title": "asd",
       "description": "asd",
-      "order": 7
+      "order": 4
     },
     {
-      "id": "166df330-5764-46cc-a692-f2f9538b3a94",
+      "id": "e8972bc5-d222-43af-b054-29507cb5eca1",
       "columnId": "col3",
-      "title": "asdasd",
+      "title": "asd",
       "description": "asd",
-      "order": 3
+      "order": 5
+    },
+    {
+      "id": "0c45cb79-f5a5-49aa-a433-1b231aea33af",
+      "columnId": "col1",
+      "title": "rer",
+      "description": "rer",
+      "order": 1
+    },
+    {
+      "id": "fd383489-71d2-4e1d-9542-cf625cd4a45a",
+      "columnId": "col1",
+      "title": "abc",
+      "description": "abc",
+      "order": 2
+    },
+    {
+      "id": "ccab4bac-def6-41cb-b316-6a7fe9405379",
+      "columnId": "col1",
+      "title": "das",
+      "description": "dsa",
+      "order": 0
     }
   ]
 }

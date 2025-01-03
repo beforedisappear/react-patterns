@@ -1,4 +1,4 @@
-import { CardModal, useCardModalOpen } from '@/features/card-modal';
+import { AddCardModal, EditCardModal, useCardModalOpen } from '@/features/card-modal';
 import { ColumnModal, useColumnModalOpen } from '@/features/column-modal';
 
 import {
@@ -94,7 +94,7 @@ export const BoardWidget = () => {
               className={dragOverColumnId === column.id ? 'border-2 border-blue-500' : ''}
               renderCard={(card) => (
                 <Card
-                  key={column.id}
+                  key={`${card.title}${card.order}`}
                   card={card}
                   draggable
                   onDragStart={(e) => handleCardDragStart(e, card)}
@@ -114,9 +114,14 @@ export const BoardWidget = () => {
                 />
               )}
               renderSearch={({ searchQuery, setSearchQuery }) => (
-                <Column.Search searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+                <Column.Search
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                />
               )}
-              addCard={<Column.AddCardButton onClick={() => openCreateCardModal(column.id)} />}
+              addCard={
+                <Column.AddCardButton onClick={() => openCreateCardModal(column.id)} />
+              }
               actions={
                 <Column.Actions
                   onEditClick={() => openEditColumnModal(column)}
@@ -139,7 +144,8 @@ export const BoardWidget = () => {
       modals={
         <>
           <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
-          <CardModal columns={columns} createCard={createCard} updateCard={updateCard} />
+          <EditCardModal columns={columns} updateCard={updateCard} />
+          <AddCardModal createCard={createCard} />
         </>
       }
     />

@@ -40,13 +40,11 @@ export const Column = (props: Props) => {
 
   const sortedCards = sortByOrder(filteredCards);
 
+  console.log(sortedCards);
+
   return (
     <div
-      // TODO: styles
-      className={cn(
-        'bg-white rounded-lg shadow-md p-4 min-w-[300px]',
-        className
-      )}
+      className={cn('bg-white rounded-lg shadow-md p-4 min-w-[300px]', className)}
       draggable={draggable}
       {...rest}
     >
@@ -69,10 +67,7 @@ export const Column = (props: Props) => {
           })}
         </div>
       )}
-      <div
-        // TODO: styles
-        className={`space-y-2 min-h-[50px]`}
-      >
+      <div className={`space-y-2 min-h-[50px]`}>
         {sortedCards.map(renderCard)}
         {addCard}
       </div>
