@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Column } from "../../App";
+import { Column } from "../../hooks/use-columns";
 
 export function DraggableColumn({
   column,
@@ -15,19 +15,10 @@ export function DraggableColumn({
   renderCards: (columnSearch: string) => React.ReactNode;
   addCardButton: React.ReactNode;
   dragHandlers: {
-    handleColumnDragStart: (
-      e: React.DragEvent<HTMLDivElement>,
-      column: Column,
-    ) => void;
-    handleColumnDragOver: (
-      e: React.DragEvent<HTMLDivElement>,
-      columnId: string,
-    ) => void;
-    handleColumnDrop: (
-      e: React.DragEvent<HTMLDivElement>,
-      columnId: string,
-    ) => void;
-    handleDragEnd: () => void;
+    onDragStart: (column: Column) => void;
+    onDragOver: (columnId: string) => void;
+    onDrop: (columnId: string) => void;
+    onDragEnd: () => void;
   };
 }) {
   const [columnSearchQuery, setColumnSearchQuery] = useState("");
@@ -38,10 +29,22 @@ export function DraggableColumn({
         isDraggingOverColumn ? "border-2 border-blue-500" : ""
       }`}
       draggable
-      onDragStart={(e) => dragHandlers.handleColumnDragStart(e, column)}
-      onDragOver={(e) => dragHandlers.handleColumnDragOver(e, column.id)}
-      onDrop={(e) => dragHandlers.handleColumnDrop(e, column.id)}
-      onDragEnd={dragHandlers.handleDragEnd}
+      onDragStart={(e) => {
+        e.stopPropagation();
+        dragHandlers.onDragStart(column);
+        e.dataTransfer.effectAllowed = "move";
+      }}
+      onDragOver={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragHandlers.onDragOver(column.id);
+      }}
+      onDrop={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragHandlers.onDrop(column.id);
+      }}
+      onDragEnd={dragHandlers.onDragEnd}
     >
       {columnHeader}
 
