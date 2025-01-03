@@ -76,7 +76,7 @@
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
       "columnId": "col2",
-      "order": 3
+      "order": 5
     },
     {
       "id": "card-9",
@@ -90,28 +90,28 @@
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 5
+      "order": 4
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 6
+      "order": 12
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 7
+      "order": 13
     },
     {
       "id": "card-14",
-      "title": "Analytics Dashboard",
+      "title": "Analytics Dashboard1",
       "description": "Create analytics dashboard with key metrics",
       "columnId": "col3",
-      "order": 2
+      "order": 4
     },
     {
       "id": "card-15",
@@ -139,7 +139,7 @@
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow",
       "columnId": "col3",
-      "order": 7
+      "order": 3
     },
     {
       "id": "card-19",
