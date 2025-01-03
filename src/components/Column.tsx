@@ -27,10 +27,6 @@ type Props = {
   setEditingColumn: React.Dispatch<React.SetStateAction<Column | null>>;
   setIsColumnModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   deleteColumn: (id: string) => Promise<void>;
-  columnSearchQueries: Record<string, string>;
-  setColumnSearchQueries: React.Dispatch<
-    React.SetStateAction<Record<string, string>>
-  >;
   draggedCard: Card | null;
   getColumnCards: (columnId: string) => Card[];
   handleCardDragOver: (e: React.DragEvent, cardId?: string) => void;
@@ -47,6 +43,7 @@ type Props = {
   setEditingCard: React.Dispatch<React.SetStateAction<Card | null>>;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;
+  renderSearch: (id: string) => React.ReactNode;
 };
 
 export const Column = ({
@@ -59,8 +56,6 @@ export const Column = ({
   setEditingColumn,
   setIsColumnModalOpen,
   deleteColumn,
-  columnSearchQueries,
-  setColumnSearchQueries,
   draggedCard,
   getColumnCards,
   handleCardDragOver,
@@ -73,6 +68,7 @@ export const Column = ({
   setEditingCard,
   deleteCard,
   cursor,
+  renderSearch,
 }: Props) => {
   return (
     <div
@@ -109,20 +105,7 @@ export const Column = ({
           </button>
         </div>
       </div>
-      <div className="mb-4">
-        <input
-          type="text"
-          placeholder="Search in column..."
-          value={columnSearchQueries[Number(column.id)] || ""}
-          onChange={(e) =>
-            setColumnSearchQueries((prev) => ({
-              ...prev,
-              [column.id]: e.target.value,
-            }))
-          }
-          className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
-        />
-      </div>
+      <div className="mb-4">{renderSearch(column.id)}</div>
 
       <div
         className={`space-y-2 min-h-[50px] ${

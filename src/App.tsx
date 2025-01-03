@@ -9,6 +9,7 @@ import { ModalColumnForm } from "./components/Modals/ModalColumn/ModalColumnForm
 import { ModalCardHeader } from "./components/Modals/ModalCard/ModalCardHeader";
 import { ModalCardForm } from "./components/Modals/ModalCard/ModalCardForm";
 import { DragHandle } from "./components/Draghandle";
+import { SearchColumn } from "./components/SearchColumn";
 
 interface Card {
   id: string;
@@ -400,8 +401,6 @@ function App() {
               setEditingColumn={setEditingColumn}
               setIsColumnModalOpen={setIsColumnModalOpen}
               deleteColumn={deleteColumn}
-              columnSearchQueries={columnSearchQueries}
-              setColumnSearchQueries={setColumnSearchQueries}
               draggedCard={draggedCard}
               getColumnCards={getColumnCards}
               handleCardDragOver={handleCardDragOver}
@@ -413,6 +412,13 @@ function App() {
               setEditingCard={setEditingCard}
               deleteCard={deleteCard}
               cursor={<DragHandle />}
+              renderSearch={(columnId) => (
+                <SearchColumn
+                  columnSearchQueries={columnSearchQueries}
+                  setColumnSearchQueries={setColumnSearchQueries}
+                  columnId={columnId}
+                />
+              )}
             />
           ))}
 
