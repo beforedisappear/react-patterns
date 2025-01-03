@@ -1,38 +1,12 @@
-import { TColumn } from '@/entities/board';
-
-import { useState } from 'react';
+import { useAddColumnModal } from './use-add-column-modal';
+import { useEditColumnModal } from './use-edit-column-modal';
 
 export const useColumnModal = () => {
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [editingColumn, setEditingColumn] = useState<TColumn | null>(null);
-
-  const handleSetEditingColumn = (c: TColumn | null) => {
-    setEditingColumn(c);
-  };
-
-  const handleOpenChange = (o: boolean) => {
-    if (!o) {
-      setEditingColumn(null);
-    }
-    setIsColumnModalOpen(o);
-  };
-
-  const openEditColumnModal = (column: TColumn) => {
-    setEditingColumn(column);
-    setIsColumnModalOpen(true);
-  };
-
-  const openCreateColumnModal = () => {
-    setIsColumnModalOpen(true);
-    setEditingColumn(null);
-  };
+  const editColumnModal = useEditColumnModal();
+  const addColumnModal = useAddColumnModal();
 
   return {
-    isColumnModalOpen,
-    editingColumn,
-    setEditingColumn: handleSetEditingColumn,
-    setIsColumnModalOpen: handleOpenChange,
-    openEditColumnModal,
-    openCreateColumnModal,
+    ...editColumnModal,
+    ...addColumnModal,
   };
 };

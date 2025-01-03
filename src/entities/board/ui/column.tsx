@@ -40,8 +40,6 @@ export const Column = (props: Props) => {
 
   const sortedCards = sortByOrder(filteredCards);
 
-  console.log(sortedCards);
-
   return (
     <div
       className={cn('bg-white rounded-lg shadow-md p-4 min-w-[300px]', className)}
