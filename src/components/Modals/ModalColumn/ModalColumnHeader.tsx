@@ -9,8 +9,6 @@ export const ModalColumnHeader = () => {
       </h2>
       <button
         onClick={() => {
-          console.log("setIsColumnModalOpen");
-          
           setIsColumnModalOpen(false);
           setEditingColumn(null);
         }}

@@ -19,9 +19,11 @@ import { useShowUnassined } from "./components/hooks/useShowUnassigned";
 import { useModalColumn } from "./components/Modals/ModalColumn/useModalColumn";
 import { ModalColumn } from "./components/Modals/ModalColumn/ModalColumn";
 import { ModalCard } from "./components/Modals/ModalCard/ModalCard";
+import { Layout } from "./components/Layout";
+import ColumnList from "./components/ColumnList";
 
 function App() {
-  const {setIsColumnModalOpen} = useModalColumn()
+  const { setIsColumnModalOpen } = useModalColumn()
 
   useColumnEdit();
 
@@ -71,84 +73,78 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen w-400 bg-gray-100 p-8">
-      <div className="mb-8">
-        <Header
-          setIsColumnModalOpen={setIsColumnModalOpen}
-          setShowUnassigned={setShowUnassigned}
-          showUnassigned={showUnassigned}
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-        />
-
-        <div className="flex gap-4 overflow-x-auto">
-          {sortedColumns.map((column) => (
-            <Column
-              key={column.id}
-              column={column}
-              handleColumnDragStart={handleColumnDragStart}
-              handleColumnDragOver={handleColumnDragOver}
-              handleColumnDrop={handleColumnDrop}
-              handleDragEnd={handleDragEnd}
-              dragOverColumnId={dragOverColumnId}
-              setIsColumnModalOpen={setIsColumnModalOpen}
-              deleteColumn={deleteColumn}
-              draggedCard={draggedCard}
-              getColumnCards={getColumnCards}
-              handleCardDragOver={handleCardDragOver}
-              handleCardDrop={handleCardDrop}
-              handleCardDragStart={handleCardDragStart}
-              dragOverCardId={dragOverCardId}
-              deleteCard={deleteCard}
-              cursor={<DragHandle />}
-              renderSearch={(columnId) => (
-                <SearchColumn
-                  columnSearchQueries={columnSearchQueries}
-                  setColumnSearchQueries={setColumnSearchQueries}
-                  columnId={columnId}
-                />
-              )}
-            />
-          ))}
-
-          {showUnassigned && (
-            <CardUnassined
-              sortByOrder={sortByOrder}
-              filteredCards={filteredCards}
-              columns={columns}
-              handleCardDragStart={handleCardDragStart}
-              deleteCard={deleteCard}
-              cursor={<DragHandle />}
-            />
-          )}
-        </div>
-
-          <ModalColumn
-            modalHeader={
-              <ModalColumnHeader/>
-            }
-            modalForm={
-              <ModalColumnForm
-                updateColumn={updateColumn}
-                createColumn={createColumn}
+    <Layout>
+      <Header
+        setIsColumnModalOpen={setIsColumnModalOpen}
+        setShowUnassigned={setShowUnassigned}
+        showUnassigned={showUnassigned}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+      />
+      <ColumnList>
+        {sortedColumns.map((column) => (
+          <Column
+            key={column.id}
+            column={column}
+            handleColumnDragStart={handleColumnDragStart}
+            handleColumnDragOver={handleColumnDragOver}
+            handleColumnDrop={handleColumnDrop}
+            handleDragEnd={handleDragEnd}
+            dragOverColumnId={dragOverColumnId}
+            setIsColumnModalOpen={setIsColumnModalOpen}
+            deleteColumn={deleteColumn}
+            draggedCard={draggedCard}
+            getColumnCards={getColumnCards}
+            handleCardDragOver={handleCardDragOver}
+            handleCardDrop={handleCardDrop}
+            handleCardDragStart={handleCardDragStart}
+            dragOverCardId={dragOverCardId}
+            deleteCard={deleteCard}
+            cursor={<DragHandle />}
+            renderSearch={(columnId) => (
+              <SearchColumn
+                columnSearchQueries={columnSearchQueries}
+                setColumnSearchQueries={setColumnSearchQueries}
+                columnId={columnId}
               />
-            }
+            )}
           />
-    
-          <ModalCard
-            modalHeader={
-              <ModalCardHeader/>
-            }
-            modalForm={
-              <ModalCardForm
-                updateCard={updateCard}
-                createCard={createCard}
-                columns={columns}
-              />
-            }
+        ))}
+        {showUnassigned && (
+          <CardUnassined
+            sortByOrder={sortByOrder}
+            filteredCards={filteredCards}
+            columns={columns}
+            handleCardDragStart={handleCardDragStart}
+            deleteCard={deleteCard}
+            cursor={<DragHandle />}
           />
-      </div>
-    </div>
+        )}
+      </ColumnList>
+      <ModalColumn
+        modalHeader={
+          <ModalColumnHeader />
+        }
+        modalForm={
+          <ModalColumnForm
+            updateColumn={updateColumn}
+            createColumn={createColumn}
+          />
+        }
+      />
+      <ModalCard
+        modalHeader={
+          <ModalCardHeader />
+        }
+        modalForm={
+          <ModalCardForm
+            updateCard={updateCard}
+            createCard={createCard}
+            columns={columns}
+          />
+        }
+      />
+    </Layout>
   );
 }
 

@@ -1,11 +1,5 @@
 import { create } from 'zustand'
 
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
-
 interface Card {
   id: string;
   columnId: string | null;
@@ -13,17 +7,6 @@ interface Card {
   description: string;
   order: number;
 }
-
-// editingCard: Card | null;
-// setIsCardModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-// setEditingCard: React.Dispatch<React.SetStateAction<Card | null>>;
-// setActiveColumnId: React.Dispatch<React.SetStateAction<string | null>>;
-
-// const [editingCard, setEditingCard] = useState<Card | null>(null);
-  // const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
-  // const [cardTitle, setCardTitle] = useState("");
-  // const [cardDescription, setCardDescription] = useState("");
-  // const [cardColumnId, setCardColumnId] = useState<string>("");
 
 interface ModalCardState {
   isCardModalOpen: boolean;

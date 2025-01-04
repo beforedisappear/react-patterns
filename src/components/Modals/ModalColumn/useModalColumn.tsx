@@ -6,9 +6,6 @@ interface Column {
   order: number;
 }
 
-
-
-
 interface ModalColumnState {
   isColumnModalOpen: boolean;
   editingColumn: Column | null;

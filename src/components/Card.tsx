@@ -19,8 +19,8 @@ type Props = {
   handleDragEnd: () => void;
   draggedCard: Card | null;
   dragOverCardId: string | null;
-  setEditingCard: React.Dispatch<React.SetStateAction<Card | null>>;
-  setIsCardModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setEditingCard: (value: Card | null) => void;
+  setIsCardModalOpen: (value: boolean) => void;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;
 };

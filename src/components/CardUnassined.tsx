@@ -53,6 +53,7 @@ export const CardUnassined = ({
           ),
         ).map((card) => (
           <CardUnassinedItem
+            key={card.id}
             card={card}
             handleCardDragStart={handleCardDragStart}
             setEditingCard={setEditingCard}
