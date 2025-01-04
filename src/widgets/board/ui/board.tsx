@@ -1,9 +1,5 @@
-import { AddCardModal, EditCardModal, useCardModalOpen } from '@/features/card-modal';
-import {
-  AddColumnModal,
-  EditColumnModal,
-  useColumnModalOpen,
-} from '@/features/column-modal';
+import { AddCardModal, EditCardModal } from '@/features/card-modal';
+import { AddColumnModal, EditColumnModal } from '@/features/column-modal';
 
 import {
   Board,
@@ -21,6 +17,8 @@ import {
 } from '@/entities/board';
 
 import { cn } from '@/shared/lib';
+
+import { useBoardModalsContext } from '../context/modals-context';
 
 export const BoardWidget = () => {
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
@@ -69,8 +67,15 @@ export const BoardWidget = () => {
     handleCardDragEnd();
   };
 
-  const { openCreateCardModal, openEditCardModal } = useCardModalOpen();
-  const { openCreateColumnModal, openEditColumnModal } = useColumnModalOpen();
+  const {
+    openCreateCardModal,
+    openCreateColumnModal,
+    openEditCardModal,
+    openEditColumnModal,
+  } = useBoardModalsContext();
+
+  // const { openCreateCardModal, openEditCardModal } = useCardModalOpen();
+  // const { openCreateColumnModal, openEditColumnModal } = useColumnModalOpen();
 
   return (
     <Board

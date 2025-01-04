@@ -61,6 +61,7 @@ export const EditCardModal = (props: Props) => {
         onCancelClick={() => setIsEditCardModalModalOpen(false)}
         submitText="Обновить"
         columns={columns}
+        editingCard={editingCard}
       />
     </Modal>
   );

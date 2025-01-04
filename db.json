@@ -47,7 +47,7 @@
       "id": "card-5",
       "title": "Implement Dark Modedsa",
       "description": "Add system-wide dark theme support with user preferencedsa",
-      "columnId": "col3",
+      "columnId": "col1",
       "order": 4
     },
     {
@@ -61,7 +61,7 @@
       "id": "card-7",
       "title": "Add Search Feature",
       "description": "Implement global search with filters and sorting",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "columnId": null,
       "order": 0
     },
     {
@@ -182,6 +182,13 @@
       "title": "das",
       "description": "dsa",
       "order": 0
+    },
+    {
+      "id": "78f6ab9c-f24b-46bc-9fd2-ebb95abd21a6",
+      "columnId": "col3",
+      "title": "sad",
+      "description": "sad",
+      "order": 6
     }
   ],
   "users": [
