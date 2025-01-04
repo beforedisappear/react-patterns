@@ -1,4 +1,6 @@
 import { Card } from "./Card";
+import { useModalCard } from "./Modals/ModalCard/useModalCard";
+import { useModalColumn } from "./Modals/ModalColumn/useModalColumn";
 
 interface Column {
   id: string;
@@ -24,8 +26,7 @@ type Props = {
   ) => Promise<void>;
   handleDragEnd: () => void;
   dragOverColumnId: string | null;
-  setEditingColumn: React.Dispatch<React.SetStateAction<Column | null>>;
-  setIsColumnModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsColumnModalOpen: (value: boolean) => void;
   deleteColumn: (id: string) => Promise<void>;
   draggedCard: Card | null;
   getColumnCards: (columnId: string) => Card[];
@@ -35,12 +36,9 @@ type Props = {
     targetColumnId: string,
     targetCardId?: string,
   ) => Promise<void>;
-  setActiveColumnId: React.Dispatch<React.SetStateAction<string | null>>;
-  setIsCardModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   //
   handleCardDragStart: (e: React.DragEvent, card: Card) => void;
   dragOverCardId: string | null;
-  setEditingCard: React.Dispatch<React.SetStateAction<Card | null>>;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;
   renderSearch: (id: string) => React.ReactNode;
@@ -53,23 +51,22 @@ export const Column = ({
   handleColumnDrop,
   handleDragEnd,
   dragOverColumnId,
-  setEditingColumn,
   setIsColumnModalOpen,
   deleteColumn,
   draggedCard,
   getColumnCards,
   handleCardDragOver,
   handleCardDrop,
-  setActiveColumnId,
-  setIsCardModalOpen,
   //
   handleCardDragStart,
   dragOverCardId,
-  setEditingCard,
   deleteCard,
   cursor,
   renderSearch,
 }: Props) => {
+  const {setEditingColumn} = useModalColumn()
+  const {setEditingCard, setActiveColumnId, setIsCardModalOpen} = useModalCard()
+  
   return (
     <div
       key={column.id}

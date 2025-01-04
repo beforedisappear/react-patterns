@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Props = {
-  setIsColumnModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsColumnModalOpen: (value: boolean) => void;
   setShowUnassigned: React.Dispatch<any>;
   showUnassigned: any;
   setSearchQuery: React.Dispatch<React.SetStateAction<string>>;

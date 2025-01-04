@@ -1,9 +1,6 @@
-import { useState, useEffect } from "react";
-import { Card } from "./components/Card";
 import { Header } from "./components/Header";
 import { Column } from "./components/Column";
 import { CardUnassined } from "./components/CardUnassined";
-import { Modal } from "./components/Modals/Modal";
 import { ModalColumnHeader } from "./components/Modals/ModalColumn/ModalColumnHeader";
 import { ModalColumnForm } from "./components/Modals/ModalColumn/ModalColumnForm";
 import { ModalCardHeader } from "./components/Modals/ModalCard/ModalCardHeader";
@@ -19,26 +16,16 @@ import { useSearchCards } from "./components/hooks/useSearchCards";
 import { useCardEdit } from "./components/hooks/useCardEdit";
 import { useColumnEdit } from "./components/hooks/useColumnEdit";
 import { useShowUnassined } from "./components/hooks/useShowUnassigned";
+import { useModalColumn } from "./components/Modals/ModalColumn/useModalColumn";
+import { ModalColumn } from "./components/Modals/ModalColumn/ModalColumn";
+import { ModalCard } from "./components/Modals/ModalCard/ModalCard";
 
 function App() {
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
+  const {setIsColumnModalOpen} = useModalColumn()
 
-  const {
-    setEditingCard,
-    setActiveColumnId,
-    cardTitle,
-    cardDescription,
-    cardColumnId,
-    editingCard,
-    activeColumnId,
-    setCardTitle,
-    setCardDescription,
-    setCardColumnId,
-  } = useCardEdit();
+  useColumnEdit();
 
-  const { setEditingColumn, columnTitle, editingColumn, setColumnTitle } =
-    useColumnEdit();
+  useCardEdit();
 
   const { createCard, updateCard, deleteCard, cards, setCards } =
     useCardActions();
@@ -104,18 +91,14 @@ function App() {
               handleColumnDrop={handleColumnDrop}
               handleDragEnd={handleDragEnd}
               dragOverColumnId={dragOverColumnId}
-              setEditingColumn={setEditingColumn}
               setIsColumnModalOpen={setIsColumnModalOpen}
               deleteColumn={deleteColumn}
               draggedCard={draggedCard}
               getColumnCards={getColumnCards}
               handleCardDragOver={handleCardDragOver}
               handleCardDrop={handleCardDrop}
-              setActiveColumnId={setActiveColumnId}
-              setIsCardModalOpen={setIsCardModalOpen}
               handleCardDragStart={handleCardDragStart}
               dragOverCardId={dragOverCardId}
-              setEditingCard={setEditingCard}
               deleteCard={deleteCard}
               cursor={<DragHandle />}
               renderSearch={(columnId) => (
@@ -134,67 +117,36 @@ function App() {
               filteredCards={filteredCards}
               columns={columns}
               handleCardDragStart={handleCardDragStart}
-              setEditingCard={setEditingCard}
-              setIsCardModalOpen={setIsCardModalOpen}
               deleteCard={deleteCard}
               cursor={<DragHandle />}
             />
           )}
         </div>
 
-        {isColumnModalOpen && (
-          <Modal
+          <ModalColumn
             modalHeader={
-              <ModalColumnHeader
-                editingColumn={editingColumn}
-                setIsColumnModalOpen={setIsColumnModalOpen}
-                setEditingColumn={setEditingColumn}
-              />
+              <ModalColumnHeader/>
             }
             modalForm={
               <ModalColumnForm
-                editingColumn={editingColumn}
-                setIsColumnModalOpen={setIsColumnModalOpen}
-                setEditingColumn={setEditingColumn}
                 updateColumn={updateColumn}
                 createColumn={createColumn}
-                columnTitle={columnTitle}
-                setColumnTitle={setColumnTitle}
               />
             }
           />
-        )}
-
-        {isCardModalOpen && (
-          <Modal
+    
+          <ModalCard
             modalHeader={
-              <ModalCardHeader
-                editingCard={editingCard}
-                setIsCardModalOpen={setIsCardModalOpen}
-                setEditingCard={setEditingCard}
-                setActiveColumnId={setActiveColumnId}
-              />
+              <ModalCardHeader/>
             }
             modalForm={
               <ModalCardForm
-                editingCard={editingCard}
-                setIsCardModalOpen={setIsCardModalOpen}
-                setEditingCard={setEditingCard}
-                setActiveColumnId={setActiveColumnId}
-                cardColumnId={cardColumnId}
-                activeColumnId={activeColumnId}
                 updateCard={updateCard}
-                cardTitle={cardTitle}
-                cardDescription={cardDescription}
                 createCard={createCard}
-                setCardTitle={setCardTitle}
-                setCardDescription={setCardDescription}
-                setCardColumnId={setCardColumnId}
                 columns={columns}
               />
             }
           />
-        )}
       </div>
     </div>
   );

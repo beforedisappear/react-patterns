@@ -1,19 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useModalCard } from "../Modals/ModalCard/useModalCard";
 
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
 
 export const useCardEdit = () => {
-  const [editingCard, setEditingCard] = useState<Card | null>(null);
-  const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
-  const [cardTitle, setCardTitle] = useState("");
-  const [cardDescription, setCardDescription] = useState("");
-  const [cardColumnId, setCardColumnId] = useState<string>("");
+  const {editingCard, activeColumnId, setCardTitle, setCardDescription, setCardColumnId} = useModalCard()
   useEffect(() => {
     if (editingCard) {
       setCardTitle(editingCard.title);
@@ -26,16 +16,4 @@ export const useCardEdit = () => {
     }
   }, [editingCard, activeColumnId]);
 
-  return {
-    setEditingCard,
-    setActiveColumnId,
-    cardTitle,
-    cardDescription,
-    cardColumnId,
-    editingCard,
-    activeColumnId,
-    setCardTitle,
-    setCardDescription,
-    setCardColumnId,
-  };
 };

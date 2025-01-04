@@ -1,28 +1,15 @@
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { useModalColumn } from "./useModalColumn";
 
 type Props = {
-  editingColumn: Column | null;
-  setIsColumnModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setEditingColumn: React.Dispatch<React.SetStateAction<Column | null>>;
   updateColumn: (id: string, title: string, order: number) => Promise<void>;
   createColumn: (title: string) => Promise<void>;
-  setColumnTitle: React.Dispatch<React.SetStateAction<string>>;
-  columnTitle: string;
 };
 
 export const ModalColumnForm = ({
-  editingColumn,
-  setIsColumnModalOpen,
-  setEditingColumn,
   updateColumn,
   createColumn,
-  columnTitle,
-  setColumnTitle,
 }: Props) => {
+  const {setIsColumnModalOpen, setEditingColumn, columnTitle, editingColumn, setColumnTitle} = useModalColumn()
   return (
     <form
       onSubmit={(e) => {

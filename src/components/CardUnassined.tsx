@@ -1,4 +1,5 @@
 import { CardUnassinedItem } from "./CardUnassinedItem";
+import { useModalCard } from "./Modals/ModalCard/useModalCard";
 
 interface Card {
   id: string;
@@ -25,8 +26,6 @@ type Props = {
   filteredCards: Card[];
   columns: Column[];
   handleCardDragStart: (e: React.DragEvent, card: Card) => void;
-  setEditingCard: React.Dispatch<React.SetStateAction<Card | null>>;
-  setIsCardModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;
 };
@@ -36,11 +35,10 @@ export const CardUnassined = ({
   filteredCards,
   columns,
   handleCardDragStart,
-  setEditingCard,
-  setIsCardModalOpen,
   deleteCard,
   cursor,
 }: Props) => {
+  const {setEditingCard, setIsCardModalOpen } = useModalCard()
   return (
     <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">
       <div className="flex justify-between items-center mb-4">

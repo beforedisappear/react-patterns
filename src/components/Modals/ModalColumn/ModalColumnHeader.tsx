@@ -1,20 +1,7 @@
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { useModalColumn } from "./useModalColumn";
 
-type Props = {
-  editingColumn: Column | null;
-  setIsColumnModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setEditingColumn: React.Dispatch<React.SetStateAction<Column | null>>;
-};
-
-export const ModalColumnHeader = ({
-  editingColumn,
-  setIsColumnModalOpen,
-  setEditingColumn,
-}: Props) => {
+export const ModalColumnHeader = () => {
+  const {setIsColumnModalOpen, setEditingColumn, editingColumn } = useModalColumn()
   return (
     <div className="flex justify-between items-center mb-4">
       <h2 className="text-xl font-semibold">
@@ -22,6 +9,8 @@ export const ModalColumnHeader = ({
       </h2>
       <button
         onClick={() => {
+          console.log("setIsColumnModalOpen");
+          
           setIsColumnModalOpen(false);
           setEditingColumn(null);
         }}

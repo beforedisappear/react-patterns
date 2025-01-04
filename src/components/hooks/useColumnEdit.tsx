@@ -1,14 +1,8 @@
-import { useEffect, useState } from "react";
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { useEffect } from "react";
+import { useModalColumn } from "../Modals/ModalColumn/useModalColumn";
 
 export const useColumnEdit = () => {
-  const [editingColumn, setEditingColumn] = useState<Column | null>(null);
-  const [columnTitle, setColumnTitle] = useState("");
+  const {editingColumn, setColumnTitle} = useModalColumn()
   useEffect(() => {
     if (editingColumn) {
       setColumnTitle(editingColumn.title);
@@ -16,11 +10,5 @@ export const useColumnEdit = () => {
       setColumnTitle("");
     }
   }, [editingColumn]);
-
-  return {
-    setEditingColumn,
-    columnTitle,
-    editingColumn,
-    setColumnTitle,
-  };
+  
 };

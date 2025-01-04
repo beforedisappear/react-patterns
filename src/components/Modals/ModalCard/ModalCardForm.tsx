@@ -1,3 +1,5 @@
+import { useModalCard } from "./useModalCard";
+
 interface Card {
   id: string;
   columnId: string | null;
@@ -13,12 +15,6 @@ interface Column {
 }
 
 type Props = {
-  editingCard: Card | null;
-  setIsCardModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setEditingCard: React.Dispatch<React.SetStateAction<Card | null>>;
-  setActiveColumnId: React.Dispatch<React.SetStateAction<string | null>>;
-  cardColumnId: string;
-  activeColumnId: string | null;
   updateCard: (
     id: string,
     title: string,
@@ -26,35 +22,24 @@ type Props = {
     columnId: string | null,
     order: number,
   ) => Promise<void>;
-  cardTitle: string;
-  cardDescription: string;
   createCard: (
     columnId: string,
     title: string,
     description: string,
   ) => Promise<void>;
-  setCardTitle: React.Dispatch<React.SetStateAction<string>>;
-  setCardDescription: React.Dispatch<React.SetStateAction<string>>;
-  setCardColumnId: React.Dispatch<React.SetStateAction<string>>;
   columns: Column[];
 };
 
 export const ModalCardForm = ({
-  editingCard,
-  setIsCardModalOpen,
-  setEditingCard,
-  setActiveColumnId,
-  cardColumnId,
-  activeColumnId,
   updateCard,
-  cardTitle,
-  cardDescription,
   createCard,
-  setCardTitle,
-  setCardDescription,
-  setCardColumnId,
   columns,
 }: Props) => {
+  const {editingCard, setIsCardModalOpen, setEditingCard, setActiveColumnId, setCardTitle,
+    setCardDescription,
+    setCardColumnId, cardTitle,
+    cardDescription, cardColumnId,
+    activeColumnId,} = useModalCard()
   return (
     <form
       onSubmit={(e) => {
