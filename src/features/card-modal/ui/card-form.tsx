@@ -8,7 +8,7 @@ import { TextArea } from '@/shared/ui/textarea';
 
 type Props = {
   formData?: Omit<TCard, 'id' | 'order'>;
-  editingCard?: TCard;
+  editingCard?: TCard | null;
   onChangeTitle?: (v: string) => void;
   onChangeDescription?: (v: string) => void;
   onChangeColumn?: (v: string) => void;

@@ -1,13 +1,36 @@
-import { BoardWidget } from '@/widgets/board';
+import { BoardModalsProvider, BoardWidget } from '@/widgets/board';
 
-import { CardModalContextProvider } from '@/features/card-modal';
-import { ColumnModalContextProvider } from '@/features/column-modal';
+import { CardModalContextProvider, useCardModalOpen } from '@/features/card-modal';
+import { ColumnModalContextProvider, useColumnModalOpen } from '@/features/column-modal';
+
+import { useMemo } from 'react';
+
+function AppContent() {
+  const { openCreateCardModal, openEditCardModal } = useCardModalOpen();
+  const { openCreateColumnModal, openEditColumnModal } = useColumnModalOpen();
+
+  const values = useMemo(
+    () => ({
+      openCreateCardModal,
+      openEditCardModal,
+      openCreateColumnModal,
+      openEditColumnModal,
+    }),
+    []
+  );
+
+  return (
+    <BoardModalsProvider value={values}>
+      <BoardWidget />
+    </BoardModalsProvider>
+  );
+}
 
 function App() {
   return (
     <CardModalContextProvider>
       <ColumnModalContextProvider>
-        <BoardWidget />
+        <AppContent />
       </ColumnModalContextProvider>
     </CardModalContextProvider>
   );
