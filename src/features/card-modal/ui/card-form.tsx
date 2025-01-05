@@ -30,6 +30,7 @@ export const CardForm = (props: Props) => {
     editingCard,
     submitText,
   } = props;
+
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <Label>
@@ -51,7 +52,6 @@ export const CardForm = (props: Props) => {
           required
         />
       </Label>
-
       {editingCard && (
         <Label>
           Column

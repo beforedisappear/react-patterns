@@ -27,10 +27,7 @@ export const useDragColumns = ({
     }
   };
 
-  const handleColumnDrop = async (
-    e: React.DragEvent,
-    targetColumnId: string
-  ) => {
+  const handleColumnDrop = async (e: React.DragEvent, targetColumnId: string) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -58,9 +55,7 @@ export const useDragColumns = ({
     setDragOverColumnId(null);
 
     // Update all columns in the backend
-    await Promise.all(
-      updatedColumns.map((col) => BoardService.updateColumn(col))
-    );
+    await Promise.all(updatedColumns.map((col) => BoardService.updateColumn(col)));
   };
 
   const handleColDragEnd = () => {

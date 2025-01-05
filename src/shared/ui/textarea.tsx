@@ -1,10 +1,7 @@
 import { cn } from '../lib';
 import { ComponentProps } from 'react';
 
-type Props<T extends string> = Omit<
-  ComponentProps<'textarea'>,
-  'value' | 'onChange'
-> & {
+type Props<T extends string> = Omit<ComponentProps<'textarea'>, 'value' | 'onChange'> & {
   className?: string;
   value?: T;
   onChange?: (v: T) => void;

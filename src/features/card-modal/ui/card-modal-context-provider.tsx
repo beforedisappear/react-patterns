@@ -10,9 +10,5 @@ export const CardModalContextProvider = (props: Props) => {
 
   const value = useCardModal();
 
-  return (
-    <cardModalContext.Provider value={value}>
-      {children}
-    </cardModalContext.Provider>
-  );
+  return <cardModalContext.Provider value={value}>{children}</cardModalContext.Provider>;
 };

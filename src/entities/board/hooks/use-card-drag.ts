@@ -61,17 +61,12 @@ export const useCardDrag = ({
     }
 
     // If dropping in the same column and position, do nothing
-    if (
-      targetColumnId === draggedCard.columnId &&
-      targetCardId === draggedCard.id
-    ) {
+    if (targetColumnId === draggedCard.columnId && targetCardId === draggedCard.id) {
       setDragOverCardId(null);
       return;
     }
 
-    const targetCards = cards.filter(
-      (card) => card.columnId === targetColumnId
-    );
+    const targetCards = cards.filter((card) => card.columnId === targetColumnId);
     let newOrder: number;
 
     if (targetCardId) {

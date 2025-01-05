@@ -33,9 +33,7 @@ export const useColumns = ({
     await BoardService.deleteColumn(id);
     setColumns(columns.filter((col) => col.id !== id));
     setCards((cards) =>
-      cards.map((card) =>
-        card.columnId === id ? { ...card, columnId: null } : card
-      )
+      cards.map((card) => (card.columnId === id ? { ...card, columnId: null } : card))
     );
   };
 

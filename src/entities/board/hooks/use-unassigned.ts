@@ -20,18 +20,13 @@ export const useUnassigned = ({
   }, [columns]);
 
   const unassigned = useMemo(() => {
-    return cards.filter(
-      (c) => c.columnId === null || !columnIds.includes(c.columnId)
-    );
+    return cards.filter((c) => c.columnId === null || !columnIds.includes(c.columnId));
   }, [cards, columnIds]);
 
   const toggleUnassigned = () => {
     setShowUnassigned((prev) => {
       const newVal = !prev;
-      localStorage.setItem(
-        SHOW_UNASSIGNED_LOCAL_STORAGE_KEY,
-        JSON.stringify(newVal)
-      );
+      localStorage.setItem(SHOW_UNASSIGNED_LOCAL_STORAGE_KEY, JSON.stringify(newVal));
       return newVal;
     });
   };
