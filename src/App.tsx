@@ -3,6 +3,9 @@ import ControlActions from "./components/control-actions";
 import CardTtem from "./components/card-item";
 import ModalActions from "./components/modal-actions";
 import ModalForm from "./components/modal-form";
+import Modal from "./components/modal";
+import RenderColumnsCard from "./components/render-columns-card";
+import Header from "./components/header";
 
 export interface Card {
   id: string;
@@ -18,9 +21,9 @@ export interface Column {
   order: number;
 }
 
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "http://localhost:3001";
 
-const DragHandle = () => (
+export const DragHandle = () => (
   <svg
     className="w-4 h-4 text-gray-400 cursor-move"
     fill="none"
@@ -433,220 +436,127 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex gap-4 items-center">
-            <button
-              onClick={() => setIsColumnModalOpen(true)}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-            >
-              Add Column
-            </button>
-            <button
-              onClick={() => setShowUnassigned(!showUnassigned)}
-              className={`px-4 py-2 rounded border ${showUnassigned
-                ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
-                : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-                }`}
-            >
-              {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
-            </button>
-          </div>
-          <div className="w-64">
-            <input
-              type="text"
-              placeholder="Search cards..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        <Header
+          showUnassigned={showUnassigned}
+          searchQuery={searchQuery}
+          setIsColumnModalOpen={setIsColumnModalOpen}
+          setShowUnassigned={setShowUnassigned}
+          setSearchQuery={setSearchQuery}
+        />
+
+
+        <RenderColumnsCard
+          sortedColumns={sortedColumns}
+          handleColumnDragStart={handleColumnDragStart}
+          handleColumnDragOver={handleColumnDragOver}
+          handleColumnDrop={handleColumnDrop}
+          handleDragEnd={handleDragEnd}
+          dragHandle={<DragHandle />}
+          renderControlActions={(column) => (
+            <ControlActions
+              item={column}
+              setEditing={setEditingColumn}
+              deleteItem={deleteColumn}
+              setIsModalOpen={setIsColumnModalOpen}
             />
-          </div>
-        </div>
-
-        <div className="flex gap-4 overflow-x-auto">
-          {sortedColumns.map((column) => (
-            <div
-              key={column.id}
-              draggable
-              onDragStart={(e) => handleColumnDragStart(e, column)}
-              onDragOver={(e) => handleColumnDragOver(e, column.id)}
-              onDrop={(e) => handleColumnDrop(e, column.id)}
-              onDragEnd={handleDragEnd}
-              className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
-                }`}
-            >
-              <div className="flex justify-between items-center mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="cursor-grab active:cursor-grabbing">
-                    <DragHandle />
-                  </div>
-                  <h2 className="text-lg font-semibold">{column.title}</h2>
-                </div>
-                <ControlActions
-                  item={column}
-                  setEditing={setEditingColumn}
-                  deleteItem={deleteColumn}
-                  setIsModalOpen={setIsColumnModalOpen}
-                />
-
-              </div>
-              <div className="mb-4">
-                <input
-                  type="text"
-                  placeholder="Search in column..."
-                  value={columnSearchQueries[column.id] || ""}
-                  onChange={(e) =>
-                    setColumnSearchQueries((prev) => ({
-                      ...prev,
-                      [column.id]: e.target.value,
-                    }))
-                  }
-                  className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
-                />
-              </div>
-
-              <div
-                className={`space-y-2 min-h-[50px] ${draggedCard && getColumnCards(column.id).length === 0
-                  ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-                  : ""
-                  }`}
-                onDragOver={(e) => handleCardDragOver(e, column.id)}
-                onDrop={(e) => handleCardDrop(e, column.id)}
-              >
-                {getColumnCards(column.id).map((card) => (
-                  <CardTtem
-                    card={card}
-                    column={column}
-                    dragHandle={<DragHandle />}
-                    dragOverCardId={dragOverCardId}
-                    draggedCard={draggedCard}
-                    handleCardDragOver={handleCardDragOver}
-                    handleCardDragStart={handleCardDragStart}
-                    handleCardDrop={handleCardDrop}
-                    handleDragEnd={handleDragEnd}
-                    actions={
-                      <ControlActions
-                        item={card}
-                        setEditing={setEditingCard}
-                        setIsModalOpen={setIsCardModalOpen}
-                        deleteItem={deleteCard}
-                      />
-                    }
-                  />
-
-                ))}
-                <button
-                  onClick={() => {
-                    setActiveColumnId(column.id);
-                    setIsCardModalOpen(true);
-                  }}
-                  className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
-                >
-                  + Add Card
-                </button>
-              </div>
-            </div>
-          ))}
-
-          {/* Unassigned Cards */}
-          {showUnassigned && (
-            <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">Unassigned Cards</h2>
-              </div>
-              <div className="space-y-2">
-                {sortByOrder(
-                  filteredCards.filter(
-                    (card) =>
-                      card.columnId === null ||
-                      columns.every((col) => col.id !== card.columnId),
-                  ),
-                ).map((card) => (
-                  <div
-                    key={card.id}
-                    draggable
-                    onDragStart={(e) => handleCardDragStart(e, card)}
-                    className="bg-gray-50 p-3 rounded border border-gray-200"
-                  >
-                    <div className="flex justify-between items-start">
-                      <div className="flex gap-2">
-                        <div className="cursor-grab active:cursor-grabbing mt-1">
-                          <DragHandle />
-                        </div>
-                        <div>
-                          <h3 className="font-medium">{card.title}</h3>
-                          <p className="text-sm text-gray-600">
-                            {card.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      <ControlActions
-                        item={card}
-                        setEditing={setEditingCard}
-                        setIsModalOpen={setIsCardModalOpen}
-                        deleteItem={deleteCard}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           )}
-        </div>
+          columnSearchQueries={columnSearchQueries}
+          setColumnSearchQueries={setColumnSearchQueries}
+          handleCardDragOver={handleCardDragOver}
+          handleCardDrop={handleCardDrop}
+          getColumnCards={getColumnCards}
+          dragOverColumnId={dragOverColumnId}
+          draggedCard={draggedCard}
+          renderCardTtem={(card, column) => (
+            <CardTtem
+              card={card}
+              column={column}
+              dragHandle={<DragHandle />}
+              dragOverCardId={dragOverCardId}
+              draggedCard={draggedCard}
+              handleCardDragOver={handleCardDragOver}
+              handleCardDragStart={handleCardDragStart}
+              handleCardDrop={handleCardDrop}
+              handleDragEnd={handleDragEnd}
+              actions={
+                <ControlActions
+                  item={card}
+                  setEditing={setEditingCard}
+                  setIsModalOpen={setIsCardModalOpen}
+                  deleteItem={deleteCard}
+                />
+              }
+            />
+          )}
+          renderButton={(column) => (
+            <button
+              onClick={() => {
+                setActiveColumnId(column.id);
+                setIsCardModalOpen(true);
+              }}
+              className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
+            >
+              + Add Card
+            </button>
+          )}
 
+          showUnassigned={showUnassigned}
+          unassignedCard={
+            sortByOrder(
+              filteredCards.filter(
+                (card) =>
+                  card.columnId === null ||
+                  columns.every((col) => col.id !== card.columnId),
+              ),
+            ).map((card) => (
+              <CardTtem
+                card={card}
+                dragHandle={<DragHandle />}
+                handleCardDragStart={handleCardDragStart}
+                actions={
+                  <ControlActions
+                    item={card}
+                    setEditing={setEditingCard}
+                    setIsModalOpen={setIsCardModalOpen}
+                    deleteItem={deleteCard}
+                  />
+                }
+
+              />
+
+            ))
+          }
+        />
         {/* Modals */}
         {isColumnModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-6 w-full max-w-md">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-semibold">
-                  {editingColumn ? "Edit Column" : "Add Column"}
-                </h2>
-                <button
-                  onClick={() => {
-                    setIsColumnModalOpen(false);
-                    setEditingColumn(null);
-                  }}
-                  className="text-gray-500 hover:text-gray-700"
-                >
-                  ✕
-                </button>
-              </div>
-              <ModalForm 
-              handleSubmitModal={handleSubmitColumnModal}
-              title={columnTitle}
-              setTitle={setColumnTitle}
-              actions={
-                <ModalActions
-                editing={editingColumn}
-                setModalOpen={setIsColumnModalOpen}
-                setEditing={setEditingColumn}
+          <Modal
+            editing={editingColumn}
+            setModalOpen={setIsColumnModalOpen}
+            setEditing={setEditingColumn}
+            actions={
+              <ModalForm
+                handleSubmitModal={handleSubmitColumnModal}
+                title={columnTitle}
+                setTitle={setColumnTitle}
+                actions={
+                  <ModalActions
+                    editing={editingColumn}
+                    setModalOpen={setIsColumnModalOpen}
+                    setEditing={setEditingColumn}
+                  />
+                }
               />
-              }
-              />
-           
-            </div>
-          </div>
+            }
+          />
         )}
 
         {isCardModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-6 w-full max-w-md">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-semibold">
-                  {editingCard ? "Edit Card" : "Add Card"}
-                </h2>
-                <button
-                  onClick={() => {
-                    setIsCardModalOpen(false);
-                    setEditingCard(null);
-                    setActiveColumnId(null);
-                  }}
-                  className="text-gray-500 hover:text-gray-700"
-                >
-                  ✕
-                </button>
-              </div>
+          <Modal
+            editing={editingCard}
+            setModalOpen={setIsCardModalOpen}
+            setEditing={setEditingCard}
+            setActiveId={setActiveColumnId}
+            actions={
               <ModalForm
                 columns={columns}
                 description={cardDescription}
@@ -666,8 +576,9 @@ function App() {
                   />
                 }
               />
-            </div>
-          </div>
+            }
+          />
+
         )}
       </div>
     </div>

@@ -10,7 +10,7 @@ export default function ModalActions({
     editing: Column | null;
     setModalOpen: (value: boolean) => void;
     setEditing: (value: null) => void;
-    setActiveColumnId?: (value: null) => void
+    setActiveColumnId?: (value: null) => void;
 }) {
     return (
         <div className="flex justify-end gap-2">

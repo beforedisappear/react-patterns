@@ -2,13 +2,13 @@ import { Card, Column } from "../App"
 
 interface TypeForCardItem {
     card: Card;
-    column: Column;
-    dragOverCardId: string | null;
-    draggedCard: Card | null;
+    column?: Column;
+    dragOverCardId?: string | null;
+    draggedCard?: Card | null;
     handleCardDragStart: (e: React.DragEvent, card: Card) => void;
-    handleCardDragOver: (e: React.DragEvent, cardId?: string) => void;
-    handleCardDrop: (e: React.DragEvent, targetColumnId: string, targetCardId?: string,) => void;
-    handleDragEnd: () => void;
+    handleCardDragOver?: (e: React.DragEvent, cardId?: string) => void;
+    handleCardDrop?: (e: React.DragEvent, targetColumnId: string, targetCardId?: string,) => void;
+    handleDragEnd?: () => void;
     dragHandle: React.ReactNode;
     actions: React.ReactNode;
 }
@@ -29,8 +29,12 @@ export default function CardTtem({
             key={card.id}
             draggable
             onDragStart={(e) => handleCardDragStart(e, card)}
-            onDragOver={(e) => handleCardDragOver(e, card.id)}
-            onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+            onDragOver={(e) =>{
+                if(handleCardDragOver) handleCardDragOver(e, card.id)
+            } }
+            onDrop={(e) => {
+                if(handleCardDrop && column)handleCardDrop(e, column.id, card.id)
+            }}
             onDragEnd={handleDragEnd}
             className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${draggedCard?.id === card.id ? "opacity-50" : ""
                 } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
