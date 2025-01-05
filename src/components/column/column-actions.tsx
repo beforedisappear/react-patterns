@@ -1,4 +1,4 @@
-import { Column } from "../../App";
+import { Column } from "../../hooks/use-columns";
 
 export function ColumnActions({
   column,
