@@ -7,11 +7,6 @@ import { AddCardButton } from "./components/card/add-card-button";
 import { AssignedCard } from "./components/card/assigned-card";
 import { DraggableCardsList } from "./components/card/draggable-cards-list";
 import { DraggableColumn } from "./components/column/draggable-column";
-import { ModalFormActions } from "./components/modals/modal-form-actions";
-import { ModalHeader } from "./components/modals/modal-header";
-import { ModalForm } from "./components/modals/modal-form";
-import { ModalContent } from "./components/modals/modal-content";
-import { Modal } from "./components/modals/modal";
 import { Header } from "./components/layout/header";
 import { HeaderActions } from "./components/layout/header-actions";
 import { HeaderSearch } from "./components/layout/header-search";
@@ -20,19 +15,21 @@ import { StaticColumn } from "./components/column/static-column";
 import { StaticCardsList } from "./components/card/static-cards-list";
 import { UnassignedCard } from "./components/card/unassigned-card";
 import { Columns } from "./components/column/columns";
-import { CardFormFields } from "./components/modals/forms-fields/card-form-fields";
-import { ColumnFormFields } from "./components/modals/forms-fields/column-form-fields";
 import { sortByOrder } from "./shared/utils/sort-by-order";
 import { useColumns } from "./hooks/use-columns";
 import { useCards } from "./hooks/use-cards";
 import { useCardsFilter } from "./hooks/use-cards-filter";
-import { useModal } from "./hooks/use-modal";
 import { useColumnDrag } from "./hooks/use-column-drag";
 import { useCardDrag } from "./hooks/use-card-drag";
 import { useShowUnassigned } from "./hooks/use-show-unassigned";
-import { useForm } from "./hooks/use-form";
+import { ColumnModal } from "./column-modal/components/column-modal";
+import { useColumnModalOpen } from "./column-modal/hooks/use-column-modal-open";
+import { useCardModalOpen } from "./card-modal/hooks/use-card-modal-open";
+import { ColumnModalProvider } from "./column-modal/components/column-modal-context";
+import { CardModalProvider } from "./card-modal/components/card-modal-context";
+import { CardModal } from "./card-modal/components/card-modal";
 
-function App() {
+const AppContent = () => {
   const { columns, createColumn, updateColumn, deleteColumn, reorderColumns } =
     useColumns();
   const {
@@ -48,21 +45,13 @@ function App() {
 
   const { filteredCards, getColumnCards } = useCardsFilter(cards, searchQuery);
 
-  const { checkIsModalOpen, openModal, closeModal } = useModal();
-
   const columnDrag = useColumnDrag(reorderColumns);
   const cardDrag = useCardDrag(updateCard, updateCardsColumn);
 
   const { showUnassigned, toggleUnassignedColumn } = useShowUnassigned();
 
-  const { columnFormControls, cardFormControls } = useForm(
-    openModal,
-    closeModal,
-    createColumn,
-    updateColumn,
-    createCard,
-    updateCard,
-  );
+  const { openColumnModal, editColumn } = useColumnModalOpen();
+  const { openCardModal, editCard } = useCardModalOpen();
 
   const handleDragEnd = () => {
     columnDrag.dragEnd();
@@ -75,7 +64,7 @@ function App() {
         headerActions={
           <HeaderActions
             showUnassigned={showUnassigned}
-            onOpenColumnModal={columnFormControls.openColumnModal}
+            onOpenColumnModal={openColumnModal}
             toggleUnassignedColumn={toggleUnassignedColumn}
           />
         }
@@ -104,7 +93,7 @@ function App() {
                       deleteColumn(columnId);
                       resetCardsColumn(columnId);
                     }}
-                    onEditColumn={columnFormControls.editColumn}
+                    onEditColumn={editColumn}
                   />
                 }
               />
@@ -134,7 +123,7 @@ function App() {
                     cardActions={
                       <CardActions
                         card={card}
-                        onEditCard={cardFormControls.editCard}
+                        onEditCard={editCard}
                         onDeleteCard={deleteCard}
                       />
                     }
@@ -153,9 +142,7 @@ function App() {
               />
             )}
             addCardButton={
-              <AddCardButton
-                onCreateCard={() => cardFormControls.openCardModal(column.id)}
-              />
+              <AddCardButton onCreateCard={() => openCardModal(column.id)} />
             }
             dragHandlers={{
               onDragStart: columnDrag.dragStart,
@@ -193,7 +180,7 @@ function App() {
                       cardActions={
                         <CardActions
                           card={card}
-                          onEditCard={cardFormControls.editCard}
+                          onEditCard={editCard}
                           onDeleteCard={deleteCard}
                         />
                       }
@@ -206,74 +193,22 @@ function App() {
         }
       />
 
-      {/* Modals */}
-      {checkIsModalOpen("column") && (
-        <Modal>
-          <ModalContent
-            modalHeader={
-              <ModalHeader
-                title={
-                  columnFormControls.editingColumn
-                    ? "Edit Column"
-                    : "Add Column"
-                }
-                handleClose={columnFormControls.closeColumnModal}
-              />
-            }
-            modalForm={
-              <ModalForm
-                formFields={
-                  <ColumnFormFields
-                    formData={columnFormControls.columnFormData}
-                    setFormData={columnFormControls.handleChange}
-                  />
-                }
-                formActions={
-                  <ModalFormActions
-                    isEditing={!!columnFormControls.editingColumn}
-                    handleClose={columnFormControls.closeColumnModal}
-                  />
-                }
-                handleFormSubmit={columnFormControls.columnFormSubmit}
-              />
-            }
-          />
-        </Modal>
-      )}
-
-      {checkIsModalOpen("card") && (
-        <Modal>
-          <ModalContent
-            modalHeader={
-              <ModalHeader
-                title={cardFormControls.editingCard ? "Edit Card" : "Add Card"}
-                handleClose={cardFormControls.closeCardModal}
-              />
-            }
-            modalForm={
-              <ModalForm
-                formFields={
-                  <CardFormFields
-                    isEditing={!!cardFormControls.editingCard}
-                    formData={cardFormControls.cardFormData}
-                    setFormData={cardFormControls.handleChange}
-                    columns={columns}
-                  />
-                }
-                formActions={
-                  <ModalFormActions
-                    isEditing={!!cardFormControls.editingCard}
-                    handleClose={cardFormControls.closeCardModal}
-                  />
-                }
-                handleFormSubmit={cardFormControls.cardFormSubmit}
-              />
-            }
-          />
-        </Modal>
-      )}
+      <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
+      <CardModal
+        columns={columns}
+        createCard={createCard}
+        updateCard={updateCard}
+      />
     </Root>
   );
-}
+};
 
-export default App;
+export default function App() {
+  return (
+    <ColumnModalProvider>
+      <CardModalProvider>
+        <AppContent />
+      </CardModalProvider>
+    </ColumnModalProvider>
+  );
+}
