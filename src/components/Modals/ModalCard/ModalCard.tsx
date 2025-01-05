@@ -1,4 +1,4 @@
-import { Modal } from "../Modal";
+import { Modal } from "../../shared/Modal";
 import { useModalCard } from "./useModalCard";
 
 type Props = {

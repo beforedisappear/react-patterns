@@ -3,7 +3,6 @@ import { Column } from "./components/Column";
 import { CardUnassined } from "./components/CardUnassined";
 import { ModalColumnHeader } from "./components/Modals/ModalColumn/ModalColumnHeader";
 import { ModalColumnForm } from "./components/Modals/ModalColumn/ModalColumnForm";
-import { ModalCardHeader } from "./components/Modals/ModalCard/ModalCardHeader";
 import { ModalCardForm } from "./components/Modals/ModalCard/ModalCardForm";
 import { DragHandle } from "./components/Draghandle";
 import { SearchColumn } from "./components/SearchColumn";
@@ -21,6 +20,7 @@ import { ModalColumn } from "./components/Modals/ModalColumn/ModalColumn";
 import { ModalCard } from "./components/Modals/ModalCard/ModalCard";
 import { Layout } from "./components/Layout";
 import ColumnList from "./components/ColumnList";
+import { ModalCardHeader } from "./components/Modals/ModalCard/ModalCardHeader";
 
 function App() {
   const { setIsColumnModalOpen } = useModalColumn()
