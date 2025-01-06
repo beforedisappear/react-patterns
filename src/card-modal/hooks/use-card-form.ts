@@ -20,7 +20,7 @@ export function useCardForm({
     order: number,
   ) => void;
 }) {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<Record<string, string>>({
     cardTitle: "",
     cardDescription: "",
     cardColumnId: "",
@@ -42,11 +42,14 @@ export function useCardForm({
     }
   }, [editingCard, activeColumnId]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  type FormElement = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+  const handleChange = <T extends FormElement>(e: React.ChangeEvent<T>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const cardFormSubmit = (e: React.FormEvent) => {
