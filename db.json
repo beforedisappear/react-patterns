@@ -2,7 +2,7 @@
   "columns": [
     {
       "id": "col1",
-      "title": "To Doasd",
+      "title": "To Do",
       "order": 0
     },
     {
@@ -12,7 +12,7 @@
     },
     {
       "id": "col3",
-      "title": "Donesadasdsad",
+      "title": "Done",
       "order": 1
     },
     {
@@ -97,20 +97,20 @@
       "title": "Database Optimization",
       "description": "Add indexes and optimize common queries",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 6
+      "order": 3
     },
     {
       "id": "card-15",
       "title": "Mobile Responsiveness",
       "description": "Ensure all pages work well on mobile devices",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 3
+      "order": 4
     },
     {
       "id": "card-16",
       "title": "Security Audit",
       "description": "Perform security audit and fix vulnerabilities",
-      "columnId": "col2",
+      "columnId": null,
       "order": 18
     },
     {
@@ -133,13 +133,6 @@
       "title": "asd",
       "description": "asd",
       "order": 5
-    },
-    {
-      "id": "78f6ab9c-f24b-46bc-9fd2-ebb95abd21a6",
-      "columnId": "col3",
-      "title": "sad",
-      "description": "sad",
-      "order": 7
     }
   ],
   "users": [

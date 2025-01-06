@@ -48,35 +48,32 @@ export default [
       'boundaries/elements': [
         {
           type: 'app',
-          pattern: 'app',
+          pattern: '1_app',
         },
         {
           type: 'pages',
-          pattern: 'pages/*',
+          pattern: '2_pages/*',
           capture: ['page'],
         },
         {
           type: 'features',
-          pattern: 'features/*',
+          pattern: '3_features/*',
           capture: ['feature'],
         },
         {
           type: 'services',
-          pattern: 'services/*',
+          pattern: '4_services/*',
           capture: ['service'],
         },
         {
           type: 'kernel',
-          pattern: 'kernel/*',
+          pattern: '5_kernel/*',
         },
         {
           type: 'shared',
-          pattern: 'shared/*',
+          pattern: '6_shared/*',
         },
       ],
-      'boundaries/alias': {
-        '@': 'src',
-      },
       'import/resolver': {
         typescript: {
           alwaysTryTypes: true,

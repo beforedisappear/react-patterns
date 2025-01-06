@@ -1,4 +1,5 @@
-import { TCard, TColumn } from '../../../5_kernel/board/types';
+import { TCard, TColumn } from '@/kernel/board';
+
 import { useMemo, useState } from 'react';
 
 export const SHOW_UNASSIGNED_LOCAL_STORAGE_KEY = 'showUnassigned';

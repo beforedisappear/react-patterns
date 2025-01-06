@@ -1,4 +1,4 @@
-import { TCard } from '../../../5_kernel/board/types';
+import { TCard } from '@/kernel/board';
 
 export const getColumnCards = (colId: string, cards: TCard[]) => {
   return cards.filter((c) => c.columnId === colId);

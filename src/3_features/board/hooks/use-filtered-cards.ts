@@ -1,4 +1,5 @@
-import { TCard } from '../../../5_kernel/board/types';
+import { TCard } from '@/kernel/board';
+
 import { useState } from 'react';
 
 export const useFilteredCards = ({ cards }: { cards: TCard[] }) => {
