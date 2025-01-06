@@ -74,9 +74,6 @@ export const BoardWidget = () => {
     openEditColumnModal,
   } = useBoardModalsContext();
 
-  // const { openCreateCardModal, openEditCardModal } = useCardModalOpen();
-  // const { openCreateColumnModal, openEditColumnModal } = useColumnModalOpen();
-
   return (
     <Board
       header={

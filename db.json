@@ -2,7 +2,7 @@
   "columns": [
     {
       "id": "col1",
-      "title": "To Do",
+      "title": "To Doasd",
       "order": 0
     },
     {
@@ -48,7 +48,7 @@
       "title": "Implement Dark Modedsa",
       "description": "Add system-wide dark theme support with user preferencedsa",
       "columnId": "col1",
-      "order": 4
+      "order": 7
     },
     {
       "id": "card-6",
@@ -68,8 +68,8 @@
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
-      "columnId": "col3",
-      "order": 5
+      "columnId": "col1",
+      "order": 6
     },
     {
       "id": "card-10",
@@ -128,60 +128,11 @@
       "order": 0
     },
     {
-      "id": "bbf332c1-0fd6-47bc-9ea4-0a5769c0c8b0",
-      "columnId": "col2",
-      "title": "fds",
-      "description": "fds",
-      "order": 10
-    },
-    {
-      "id": "1edd1b46-4c34-4248-986f-453d36c3ee8c",
-      "columnId": "col2",
-      "title": "asd",
-      "description": "asd",
-      "order": 23
-    },
-    {
-      "id": "91bf2ae1-292e-4dfb-8d78-d582fcec0739",
-      "columnId": "col2",
-      "title": "sad",
-      "description": "sad",
-      "order": 11
-    },
-    {
       "id": "856742e6-1bd1-426c-b09b-2b3f33d558c3",
-      "columnId": "col3",
+      "columnId": "col1",
       "title": "asd",
       "description": "asd",
       "order": 4
-    },
-    {
-      "id": "e8972bc5-d222-43af-b054-29507cb5eca1",
-      "columnId": "col3",
-      "title": "asd",
-      "description": "asd",
-      "order": 5
-    },
-    {
-      "id": "0c45cb79-f5a5-49aa-a433-1b231aea33af",
-      "columnId": "col1",
-      "title": "rer",
-      "description": "rer",
-      "order": 1
-    },
-    {
-      "id": "fd383489-71d2-4e1d-9542-cf625cd4a45a",
-      "columnId": "col1",
-      "title": "abc",
-      "description": "abc",
-      "order": 2
-    },
-    {
-      "id": "ccab4bac-def6-41cb-b316-6a7fe9405379",
-      "columnId": "col1",
-      "title": "das",
-      "description": "dsa",
-      "order": 0
     },
     {
       "id": "78f6ab9c-f24b-46bc-9fd2-ebb95abd21a6",

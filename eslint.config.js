@@ -26,13 +26,12 @@ export default [
         'error',
         {
           groups: [
-            ['^@/test.*'],
             ['^@/app.*'],
             ['^@/pages.*'],
             ['^@/widgets.*'],
             ['^@/feature.*'],
             ['^@/entities.*'],
-            ['^@/shared.*', '^~/styles/colors.module.scss'],
+            ['^@/shared.*'],
           ],
         },
       ],
@@ -57,6 +56,11 @@ export default [
           capture: ['page'],
         },
         {
+          type: 'widgets',
+          pattern: 'widgets/*',
+          capture: ['widget'],
+        },
+        {
           type: 'features',
           pattern: 'features/*',
           capture: ['feature'],
@@ -67,9 +71,8 @@ export default [
           capture: ['entity'],
         },
         {
-          type: 'widgets',
-          pattern: 'widgets/*',
-          capture: ['widget'],
+          type: 'kernel',
+          pattern: 'kernel/*',
         },
         {
           type: 'shared',
@@ -96,7 +99,7 @@ export default [
               allow: 'index.ts',
             },
             {
-              target: ['app', 'shared'],
+              target: ['app', 'shared', 'kernel'],
               allow: '**/*.*',
             },
           ],

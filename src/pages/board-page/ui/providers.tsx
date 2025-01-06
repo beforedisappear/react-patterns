@@ -1,11 +1,15 @@
-import { BoardModalsProvider, BoardWidget } from '@/widgets/board';
+import { BoardModalsProvider } from '@/widgets/board';
 
 import { CardModalContextProvider, useCardModalOpen } from '@/features/card-modal';
 import { ColumnModalContextProvider, useColumnModalOpen } from '@/features/column-modal';
 
-import { useMemo } from 'react';
+import { ReactNode, useMemo } from 'react';
 
-function AppContent() {
+type Props = {
+  children: ReactNode;
+};
+
+const InjectDependencies = ({ children }: { children: ReactNode }) => {
   const { openCreateCardModal, openEditCardModal } = useCardModalOpen();
   const { openCreateColumnModal, openEditColumnModal } = useColumnModalOpen();
 
@@ -19,21 +23,16 @@ function AppContent() {
     []
   );
 
-  return (
-    <BoardModalsProvider value={values}>
-      <BoardWidget />
-    </BoardModalsProvider>
-  );
-}
+  return <BoardModalsProvider value={values}>{children}</BoardModalsProvider>;
+};
 
-function App() {
+export const Providers = (props: Props) => {
+  const { children } = props;
   return (
     <CardModalContextProvider>
       <ColumnModalContextProvider>
-        <AppContent />
+        <InjectDependencies>{children}</InjectDependencies>
       </ColumnModalContextProvider>
     </CardModalContextProvider>
   );
-}
-
-export default App;
+};
