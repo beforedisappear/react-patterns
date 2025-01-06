@@ -4,7 +4,12 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/app/*": ["src/1_app/*"],
+      "@/pages/*": ["src/2_pages/*"],
+      "@/features/*": ["src/3_features/*"],
+      "@/services/*": ["src/4_services/*"],
+      "@/kernel/*": ["src/5_kernel/*"],
+      "@/shared/*": ["src/6_shared/*"]
     }
   }
 }

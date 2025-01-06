@@ -28,9 +28,9 @@ export default [
           groups: [
             ['^@/app.*'],
             ['^@/pages.*'],
-            ['^@/widgets.*'],
-            ['^@/feature.*'],
-            ['^@/entities.*'],
+            ['^@/features.*'],
+            ['^@/services.*'],
+            ['^@/kernel.*'],
             ['^@/shared.*'],
           ],
         },
@@ -56,19 +56,14 @@ export default [
           capture: ['page'],
         },
         {
-          type: 'widgets',
-          pattern: 'widgets/*',
-          capture: ['widget'],
-        },
-        {
           type: 'features',
           pattern: 'features/*',
           capture: ['feature'],
         },
         {
-          type: 'entities',
-          pattern: 'entities/*',
-          capture: ['entity'],
+          type: 'services',
+          pattern: 'services/*',
+          capture: ['service'],
         },
         {
           type: 'kernel',
@@ -95,7 +90,7 @@ export default [
           default: 'disallow',
           rules: [
             {
-              target: ['pages', 'features', 'entities', 'widgets'],
+              target: ['pages', 'features', 'services', 'widgets'],
               allow: 'index.ts',
             },
             {
@@ -127,12 +122,12 @@ export default [
             },
             {
               from: ['kernel'],
-              disallow: ['app', 'pages', 'features', 'entities'],
+              disallow: ['app', 'pages', 'features', 'services'],
               message: 'Kernel must not import upper layers (${dependency.type})',
             },
             {
               from: ['shared'],
-              disallow: ['app', 'pages', 'features', 'entities', 'kernel'],
+              disallow: ['app', 'pages', 'features', 'services', 'kernel'],
               message: 'Shared must not import upper layers (${dependency.type})',
             },
             {
