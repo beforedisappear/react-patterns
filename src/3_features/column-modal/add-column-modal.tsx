@@ -2,8 +2,8 @@ import { useColumns } from '@/services/board';
 
 import { Modal } from '@/shared/ui/modal';
 
+import { useColumnModalContext } from './contexts/column-modal-context';
 import { useAddColumnForm } from './hooks/use-add-column-form';
-import { useColumnModalContext } from './model/context';
 import { ColumnForm } from './ui/column-form';
 import React from 'react';
 

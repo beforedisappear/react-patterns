@@ -2,8 +2,8 @@ import { useColumns } from '@/services/board';
 
 import { Modal } from '@/shared/ui/modal';
 
+import { useColumnModalContext } from './contexts/column-modal-context';
 import { useEditColumnForm } from './hooks/use-edit-column-form';
-import { useColumnModalContext } from './model/context';
 import { ColumnForm } from './ui/column-form';
 
 export const EditColumnModal = () => {

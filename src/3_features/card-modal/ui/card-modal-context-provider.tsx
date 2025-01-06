@@ -1,5 +1,5 @@
+import { cardModalContext } from '../contexts/card-modal-context';
 import { useCardModal } from '../hooks/use-card-modal';
-import { cardModalContext } from '../model/context';
 import { ReactNode } from 'react';
 type Props = {
   children: ReactNode;

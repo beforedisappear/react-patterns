@@ -2,8 +2,8 @@ import { useCards, useColumns } from '@/services/board';
 
 import { Modal } from '@/shared/ui/modal';
 
+import { useCardModalContext } from './contexts/card-modal-context';
 import { useEditCardForm } from './hooks/use-edit-card-form';
-import { useCardModalContext } from './model/context';
 import { CardForm } from './ui/card-form';
 
 export const EditCardModal = () => {

@@ -1,4 +1,4 @@
-import { useCardModalContext } from '../model/context';
+import { useCardModalContext } from '../contexts/card-modal-context';
 
 export const useCardModalOpen = () => {
   const { openCreateCardModal, openEditCardModal } = useCardModalContext();

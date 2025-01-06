@@ -1,4 +1,4 @@
-import { useColumnModalContext } from '../model/context';
+import { useColumnModalContext } from '../contexts/column-modal-context';
 
 export const useColumnModalOpen = () => {
   const { openEditColumnModal, openCreateColumnModal } = useColumnModalContext();

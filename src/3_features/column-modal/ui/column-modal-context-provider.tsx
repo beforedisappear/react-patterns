@@ -1,5 +1,5 @@
+import { columnModalContext } from '../contexts/column-modal-context';
 import { useColumnModal } from '../hooks/use-column-modal';
-import { columnModalContext } from '../model/context';
 import { ReactNode } from 'react';
 
 type Props = {

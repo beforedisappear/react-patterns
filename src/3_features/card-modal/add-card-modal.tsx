@@ -2,8 +2,8 @@ import { useCards } from '@/services/board';
 
 import { Modal } from '@/shared/ui/modal';
 
+import { useCardModalContext } from './contexts/card-modal-context';
 import { useAddCardForm } from './hooks/use-add-card-form';
-import { useCardModalContext } from './model/context';
 import { CardForm } from './ui/card-form';
 
 export const AddCardModal = () => {
