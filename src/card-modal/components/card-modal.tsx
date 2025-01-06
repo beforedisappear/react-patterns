@@ -63,6 +63,7 @@ export function CardModal({
                   </label>
                   <input
                     type="text"
+                    name="cardTitle"
                     value={formData.cardTitle}
                     onChange={handleChange}
                     className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
@@ -76,6 +77,7 @@ export function CardModal({
                     Description
                   </label>
                   <textarea
+                    name="cardDescription"
                     value={formData.cardDescription}
                     onChange={handleChange}
                     className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
@@ -90,6 +92,7 @@ export function CardModal({
                       Column
                     </label>
                     <select
+                      name="cardColumnId"
                       value={formData.cardColumnId}
                       onChange={handleChange}
                       className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
