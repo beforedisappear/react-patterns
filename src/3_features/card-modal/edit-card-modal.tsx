@@ -2,9 +2,9 @@ import { useCards, useColumns } from '@/services/board';
 
 import { Modal } from '@/shared/ui/modal';
 
-import { useEditCardForm } from '../hooks/use-edit-card-form';
-import { useCardModalContext } from '../model/context';
-import { CardForm } from './card-form';
+import { useEditCardForm } from './hooks/use-edit-card-form';
+import { useCardModalContext } from './model/context';
+import { CardForm } from './ui/card-form';
 
 export const EditCardModal = () => {
   const { updateCard } = useCards({ shouldFetch: false });

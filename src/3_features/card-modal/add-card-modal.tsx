@@ -2,12 +2,11 @@ import { useCards } from '@/services/board';
 
 import { Modal } from '@/shared/ui/modal';
 
-import { useAddCardForm } from '../hooks/use-add-card-form';
-import { useCardModalContext } from '../model/context';
-import { CardForm } from './card-form';
+import { useAddCardForm } from './hooks/use-add-card-form';
+import { useCardModalContext } from './model/context';
+import { CardForm } from './ui/card-form';
 
 export const AddCardModal = () => {
-  // TODO: context
   const { createCard } = useCards({ shouldFetch: false });
 
   const { setIsAddCardModalModalOpen, isAddCardModalOpen, activeColumnId } =
