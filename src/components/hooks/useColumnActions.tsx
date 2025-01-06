@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useColumnsApi } from "./columnActionContext";
 
 interface Card {
   id: string;
@@ -14,41 +15,37 @@ interface Column {
   order: number;
 }
 
-const API_BASE_URL = "http://localhost:3001";
-
 export const useColumnActions = (
   cards: Card[],
   setCards: React.Dispatch<React.SetStateAction<Card[]>>,
 ) => {
   const [columns, setColumns] = useState<Column[]>([]);
+  const api = useColumnsApi();
+  useEffect(() => {
+    const getColumns = async () => {
+      const data = await api.fetchColumns();
+      setColumns(data);
+    };
+    getColumns();
+  }, []);
+
   const createColumn = async (title: string) => {
     const newColumn = {
       id: crypto.randomUUID(),
       title,
       order: columns.length,
     };
-
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
-
+    await api.createColumn(newColumn);
     setColumns([...columns, newColumn]);
   };
 
-  const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
-    });
-    const updatedColumn = await response.json();
+  const updateColumn = async (id: string, order: number, title?: string) => {
+    const updatedColumn = await api.updateColumn(id, order, title);
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
   const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
+    await api.deleteColumn(id);
     setColumns(columns.filter((col) => col.id !== id));
     setCards(
       cards.map((card) =>

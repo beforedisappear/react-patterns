@@ -1,11 +1,11 @@
 import { useState } from "react";
+import { useColumnsApi } from "./columnActionContext";
 
 interface Column {
   id: string;
   title: string;
   order: number;
 }
-const API_BASE_URL = "http://localhost:3001";
 
 export const useDragColumn = (
   columns: Column[],
@@ -13,6 +13,7 @@ export const useDragColumn = (
 ) => {
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
+  const api = useColumnsApi();
   const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
     setDraggedColumn(column);
@@ -60,13 +61,7 @@ export const useDragColumn = (
 
     // Update all columns in the backend
     await Promise.all(
-      updatedColumns.map((col) =>
-        fetch(`${API_BASE_URL}/columns/${col.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order: col.order }),
-        }),
-      ),
+      updatedColumns.map((col) => api.updateColumn(col.id, col.order)),
     );
   };
 

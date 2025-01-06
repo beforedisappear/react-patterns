@@ -4,13 +4,12 @@ import { CardUnassined } from "./components/CardUnassined";
 import { ModalColumnHeader } from "./components/Modals/ModalColumn/ModalColumnHeader";
 import { ModalColumnForm } from "./components/Modals/ModalColumn/ModalColumnForm";
 import { ModalCardForm } from "./components/Modals/ModalCard/ModalCardForm";
-import { DragHandle } from "./components/Draghandle";
+import { DragHandle } from "./components/shared/Draghandle";
 import { SearchColumn } from "./components/SearchColumn";
 import { useDragColumn } from "./components/hooks/useDragColumn";
 import { useDragCard } from "./components/hooks/useDragCard";
 import { useColumnActions } from "./components/hooks/useColumnActions";
 import { useCardActions } from "./components/hooks/useCardActions";
-import { useFetchData } from "./components/hooks/useFetchData";
 import { useSearchCards } from "./components/hooks/useSearchCards";
 import { useCardEdit } from "./components/hooks/useCardEdit";
 import { useColumnEdit } from "./components/hooks/useColumnEdit";
@@ -23,7 +22,7 @@ import ColumnList from "./components/ColumnList";
 import { ModalCardHeader } from "./components/Modals/ModalCard/ModalCardHeader";
 
 function App() {
-  const { setIsColumnModalOpen } = useModalColumn()
+  const { setIsColumnModalOpen } = useModalColumn();
 
   useColumnEdit();
 
@@ -34,8 +33,6 @@ function App() {
 
   const { createColumn, updateColumn, deleteColumn, columns, setColumns } =
     useColumnActions(cards, setCards);
-
-  useFetchData(setColumns, setCards);
 
   const {
     handleColumnDragStart,
@@ -122,9 +119,7 @@ function App() {
         )}
       </ColumnList>
       <ModalColumn
-        modalHeader={
-          <ModalColumnHeader />
-        }
+        modalHeader={<ModalColumnHeader />}
         modalForm={
           <ModalColumnForm
             updateColumn={updateColumn}
@@ -133,9 +128,7 @@ function App() {
         }
       />
       <ModalCard
-        modalHeader={
-          <ModalCardHeader />
-        }
+        modalHeader={<ModalCardHeader />}
         modalForm={
           <ModalCardForm
             updateCard={updateCard}
