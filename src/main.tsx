@@ -2,10 +2,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
-import { CardApiProvider } from "./components/hooks/cardActionContext.tsx";
-import { cardsApi } from "./components/service/cardsApi.ts";
-import { ColumnApiProvider } from "./components/hooks/columnActionContext.tsx";
-import { columnsApi } from "./components/service/columnsApi.ts";
+
+import { ColumnApiProvider } from "./column/hooks/columnActionContext.tsx";
+import { columnsApi } from "./column/services/columnsApi.ts";
+import { cardsApi } from "./card/services/cardsApi.ts";
+import { CardApiProvider } from "./card/hooks/cardActionContext.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
