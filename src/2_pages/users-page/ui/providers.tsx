@@ -19,9 +19,5 @@ export const Providers = (props: Props) => {
     []
   );
 
-  return (
-    <UsersListModalsProvider value={usersListValue}>
-      {children}
-    </UsersListModalsProvider>
-  );
+  return <UsersListModalsProvider value={usersListValue}>{children}</UsersListModalsProvider>;
 };

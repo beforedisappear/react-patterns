@@ -1,9 +1,6 @@
 import { BoardMediator } from '@/features/board';
 import { AddCardModal, EditCardModal } from '@/features/card-modal';
-import {
-  AddColumnModal,
-  EditColumnModal,
-} from '@/features/column-modal';
+import { AddColumnModal, EditColumnModal } from '@/features/column-modal';
 
 import { Providers } from './providers';
 

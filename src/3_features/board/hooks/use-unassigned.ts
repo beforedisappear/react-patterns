@@ -4,13 +4,7 @@ import { useMemo, useState } from 'react';
 
 export const SHOW_UNASSIGNED_LOCAL_STORAGE_KEY = 'showUnassigned';
 
-export const useUnassigned = ({
-  cards,
-  columns,
-}: {
-  columns: TColumn[];
-  cards: TCard[];
-}) => {
+export const useUnassigned = ({ cards, columns }: { columns: TColumn[]; cards: TCard[] }) => {
   const [showUnassigned, setShowUnassigned] = useState<boolean>(() => {
     const saved = localStorage.getItem(SHOW_UNASSIGNED_LOCAL_STORAGE_KEY);
     return saved ? JSON.parse(saved) : false;

@@ -13,10 +13,7 @@ type Props = Omit<ComponentProps<'div'>, 'title'> & {
   className?: string;
   cards: TCard[];
   renderCard: (c: TCard) => ReactNode;
-  renderSearch?: (model: {
-    searchQuery: string;
-    setSearchQuery: (v: string) => void;
-  }) => ReactNode;
+  renderSearch?: (model: { searchQuery: string; setSearchQuery: (v: string) => void }) => ReactNode;
   title?: ReactNode;
   actions?: ReactNode;
   addCard?: ReactNode;

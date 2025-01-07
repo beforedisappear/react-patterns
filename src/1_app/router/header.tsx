@@ -12,22 +12,13 @@ export const Header = () => {
           </Link>
         </div>
         <nav className="flex space-x-4">
-          <Link
-            to={ROUTES.index}
-            className="hover:text-gray-300 transition-colors duration-200"
-          >
+          <Link to={ROUTES.index} className="hover:text-gray-300 transition-colors duration-200">
             Home
           </Link>
-          <Link
-            to={ROUTES.board}
-            className="hover:text-gray-300 transition-colors duration-200"
-          >
+          <Link to={ROUTES.board} className="hover:text-gray-300 transition-colors duration-200">
             Board
           </Link>
-          <Link
-            to={ROUTES.users}
-            className="hover:text-gray-300 transition-colors duration-200"
-          >
+          <Link to={ROUTES.users} className="hover:text-gray-300 transition-colors duration-200">
             Users
           </Link>
         </nav>

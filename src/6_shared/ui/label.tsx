@@ -7,10 +7,5 @@ type Props = {
 
 export const Label = (props: Props) => {
   const { className, ...rest } = props;
-  return (
-    <label
-      className={cn('block text-sm font-medium text-gray-700', className)}
-      {...rest}
-    />
-  );
+  return <label className={cn('block text-sm font-medium text-gray-700', className)} {...rest} />;
 };

@@ -10,16 +10,14 @@ type Props = {
   card: TCard;
   className?: string;
   actions?: ReactNode;
+  workerSelect?: ReactNode;
 } & ComponentProps<'div'>;
 
 export const Card = (props: Props) => {
-  const { className, draggable, card, actions, ...rest } = props;
+  const { className, draggable, workerSelect, card, actions, ...rest } = props;
   return (
     <div
-      className={cn(
-        'bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px]',
-        className
-      )}
+      className={cn('bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px]', className)}
       draggable={draggable}
       {...rest}
     >
@@ -37,6 +35,7 @@ export const Card = (props: Props) => {
         </div>
         {actions && <div className="flex gap-2">{actions}</div>}
       </div>
+      {workerSelect && <div className="mt-4">{workerSelect}</div>}
     </div>
   );
 };

@@ -22,11 +22,7 @@ export const useEditCardForm = ({
     if (editingCard) formState.setFormData(editingCard);
   }, [editingCard]);
 
-  const onEditCardSubmit = ({
-    columnId,
-    description,
-    title,
-  }: typeof formState.formData) => {
+  const onEditCardSubmit = ({ columnId, description, title }: typeof formState.formData) => {
     if (!editingCard) return;
     updateCard?.(
       editingCard.id,

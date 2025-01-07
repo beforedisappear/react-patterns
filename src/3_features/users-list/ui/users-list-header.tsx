@@ -10,19 +10,9 @@ type Props = {
 };
 
 export const UsersListHeader = (props: Props) => {
-  const {
-    className,
-    openCreateUserModal,
-    searchQuery,
-    setSearchQuery,
-  } = props;
+  const { className, openCreateUserModal, searchQuery, setSearchQuery } = props;
   return (
-    <div
-      className={cn(
-        'flex justify-between items-center mb-4',
-        className
-      )}
-    >
+    <div className={cn('flex justify-between items-center mb-4', className)}>
       <Input
         type="text"
         placeholder="Search users..."

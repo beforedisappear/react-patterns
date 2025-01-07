@@ -1,10 +1,7 @@
 import { cn } from '../lib';
 import { ComponentProps } from 'react';
 
-export type InputProps<T extends string> = Omit<
-  ComponentProps<'input'>,
-  'value' | 'onChange'
-> & {
+export type InputProps<T extends string> = Omit<ComponentProps<'input'>, 'value' | 'onChange'> & {
   className?: string;
   onChange?: (value: T) => void;
   value?: T;

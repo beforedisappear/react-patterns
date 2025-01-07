@@ -2,29 +2,20 @@ import { BoardService } from '../board.service';
 import { boardStore } from '../board.store';
 import { useEffect } from 'react';
 
-export const useCards = ({
-  shouldFetch,
-}: {
-  shouldFetch?: boolean;
-}) => {
+export const useCards = ({ shouldFetch }: { shouldFetch?: boolean }) => {
   const cards = boardStore.use.cards();
   const setCards = boardStore.use.setCards();
   const addCardToStore = boardStore.use.addCard();
   const deleteCardFromStore = boardStore.use.deleteCard();
   const updateCardInStore = boardStore.use.updateCard();
 
-  const createCard = async (
-    columnId: string,
-    title: string,
-    description: string
-  ) => {
+  const createCard = async (columnId: string, title: string, description: string) => {
     const newCard = {
       id: crypto.randomUUID(),
       columnId,
       title,
       description,
-      order: cards.filter((card) => card.columnId === columnId)
-        .length,
+      order: cards.filter((card) => card.columnId === columnId).length,
     };
 
     await BoardService.createCard(newCard);
@@ -37,7 +28,8 @@ export const useCards = ({
     title: string,
     description: string,
     columnId: string | null,
-    order: number
+    order: number,
+    workerId?: string
   ) => {
     const updatedCard = await BoardService.updateCard({
       id,
@@ -45,6 +37,7 @@ export const useCards = ({
       description,
       columnId,
       order,
+      workerId,
     });
 
     updateCardInStore(updatedCard);

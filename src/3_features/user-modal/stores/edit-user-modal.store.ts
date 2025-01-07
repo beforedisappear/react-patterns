@@ -17,6 +17,4 @@ const editUserModalStoreBase = create<EditUserModalState>((set) => ({
   setOpen: (open) => set({ open }),
 }));
 
-export const editUserModalStore = createSelectors(
-  editUserModalStoreBase
-);
+export const editUserModalStore = createSelectors(editUserModalStoreBase);

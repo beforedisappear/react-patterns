@@ -7,8 +7,7 @@ export type UsersListModalsContext = {
   openEditUserModal: (user: TUser) => void;
 };
 
-export const usersListModalsContext =
-  createContext<UsersListModalsContext | null>(null);
+export const usersListModalsContext = createContext<UsersListModalsContext | null>(null);
 
 export const useUsersListModalsContext = () => {
   const context = useContext(usersListModalsContext);

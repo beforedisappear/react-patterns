@@ -13,16 +13,9 @@ export const EditUserModal = (props: Props) => {
 
   const { open, setOpen, editingUser } = useEditUserModal();
 
-  const {
-    dropForm,
-    email,
-    name,
-    onSubmit,
-    role,
-    setEmail,
-    setName,
-    setRole,
-  } = useEditUserForm({ editingUser });
+  const { dropForm, email, name, onSubmit, role, setEmail, setName, setRole } = useEditUserForm({
+    editingUser,
+  });
 
   const handleOpenChange = (open: boolean) => {
     if (!open) dropForm();
@@ -35,12 +28,7 @@ export const EditUserModal = (props: Props) => {
   };
 
   return (
-    <Modal
-      open={open}
-      onOpenChange={handleOpenChange}
-      className={className}
-      title="Update user"
-    >
+    <Modal open={open} onOpenChange={handleOpenChange} className={className} title="Update user">
       <UserForm
         email={email}
         name={name}

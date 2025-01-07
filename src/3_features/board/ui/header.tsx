@@ -10,13 +10,8 @@ type Props = {
 };
 
 export const BoardHeader = (props: Props) => {
-  const {
-    searchQuery,
-    onAddColClick,
-    onChangeSearchQuery,
-    toggleUnassigned,
-    showUnassigned,
-  } = props;
+  const { searchQuery, onAddColClick, onChangeSearchQuery, toggleUnassigned, showUnassigned } =
+    props;
   return (
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">
@@ -30,11 +25,7 @@ export const BoardHeader = (props: Props) => {
         </Button>
       </div>
       <div className="w-64">
-        <Input
-          placeholder="Search cards..."
-          value={searchQuery}
-          onChange={onChangeSearchQuery}
-        />
+        <Input placeholder="Search cards..." value={searchQuery} onChange={onChangeSearchQuery} />
       </div>
     </div>
   );

@@ -12,8 +12,9 @@ export const AddColumnModal = () => {
 
   const { isAddColumnModalOpen, setIsAddColumnModalOpen } = useColumnModalContext();
 
-  const { columnTitle, dropForm, onSubmitCreateColumnForm, setColumnTitle } =
-    useAddColumnForm({ createColumn });
+  const { columnTitle, dropForm, onSubmitCreateColumnForm, setColumnTitle } = useAddColumnForm({
+    createColumn,
+  });
 
   const handleOpenChange = (open: boolean) => {
     if (!open) dropForm();

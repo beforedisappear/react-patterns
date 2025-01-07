@@ -3,6 +3,7 @@ export type TCard = {
   columnId: string | null;
   title: string;
   description: string;
+  workerId?: string;
   order: number;
 };
 

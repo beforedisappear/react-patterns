@@ -11,7 +11,5 @@ export const ColumnModalContextProvider = (props: Props) => {
 
   const values = useColumnModal();
 
-  return (
-    <columnModalContext.Provider value={values}>{children}</columnModalContext.Provider>
-  );
+  return <columnModalContext.Provider value={values}>{children}</columnModalContext.Provider>;
 };

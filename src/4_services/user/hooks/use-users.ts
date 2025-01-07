@@ -4,11 +4,7 @@ import { UserService } from '../user.service';
 import { usersStore } from '../users.store';
 import { useEffect } from 'react';
 
-export const useUsers = ({
-  shouldFetch,
-}: {
-  shouldFetch: boolean;
-}) => {
+export const useUsers = ({ shouldFetch }: { shouldFetch: boolean }) => {
   const users = usersStore.use.users();
   const deleteUserFromStore = usersStore.use.deleteUser();
   const addUserToStore = usersStore.use.addUser();
@@ -43,8 +39,7 @@ export const useUsers = ({
   };
 
   useEffect(() => {
-    if (shouldFetch)
-      UserService.getUsers().then((res) => setUsers(res));
+    if (shouldFetch) UserService.getUsers().then((res) => setUsers(res));
   }, []);
 
   return {

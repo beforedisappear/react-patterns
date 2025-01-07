@@ -5,11 +5,7 @@ import { TUser } from '@/kernel/user';
 import { useFormValues } from './use-form-values';
 import { useEffect } from 'react';
 
-export const useEditUserForm = ({
-  editingUser,
-}: {
-  editingUser: TUser | null;
-}) => {
+export const useEditUserForm = ({ editingUser }: { editingUser: TUser | null }) => {
   const formState = useFormValues();
   const { updateUser } = useUsers({ shouldFetch: false });
 

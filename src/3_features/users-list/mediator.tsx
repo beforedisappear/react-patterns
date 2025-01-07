@@ -14,11 +14,9 @@ export const UsersList = () => {
     shouldFetch: true,
   });
 
-  const { filteredUsers, searchQuery, setSearchQuery } =
-    useFilteredUsers({ users });
+  const { filteredUsers, searchQuery, setSearchQuery } = useFilteredUsers({ users });
 
-  const { openCreateUserModal, openEditUserModal } =
-    useUsersListModalsContext();
+  const { openCreateUserModal, openEditUserModal } = useUsersListModalsContext();
 
   return (
     <UsersListLayout
@@ -45,10 +43,7 @@ export const UsersList = () => {
               >
                 Edit
               </Button>
-              <Button
-                variant="ghost-destructive"
-                onClick={() => deleteUser(user.id)}
-              >
+              <Button variant="ghost-destructive" onClick={() => deleteUser(user.id)}>
                 Delete
               </Button>
             </>
@@ -68,10 +63,7 @@ export const UsersList = () => {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
-        <button
-          className="bg-blue-500 text-white px-4 py-2 rounded"
-          onClick={openCreateUserModal}
-        >
+        <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={openCreateUserModal}>
           Add User
         </button>
       </div>
@@ -97,10 +89,7 @@ export const UsersList = () => {
                     >
                       Edit
                     </Button>
-                    <Button
-                      variant="ghost-destructive"
-                      onClick={() => deleteUser(user.id)}
-                    >
+                    <Button variant="ghost-destructive" onClick={() => deleteUser(user.id)}>
                       Delete
                     </Button>
                   </>

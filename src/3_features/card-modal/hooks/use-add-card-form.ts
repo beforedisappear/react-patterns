@@ -5,18 +5,11 @@ export const useAddCardForm = ({
   createCard,
 }: {
   activeColumnId: string | null;
-  createCard?: (
-    columnId: string,
-    cardTitle: string,
-    cardDescription: string
-  ) => void;
+  createCard?: (columnId: string, cardTitle: string, cardDescription: string) => void;
 }) => {
   const formState = useCardFormValues();
 
-  const onAddCardSubmit = ({
-    title,
-    description,
-  }: typeof formState.formData) => {
+  const onAddCardSubmit = ({ title, description }: typeof formState.formData) => {
     if (!activeColumnId) return;
     createCard?.(activeColumnId, title, description);
     formState.dropForm();

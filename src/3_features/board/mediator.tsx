@@ -1,4 +1,5 @@
 import { useCards, useColumns } from '@/services/board';
+import { useUsers } from '@/services/user';
 
 import { cn } from '@/shared/lib';
 
@@ -13,6 +14,7 @@ import { BoardLayout } from './ui/board-layout';
 import { Card } from './ui/card';
 import { Column } from './ui/column';
 import { BoardHeader } from './ui/header';
+import { WorkerSelect } from './ui/worker-select';
 
 export const BoardMediator = () => {
   const { cards, setCards, updateCard, deleteCard } = useCards({
@@ -23,16 +25,14 @@ export const BoardMediator = () => {
     shouldFetch: true,
   });
 
-  const { filteredCards, searchQuery, setSearchQuery } =
-    useFilteredCards({
-      cards,
-    });
+  const { filteredCards, searchQuery, setSearchQuery } = useFilteredCards({
+    cards,
+  });
 
-  const { showUnassigned, toggleUnassigned, unassigned } =
-    useUnassigned({
-      cards,
-      columns,
-    });
+  const { showUnassigned, toggleUnassigned, unassigned } = useUnassigned({
+    cards,
+    columns,
+  });
 
   const {
     dragOverColumnId,
@@ -65,12 +65,10 @@ export const BoardMediator = () => {
     handleCardDragEnd();
   };
 
-  const {
-    openCreateCardModal,
-    openCreateColumnModal,
-    openEditCardModal,
-    openEditColumnModal,
-  } = useBoardModalsContext();
+  const { openCreateCardModal, openCreateColumnModal, openEditCardModal, openEditColumnModal } =
+    useBoardModalsContext();
+
+  const { users } = useUsers({ shouldFetch: true });
 
   return (
     <BoardLayout
@@ -95,11 +93,7 @@ export const BoardMediator = () => {
               key={column.id}
               title={<Column.Title>{column.title}</Column.Title>}
               cards={getColumnCards(column.id, filteredCards)}
-              className={
-                dragOverColumnId === column.id
-                  ? 'border-2 border-blue-500'
-                  : ''
-              }
+              className={dragOverColumnId === column.id ? 'border-2 border-blue-500' : ''}
               renderCard={(card) => (
                 <Card
                   key={`${card.title}${card.order}`}
@@ -107,15 +101,13 @@ export const BoardMediator = () => {
                   draggable
                   onDragStart={(e) => handleCardDragStart(e, card)}
                   onDragOver={(e) => handleCardDragOver(e, card.id)}
-                  onDrop={(e) =>
-                    handleCardDrop(e, column.id, card.id)
-                  }
+                  onDrop={(e) => handleCardDrop(e, column.id, card.id)}
                   onDragEnd={handleDragEnd}
                   className={cn({
                     'opacity-50': draggedCard?.id === card.id,
-                    'border-t-4 border-t-blue-500':
-                      dragOverCardId === card.id,
+                    'border-t-4 border-t-blue-500': dragOverCardId === card.id,
                   })}
+                  workerSelect={<WorkerSelect card={card} users={users} updateCard={updateCard} />}
                   actions={
                     <Card.Actions
                       onDeleteClick={() => deleteCard(card.id)}
@@ -125,16 +117,9 @@ export const BoardMediator = () => {
                 />
               )}
               renderSearch={({ searchQuery, setSearchQuery }) => (
-                <Column.Search
-                  searchQuery={searchQuery}
-                  setSearchQuery={setSearchQuery}
-                />
+                <Column.Search searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
               )}
-              addCard={
-                <Column.AddCardButton
-                  onClick={() => openCreateCardModal(column.id)}
-                />
-              }
+              addCard={<Column.AddCardButton onClick={() => openCreateCardModal(column.id)} />}
               actions={
                 <Column.Actions
                   onEditClick={() => openEditColumnModal(column)}

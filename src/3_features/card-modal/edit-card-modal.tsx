@@ -10,8 +10,7 @@ export const EditCardModal = () => {
   const { updateCard } = useCards({ shouldFetch: false });
   const { columns } = useColumns({ shouldFetch: false });
 
-  const { isEditCardModalOpen, setIsEditCardModalModalOpen, editingCard } =
-    useCardModalContext();
+  const { isEditCardModalOpen, setIsEditCardModalModalOpen, editingCard } = useCardModalContext();
 
   const {
     dropForm,
@@ -37,11 +36,7 @@ export const EditCardModal = () => {
   };
 
   return (
-    <Modal
-      title={'Редактирование'}
-      onOpenChange={handleOpenChange}
-      open={isEditCardModalOpen}
-    >
+    <Modal title={'Редактирование'} onOpenChange={handleOpenChange} open={isEditCardModalOpen}>
       <CardForm
         formData={formData}
         onChangeColumn={onChangeColumnId}

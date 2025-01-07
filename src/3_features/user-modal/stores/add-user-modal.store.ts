@@ -12,6 +12,4 @@ const addUserModalStoreBase = create<AddUserModalState>((set) => ({
   setOpen: (open) => set({ open }),
 }));
 
-export const addUserModalStore = createSelectors(
-  addUserModalStoreBase
-);
+export const addUserModalStore = createSelectors(addUserModalStoreBase);

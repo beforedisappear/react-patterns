@@ -14,7 +14,8 @@ export const useCardDrag = ({
     title: string,
     description: string,
     columnId: string | null,
-    order: number
+    order: number,
+    workerId?: string
   ) => void;
 }) => {
   const [draggedCard, setDraggedCard] = useState<TCard | null>(null);
@@ -84,13 +85,7 @@ export const useCardDrag = ({
                 card.id !== draggedCard.id
             )
             .map((card) =>
-              updateCard?.(
-                card.id,
-                card.title,
-                card.description,
-                card.columnId,
-                card.order + 1
-              )
+              updateCard?.(card.id, card.title, card.description, card.columnId, card.order + 1)
             )
         );
       } else {
@@ -114,7 +109,11 @@ export const useCardDrag = ({
     setCards((prevCards) => {
       const updatedCards = prevCards.map((card) => {
         if (card.id === draggedCard.id) {
-          return { ...card, columnId: targetColumnId, order: newOrder };
+          return {
+            ...card,
+            columnId: targetColumnId,
+            order: newOrder,
+          };
         }
         if (
           card.columnId === targetColumnId &&

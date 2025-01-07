@@ -12,11 +12,10 @@ export const EditColumnModal = () => {
   const { editingColumn, isEditColumnModalOpen, setIsEditColumnModalOpen } =
     useColumnModalContext();
 
-  const { columnTitle, dropForm, onEditColumnFormSubmit, setColumnTitle } =
-    useEditColumnForm({
-      editingColumn,
-      updateColumn,
-    });
+  const { columnTitle, dropForm, onEditColumnFormSubmit, setColumnTitle } = useEditColumnForm({
+    editingColumn,
+    updateColumn,
+  });
 
   const handleOpenChange = (open: boolean) => {
     if (!open) dropForm();
