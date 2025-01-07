@@ -9,7 +9,8 @@ export type BoardModalsContext = {
   openEditCardModal: (card: TCard) => void;
 };
 
-export const boardModalsContext = createContext<BoardModalsContext | null>(null);
+export const boardModalsContext =
+  createContext<BoardModalsContext | null>(null);
 
 export const useBoardModalsContext = () => {
   const context = useContext(boardModalsContext);

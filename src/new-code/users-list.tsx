@@ -1,21 +1,19 @@
-import { useEffect, useState } from 'react';
+import { TUser } from '@/kernel/user';
 
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: string;
-}
+import { useEffect, useState } from 'react';
 
 const API_BASE_URL = 'http://localhost:3001';
 
 interface UsersListSelectProps {
-  onSelect: (user: User) => void;
+  onSelect: (user: TUser) => void;
   selectedUserId?: string;
 }
 
-export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectProps) {
-  const [users, setUsers] = useState<User[]>([]);
+export function UsersListSelect({
+  onSelect,
+  selectedUserId,
+}: UsersListSelectProps) {
+  const [users, setUsers] = useState<TUser[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -33,7 +31,9 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
     }
   };
 
-  const selectedUser = users.find((user) => user.id === selectedUserId);
+  const selectedUser = users.find(
+    (user) => user.id === selectedUserId
+  );
 
   const filteredUsers = users.filter(
     (user) =>
@@ -48,7 +48,9 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
         className="border rounded p-2 cursor-pointer flex justify-between items-center"
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
       >
-        <span>{selectedUser ? selectedUser.name : 'Select user'}</span>
+        <span>
+          {selectedUser ? selectedUser.name : 'Select user'}
+        </span>
         <svg
           className={`w-4 h-4 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}
           fill="none"
@@ -87,7 +89,9 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
                 }}
               >
                 <div className="font-medium">{user.name}</div>
-                <div className="text-sm text-gray-600">{user.email}</div>
+                <div className="text-sm text-gray-600">
+                  {user.email}
+                </div>
               </div>
             ))}
           </div>
@@ -98,10 +102,10 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
 }
 
 function UsersList() {
-  const [users, setUsers] = useState<User[]>([]);
+  const [users, setUsers] = useState<TUser[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [editingUser, setEditingUser] = useState<TUser | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('');
@@ -151,13 +155,20 @@ function UsersList() {
   const updateUser = async () => {
     if (!editingUser) return;
     try {
-      const response = await fetch(`${API_BASE_URL}/users/${editingUser.id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, role }),
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/users/${editingUser.id}`,
+        {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, role }),
+        }
+      );
       const updatedUser = await response.json();
-      setUsers(users.map((user) => (user.id === editingUser.id ? updatedUser : user)));
+      setUsers(
+        users.map((user) =>
+          user.id === editingUser.id ? updatedUser : user
+        )
+      );
       setIsModalOpen(false);
       resetForm();
     } catch (error) {
@@ -167,7 +178,9 @@ function UsersList() {
 
   const deleteUser = async (id: string) => {
     try {
-      await fetch(`${API_BASE_URL}/users/${id}`, { method: 'DELETE' });
+      await fetch(`${API_BASE_URL}/users/${id}`, {
+        method: 'DELETE',
+      });
       setUsers(users.filter((user) => user.id !== id));
     } catch (error) {
       console.error('Error deleting user:', error);
@@ -232,7 +245,10 @@ function UsersList() {
                   >
                     Edit
                   </button>
-                  <button className="text-red-500" onClick={() => deleteUser(user.id)}>
+                  <button
+                    className="text-red-500"
+                    onClick={() => deleteUser(user.id)}
+                  >
                     Delete
                   </button>
                 </td>
@@ -245,7 +261,9 @@ function UsersList() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
           <div className="bg-white p-6 rounded-lg w-96">
-            <h2 className="text-xl mb-4">{editingUser ? 'Edit User' : 'Add User'}</h2>
+            <h2 className="text-xl mb-4">
+              {editingUser ? 'Edit User' : 'Add User'}
+            </h2>
             <input
               type="text"
               placeholder="Name"

@@ -15,20 +15,24 @@ import { Column } from './ui/column';
 import { BoardHeader } from './ui/header';
 
 export const BoardMediator = () => {
-  const { cards, setCards, updateCard, deleteCard } = useCards({ shouldFetch: true });
+  const { cards, setCards, updateCard, deleteCard } = useCards({
+    shouldFetch: true,
+  });
 
   const { columns, setColumns, deleteColumn } = useColumns({
     shouldFetch: true,
   });
 
-  const { filteredCards, searchQuery, setSearchQuery } = useFilteredCards({
-    cards,
-  });
+  const { filteredCards, searchQuery, setSearchQuery } =
+    useFilteredCards({
+      cards,
+    });
 
-  const { showUnassigned, toggleUnassigned, unassigned } = useUnassigned({
-    cards,
-    columns,
-  });
+  const { showUnassigned, toggleUnassigned, unassigned } =
+    useUnassigned({
+      cards,
+      columns,
+    });
 
   const {
     dragOverColumnId,
@@ -91,7 +95,11 @@ export const BoardMediator = () => {
               key={column.id}
               title={<Column.Title>{column.title}</Column.Title>}
               cards={getColumnCards(column.id, filteredCards)}
-              className={dragOverColumnId === column.id ? 'border-2 border-blue-500' : ''}
+              className={
+                dragOverColumnId === column.id
+                  ? 'border-2 border-blue-500'
+                  : ''
+              }
               renderCard={(card) => (
                 <Card
                   key={`${card.title}${card.order}`}
@@ -99,11 +107,14 @@ export const BoardMediator = () => {
                   draggable
                   onDragStart={(e) => handleCardDragStart(e, card)}
                   onDragOver={(e) => handleCardDragOver(e, card.id)}
-                  onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+                  onDrop={(e) =>
+                    handleCardDrop(e, column.id, card.id)
+                  }
                   onDragEnd={handleDragEnd}
                   className={cn({
                     'opacity-50': draggedCard?.id === card.id,
-                    'border-t-4 border-t-blue-500': dragOverCardId === card.id,
+                    'border-t-4 border-t-blue-500':
+                      dragOverCardId === card.id,
                   })}
                   actions={
                     <Card.Actions
@@ -120,7 +131,9 @@ export const BoardMediator = () => {
                 />
               )}
               addCard={
-                <Column.AddCardButton onClick={() => openCreateCardModal(column.id)} />
+                <Column.AddCardButton
+                  onClick={() => openCreateCardModal(column.id)}
+                />
               }
               actions={
                 <Column.Actions

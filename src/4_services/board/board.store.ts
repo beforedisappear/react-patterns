@@ -36,7 +36,9 @@ const boardStoreBase = create<BoardStore>((set) => ({
     set((state) => {
       return {
         ...state,
-        cards: [...state.cards.map((card) => (card.id === c.id ? c : card))],
+        cards: [
+          ...state.cards.map((card) => (card.id === c.id ? c : card)),
+        ],
       };
     }),
   deleteCard: (id) =>
@@ -55,7 +57,9 @@ const boardStoreBase = create<BoardStore>((set) => ({
     set((state) => {
       return {
         ...state,
-        columns: [...state.columns.map((col) => (col.id === c.id ? c : col))],
+        columns: [
+          ...state.columns.map((col) => (col.id === c.id ? c : col)),
+        ],
       };
     }),
   deleteColumn: (id) =>

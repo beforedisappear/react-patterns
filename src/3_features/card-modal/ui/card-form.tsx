@@ -55,7 +55,10 @@ export const CardForm = (props: Props) => {
       {editingCard && (
         <Label>
           Column
-          <Select value={formData?.columnId ?? undefined} onChange={onChangeColumn}>
+          <Select
+            value={formData?.columnId ?? undefined}
+            onChange={onChangeColumn}
+          >
             <Select.Option value="">Без колонки</Select.Option>
             {columns?.map((column) => (
               <Select.Option key={column.id} value={column.id}>

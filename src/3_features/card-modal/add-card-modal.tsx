@@ -9,8 +9,11 @@ import { CardForm } from './ui/card-form';
 export const AddCardModal = () => {
   const { createCard } = useCards({ shouldFetch: false });
 
-  const { setIsAddCardModalModalOpen, isAddCardModalOpen, activeColumnId } =
-    useCardModalContext();
+  const {
+    setIsAddCardModalModalOpen,
+    isAddCardModalOpen,
+    activeColumnId,
+  } = useCardModalContext();
 
   const {
     dropForm,
@@ -33,7 +36,11 @@ export const AddCardModal = () => {
   };
 
   return (
-    <Modal title="Создание" onOpenChange={handleOpenChange} open={isAddCardModalOpen}>
+    <Modal
+      title="Создание"
+      onOpenChange={handleOpenChange}
+      open={isAddCardModalOpen}
+    >
       <CardForm
         formData={formData}
         onChangeColumn={onChangeColumnId}

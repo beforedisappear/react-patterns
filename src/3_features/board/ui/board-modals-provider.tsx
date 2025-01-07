@@ -10,6 +10,8 @@ type Props = {
 export const BoardModalsProvider = (props: Props) => {
   const { value, children } = props;
   return (
-    <boardModalsContext.Provider value={value}>{children}</boardModalsContext.Provider>
+    <boardModalsContext.Provider value={value}>
+      {children}
+    </boardModalsContext.Provider>
   );
 };

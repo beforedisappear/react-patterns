@@ -138,9 +138,21 @@
   "users": [
     {
       "id": "8f41",
+      "email": "evgeny.paromov@gmail.comasd",
       "name": "New user",
-      "email": "evgeny.paromov@gmail.com",
-      "role": "admin"
+      "role": "adminsad"
+    },
+    {
+      "id": "d192",
+      "email": "asd",
+      "name": "asd",
+      "role": "asd"
+    },
+    {
+      "id": "709d",
+      "email": "ad",
+      "name": "ad",
+      "role": "ad"
     }
   ]
 }

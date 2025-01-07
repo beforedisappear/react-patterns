@@ -12,7 +12,9 @@ export class BoardService {
   }
 
   static async updateCard(card: TCard) {
-    const response = await $api.patch<TCard>(`cards/${card.id}`, { ...card });
+    const response = await $api.patch<TCard>(`cards/${card.id}`, {
+      ...card,
+    });
     return response.data;
   }
 
@@ -32,7 +34,9 @@ export class BoardService {
   }
 
   static async updateColumn(c: TColumn) {
-    const response = await $api.patch<TColumn>(`columns/${c.id}`, { ...c });
+    const response = await $api.patch<TColumn>(`columns/${c.id}`, {
+      ...c,
+    });
     return response.data;
   }
 
