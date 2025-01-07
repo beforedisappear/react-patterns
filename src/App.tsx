@@ -22,12 +22,12 @@ import { useCardsFilter } from "./hooks/use-cards-filter";
 import { useColumnDrag } from "./hooks/use-column-drag";
 import { useCardDrag } from "./hooks/use-card-drag";
 import { useShowUnassigned } from "./hooks/use-show-unassigned";
-import { ColumnModal } from "./column-modal/components/column-modal";
-import { useColumnModalOpen } from "./column-modal/hooks/use-column-modal-open";
-import { useCardModalOpen } from "./card-modal/hooks/use-card-modal-open";
-import { ColumnModalProvider } from "./column-modal/components/column-modal-context";
-import { CardModalProvider } from "./card-modal/components/card-modal-context";
-import { CardModal } from "./card-modal/components/card-modal";
+import { ColumnModal } from "./column-modal/column-modal";
+import { useColumnModalOpen } from "./column-modal/use-column-modal-open";
+import { useCardModalOpen } from "./card-modal/use-card-modal-open";
+import { CardModalProvider } from "./card-modal/card-modal-provider";
+import { CardModal } from "./card-modal/card-modal";
+import { ColumnModalProvider } from "./column-modal/column-modal-provider";
 
 const AppContent = () => {
   const { columns, createColumn, updateColumn, deleteColumn, reorderColumns } =

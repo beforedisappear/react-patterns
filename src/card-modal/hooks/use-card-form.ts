@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { Card } from "../../hooks/use-cards";
 
+export type FormElement =
+  | HTMLInputElement
+  | HTMLTextAreaElement
+  | HTMLSelectElement;
+
 export function useCardForm({
   editingCard,
   activeColumnId,
@@ -20,29 +25,27 @@ export function useCardForm({
     order: number,
   ) => void;
 }) {
-  const [formData, setFormData] = useState<Record<string, string>>({
-    cardTitle: "",
-    cardDescription: "",
-    cardColumnId: "",
+  const [formData, setFormData] = useState<Omit<Card, "id" | "order">>({
+    title: "",
+    description: "",
+    columnId: "",
   });
 
   useEffect(() => {
     if (editingCard) {
       setFormData({
-        cardTitle: editingCard.title,
-        cardDescription: editingCard.description,
-        cardColumnId: editingCard.columnId ?? "",
+        title: editingCard.title,
+        description: editingCard.description,
+        columnId: editingCard.columnId ?? "",
       });
     } else {
       setFormData({
-        cardTitle: "",
-        cardDescription: "",
-        cardColumnId: activeColumnId || "",
+        title: "",
+        description: "",
+        columnId: activeColumnId || "",
       });
     }
   }, [editingCard, activeColumnId]);
-
-  type FormElement = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
   const handleChange = <T extends FormElement>(e: React.ChangeEvent<T>) => {
     const { name, value } = e.target;
@@ -54,13 +57,13 @@ export function useCardForm({
 
   const cardFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const columnId = editingCard ? formData.cardColumnId : activeColumnId;
+    const columnId = editingCard ? formData.columnId : activeColumnId;
 
     if (editingCard) {
       updateCard(
         editingCard.id,
-        formData.cardTitle,
-        formData.cardDescription,
+        formData.title,
+        formData.description,
         columnId === "" ? null : columnId,
         editingCard.order,
       );
@@ -68,19 +71,21 @@ export function useCardForm({
       if (!columnId) {
         return;
       }
-      createCard(columnId, formData.cardTitle, formData.cardDescription);
+      createCard(columnId, formData.title, formData.description);
     }
 
     closeCardModal();
     setFormData({
-      cardTitle: "",
-      cardDescription: "",
-      cardColumnId: "",
+      title: "",
+      description: "",
+      columnId: "",
     });
   };
 
+  const isEdit = editingCard !== null;
+
   return {
-    editingCard,
+    isEdit,
     formData,
     handleChange,
     cardFormSubmit,
