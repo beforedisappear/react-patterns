@@ -1,14 +1,14 @@
 export function ModalForm({
   formFields,
   formActions,
-  handleFormSubmit,
+  onSubmit,
 }: {
   formFields: React.ReactNode;
   formActions: React.ReactNode;
-  handleFormSubmit: (e: React.FormEvent) => void;
+  onSubmit: (e: React.FormEvent) => void;
 }) {
   return (
-    <form onSubmit={handleFormSubmit} className="space-y-4">
+    <form onSubmit={onSubmit} className="space-y-4">
       {formFields}
       {formActions}
     </form>

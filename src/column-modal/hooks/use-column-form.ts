@@ -12,15 +12,15 @@ export function useColumnForm({
   createColumn: (title: string) => void;
   updateColumn: (id: string, title: string, order: number) => void;
 }) {
-  const [formData, setFormData] = useState<Record<string, string>>({
-    columnTitle: "",
+  const [formData, setFormData] = useState<Omit<Column, "id" | "order">>({
+    title: "",
   });
 
   useEffect(() => {
     if (editingColumn) {
-      setFormData({ columnTitle: editingColumn.title });
+      setFormData({ title: editingColumn.title });
     } else {
-      setFormData({ columnTitle: "" });
+      setFormData({ title: "" });
     }
   }, [editingColumn]);
 
@@ -35,16 +35,19 @@ export function useColumnForm({
   const formSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (editingColumn) {
-      updateColumn(editingColumn.id, formData.columnTitle, editingColumn.order);
+      updateColumn(editingColumn.id, formData.title, editingColumn.order);
     } else {
-      createColumn(formData.columnTitle);
+      createColumn(formData.title);
     }
 
     closeColumnModal();
-    setFormData({ columnTitle: "" });
+    setFormData({ title: "" });
   };
 
+  const isEdit = editingColumn !== null;
+
   return {
+    isEdit,
     formData,
     handleChange,
     formSubmit,
