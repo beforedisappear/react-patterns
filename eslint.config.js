@@ -38,7 +38,10 @@ export default [
     },
   },
   {
-    languageOptions: { globals: globals.browser, parser: typescriptParser },
+    languageOptions: {
+      globals: globals.browser,
+      parser: typescriptParser,
+    },
     plugins: {
       '@typescript-eslint': typescriptEslintPlugin,
       boundaries,
@@ -104,28 +107,39 @@ export default [
           rules: [
             {
               from: ['pages'],
-              message: 'Page must not import upper layers (${dependency.type})',
+              message:
+                'Page must not import upper layers (${dependency.type})',
               disallow: ['app'],
             },
             {
               from: 'features',
               disallow: ['app', 'pages'],
-              message: 'Feature must not import upper layers (${dependency.type})',
+              message:
+                'Feature must not import upper layers (${dependency.type})',
             },
             {
-              from: ['entities'],
+              from: ['services'],
               disallow: ['app', 'pages', 'features'],
-              message: 'Entity must not import upper layers (${dependency.type})',
+              message:
+                'Entity must not import upper layers (${dependency.type})',
             },
             {
               from: ['kernel'],
               disallow: ['app', 'pages', 'features', 'services'],
-              message: 'Kernel must not import upper layers (${dependency.type})',
+              message:
+                'Kernel must not import upper layers (${dependency.type})',
             },
             {
               from: ['shared'],
-              disallow: ['app', 'pages', 'features', 'services', 'kernel'],
-              message: 'Shared must not import upper layers (${dependency.type})',
+              disallow: [
+                'app',
+                'pages',
+                'features',
+                'services',
+                'kernel',
+              ],
+              message:
+                'Shared must not import upper layers (${dependency.type})',
             },
             {
               from: ['pages'],
