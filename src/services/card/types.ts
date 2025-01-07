@@ -4,4 +4,5 @@ export type Card = {
   title: string;
   description: string;
   order: number;
+  performerId: string;
 };

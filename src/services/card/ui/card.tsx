@@ -1,7 +1,7 @@
-import { cn } from "../../../shared/lib/merge-classes";
-import { Card } from "../model/types.ts";
+import { Card } from "../types.ts";
 import { Condition } from "../../../shared/ui/condition.tsx";
 import { DragHandle } from "../../../shared/ui/drag-handle.tsx";
+import { cn } from "../../../shared/lib/merge-classes.ts";
 
 type CardProps = {
   card: Card;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Column, columnsApi } from "../../entities/columns";
+import { Column, columnsApi } from "../../services/column";
 
 export const useLoadColumns = () => {
   const [columns, setColumns] = useState<Column[]>([]);

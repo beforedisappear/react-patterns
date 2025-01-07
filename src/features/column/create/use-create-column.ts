@@ -1,4 +1,4 @@
-import { columnsApi } from "../../../entities/columns";
+import { columnsApi } from "../../../services/column";
 
 export const useCreateColumn = () => {
   return async (title: string, order: number, onSuccess?: () => void) => {

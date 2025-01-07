@@ -1,4 +1,4 @@
-import { cardApi } from "../../../entities/card";
+import { cardApi } from "../../../services/card";
 
 export const useCreateCard = () => {
   return async (

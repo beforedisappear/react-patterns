@@ -1,5 +1,5 @@
-import { columnsApi } from "../../../entities/columns";
-import { Column } from "../../../entities/columns";
+import { columnsApi } from "../../../services/column";
+import { Column } from "../../../services/column";
 
 export const useEditColumn = () => {
   return async (column: Column, onSuccess?: () => void) => {

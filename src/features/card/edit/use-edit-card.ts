@@ -1,16 +1,7 @@
-import { cardApi } from "../../../entities/card";
+import { Card, cardApi } from "../../../services/card";
 
 export const useEditCard = () => {
-  return async (
-    editCard: {
-      id: string;
-      title: string;
-      description: string;
-      columnId: string | null;
-      order: number;
-    },
-    onSuccess?: () => void,
-  ) => {
+  return async (editCard: Card, onSuccess?: () => void) => {
     try {
       await cardApi.editCard(editCard.id, editCard);
       onSuccess?.();

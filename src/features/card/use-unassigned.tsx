@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { Card } from "../../entities/card";
+import { Card } from "../../services/card";
 import { sortByOrder } from "../../shared/lib/sort-by-order.ts";
-import { Column } from "../../entities/columns";
+import { Column } from "../../services/column";
 
 export const useUnassigned = (cards: Card[], columns: Column[]) => {
   const [showUnassigned, setShowUnassigned] = useState<boolean>(() => {

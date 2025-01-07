@@ -3,6 +3,7 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
+import boundaries from "eslint-plugin-boundaries";
 
 export default tseslint.config(
   { ignores: ["dist"] },
@@ -22,6 +23,121 @@ export default tseslint.config(
       "react-refresh/only-export-components": [
         "warn",
         { allowConstantExport: true },
+      ],
+    },
+  },
+  {
+    plugins: { boundaries },
+    settings: {
+      "boundaries/include": ["src/**/*"],
+      "boundaries/elements": [
+        {
+          type: "app",
+          pattern: "app",
+        },
+        {
+          type: "pages",
+          pattern: "pages/*",
+          capture: ["page"],
+        },
+        {
+          type: "features",
+          pattern: "features/*",
+          capture: ["feature"],
+        },
+        {
+          type: "services",
+          pattern: "services/*",
+          capture: ["service"],
+        },
+        {
+          type: "kernel",
+          pattern: "kernel/*",
+        },
+        {
+          type: "shared",
+          pattern: "shared/*",
+        },
+      ],
+      "import/resolver": {
+        typescript: {
+          alwaysTryTypes: true,
+        },
+      },
+    },
+    rules: {
+      "boundaries/entry-point": [
+        2,
+        {
+          default: "disallow",
+          rules: [
+            {
+              target: ["pages", "features", "services"],
+              allow: "index.ts",
+            },
+            {
+              target: ["kernel", "app"],
+              allow: "*",
+            },
+            {
+              target: ["shared"],
+              allow: ["*", "*/index.ts"],
+            },
+          ],
+        },
+      ],
+      "boundaries/element-types": [
+        "error",
+        {
+          // disallow importing any element by default
+          default: "allow",
+          rules: [
+            {
+              from: ["pages"],
+              disallow: ["app"],
+            },
+            {
+              from: "features",
+              disallow: ["app", "pages"],
+            },
+            {
+              from: ["services"],
+              disallow: ["app", "pages", "features"],
+            },
+            {
+              from: ["kernel"],
+              disallow: ["app", "pages", "features", "services"],
+            },
+            {
+              from: ["shared"],
+              disallow: ["app", "pages", "features", "kernel", "services"],
+            },
+            {
+              from: ["pages"],
+              message: "Module must not import other module",
+              disallow: [
+                [
+                  "pages",
+                  {
+                    page: "!${page}",
+                  },
+                ],
+              ],
+            },
+            {
+              from: ["features"],
+              message: "Module must not import other module",
+              disallow: [
+                [
+                  "features",
+                  {
+                    feature: "!${feature}",
+                  },
+                ],
+              ],
+            },
+          ],
+        },
       ],
     },
   },

@@ -1,4 +1,4 @@
-import { Card } from "../../entities/card";
+import { Card } from "../../services/card";
 import { useState } from "react";
 import { API_BASE_URL } from "../../shared/api/api.ts";
 

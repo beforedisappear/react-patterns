@@ -1,4 +1,4 @@
-import { columnsApi } from "../../../entities/columns";
+import { columnsApi } from "../../../services/column";
 
 export const useDeleteColumn = () => {
   return async (id: string, onSuccess?: () => void) => {

@@ -4,41 +4,22 @@ import { useEditCardForm } from "./use-edit-form.ts";
 import { useEditCard } from "./use-edit-card.ts";
 import { Modal, ModalTitle } from "../../../shared/ui/modal.tsx";
 import { useModal } from "../../../shared/hooks/use-modal.tsx";
+import { Card } from "../../../services/card";
 
-type EditCardProps = {
-  id: string;
-  title: string;
-  description: string;
-  columnId: string | null;
-  order: number;
-};
-
-export const EditCard = ({
-  id,
-  title,
-  description,
-  columnId,
-  order,
-}: EditCardProps) => {
+export const EditCard = ({ card }: { card: Card }) => {
   const { getIsVisible, handleClose, handleOpen } = useModal();
   const editCard = useEditCard();
   const { formData, handleFields, handleSubmit } = useEditCardForm(
-    {
-      id,
-      title,
-      description,
-      columnId,
-      order,
-    },
+    card,
     editCard,
   );
 
   return (
     <>
       <Button
-        onClick={() => handleOpen("edit-card")}
         variant={"flat-neutral"}
         className="w-full text-right mt-1"
+        onClick={() => handleOpen("edit-card")}
       >
         Edit
       </Button>
@@ -52,6 +33,7 @@ export const EditCard = ({
           handleFields={{
             onChangeColumnId: (id) => handleFields.handleChangeColumn(id),
             onChangeInput: handleFields.handleInputChange,
+            onChangeUser: handleFields.handleChangeUser,
           }}
           onSubmit={handleSubmit}
           onCancel={() => handleClose("edit-card")}

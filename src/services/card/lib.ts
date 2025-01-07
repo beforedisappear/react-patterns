@@ -1,5 +1,5 @@
 import { Card } from "./types.ts";
-import { sortByOrder } from "../../../shared/lib/sort-by-order.ts";
+import { sortByOrder } from "../../shared/lib/sort-by-order.ts";
 
 export const getCardOrderByColumnId = (cards: Card[], columnId: string) => {
   return cards.filter((card) => card.columnId === columnId).length;

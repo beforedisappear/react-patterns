@@ -1,5 +1,5 @@
-import { Card } from "./model/types.ts";
-import { api } from "../../shared/api/api";
+import { Card } from "./types.ts";
+import { api } from "../../shared/api/api.ts";
 
 const getCards = () => {
   return api.get<Card[]>("/cards");
@@ -21,14 +21,7 @@ const deleteCard = (id: string) => {
   return api.delete(`/cards/${id}`);
 };
 
-type EditCardBody = {
-  title: string;
-  description: string;
-  columnId: string | null;
-  order: number;
-};
-
-const editCard = (cardId: string, editCardBody: EditCardBody) => {
+const editCard = (cardId: string, editCardBody: Omit<Card, "id">) => {
   return api.patch(`/cards/${cardId}`, editCardBody);
 };
 

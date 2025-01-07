@@ -15,13 +15,13 @@ import {
   useSearchColumns,
 } from "../../features/column";
 import { sortByOrder } from "../../shared/lib/sort-by-order.ts";
-import { ColumnItem } from "../../entities/columns";
+import { ColumnItem } from "../../services/column";
 import {
   CardItem,
   CardList,
   getCardOrderByColumnId,
   getColumnCards,
-} from "../../entities/card";
+} from "../../services/card";
 import { Layout } from "./layout.tsx";
 import { Condition } from "../../shared/ui/condition.tsx";
 
@@ -99,7 +99,7 @@ export const BoardPage = () => {
                     }}
                     renderActions={(card) => (
                       <>
-                        <EditCard {...card} />
+                        <EditCard card={card} />
                         <DeleteCard id={card.id} onSuccess={refetchCards} />
                       </>
                     )}
@@ -150,7 +150,7 @@ export const BoardPage = () => {
                   card={card}
                   renderActions={(card) => (
                     <>
-                      <EditCard {...card} />
+                      <EditCard card={card} />
                       <DeleteCard id={card.id} onSuccess={refetchCards} />
                     </>
                   )}

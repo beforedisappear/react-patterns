@@ -35,8 +35,8 @@
       "id": "card-5",
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
-      "columnId": "col1",
-      "order": 19
+      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "order": 5
     },
     {
       "id": "card-6",
@@ -81,13 +81,6 @@
       "order": 11
     },
     {
-      "id": "card-15",
-      "title": "Mobile Responsiveness",
-      "description": "Ensure all pages work well on mobile devices",
-      "columnId": "col1",
-      "order": 17
-    },
-    {
       "id": "card-18",
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow",
@@ -120,21 +113,15 @@
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
       "title": "1",
       "description": "131",
-      "order": 5
-    },
-    {
-      "id": "701b3a7e-6025-4c31-b0e7-317a1d9266e4",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "title": "3212",
-      "description": "123",
       "order": 6
     },
     {
-      "id": "fed7f980-6a4f-496b-a1bc-14c79a1a768d",
+      "id": "701b3a7e-6025-4c31-b0e7-317a1d9266e4",
       "columnId": "f78a8da3-655d-4adb-977d-ca2ec066cd36",
-      "title": "1",
-      "description": "1",
-      "order": 2
+      "title": "3212",
+      "description": "123",
+      "order": 2,
+      "performerId": "b725"
     }
   ],
   "users": [
@@ -143,6 +130,12 @@
       "name": "New user",
       "email": "evgeny.paromov@gmail.com",
       "role": "admin"
+    },
+    {
+      "id": "b725",
+      "name": "test",
+      "email": "test@gmail.com",
+      "role": "user"
     }
   ]
 }

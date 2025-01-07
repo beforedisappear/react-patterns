@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Card, cardApi } from "../../entities/card";
+import { Card, cardApi } from "../../services/card";
 
 export const useLoadCard = () => {
   const [cards, setCards] = useState<Card[]>([]);

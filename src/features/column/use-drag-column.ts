@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "../../shared/api/api.ts";
 import { useState } from "react";
-import { Column } from "../../entities/columns";
+import { Column } from "../../services/column";
 
 export const useDragColumn = (
   columns: Column[],

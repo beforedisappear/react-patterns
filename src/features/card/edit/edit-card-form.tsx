@@ -1,16 +1,20 @@
 import { ChangeEventHandler } from "react";
 import { Input } from "../../../shared/ui/input.tsx";
-import { ColumnsSelect } from "../../../entities/columns";
+import { ColumnsSelect } from "../../../services/column";
+import { SelectPerformers } from "./select-performers.tsx";
+import { User } from "../../../services/user";
 
 type EditCardFormProps = {
   formData: {
     title: string;
     description: string;
     columnId: string | null;
+    performerId: string | null;
   };
   handleFields: {
     onChangeInput: ChangeEventHandler;
     onChangeColumnId: (id: string) => void;
+    onChangeUser: (user: User) => void;
   };
   onSubmit: (e: React.FormEvent) => Promise<void>;
   onCancel: () => void;
@@ -57,6 +61,13 @@ export const EditCardForm = ({
           value={formData.columnId}
           onChange={(id) => handleFields.onChangeColumnId(id)}
           className="mt-1"
+        />
+      </div>
+      <div>
+        <label className="block text-sm font-medium text-gray-700">User</label>
+        <SelectPerformers
+          onSelect={handleFields.onChangeUser}
+          selectedUserId={formData.performerId}
         />
       </div>
       <div className="flex justify-end gap-2">

@@ -1,10 +1,10 @@
 import { Button } from "../../../shared/ui/button.tsx";
-import { ColumnModalView } from "../shared/column-modal-view.tsx";
-import { ColumnForm } from "../shared/column-form.tsx";
-import { useColumnForm } from "../shared/use-column-form.ts";
+import { ColumnModalView } from "../../../services/column";
+import { ColumnForm } from "../../../services/column";
+import { useColumnForm } from "../../../services/column";
 import { useModal } from "../../../shared/hooks/use-modal.tsx";
 import { useEditColumn } from "./use-edit-column.ts";
-import { Column } from "../../../entities/columns";
+import { Column } from "../../../services/column";
 
 export const EditColumn = ({
   column,
