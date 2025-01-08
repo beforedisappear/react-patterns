@@ -91,7 +91,7 @@ export default [
           rules: [
             {
               target: ['pages', 'features', 'services', 'widgets'],
-              allow: 'index.ts',
+              allow: ['index.ts', 'index.tsx'],
             },
             {
               target: ['app', 'shared', 'kernel'],

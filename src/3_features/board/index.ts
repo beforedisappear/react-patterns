@@ -1,2 +1,2 @@
+export { BoardModalsProvider } from './context/modals-context';
 export { BoardMediator } from './mediator';
-export { BoardModalsProvider } from './ui/board-modals-provider';

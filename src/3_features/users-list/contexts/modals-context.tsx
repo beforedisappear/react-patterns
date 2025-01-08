@@ -1,6 +1,6 @@
 import { TUser } from '@/services/user';
 
-import { createContext, useContext } from 'react';
+import { createContext, ReactNode, useContext } from 'react';
 
 export type UsersListModalsContext = {
   openCreateUserModal: () => void;
@@ -17,4 +17,16 @@ export const useUsersListModalsContext = () => {
   }
 
   return context;
+};
+
+type Props = {
+  value: UsersListModalsContext;
+  children: ReactNode;
+};
+
+export const UsersListModalsProvider = (props: Props) => {
+  const { children, value } = props;
+  return (
+    <usersListModalsContext.Provider value={value}>{children}</usersListModalsContext.Provider>
+  );
 };

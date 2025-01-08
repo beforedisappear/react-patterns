@@ -1,6 +1,6 @@
 import { TCard, TColumn } from '@/services/board';
 
-import { createContext, useContext } from 'react';
+import { createContext, ReactNode, useContext } from 'react';
 
 export type BoardModalsContext = {
   openEditColumnModal: (column: TColumn) => void;
@@ -17,4 +17,14 @@ export const useBoardModalsContext = () => {
   if (!context) throw new Error('no modals context for board widget');
 
   return context;
+};
+
+type Props = {
+  value: BoardModalsContext;
+  children: ReactNode;
+};
+
+export const BoardModalsProvider = (props: Props) => {
+  const { value, children } = props;
+  return <boardModalsContext.Provider value={value}>{children}</boardModalsContext.Provider>;
 };
