@@ -9,13 +9,19 @@ export const useCards = ({ shouldFetch }: { shouldFetch?: boolean }) => {
   const deleteCardFromStore = boardStore.use.deleteCard();
   const updateCardInStore = boardStore.use.updateCard();
 
-  const createCard = async (columnId: string, title: string, description: string) => {
+  const createCard = async (
+    columnId: string,
+    title: string,
+    description: string,
+    workerId?: string
+  ) => {
     const newCard = {
       id: crypto.randomUUID(),
       columnId,
       title,
       description,
       order: cards.filter((card) => card.columnId === columnId).length,
+      workerId,
     };
 
     await BoardService.createCard(newCard);

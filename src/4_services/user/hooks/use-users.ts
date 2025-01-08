@@ -4,7 +4,13 @@ import { UserService } from '../user.service';
 import { usersStore } from '../users.store';
 import { useEffect } from 'react';
 
-export const useUsers = ({ shouldFetch }: { shouldFetch: boolean }) => {
+export const useUsers = ({
+  shouldFetch,
+  mode = 'lazy',
+}: {
+  shouldFetch: boolean;
+  mode?: 'lazy' | 'eager';
+}) => {
   const users = usersStore.use.users();
   const deleteUserFromStore = usersStore.use.deleteUser();
   const addUserToStore = usersStore.use.addUser();
@@ -39,8 +45,13 @@ export const useUsers = ({ shouldFetch }: { shouldFetch: boolean }) => {
   };
 
   useEffect(() => {
-    if (shouldFetch) UserService.getUsers().then((res) => setUsers(res));
-  }, []);
+    if (!shouldFetch) return;
+    if (mode === 'eager') {
+      UserService.getUsers().then((res) => setUsers(res));
+    } else if (mode === 'lazy' && users.length === 0) {
+      UserService.getUsers().then((res) => setUsers(res));
+    }
+  }, [shouldFetch, mode, users.length]);
 
   return {
     users,

@@ -18,6 +18,7 @@ export const AddCardModal = () => {
     onChangeColumnId,
     onChangeDescription,
     onChangeTitle,
+    onChangeWorkerId,
   } = useAddCardForm({ activeColumnId, createCard });
 
   const handleOpenChange = (open: boolean) => {
@@ -35,6 +36,7 @@ export const AddCardModal = () => {
     <Modal title="Создание" onOpenChange={handleOpenChange} open={isAddCardModalOpen}>
       <CardForm
         formData={formData}
+        onChangeWorkerId={onChangeWorkerId}
         onChangeColumn={onChangeColumnId}
         onChangeTitle={onChangeTitle}
         onChangeDescription={onChangeDescription}

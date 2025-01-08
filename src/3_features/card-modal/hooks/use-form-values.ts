@@ -6,6 +6,7 @@ const DEFAULT_FORM_DATA = {
   columnId: '',
   description: '',
   title: '',
+  workerId: '',
 } as Omit<TCard, 'id' | 'order'>;
 
 export const useCardFormValues = () => {
@@ -24,6 +25,10 @@ export const useCardFormValues = () => {
     setFormData((prev) => ({ ...prev, columnId }));
   };
 
+  const onChangeWorkerId = (workerId: string) => {
+    setFormData((prev) => ({ ...prev, workerId }));
+  };
+
   return {
     formData,
     setFormData,
@@ -31,5 +36,6 @@ export const useCardFormValues = () => {
     onChangeTitle,
     onChangeDescription,
     onChangeColumnId,
+    onChangeWorkerId,
   };
 };

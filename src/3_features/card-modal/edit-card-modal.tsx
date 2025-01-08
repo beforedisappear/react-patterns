@@ -19,6 +19,7 @@ export const EditCardModal = () => {
     onChangeDescription,
     onChangeTitle,
     onEditCardSubmit,
+    onChangeWorkerId,
   } = useEditCardForm({
     editingCard,
     updateCard,
@@ -40,13 +41,14 @@ export const EditCardModal = () => {
       <CardForm
         formData={formData}
         onChangeColumn={onChangeColumnId}
+        onChangeWorkerId={onChangeWorkerId}
         onChangeTitle={onChangeTitle}
         onChangeDescription={onChangeDescription}
         onSubmit={handleSubmit}
         onCancelClick={() => setIsEditCardModalModalOpen(false)}
         submitText="Обновить"
         columns={columns}
-        editingCard={editingCard}
+        isEdit
       />
     </Modal>
   );

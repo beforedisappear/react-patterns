@@ -1,3 +1,5 @@
+import { UsersSelect, useUsers } from '@/services/user';
+
 import { TCard, TColumn } from '@/kernel/board';
 
 import { Button } from '@/shared/ui/button';
@@ -8,10 +10,11 @@ import { TextArea } from '@/shared/ui/textarea';
 
 type Props = {
   formData?: Omit<TCard, 'id' | 'order'>;
-  editingCard?: TCard | null;
+  isEdit?: boolean;
   onChangeTitle?: (v: string) => void;
   onChangeDescription?: (v: string) => void;
   onChangeColumn?: (v: string) => void;
+  onChangeWorkerId?: (v: string) => void;
   columns?: TColumn[];
   onCancelClick?: () => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
@@ -24,12 +27,15 @@ export const CardForm = (props: Props) => {
     formData,
     onChangeColumn,
     onChangeDescription,
+    onChangeWorkerId,
     onChangeTitle,
     columns,
     onSubmit,
-    editingCard,
+    isEdit,
     submitText,
   } = props;
+
+  const { users } = useUsers({ shouldFetch: true });
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
@@ -47,7 +53,8 @@ export const CardForm = (props: Props) => {
           required
         />
       </Label>
-      {editingCard && (
+
+      {isEdit && (
         <Label>
           Column
           <Select value={formData?.columnId ?? undefined} onChange={onChangeColumn}>
@@ -60,6 +67,8 @@ export const CardForm = (props: Props) => {
           </Select>
         </Label>
       )}
+
+      <UsersSelect onChangeUser={(u) => onChangeWorkerId?.(u.id)} users={users} />
 
       <div className="flex justify-end gap-2">
         <Button variant="secondary" onClick={onCancelClick}>

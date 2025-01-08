@@ -1,5 +1,5 @@
 import { useCards, useColumns } from '@/services/board';
-import { useUsers } from '@/services/user';
+import { UsersSelect, useUsers } from '@/services/user';
 
 import { cn } from '@/shared/lib';
 
@@ -14,7 +14,6 @@ import { BoardLayout } from './ui/board-layout';
 import { Card } from './ui/card';
 import { Column } from './ui/column';
 import { BoardHeader } from './ui/header';
-import { WorkerSelect } from './ui/worker-select';
 
 export const BoardMediator = () => {
   const { cards, setCards, updateCard, deleteCard } = useCards({
@@ -107,7 +106,22 @@ export const BoardMediator = () => {
                     'opacity-50': draggedCard?.id === card.id,
                     'border-t-4 border-t-blue-500': dragOverCardId === card.id,
                   })}
-                  workerSelect={<WorkerSelect card={card} users={users} updateCard={updateCard} />}
+                  workerSelect={
+                    <UsersSelect
+                      onChangeUser={(user) =>
+                        updateCard(
+                          card.id,
+                          card.title,
+                          card.description,
+                          card.columnId,
+                          card.order,
+                          user.id
+                        )
+                      }
+                      value={card.workerId}
+                      users={users}
+                    />
+                  }
                   actions={
                     <Card.Actions
                       onDeleteClick={() => deleteCard(card.id)}
