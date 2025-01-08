@@ -1,14 +1,12 @@
 type Props = {
   label: string;
-  value: any;
-  onChange: (value: string) => void
+  value: string | number | readonly string[] | undefined;
+  onChange: (value: string) => void;
 };
 
 export const TextArea = ({ label, value, onChange }: Props) => (
   <div>
-    <label className="block text-sm font-medium text-gray-700">
-      {label}
-    </label>
+    <label className="block text-sm font-medium text-gray-700">{label}</label>
     <textarea
       value={value}
       onChange={(e) => onChange(e.target.value)}
@@ -17,4 +15,4 @@ export const TextArea = ({ label, value, onChange }: Props) => (
       required
     />
   </div>
-)
+);

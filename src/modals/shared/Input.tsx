@@ -1,7 +1,7 @@
 type Props = {
   label: string;
-  value: any;
-  setCardTitle: (value: string) => void
+  value: string | number | readonly string[] | undefined;
+  setCardTitle: (value: string) => void;
 };
 
 export const Input = ({ label, value, setCardTitle }: Props) => (
@@ -16,4 +16,4 @@ export const Input = ({ label, value, setCardTitle }: Props) => (
       autoFocus
     />
   </div>
-)
+);

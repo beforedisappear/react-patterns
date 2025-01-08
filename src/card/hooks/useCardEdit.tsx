@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useModalCard } from "../../modals/modalCard/hooks/useModalCard";
+import { useModalCard } from "@/modals/modalCard/hooks/useModalCard";
 
 export const useCardEdit = () => {
   const {

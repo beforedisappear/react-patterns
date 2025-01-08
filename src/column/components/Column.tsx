@@ -1,6 +1,6 @@
-import { Card } from "../../card/components/Card";
-import { useModalCard } from "../../modals/modalCard/hooks/useModalCard";
-import { useModalColumn } from "../../modals/modalColumn/hooks/useModalColumn";
+import { Card } from "@/card/components/Card";
+import { useModalCard } from "@/modals/modalCard/hooks/useModalCard";
+import { useModalColumn } from "@/modals/modalColumn/hooks/useModalColumn";
 
 interface Column {
   id: string;

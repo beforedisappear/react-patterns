@@ -1,4 +1,4 @@
-import { useModalCard } from "../../modals/modalCard/hooks/useModalCard";
+import { useModalCard } from "@/modals/modalCard/hooks/useModalCard";
 import { CardUnassinedItem } from "./CardUnassinedItem";
 
 interface Card {

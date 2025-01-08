@@ -16,10 +16,10 @@ import { useColumnEdit } from "./column/hooks/useColumnEdit";
 import { useShowUnassined } from "./card/hooks/useShowUnassigned";
 import { useModalColumn } from "./modals/modalColumn/hooks/useModalColumn";
 import { ModalColumn } from "./modals/modalColumn/components/ModalColumn";
-import { ModalCard } from "./modals/modalCard/components/ModalCard";
+import { ModalCard } from "@/modals/modalCard/components/ModalCard";
 import { Layout } from "./router/components/Layout";
 import ColumnList from "./column/components/ColumnList";
-import { ModalCardHeader } from "./modals/modalCard/components/ModalCardHeader";
+import { ModalCardHeader } from "@/modals/modalCard/components/ModalCardHeader";
 
 function App() {
   const { setIsColumnModalOpen } = useModalColumn();
