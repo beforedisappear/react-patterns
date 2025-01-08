@@ -1,5 +1,6 @@
-import { createSelectors } from '@/kernel/store';
-import { TUser } from '@/kernel/user';
+import { TUser } from '@/services/user';
+
+import { createSelectors } from '@/shared/lib';
 
 import { create } from 'zustand';
 

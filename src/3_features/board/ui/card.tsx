@@ -1,4 +1,4 @@
-import { TCard } from '@/kernel/board';
+import { TCard } from '@/services/board';
 
 import { DragHandle } from '@/shared/assets/drag-handle';
 import { cn } from '@/shared/lib';

@@ -1,6 +1,6 @@
-import { TUser } from '@/kernel/user';
-
 import { $api } from '@/shared/api';
+
+import { TUser } from './types';
 export class UserService {
   static async getUsers() {
     const response = await $api.get<TUser[]>('users');

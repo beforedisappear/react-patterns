@@ -1,6 +1,5 @@
-import { TUser } from '@/kernel/user';
-
-import { UserService } from '../user.service';
+import { TUser } from '../types';
+import { UserService } from '../user.api';
 import { usersStore } from '../users.store';
 import { useEffect } from 'react';
 

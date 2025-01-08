@@ -1,6 +1,5 @@
+import { TCard, TColumn } from '@/services/board';
 import { UsersSelect, useUsers } from '@/services/user';
-
-import { TCard, TColumn } from '@/kernel/board';
 
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';

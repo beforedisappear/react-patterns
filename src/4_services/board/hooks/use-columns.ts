@@ -1,4 +1,4 @@
-import { BoardService } from '../board.service';
+import { BoardService } from '../board.api';
 import { boardStore } from '../board.store';
 import { useEffect } from 'react';
 

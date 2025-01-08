@@ -1,4 +1,4 @@
-import { TUser } from '@/kernel/user';
+import { TUser } from '@/services/user';
 
 import { createContext, useContext } from 'react';
 

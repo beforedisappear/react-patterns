@@ -1,4 +1,4 @@
-import { TCard, TColumn } from '@/kernel/board';
+import { TCard, TColumn } from '@/services/board';
 
 import { createContext, useContext } from 'react';
 

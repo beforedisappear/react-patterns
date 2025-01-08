@@ -1,4 +1,4 @@
-import { TColumn } from '@/kernel/board';
+import { TColumn } from '@/services/board';
 
 import { useState } from 'react';
 

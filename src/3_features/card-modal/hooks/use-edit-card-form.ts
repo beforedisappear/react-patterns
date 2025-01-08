@@ -1,4 +1,4 @@
-import { TCard } from '@/kernel/board';
+import { TCard } from '@/services/board';
 
 import { useCardFormValues } from './use-form-values';
 import { useEffect } from 'react';

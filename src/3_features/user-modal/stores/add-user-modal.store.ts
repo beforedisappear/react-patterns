@@ -1,4 +1,4 @@
-import { createSelectors } from '@/kernel/store';
+import { createSelectors } from '@/shared/lib';
 
 import { create } from 'zustand';
 

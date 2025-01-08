@@ -1,4 +1,4 @@
-import { TColumn } from '@/kernel/board';
+import { TColumn } from '@/services/board';
 
 import { useFormValues } from './use-form-values';
 import { useEffect } from 'react';

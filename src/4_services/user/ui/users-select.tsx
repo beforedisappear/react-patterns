@@ -1,6 +1,6 @@
-import { TUser } from '@/kernel/user';
-
 import { Select } from '@/shared/ui/select';
+
+import { TUser } from '../types';
 
 type Props = {
   className?: string;

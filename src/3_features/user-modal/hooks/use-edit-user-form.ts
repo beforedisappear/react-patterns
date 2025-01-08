@@ -1,6 +1,4 @@
-import { useUsers } from '@/services/user';
-
-import { TUser } from '@/kernel/user';
+import { TUser, useUsers } from '@/services/user';
 
 import { useFormValues } from './use-form-values';
 import { useEffect } from 'react';

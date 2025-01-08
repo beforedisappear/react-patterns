@@ -1,6 +1,6 @@
-import { TCard, TColumn } from '@/kernel/board';
-import { createSelectors } from '@/kernel/store';
+import { createSelectors } from '@/shared/lib';
 
+import { TCard, TColumn } from '.';
 import { create } from 'zustand';
 
 export type BoardStore = {

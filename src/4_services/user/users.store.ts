@@ -1,6 +1,6 @@
-import { createSelectors } from '@/kernel/store';
-import { TUser } from '@/kernel/user';
+import { createSelectors } from '@/shared/lib';
 
+import { TUser } from './types';
 import { create } from 'zustand';
 
 export type UsersState = {

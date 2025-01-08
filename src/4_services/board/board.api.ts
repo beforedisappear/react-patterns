@@ -1,6 +1,6 @@
-import { TCard, TColumn } from '@/kernel/board';
-
 import { $api } from '@/shared/api';
+
+import { TCard, TColumn } from './types';
 
 export class BoardService {
   static async createCard(card: TCard) {

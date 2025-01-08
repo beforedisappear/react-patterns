@@ -1,4 +1,4 @@
-import { TCard } from '@/kernel/board';
+import { TCard } from '@/services/board';
 
 import { useState } from 'react';
 

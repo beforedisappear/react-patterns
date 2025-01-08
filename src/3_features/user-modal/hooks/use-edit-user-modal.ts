@@ -1,4 +1,4 @@
-import { TUser } from '@/kernel/user';
+import { TUser } from '@/services/user';
 
 import { editUserModalStore } from '../stores/edit-user-modal.store';
 
