@@ -1,26 +1,23 @@
 import { useCards, useColumns } from '@/services/board';
 import { UsersSelect, useUsers } from '@/services/user';
 
-import { cn } from '@/shared/lib';
-
 import { useBoardModalsContext } from './context/modals-context';
 import { useCardDrag } from './hooks/use-card-drag';
 import { useDragColumns } from './hooks/use-drag-columns';
 import { useFilteredCards } from './hooks/use-filtered-cards';
 import { useUnassigned } from './hooks/use-unassigned';
 import { getColumnCards } from './lib/get-column-cards';
-import { sortByOrder } from './lib/sort-by-order';
 import { BoardLayout } from './ui/board-layout';
 import { Card } from './ui/card';
 import { Column } from './ui/column';
 import { BoardHeader } from './ui/header';
 
 export const BoardMediator = () => {
-  const { cards, setCards, updateCard, deleteCard } = useCards({
+  const { cards, reorderCards, updateCard, deleteCard } = useCards({
     shouldFetch: true,
   });
 
-  const { columns, setColumns, deleteColumn } = useColumns({
+  const { columns, reorderColumns, deleteColumn } = useColumns({
     shouldFetch: true,
   });
 
@@ -33,31 +30,14 @@ export const BoardMediator = () => {
     columns,
   });
 
-  const {
-    dragOverColumnId,
-    handleColDragEnd,
-    handleColumnDragOver,
-    handleColumnDragStart,
-    handleColumnDrop,
-  } = useDragColumns({
+  const { dragOverColumnId, getDragColumnProps, draggedColumn, handleColDragEnd } = useDragColumns({
     columns,
-    setColumns,
+    reorderColumns,
   });
 
-  const {
-    dragOverCardId,
-    draggedCard,
-    handleCardDragEnd,
-    handleCardDragOver,
-    handleCardDragStart,
-    handleCardDrop,
-  } = useCardDrag({
-    cards,
-    setCards,
-    updateCard,
+  const { dragOverCardId, draggedCard, handleCardDragEnd, getDragCardProps } = useCardDrag({
+    reorderCards,
   });
-
-  const sortedColumns = sortByOrder(columns);
 
   const handleDragEnd = () => {
     handleColDragEnd();
@@ -82,30 +62,23 @@ export const BoardMediator = () => {
       }
       columns={
         <>
-          {sortedColumns.map((column) => (
+          {columns.map((column) => (
             <Column
-              draggable
-              onDragStart={(e) => handleColumnDragStart(e, column)}
-              onDragOver={(e) => handleColumnDragOver(e, column.id)}
-              onDrop={(e) => handleColumnDrop(e, column.id)}
+              {...getDragColumnProps(column)}
               onDragEnd={handleDragEnd}
               key={column.id}
               title={<Column.Title>{column.title}</Column.Title>}
               cards={getColumnCards(column.id, filteredCards)}
-              className={dragOverColumnId === column.id ? 'border-2 border-blue-500' : ''}
+              dragged={draggedColumn?.id === column.id}
+              draggedOver={dragOverColumnId === column.id}
               renderCard={(card) => (
                 <Card
                   key={`${card.title}${card.order}`}
                   card={card}
-                  draggable
-                  onDragStart={(e) => handleCardDragStart(e, card)}
-                  onDragOver={(e) => handleCardDragOver(e, card.id)}
-                  onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+                  {...getDragCardProps(card, column)}
                   onDragEnd={handleDragEnd}
-                  className={cn({
-                    'opacity-50': draggedCard?.id === card.id,
-                    'border-t-4 border-t-blue-500': dragOverCardId === card.id,
-                  })}
+                  dragged={draggedCard?.id === card.id}
+                  draggedOver={dragOverCardId === card.id}
                   workerSelect={
                     <UsersSelect
                       onChangeUser={(user) =>

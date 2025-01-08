@@ -11,13 +11,23 @@ type Props = {
   className?: string;
   actions?: ReactNode;
   workerSelect?: ReactNode;
+  draggedOver?: boolean;
+  dragged?: boolean;
 } & ComponentProps<'div'>;
 
 export const Card = (props: Props) => {
-  const { className, draggable, workerSelect, card, actions, ...rest } = props;
+  const { className, dragged, draggedOver, draggable, workerSelect, card, actions, ...rest } =
+    props;
   return (
     <div
-      className={cn('bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px]', className)}
+      className={cn(
+        'bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px]',
+        {
+          'opacity-50': dragged,
+          'border-t-4 border-t-blue-500': draggedOver,
+        },
+        className
+      )}
       draggable={draggable}
       {...rest}
     >

@@ -1,4 +1,4 @@
-import { TCard } from '@/services/board';
+import { sortByOrder, TCard } from '@/services/board';
 
 import { DragHandle } from '@/shared/assets/drag-handle';
 import { cn } from '@/shared/lib';
@@ -6,7 +6,6 @@ import { Button, ButtonProps } from '@/shared/ui/button';
 import { Input, InputProps } from '@/shared/ui/input';
 
 import { useFilteredCards } from '../hooks/use-filtered-cards';
-import { sortByOrder } from '../lib/sort-by-order';
 import { ComponentProps, ReactNode } from 'react';
 
 type Props = Omit<ComponentProps<'div'>, 'title'> & {
@@ -17,11 +16,15 @@ type Props = Omit<ComponentProps<'div'>, 'title'> & {
   title?: ReactNode;
   actions?: ReactNode;
   addCard?: ReactNode;
+  dragged?: boolean;
+  draggedOver?: boolean;
 };
 
 export const Column = (props: Props) => {
   const {
     className,
+    dragged,
+    draggedOver,
     cards,
     renderCard,
     renderSearch,
@@ -40,7 +43,14 @@ export const Column = (props: Props) => {
 
   return (
     <div
-      className={cn('bg-white rounded-lg shadow-md p-4 min-w-[300px]', className)}
+      className={cn(
+        'bg-white rounded-lg shadow-md p-4 min-w-[300px]',
+        {
+          'opacity-50': dragged,
+          'border-t-4 border-t-blue-500': draggedOver,
+        },
+        className
+      )}
       draggable={draggable}
       {...rest}
     >

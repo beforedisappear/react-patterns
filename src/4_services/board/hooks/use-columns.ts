@@ -35,6 +35,27 @@ export const useColumns = ({ shouldFetch }: { shouldFetch: boolean }) => {
     deleteColumnFromStore(id);
   };
 
+  const reorderColumns = async ({
+    sourceIndex,
+    targetIndex,
+  }: {
+    sourceIndex: number;
+    targetIndex: number;
+  }) => {
+    const newColumns = [...columns];
+    const [movedColumn] = newColumns.splice(sourceIndex, 1);
+    newColumns.splice(targetIndex, 0, movedColumn);
+
+    // Update orders
+    const updatedColumns = newColumns.map((col, index) => ({
+      ...col,
+      order: index,
+    }));
+
+    setColumns(updatedColumns);
+    await Promise.all(updatedColumns.map((col) => BoardService.updateColumn(col)));
+  };
+
   useEffect(() => {
     if (shouldFetch)
       BoardService.getColumns().then((res) => {
@@ -44,9 +65,9 @@ export const useColumns = ({ shouldFetch }: { shouldFetch: boolean }) => {
 
   return {
     columns,
-    setColumns,
     createColumn,
     updateColumn,
     deleteColumn,
+    reorderColumns,
   };
 };

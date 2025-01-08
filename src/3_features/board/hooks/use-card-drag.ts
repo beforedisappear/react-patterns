@@ -1,22 +1,15 @@
-import { TCard } from '@/services/board';
+import { TCard, TColumn } from '@/services/board';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 export const useCardDrag = ({
-  cards,
-  setCards,
-  updateCard,
+  reorderCards,
 }: {
-  cards: TCard[];
-  setCards: (cards: TCard[] | ((prevCards: TCard[]) => TCard[])) => void;
-  updateCard?: (
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-    workerId?: string
-  ) => void;
+  reorderCards: (data: {
+    targetCardId?: string;
+    targetColumnId: string;
+    draggedCard: TCard;
+  }) => Promise<void>;
 }) => {
   const [draggedCard, setDraggedCard] = useState<TCard | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
@@ -68,64 +61,7 @@ export const useCardDrag = ({
       return;
     }
 
-    const targetCards = cards.filter((card) => card.columnId === targetColumnId);
-    let newOrder: number;
-
-    if (targetCardId) {
-      const targetCard = cards.find((card) => card.id === targetCardId);
-      if (targetCard) {
-        newOrder = targetCard.order;
-        // Update orders of other cards in the column
-        await Promise.all(
-          cards
-            .filter(
-              (card) =>
-                card.columnId === targetColumnId &&
-                card.order >= newOrder &&
-                card.id !== draggedCard.id
-            )
-            .map((card) =>
-              updateCard?.(card.id, card.title, card.description, card.columnId, card.order + 1)
-            )
-        );
-      } else {
-        newOrder = targetCards.length;
-      }
-    } else {
-      // When dropping in an empty column or at the end of a column
-      newOrder = targetCards.length;
-    }
-
-    // Update the dragged card
-    await updateCard?.(
-      draggedCard.id,
-      draggedCard.title,
-      draggedCard.description,
-      targetColumnId,
-      newOrder
-    );
-
-    // Update local state
-    setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
-          return {
-            ...card,
-            columnId: targetColumnId,
-            order: newOrder,
-          };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCard.id
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
-      return updatedCards;
-    });
+    reorderCards({ draggedCard, targetCardId, targetColumnId });
 
     setDraggedCard(null);
     setDragOverCardId(null);
@@ -136,12 +72,26 @@ export const useCardDrag = ({
     setDragOverCardId(null);
   };
 
+  const getDragCardProps = (card: TCard, column: TColumn): React.ComponentProps<'div'> => {
+    return {
+      draggable: true,
+      onDragStart: (e: React.DragEvent<HTMLDivElement>) => {
+        handleCardDragStart(e, card);
+      },
+      onDragOver: (e: React.DragEvent<HTMLDivElement>) => {
+        handleCardDragOver(e, card.id);
+      },
+      onDrop: (e: React.DragEvent<HTMLDivElement>) => {
+        handleCardDrop(e, column.id, card.id);
+      },
+    };
+  };
+
   return {
-    handleCardDragEnd,
-    handleCardDragOver,
-    handleCardDragStart,
-    handleCardDrop,
+    cardProps: { handleCardDragOver, handleCardDragStart, handleCardDrop },
     dragOverCardId,
+    handleCardDragEnd,
     draggedCard,
+    getDragCardProps,
   };
 };

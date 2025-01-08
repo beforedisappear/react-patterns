@@ -1,13 +1,13 @@
-import { BoardService, TColumn } from '@/services/board';
+import { TColumn } from '@/services/board';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 export const useDragColumns = ({
+  reorderColumns,
   columns,
-  setColumns,
 }: {
   columns: TColumn[];
-  setColumns: (columns: TColumn[]) => void;
+  reorderColumns: (data: { sourceIndex: number; targetIndex: number }) => Promise<void>;
 }) => {
   const [draggedColumn, setDraggedColumn] = useState<TColumn | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
@@ -40,22 +40,10 @@ export const useDragColumns = ({
     const sourceIndex = columns.findIndex((col) => col.id === draggedColumn.id);
     const targetIndex = columns.findIndex((col) => col.id === targetColumnId);
 
-    const newColumns = [...columns];
-    const [movedColumn] = newColumns.splice(sourceIndex, 1);
-    newColumns.splice(targetIndex, 0, movedColumn);
+    await reorderColumns({ sourceIndex, targetIndex });
 
-    // Update orders
-    const updatedColumns = newColumns.map((col, index) => ({
-      ...col,
-      order: index,
-    }));
-
-    setColumns(updatedColumns);
     setDraggedColumn(null);
     setDragOverColumnId(null);
-
-    // Update all columns in the backend
-    await Promise.all(updatedColumns.map((col) => BoardService.updateColumn(col)));
   };
 
   const handleColDragEnd = () => {
@@ -63,12 +51,25 @@ export const useDragColumns = ({
     setDragOverColumnId(null);
   };
 
+  const getDragColumnProps = (column: TColumn): React.ComponentProps<'div'> => {
+    return {
+      draggable: true,
+      onDragStart: (e: React.DragEvent<HTMLDivElement>) => {
+        handleColumnDragStart(e, column);
+      },
+      onDragOver: (e: React.DragEvent<HTMLDivElement>) => {
+        handleColumnDragOver(e, column.id);
+      },
+      onDrop: (e: React.DragEvent<HTMLDivElement>) => {
+        handleColumnDrop(e, column.id);
+      },
+    };
+  };
+
   return {
     draggedColumn,
     dragOverColumnId,
-    handleColumnDragStart,
-    handleColumnDragOver,
-    handleColumnDrop,
     handleColDragEnd,
+    getDragColumnProps,
   };
 };

@@ -1,5 +1,7 @@
 import { BoardService } from '../board.api';
 import { boardStore } from '../board.store';
+import { sortByOrder } from '../lib/sort-by-order';
+import { TCard } from '../types';
 import { useEffect } from 'react';
 
 export const useCards = ({ shouldFetch }: { shouldFetch?: boolean }) => {
@@ -55,6 +57,75 @@ export const useCards = ({ shouldFetch }: { shouldFetch?: boolean }) => {
     deleteCardFromStore(id);
   };
 
+  const reorderCards = async ({
+    targetCardId,
+    targetColumnId,
+    draggedCard,
+  }: {
+    targetCardId?: string;
+    targetColumnId: string;
+    draggedCard: TCard;
+  }) => {
+    const targetCards = cards.filter((card) => card.columnId === targetColumnId);
+    let newOrder: number;
+
+    if (targetCardId) {
+      const targetCard = cards.find((card) => card.id === targetCardId);
+      if (targetCard) {
+        newOrder = targetCard.order;
+        // Update orders of other cards in the column
+        await Promise.all(
+          cards
+            .filter(
+              (card) =>
+                card.columnId === targetColumnId &&
+                card.order >= newOrder &&
+                card.id !== draggedCard.id
+            )
+            .map((card) =>
+              updateCard?.(card.id, card.title, card.description, card.columnId, card.order + 1)
+            )
+        );
+      } else {
+        newOrder = targetCards.length;
+      }
+    } else {
+      // When dropping in an empty column or at the end of a column
+      newOrder = targetCards.length;
+    }
+
+    // Update the dragged card
+    await updateCard?.(
+      draggedCard.id,
+      draggedCard.title,
+      draggedCard.description,
+      targetColumnId,
+      newOrder
+    );
+
+    // Update local state
+    setCards((prevCards) => {
+      const updatedCards = prevCards.map((card) => {
+        if (card.id === draggedCard.id) {
+          return {
+            ...card,
+            columnId: targetColumnId,
+            order: newOrder,
+          };
+        }
+        if (
+          card.columnId === targetColumnId &&
+          card.order >= newOrder &&
+          card.id !== draggedCard.id
+        ) {
+          return { ...card, order: card.order + 1 };
+        }
+        return card;
+      });
+      return updatedCards;
+    });
+  };
+
   useEffect(() => {
     if (shouldFetch)
       BoardService.getCards().then((res) => {
@@ -63,8 +134,8 @@ export const useCards = ({ shouldFetch }: { shouldFetch?: boolean }) => {
   }, []);
 
   return {
-    cards,
-    setCards,
+    cards: sortByOrder(cards),
+    reorderCards,
     createCard,
     updateCard,
     deleteCard,
