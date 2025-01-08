@@ -20,11 +20,7 @@ export const useCardDrag = ({
     e.dataTransfer.effectAllowed = 'move';
   };
 
-  const handleCardDragOver = (
-    e: React.DragEvent,
-
-    cardId?: string
-  ) => {
+  const handleCardDragOver = (e: React.DragEvent, cardId?: string) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -88,7 +84,6 @@ export const useCardDrag = ({
   };
 
   return {
-    cardProps: { handleCardDragOver, handleCardDragStart, handleCardDrop },
     dragOverCardId,
     handleCardDragEnd,
     draggedCard,
