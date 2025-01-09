@@ -1,4 +1,4 @@
-import { TUser } from '../types';
+import { TUser } from '../domain';
 import { UserService } from '../user.api';
 import { usersStore } from '../users.store';
 import { useEffect } from 'react';

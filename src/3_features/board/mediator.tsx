@@ -3,11 +3,11 @@ import { UsersSelect, useUsers } from '@/services/user';
 
 import { AddCardModal, EditCardModal, useCardModalOpen } from './card-modal';
 import { AddColumnModal, EditColumnModal, useColumnModalOpen } from './column-modal';
+import { getColumnCards } from './domain/board';
 import { useCardDrag } from './hooks/use-card-drag';
 import { useDragColumns } from './hooks/use-drag-columns';
 import { useFilteredCards } from './hooks/use-filtered-cards';
 import { useUnassigned } from './hooks/use-unassigned';
-import { getColumnCards } from './lib/get-column-cards';
 import { BoardLayout } from './ui/board-layout';
 import { Card } from './ui/card';
 import { Column } from './ui/column';

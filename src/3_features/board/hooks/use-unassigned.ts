@@ -1,5 +1,6 @@
 import { TCard, TColumn } from '@/services/board';
 
+import { getColumnIds, getUnassignedCards } from '../domain/board';
 import { useMemo, useState } from 'react';
 
 export const SHOW_UNASSIGNED_LOCAL_STORAGE_KEY = 'showUnassigned';
@@ -11,11 +12,11 @@ export const useUnassigned = ({ cards, columns }: { columns: TColumn[]; cards: T
   });
 
   const columnIds = useMemo(() => {
-    return columns.map((c) => c.id);
+    return getColumnIds(columns);
   }, [columns]);
 
   const unassigned = useMemo(() => {
-    return cards.filter((c) => c.columnId === null || !columnIds.includes(c.columnId));
+    return getUnassignedCards(cards, columnIds);
   }, [cards, columnIds]);
 
   const toggleUnassigned = () => {

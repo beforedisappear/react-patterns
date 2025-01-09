@@ -1,6 +1,6 @@
 import { $api } from '@/shared/api';
 
-import { TUser } from './types';
+import { TUser } from './domain';
 export class UserService {
   static async getUsers() {
     const response = await $api.get<TUser[]>('users');

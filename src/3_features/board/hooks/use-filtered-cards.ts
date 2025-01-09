@@ -1,15 +1,14 @@
 import { TCard } from '@/services/board';
 
-import { useState } from 'react';
+import { filterCards } from '../domain/board';
+import { useMemo, useState } from 'react';
 
 export const useFilteredCards = ({ cards }: { cards: TCard[] }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredCards = cards.filter(
-    (card) =>
-      card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      card.description.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredCards = useMemo(() => {
+    return filterCards({ cards, searchQuery });
+  }, [searchQuery, cards]);
 
   return {
     searchQuery,

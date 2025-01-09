@@ -1,6 +1,6 @@
 import { createSelectors } from '@/shared/lib';
 
-import { TUser } from './types';
+import { TUser } from './domain';
 import { create } from 'zustand';
 
 export type UsersState = {
