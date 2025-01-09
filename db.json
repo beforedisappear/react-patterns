@@ -2,7 +2,7 @@
   "columns": [
     {
       "id": "col1",
-      "title": "To Do",
+      "title": "To Doапав",
       "order": 0
     },
     {
@@ -34,7 +34,8 @@
       "title": "Fsadsadasdsasdsad",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "col2",
-      "order": 17
+      "order": 17,
+      "workerId": "d192"
     },
     {
       "id": "card-4",
@@ -56,7 +57,7 @@
       "id": "card-6",
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
-      "workerId": "709d",
+      "workerId": "d192",
       "columnId": "col2",
       "order": 19
     },
@@ -70,7 +71,7 @@
     },
     {
       "id": "card-8",
-      "title": "Setup CI/CD Pipeline1",
+      "title": "Setup CI/CD Pipeline1пва",
       "description": "Configure automated testing and deployment workflow",
       "columnId": "col1",
       "workerId": "d192",
@@ -145,20 +146,20 @@
     {
       "id": "8f41",
       "email": "evgeny.paromov@gmail.comasd",
-      "name": "New user",
-      "role": "adminsad"
-    },
-    {
-      "id": "d192",
-      "email": "asd",
-      "name": "asd",
-      "role": "asd"
+      "name": "New usersdf",
+      "role": "sdfadminsad"
     },
     {
       "id": "709d",
       "email": "ad",
       "name": "ad",
       "role": "ad"
+    },
+    {
+      "id": "039c",
+      "email": "sdf",
+      "name": "sdf",
+      "role": "sdf"
     }
   ]
 }

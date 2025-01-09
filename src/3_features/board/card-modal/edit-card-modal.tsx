@@ -1,0 +1,55 @@
+import { useCards, useColumns } from '@/services/board';
+
+import { Modal } from '@/shared/ui/modal';
+
+import { useEditCardForm } from './hooks/use-edit-card-form';
+import { cardModalStore } from './model/card-modal.store';
+import { CardForm } from './ui/card-form';
+
+export const EditCardModal = () => {
+  const { updateCard } = useCards({ shouldFetch: false });
+  const { columns } = useColumns({ shouldFetch: false });
+
+  const { editingCard, open, openChange } = cardModalStore.use.editModal();
+
+  const {
+    dropForm,
+    formData,
+    onChangeColumnId,
+    onChangeDescription,
+    onChangeTitle,
+    onEditCardSubmit,
+    onChangeWorkerId,
+  } = useEditCardForm({
+    editingCard,
+    updateCard,
+  });
+
+  const handleOpenChange = (open: boolean) => {
+    openChange(open);
+    if (!open) dropForm();
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    onEditCardSubmit({ ...formData });
+    handleOpenChange(false);
+  };
+
+  return (
+    <Modal title={'Редактирование'} onOpenChange={handleOpenChange} open={open}>
+      <CardForm
+        formData={formData}
+        onChangeColumn={onChangeColumnId}
+        onChangeWorkerId={onChangeWorkerId}
+        onChangeTitle={onChangeTitle}
+        onChangeDescription={onChangeDescription}
+        onSubmit={handleSubmit}
+        onCancelClick={() => handleOpenChange(false)}
+        submitText="Обновить"
+        columns={columns}
+        isEdit
+      />
+    </Modal>
+  );
+};

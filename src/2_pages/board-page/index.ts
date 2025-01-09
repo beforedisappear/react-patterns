@@ -1,1 +1,1 @@
-export { BoardPage } from './ui/board-page';
+export { BoardPage } from './board-page';

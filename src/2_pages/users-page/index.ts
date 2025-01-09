@@ -1,1 +1,1 @@
-export { UsersPage } from './ui/users-page';
+export { UsersPage } from './users-page';

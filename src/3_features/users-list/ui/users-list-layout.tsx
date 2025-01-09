@@ -4,10 +4,11 @@ type Props = {
   header: ReactNode;
   thead: ReactNode;
   tbody: ReactNode;
+  modals: ReactNode;
 };
 
 export const UsersListLayout = (props: Props) => {
-  const { header, tbody, thead } = props;
+  const { modals, header, tbody, thead } = props;
   return (
     <div className="container mx-auto p-4">
       {header}
@@ -17,6 +18,7 @@ export const UsersListLayout = (props: Props) => {
           <tbody>{tbody}</tbody>
         </table>
       </div>
+      {modals}
     </div>
   );
 };

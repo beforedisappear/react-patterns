@@ -1,7 +1,8 @@
 import { useCards, useColumns } from '@/services/board';
 import { UsersSelect, useUsers } from '@/services/user';
 
-import { useBoardModalsContext } from './context/modals-context';
+import { AddCardModal, EditCardModal, useCardModalOpen } from './card-modal';
+import { AddColumnModal, EditColumnModal, useColumnModalOpen } from './column-modal';
 import { useCardDrag } from './hooks/use-card-drag';
 import { useDragColumns } from './hooks/use-drag-columns';
 import { useFilteredCards } from './hooks/use-filtered-cards';
@@ -44,8 +45,8 @@ export const BoardMediator = () => {
     handleCardDragEnd();
   };
 
-  const { openCreateCardModal, openCreateColumnModal, openEditCardModal, openEditColumnModal } =
-    useBoardModalsContext();
+  const { openAddCardModal, openEditCardModal } = useCardModalOpen();
+  const { openCreateColumnModal, openEditColumnModal } = useColumnModalOpen();
 
   const { users } = useUsers({ shouldFetch: true });
 
@@ -106,7 +107,7 @@ export const BoardMediator = () => {
               renderSearch={({ searchQuery, setSearchQuery }) => (
                 <Column.Search searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
               )}
-              addCard={<Column.AddCardButton onClick={() => openCreateCardModal(column.id)} />}
+              addCard={<Column.AddCardButton onClick={() => openAddCardModal(column.id)} />}
               actions={
                 <Column.Actions
                   onEditClick={() => openEditColumnModal(column)}
@@ -124,6 +125,14 @@ export const BoardMediator = () => {
               renderCard={(c) => <Card key={c.id} card={c} />}
             />
           )}
+        </>
+      }
+      modals={
+        <>
+          <EditCardModal />
+          <AddCardModal />
+          <AddColumnModal />
+          <EditColumnModal />
         </>
       }
     />
