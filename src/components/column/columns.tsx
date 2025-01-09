@@ -1,4 +1,4 @@
-import { Column } from "../../App";
+import { Column } from "../../hooks/use-columns";
 import { sortByOrder } from "../../shared/utils/sort-by-order";
 
 export function Columns({

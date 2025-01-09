@@ -47,7 +47,7 @@ export function useCardForm({
     }
   }, [editingCard, activeColumnId]);
 
-  const handleChange = <T extends FormElement>(e: React.ChangeEvent<T>) => {
+  const handleChange = (e: React.ChangeEvent<FormElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,

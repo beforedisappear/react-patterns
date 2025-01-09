@@ -16,7 +16,7 @@ export function CardForm({
   formData: Omit<Card, "id" | "order">;
   columns: Column[];
   formSubmit: (e: React.FormEvent) => void;
-  handleChange: <T extends FormElement>(e: React.ChangeEvent<T>) => void;
+  handleChange: (e: React.ChangeEvent<FormElement>) => void;
   closeCardModal: () => void;
 }) {
   return (
