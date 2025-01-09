@@ -3,17 +3,17 @@
     {
       "id": "col1",
       "title": "To Do",
-      "order": 0
+      "order": 2
     },
     {
       "id": "col2",
       "title": "In Progress",
-      "order": 2
+      "order": 3
     },
     {
       "id": "col3",
       "title": "Done",
-      "order": 3
+      "order": 0
     },
     {
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
@@ -55,119 +55,112 @@
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
       "columnId": "col1",
-      "order": 4
+      "order": 5
     },
     {
       "id": "card-6",
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
-      "columnId": "col1",
-      "order": 5
+      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "order": 8
     },
     {
       "id": "card-7",
       "title": "Add Search Feature",
       "description": "Implement global search with filters and sorting",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 0
-    },
-    {
-      "id": "card-8",
-      "title": "Setup CI/CD Pipeline1",
-      "description": "Configure automated testing and deployment workflow",
-      "columnId": "col2",
-      "order": 1
+      "order": 2
     },
     {
       "id": "card-9",
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
       "columnId": "col2",
-      "order": 2
+      "order": 3
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 3
+      "order": 4
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 4
+      "order": 5
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-13",
       "title": "Database Optimization",
       "description": "Add indexes and optimize common queries",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 4
+      "order": 7
     },
     {
       "id": "card-14",
       "title": "Analytics Dashboard",
       "description": "Create analytics dashboard with key metrics",
       "columnId": "col3",
-      "order": 1
+      "order": 12
     },
     {
       "id": "card-15",
       "title": "Mobile Responsiveness",
       "description": "Ensure all pages work well on mobile devices",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 2
+      "order": 5
     },
     {
       "id": "card-16",
       "title": "Security Audit",
       "description": "Perform security audit and fix vulnerabilities",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 1
+      "order": 4
     },
     {
       "id": "card-17",
       "title": "Backup System",
       "description": "Implement automated backup and recovery system",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 3
+      "order": 6
     },
     {
       "id": "card-18",
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow",
       "columnId": "col3",
-      "order": 5
+      "order": 10
     },
     {
       "id": "card-19",
       "title": "Payment Integration",
       "description": "Add support for multiple payment providers",
       "columnId": "col3",
-      "order": 7
+      "order": 15
     },
     {
       "id": "card-20",
       "title": "Performance Monitoring",
       "description": "Setup monitoring and alerting for key metrics",
       "columnId": "col3",
-      "order": 6
+      "order": 11
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
-      "columnId": "",
+      "columnId": null,
       "title": "New card",
       "description": "as;dlfjasdf\n",
-      "order": 0
+      "order": 2
     }
   ],
   "users": [

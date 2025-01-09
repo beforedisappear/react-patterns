@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Card, Column } from "../App";
+import { Column } from "./use-columns";
+import { Card } from "./use-cards";
 
 export function useDnd() {
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
