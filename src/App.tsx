@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
+import { useDnd } from "./hooks/use-dnd";
 
-interface Card {
+export interface Card {
   id: string;
   columnId: string | null;
   title: string;
@@ -8,7 +9,7 @@ interface Card {
   order: number;
 }
 
-interface Column {
+export interface Column {
   id: string;
   title: string;
   order: number;
@@ -48,14 +49,12 @@ function App() {
     const saved = localStorage.getItem("showUnassigned");
     return saved ? JSON.parse(saved) : false;
   });
-  const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
-  const [draggedCard, setDraggedCard] = useState<Card | null>(null);
-  const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
-  const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
   const [columnTitle, setColumnTitle] = useState("");
   const [cardTitle, setCardTitle] = useState("");
   const [cardDescription, setCardDescription] = useState("");
   const [cardColumnId, setCardColumnId] = useState<string>("");
+
+  const dnd = useDnd();
 
   useEffect(() => {
     localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
@@ -203,16 +202,16 @@ function App() {
 
   const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
-    setDraggedColumn(column);
+    dnd.selectDraggedColumn(column);
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleColumnDragOver = (e: React.DragEvent, columnId: string) => {
+  const handleColumnDragOver = (e: React.DragEvent, overColumnId: string) => {
     e.preventDefault();
     e.stopPropagation();
 
-    if (draggedColumn && draggedColumn.id !== columnId) {
-      setDragOverColumnId(columnId);
+    if (dnd.draggedColumn && dnd.draggedColumn.id !== overColumnId) {
+      dnd.selectDragOverColumnId(overColumnId);
     }
   };
 
@@ -223,13 +222,16 @@ function App() {
     e.preventDefault();
     e.stopPropagation();
 
-    if (!draggedColumn || draggedColumn.id === targetColumnId) {
-      setDraggedColumn(null);
-      setDragOverColumnId(null);
+    if (!dnd.draggedColumn || dnd.draggedColumn.id === targetColumnId) {
+      dnd.resetDnd();
       return;
     }
 
-    const sourceIndex = columns.findIndex((col) => col.id === draggedColumn.id);
+    // moveColumns()
+
+    const sourceIndex = columns.findIndex(
+      (col) => col.id === dnd.draggedColumn?.id,
+    );
     const targetIndex = columns.findIndex((col) => col.id === targetColumnId);
 
     const newColumns = [...columns];
@@ -243,8 +245,7 @@ function App() {
     }));
 
     setColumns(updatedColumns);
-    setDraggedColumn(null);
-    setDragOverColumnId(null);
+    dnd.resetDnd();
 
     // Update all columns in the backend
     await Promise.all(
@@ -260,21 +261,21 @@ function App() {
 
   const handleCardDragStart = (e: React.DragEvent, card: Card) => {
     e.stopPropagation();
-    setDraggedCard(card);
+    dnd.selectDraggedCard(card);
     e.dataTransfer.effectAllowed = "move";
   };
 
   const handleCardDragOver = (
     e: React.DragEvent,
 
-    cardId?: string,
+    overCardId?: string,
   ) => {
     e.preventDefault();
     e.stopPropagation();
 
-    if (draggedCard) {
-      if (cardId && draggedCard.id !== cardId) {
-        setDragOverCardId(cardId);
+    if (dnd.draggedCard) {
+      if (overCardId && dnd.draggedCard.id !== overCardId) {
+        dnd.selectDragOverCardId(overCardId);
       }
       e.dataTransfer.dropEffect = "move";
     }
@@ -288,25 +289,27 @@ function App() {
     e.preventDefault();
     e.stopPropagation();
 
-    if (!draggedCard) {
-      setDragOverCardId(null);
+    if (!dnd.draggedCard) {
+      dnd.selectDragOverCardId(null);
       return;
     }
 
     // If dropping on the same card, do nothing
-    if (targetCardId === draggedCard.id) {
-      setDragOverCardId(null);
+    if (targetCardId === dnd.draggedCard.id) {
+      dnd.selectDragOverCardId(null);
       return;
     }
 
     // If dropping in the same column and position, do nothing
     if (
-      targetColumnId === draggedCard.columnId &&
-      targetCardId === draggedCard.id
+      targetColumnId === dnd.draggedCard.columnId &&
+      targetCardId === dnd.draggedCard.id
     ) {
-      setDragOverCardId(null);
+      dnd.selectDragOverCardId(null);
       return;
     }
+
+    // moveCards()
 
     const targetCards = cards.filter(
       (card) => card.columnId === targetColumnId,
@@ -324,7 +327,7 @@ function App() {
               (card) =>
                 card.columnId === targetColumnId &&
                 card.order >= newOrder &&
-                card.id !== draggedCard.id,
+                card.id !== dnd.draggedCard?.id,
             )
             .map((card) =>
               updateCard(
@@ -346,9 +349,9 @@ function App() {
 
     // Update the dragged card
     await updateCard(
-      draggedCard.id,
-      draggedCard.title,
-      draggedCard.description,
+      dnd.draggedCard.id,
+      dnd.draggedCard.title,
+      dnd.draggedCard.description,
       targetColumnId,
       newOrder,
     );
@@ -356,13 +359,13 @@ function App() {
     // Update local state
     setCards((prevCards) => {
       const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
+        if (card.id === dnd.draggedCard?.id) {
           return { ...card, columnId: targetColumnId, order: newOrder };
         }
         if (
           card.columnId === targetColumnId &&
           card.order >= newOrder &&
-          card.id !== draggedCard.id
+          card.id !== dnd.draggedCard?.id
         ) {
           return { ...card, order: card.order + 1 };
         }
@@ -371,15 +374,11 @@ function App() {
       return updatedCards;
     });
 
-    setDraggedCard(null);
-    setDragOverCardId(null);
+    dnd.resetDnd();
   };
 
   const handleDragEnd = () => {
-    setDraggedColumn(null);
-    setDraggedCard(null);
-    setDragOverColumnId(null);
-    setDragOverCardId(null);
+    dnd.resetDnd();
   };
 
   return (
@@ -425,7 +424,9 @@ function App() {
               onDrop={(e) => handleColumnDrop(e, column.id)}
               onDragEnd={handleDragEnd}
               className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
-                dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
+                dnd.dragOverColumnId === column.id
+                  ? "border-2 border-blue-500"
+                  : ""
               }`}
             >
               <div className="flex justify-between items-center mb-4">
@@ -470,7 +471,7 @@ function App() {
 
               <div
                 className={`space-y-2 min-h-[50px] ${
-                  draggedCard && getColumnCards(column.id).length === 0
+                  dnd.draggedCard && getColumnCards(column.id).length === 0
                     ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
                     : ""
                 }`}
@@ -486,8 +487,8 @@ function App() {
                     onDrop={(e) => handleCardDrop(e, column.id, card.id)}
                     onDragEnd={handleDragEnd}
                     className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-                      draggedCard?.id === card.id ? "opacity-50" : ""
-                    } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
+                      dnd.draggedCard?.id === card.id ? "opacity-50" : ""
+                    } ${dnd.dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
                   >
                     <div className="flex justify-between items-start">
                       <div className="flex gap-2">
