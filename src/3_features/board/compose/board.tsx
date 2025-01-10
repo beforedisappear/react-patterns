@@ -1,11 +1,11 @@
 import { useCards, useColumns } from '@/services/board';
 import { UsersSelect, useUsers } from '@/services/user';
 
-import { AddCardModal, EditCardModal, useCardModalOpen } from '../card-modal';
-import { AddColumnModal, EditColumnModal, useColumnModalOpen } from '../column-modal';
 import { getColumnCards } from '../domain/board';
 import { useFilteredCards } from '../model/use-filtered-cards';
 import { useUnassigned } from '../model/use-unassigned';
+import { AddCardModal, EditCardModal, useCardModalOpen } from '../submodules/card-modal';
+import { AddColumnModal, EditColumnModal, useColumnModalOpen } from '../submodules/column-modal';
 import { BoardLayout } from '../ui/board-layout';
 import { Card } from '../ui/card';
 import { Column } from '../ui/column';
