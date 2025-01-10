@@ -1,6 +1,7 @@
 import { BoardService } from '../board.api';
 import { boardStore } from '../board.store';
-import { sortByOrder, TCard } from '../domain/board';
+import { TCard } from '../domain/board';
+import { sortByOrder } from '../lib';
 import { useEffect } from 'react';
 
 export const useCards = ({ shouldFetch }: { shouldFetch?: boolean }) => {

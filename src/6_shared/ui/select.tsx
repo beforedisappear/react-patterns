@@ -1,13 +1,13 @@
 import { cn } from '../lib';
 import { ComponentProps } from 'react';
 
-type Props<T extends string> = Omit<ComponentProps<'select'>, 'value' | 'onChange'> & {
+export type SelectProps<T extends string> = Omit<ComponentProps<'select'>, 'value' | 'onChange'> & {
   className?: string;
   value?: T;
   onChange?: (v: T) => void;
 };
 
-export const Select = <T extends string>(props: Props<T>) => {
+export const Select = <T extends string>(props: SelectProps<T>) => {
   const { className, value, onChange, ...rest } = props;
   return (
     <select

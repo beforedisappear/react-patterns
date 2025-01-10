@@ -1,16 +1,14 @@
 import { TUser } from '@/services/user';
 
-import { useState } from 'react';
+import { filterUsers } from '../domain/users-list';
+import { useMemo, useState } from 'react';
 
 export const useFilteredUsers = ({ users }: { users: TUser[] }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredUsers = users.filter(
-    (user) =>
-      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.role.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredUsers = useMemo(() => {
+    return filterUsers(users, searchQuery);
+  }, [users, searchQuery]);
 
   return { filteredUsers, searchQuery, setSearchQuery };
 };

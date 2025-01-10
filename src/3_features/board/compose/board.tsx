@@ -4,17 +4,17 @@ import { UsersSelect, useUsers } from '@/services/user';
 import { AddCardModal, EditCardModal, useCardModalOpen } from '../card-modal';
 import { AddColumnModal, EditColumnModal, useColumnModalOpen } from '../column-modal';
 import { getColumnCards } from '../domain/board';
-import { useCardDrag } from '../model/use-card-drag';
-import { useDragColumns } from '../model/use-drag-columns';
 import { useFilteredCards } from '../model/use-filtered-cards';
 import { useUnassigned } from '../model/use-unassigned';
 import { BoardLayout } from '../ui/board-layout';
 import { Card } from '../ui/card';
 import { Column } from '../ui/column';
 import { BoardHeader } from '../ui/header';
+import { useCardDrag } from '../view-model/use-card-drag';
+import { useDragColumns } from '../view-model/use-drag-columns';
 
 export const BoardMediator = () => {
-  const { cards, reorderCards, updateCard, deleteCard } = useCards({
+  const { cards, reorderCards, deleteCard } = useCards({
     shouldFetch: true,
   });
 
@@ -78,22 +78,7 @@ export const BoardMediator = () => {
                   onDragEnd={handleDragEnd}
                   dragged={draggedCard?.id === card.id}
                   draggedOver={dragOverCardId === card.id}
-                  workerSelect={
-                    <UsersSelect
-                      onChangeUser={(user) =>
-                        updateCard(
-                          card.id,
-                          card.title,
-                          card.description,
-                          card.columnId,
-                          card.order,
-                          user.id
-                        )
-                      }
-                      value={card.workerId}
-                      users={users}
-                    />
-                  }
+                  workerSelect={<UsersSelect disabled value={card.workerId} users={users} />}
                   actions={
                     <Card.Actions
                       onDeleteClick={() => deleteCard(card.id)}
