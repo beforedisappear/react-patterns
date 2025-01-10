@@ -1,5 +1,5 @@
-import { ColumnModalContext } from "./components/column-modal-context";
-import { useColumnModal } from "./hooks/use-column-modal";
+import { ColumnModalContext } from "./common/column-modal-context";
+import { useColumnModal } from "./common/use-column-modal";
 
 export function ColumnModalProvider({
   children,

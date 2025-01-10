@@ -1,5 +1,5 @@
-import { CardModalContext } from "./components/card-modal-context";
-import { useCardModal } from "./hooks/use-card-modal";
+import { CardModalContext } from "./common/card-modal-context";
+import { useCardModal } from "./common/use-card-modal";
 
 export const CardModalProvider = ({
   children,

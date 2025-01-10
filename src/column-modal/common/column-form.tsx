@@ -1,19 +1,18 @@
 import { ModalForm } from "../../components/modals/modal-form";
-import { ModalFormActions } from "../../components/modals/modal-form-actions";
 import { Column } from "../../hooks/use-columns";
 
 export function ColumnForm({
-  isEdit,
+  submitText,
   formData,
   formSubmit,
   handleChange,
-  closeColumnModal,
+  onCancel,
 }: {
-  isEdit: boolean;
+  submitText: string;
   formData: Omit<Column, "id" | "order">;
   formSubmit: (e: React.FormEvent) => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  closeColumnModal: () => void;
+  onCancel: () => void;
 }) {
   return (
     <ModalForm
@@ -35,7 +34,21 @@ export function ColumnForm({
         </div>
       }
       formActions={
-        <ModalFormActions isEditing={isEdit} onCancel={closeColumnModal} />
+        <div className="flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+          >
+            {submitText}
+          </button>
+        </div>
       }
     />
   );

@@ -1,8 +1,8 @@
 export function ModalFormActions({
-  isEditing,
+  submitText,
   onCancel,
 }: {
-  isEditing: boolean;
+  submitText: string;
   onCancel: () => void;
 }) {
   return (
@@ -18,7 +18,7 @@ export function ModalFormActions({
         type="submit"
         className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
       >
-        {isEditing ? "Update" : "Create"}
+        {submitText}
       </button>
     </div>
   );

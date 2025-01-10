@@ -22,12 +22,14 @@ import { useCardsFilter } from "./hooks/use-cards-filter";
 import { useColumnDrag } from "./hooks/use-column-drag";
 import { useCardDrag } from "./hooks/use-card-drag";
 import { useShowUnassigned } from "./hooks/use-show-unassigned";
-import { ColumnModal } from "./column-modal/column-modal";
 import { useColumnModalOpen } from "./column-modal/use-column-modal-open";
 import { useCardModalOpen } from "./card-modal/use-card-modal-open";
 import { CardModalProvider } from "./card-modal/card-modal-provider";
-import { CardModal } from "./card-modal/card-modal";
 import { ColumnModalProvider } from "./column-modal/column-modal-provider";
+import { CreateColumnModal } from "./column-modal/create-column/create-column-modal";
+import { UpdateColumnModal } from "./column-modal/update-column/update-column-modal";
+import { CreateCardModal } from "./card-modal/create-card/create-card-modal";
+import { UpdateCardModal } from "./card-modal/update-card/update-card-modal";
 
 const AppContent = () => {
   const { columns, createColumn, updateColumn, deleteColumn, reorderColumns } =
@@ -193,12 +195,10 @@ const AppContent = () => {
         }
       />
 
-      <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
-      <CardModal
-        columns={columns}
-        createCard={createCard}
-        updateCard={updateCard}
-      />
+      <CreateColumnModal createColumn={createColumn} />
+      <UpdateColumnModal updateColumn={updateColumn} />
+      <CreateCardModal createCard={createCard} />
+      <UpdateCardModal columns={columns} updateCard={updateCard} />
     </Root>
   );
 };

@@ -2,23 +2,20 @@ import { Modal } from "../../components/modals/modal";
 import { ModalContent } from "../../components/modals/modal-content";
 import { ModalHeader } from "../../components/modals/modal-header";
 
-export function CardModalView({
-  isEdit,
-  closeCardModal,
+export function ColumnModalView({
+  title,
+  closeColumnModal,
   children,
 }: {
-  isEdit: boolean;
-  closeCardModal: () => void;
+  title: string;
+  closeColumnModal: () => void;
   children: React.ReactNode;
 }) {
   return (
     <Modal>
       <ModalContent
         modalHeader={
-          <ModalHeader
-            title={isEdit ? "Edit Card" : "Add Card"}
-            handleClose={closeCardModal}
-          />
+          <ModalHeader title={title} handleClose={closeColumnModal} />
         }
         modalForm={children}
       />
