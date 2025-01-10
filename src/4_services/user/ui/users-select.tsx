@@ -1,6 +1,6 @@
 import { Select } from '@/shared/ui/select';
 
-import { TUser } from '../domain';
+import { TUser } from '../domain/user';
 
 type Props = {
   className?: string;

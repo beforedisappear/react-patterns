@@ -1,1 +1,1 @@
-export { BoardMediator } from './mediator';
+export { BoardMediator } from './compose/board';

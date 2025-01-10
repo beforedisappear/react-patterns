@@ -4,14 +4,19 @@ import { Input } from '@/shared/ui/input';
 type Props = {
   searchQuery: string;
   showUnassigned: boolean;
-  onChangeSearchQuery: (v: string) => void;
+  setSearchQuery: (v: string) => void;
   onAddColClick: () => void;
   toggleUnassigned: () => void;
 };
 
 export const BoardHeader = (props: Props) => {
-  const { searchQuery, onAddColClick, onChangeSearchQuery, toggleUnassigned, showUnassigned } =
-    props;
+  const {
+    searchQuery,
+    onAddColClick,
+    setSearchQuery: onChangeSearchQuery,
+    toggleUnassigned,
+    showUnassigned,
+  } = props;
   return (
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">

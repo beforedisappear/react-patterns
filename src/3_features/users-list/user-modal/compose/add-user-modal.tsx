@@ -1,21 +1,19 @@
 import { Modal } from '@/shared/ui/modal';
 
-import { useEditUserForm } from './hooks/use-edit-user-form';
-import { userModalStore } from './stores/user-modal.store';
-import { UserForm } from './ui/user-form';
+import { useAddUserForm } from '../model/use-add-user-form';
+import { userModalStore } from '../model/user-modal.store';
+import { UserForm } from '../ui/user-form';
 
 type Props = {
   className?: string;
 };
 
-export const EditUserModal = (props: Props) => {
+export const AddUserModal = (props: Props) => {
   const { className } = props;
 
-  const { open, editingUser, openChange } = userModalStore.use.editUserModal();
+  const { open, openChange } = userModalStore.use.addUserModal();
 
-  const { dropForm, email, name, onSubmit, role, setEmail, setName, setRole } = useEditUserForm({
-    editingUser,
-  });
+  const { dropForm, email, name, onSubmit, role, setEmail, setName, setRole } = useAddUserForm();
 
   const handleOpenChange = (open: boolean) => {
     if (!open) dropForm();
@@ -28,7 +26,7 @@ export const EditUserModal = (props: Props) => {
   };
 
   return (
-    <Modal open={open} onOpenChange={handleOpenChange} className={className} title="Update user">
+    <Modal open={open} onOpenChange={handleOpenChange} className={className} title="Create user">
       <UserForm
         email={email}
         name={name}
@@ -38,7 +36,7 @@ export const EditUserModal = (props: Props) => {
         onChangeRole={setRole}
         onSubmit={handleSubmit}
         onCancelClick={() => handleOpenChange(false)}
-        submitButtonText="Update"
+        submitButtonText="Create"
       />
     </Modal>
   );

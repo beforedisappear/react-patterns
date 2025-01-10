@@ -1,6 +1,6 @@
 import { $api } from '@/shared/api';
 
-import { TCard, TColumn } from './domain';
+import { TCard, TColumn } from './domain/board';
 
 export class BoardService {
   static async createCard(card: TCard) {

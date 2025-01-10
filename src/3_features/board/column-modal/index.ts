@@ -1,3 +1,3 @@
-export { AddColumnModal } from './add-column-modal';
-export { EditColumnModal } from './edit-column-modal';
-export { useColumnModalOpen } from './hooks/use-column-modal-open';
+export { AddColumnModal } from './compose/add-column-modal';
+export { EditColumnModal } from './compose/edit-column-modal';
+export { useColumnModalOpen } from './model/use-column-modal-open';

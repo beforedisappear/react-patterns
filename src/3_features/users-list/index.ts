@@ -1,1 +1,1 @@
-export { UsersList } from './mediator';
+export { UsersList } from './compose/mediator';

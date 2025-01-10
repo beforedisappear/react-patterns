@@ -1,17 +1,17 @@
 import { useCards, useColumns } from '@/services/board';
 import { UsersSelect, useUsers } from '@/services/user';
 
-import { AddCardModal, EditCardModal, useCardModalOpen } from './card-modal';
-import { AddColumnModal, EditColumnModal, useColumnModalOpen } from './column-modal';
-import { getColumnCards } from './domain/board';
-import { useCardDrag } from './hooks/use-card-drag';
-import { useDragColumns } from './hooks/use-drag-columns';
-import { useFilteredCards } from './hooks/use-filtered-cards';
-import { useUnassigned } from './hooks/use-unassigned';
-import { BoardLayout } from './ui/board-layout';
-import { Card } from './ui/card';
-import { Column } from './ui/column';
-import { BoardHeader } from './ui/header';
+import { AddCardModal, EditCardModal, useCardModalOpen } from '../card-modal';
+import { AddColumnModal, EditColumnModal, useColumnModalOpen } from '../column-modal';
+import { getColumnCards } from '../domain/board';
+import { useCardDrag } from '../model/use-card-drag';
+import { useDragColumns } from '../model/use-drag-columns';
+import { useFilteredCards } from '../model/use-filtered-cards';
+import { useUnassigned } from '../model/use-unassigned';
+import { BoardLayout } from '../ui/board-layout';
+import { Card } from '../ui/card';
+import { Column } from '../ui/column';
+import { BoardHeader } from '../ui/header';
 
 export const BoardMediator = () => {
   const { cards, reorderCards, updateCard, deleteCard } = useCards({
@@ -22,11 +22,11 @@ export const BoardMediator = () => {
     shouldFetch: true,
   });
 
-  const { filteredCards, searchQuery, setSearchQuery } = useFilteredCards({
+  const { filteredCards, ...searchQueryState } = useFilteredCards({
     cards,
   });
 
-  const { showUnassigned, toggleUnassigned, unassigned } = useUnassigned({
+  const { unassigned, ...unassignedState } = useUnassigned({
     cards,
     columns,
   });
@@ -54,10 +54,8 @@ export const BoardMediator = () => {
     <BoardLayout
       header={
         <BoardHeader
-          toggleUnassigned={toggleUnassigned}
-          showUnassigned={showUnassigned}
-          searchQuery={searchQuery}
-          onChangeSearchQuery={setSearchQuery}
+          {...unassignedState}
+          {...searchQueryState}
           onAddColClick={openCreateColumnModal}
         />
       }
@@ -118,7 +116,7 @@ export const BoardMediator = () => {
               }
             />
           ))}
-          {showUnassigned && (
+          {unassignedState.showUnassigned && (
             <Column
               title={<Column.Title>Unassigned</Column.Title>}
               cards={unassigned}

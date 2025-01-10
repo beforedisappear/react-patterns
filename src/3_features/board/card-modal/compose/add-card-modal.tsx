@@ -2,9 +2,9 @@ import { useCards } from '@/services/board';
 
 import { Modal } from '@/shared/ui/modal';
 
-import { useAddCardForm } from './hooks/use-add-card-form';
-import { cardModalStore } from './model/card-modal.store';
-import { CardForm } from './ui/card-form';
+import { cardModalStore } from '../model/card-modal.store';
+import { useAddCardForm } from '../model/use-add-card-form';
+import { CardForm } from '../ui/card-form';
 
 export const AddCardModal = () => {
   const { createCard } = useCards({ shouldFetch: false });

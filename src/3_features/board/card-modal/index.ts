@@ -1,3 +1,3 @@
-export { AddCardModal } from './add-card-modal';
-export { EditCardModal } from './edit-card-modal';
-export { useCardModalOpen } from './hooks/use-card-modal-open';
+export { AddCardModal } from './compose/add-card-modal';
+export { EditCardModal } from './compose/edit-card-modal';
+export { useCardModalOpen } from './model/use-card-modal-open';

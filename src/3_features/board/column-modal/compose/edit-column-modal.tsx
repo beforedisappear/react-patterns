@@ -2,9 +2,9 @@ import { useColumns } from '@/services/board';
 
 import { Modal } from '@/shared/ui/modal';
 
-import { useEditColumnForm } from './hooks/use-edit-column-form';
-import { columnModalStore } from './model/column-modal.store';
-import { ColumnForm } from './ui/column-form';
+import { columnModalStore } from '../model/column-modal.store';
+import { useEditColumnForm } from '../model/use-edit-column-form';
+import { ColumnForm } from '../ui/column-form';
 
 export const EditColumnModal = () => {
   const { updateColumn } = useColumns({ shouldFetch: false });

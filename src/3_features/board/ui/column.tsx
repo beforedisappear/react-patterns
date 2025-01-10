@@ -5,7 +5,7 @@ import { cn } from '@/shared/lib';
 import { Button, ButtonProps } from '@/shared/ui/button';
 import { Input, InputProps } from '@/shared/ui/input';
 
-import { useFilteredCards } from '../hooks/use-filtered-cards';
+import { useFilteredCards } from '../model/use-filtered-cards';
 import { ComponentProps, ReactNode } from 'react';
 
 type Props = Omit<ComponentProps<'div'>, 'title'> & {

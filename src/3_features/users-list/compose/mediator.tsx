@@ -2,12 +2,12 @@ import { useUsers } from '@/services/user';
 
 import { Button } from '@/shared/ui/button';
 
-import { useFilteredUsers } from './hooks/use-filtered-users';
-import { UsersListHead } from './ui/users-list-head';
-import { UsersListHeader } from './ui/users-list-header';
-import { UsersListLayout } from './ui/users-list-layout';
-import { UserRow } from './ui/users-list-user-row';
-import { AddUserModal, EditUserModal, useUserModalOpen } from './user-modal';
+import { useFilteredUsers } from '../model/use-filtered-users';
+import { UsersListHead } from '../ui/users-list-head';
+import { UsersListHeader } from '../ui/users-list-header';
+import { UsersListLayout } from '../ui/users-list-layout';
+import { UserRow } from '../ui/users-list-user-row';
+import { AddUserModal, EditUserModal, useUserModalOpen } from '../user-modal';
 
 export const UsersList = () => {
   const { deleteUser, users } = useUsers({
