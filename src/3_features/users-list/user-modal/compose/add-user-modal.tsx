@@ -1,8 +1,8 @@
 import { Modal } from '@/shared/ui/modal';
 
-import { useAddUserForm } from '../model/use-add-user-form';
 import { userModalStore } from '../model/user-modal.store';
 import { UserForm } from '../ui/user-form';
+import { useAddUserForm } from '../view-model/use-add-user-form';
 
 type Props = {
   className?: string;

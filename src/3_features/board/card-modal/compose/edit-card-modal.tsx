@@ -3,8 +3,8 @@ import { useCards, useColumns } from '@/services/board';
 import { Modal } from '@/shared/ui/modal';
 
 import { cardModalStore } from '../model/card-modal.store';
-import { useEditCardForm } from '../model/use-edit-card-form';
 import { CardForm } from '../ui/card-form';
+import { useEditCardForm } from '../view-model/use-edit-card-form';
 
 export const EditCardModal = () => {
   const { updateCard } = useCards({ shouldFetch: false });

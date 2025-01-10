@@ -3,8 +3,8 @@ import { useCards } from '@/services/board';
 import { Modal } from '@/shared/ui/modal';
 
 import { cardModalStore } from '../model/card-modal.store';
-import { useAddCardForm } from '../model/use-add-card-form';
 import { CardForm } from '../ui/card-form';
+import { useAddCardForm } from '../view-model/use-add-card-form';
 
 export const AddCardModal = () => {
   const { createCard } = useCards({ shouldFetch: false });

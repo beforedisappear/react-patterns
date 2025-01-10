@@ -3,8 +3,8 @@ import { useColumns } from '@/services/board';
 import { Modal } from '@/shared/ui/modal';
 
 import { columnModalStore } from '../model/column-modal.store';
-import { useEditColumnForm } from '../model/use-edit-column-form';
 import { ColumnForm } from '../ui/column-form';
+import { useEditColumnForm } from '../view-model/use-edit-column-form';
 
 export const EditColumnModal = () => {
   const { updateColumn } = useColumns({ shouldFetch: false });

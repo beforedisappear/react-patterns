@@ -3,8 +3,8 @@ import { useColumns } from '@/services/board';
 import { Modal } from '@/shared/ui/modal';
 
 import { columnModalStore } from '../model/column-modal.store';
-import { useAddColumnForm } from '../model/use-add-column-form';
 import { ColumnForm } from '../ui/column-form';
+import { useAddColumnForm } from '../view-model/use-add-column-form';
 import React from 'react';
 
 export const AddColumnModal = () => {
