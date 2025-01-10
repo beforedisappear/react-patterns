@@ -1,4 +1,4 @@
-import { useColumnModalContext } from "./components/column-modal-context";
+import { useColumnModalContext } from "./common/column-modal-context";
 
 export function useColumnModalOpen() {
   const context = useColumnModalContext();

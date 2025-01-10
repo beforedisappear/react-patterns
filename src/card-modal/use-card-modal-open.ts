@@ -1,4 +1,4 @@
-import { useCardModalContext } from "./components/card-modal-context";
+import { useCardModalContext } from "./common/card-modal-context";
 
 export function useCardModalOpen() {
   const context = useCardModalContext();
