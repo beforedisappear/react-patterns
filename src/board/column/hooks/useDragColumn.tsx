@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useColumnsApi } from "./columnActionContext";
 
 interface Column {
   id: string;
@@ -9,11 +8,10 @@ interface Column {
 
 export const useDragColumn = (
   columns: Column[],
-  setColumns: React.Dispatch<React.SetStateAction<Column[]>>,
+  updateColumns: (updatedColumns: Column[]) => void,
 ) => {
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
-  const api = useColumnsApi();
   const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
     setDraggedColumn(column);
@@ -55,14 +53,9 @@ export const useDragColumn = (
       order: index,
     }));
 
-    setColumns(updatedColumns);
+    updateColumns(updatedColumns);
     setDraggedColumn(null);
     setDragOverColumnId(null);
-
-    // Update all columns in the backend
-    await Promise.all(
-      updatedColumns.map((col) => api.updateColumn(col.id, col.order)),
-    );
   };
 
   const dragColumnEnd = () => {

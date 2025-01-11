@@ -12,7 +12,7 @@
     },
     {
       "id": "col3",
-      "title": "Done",
+      "title": "Done2",
       "order": 3
     },
     {
@@ -69,84 +69,84 @@
       "title": "Add Search Feature",
       "description": "Implement global search with filters and sorting",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 3
+      "order": 48
     },
     {
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
       "columnId": "col2",
-      "order": 7
+      "order": 16
     },
     {
       "id": "card-9",
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
       "columnId": "col2",
-      "order": 5
+      "order": 32
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 4
+      "order": 15
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 14
+      "order": 30
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 15
+      "order": 14
     },
     {
       "id": "card-14",
       "title": "Analytics Dashboard1",
       "description": "Create analytics dashboard with key metrics",
       "columnId": "col3",
-      "order": 4
+      "order": 36
     },
     {
       "id": "card-15",
       "title": "Mobile Responsiveness",
       "description": "Ensure all pages work well on mobile devices",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 8
+      "order": 52
     },
     {
       "id": "card-16",
       "title": "Security Audit",
       "description": "Perform security audit and fix vulnerabilities",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 0
+      "order": 53
     },
     {
       "id": "card-17",
       "title": "Backup System",
       "description": "Implement automated backup and recovery system",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 4
+      "order": 55
     },
     {
       "id": "card-18",
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow",
       "columnId": "col3",
-      "order": 3
+      "order": 30
     },
     {
       "id": "card-19",
-      "title": "Payment Integration",
+      "title": "Payment Integration1",
       "description": "Add support for multiple payment providers",
       "columnId": "col3",
-      "order": 1
+      "order": 31
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",

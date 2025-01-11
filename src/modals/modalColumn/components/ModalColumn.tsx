@@ -1,18 +1,19 @@
-import { Modal } from "../../shared/Modal";
-import { useModalColumn } from "../hooks/useModalColumn";
+import { useColumnActions } from "@/board/column/hooks/useColumnActions";
+import { ModalColumnForm } from "./ModalColumnForm";
+import { ModalColumnHeader } from "./ModalColumnHeader";
+import { ModalColumnView } from "./ModalColumnView";
 
-type Props = {
-  modalHeader: React.ReactNode;
-  modalForm: React.ReactNode;
-};
-
-export const ModalColumn = ({ modalHeader, modalForm }: Props) => {
-  const { isColumnModalOpen } = useModalColumn();
-
+export const ModalColumn = () => {
+  const { createColumn, updateColumn } = useColumnActions();
   return (
-    <Modal isModalOpen={isColumnModalOpen}>
-      {modalHeader}
-      {modalForm}
-    </Modal>
+    <ModalColumnView
+      modalHeader={<ModalColumnHeader />}
+      modalForm={
+        <ModalColumnForm
+          updateColumn={updateColumn}
+          createColumn={createColumn}
+        />
+      }
+    />
   );
 };

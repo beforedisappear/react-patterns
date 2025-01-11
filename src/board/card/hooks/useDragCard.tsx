@@ -10,7 +10,6 @@ interface Card {
 
 export const useDragCard = (
   cards: Card[],
-  setCards: React.Dispatch<React.SetStateAction<Card[]>>,
   updateCard: (
     id: string,
     title: string,
@@ -115,24 +114,6 @@ export const useDragCard = (
       targetColumnId,
       newOrder,
     );
-
-    // Update local state
-    setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
-          return { ...card, columnId: targetColumnId, order: newOrder };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCard.id
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
-      return updatedCards;
-    });
 
     setDraggedCard(null);
     setDragOverCardId(null);

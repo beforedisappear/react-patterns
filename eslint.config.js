@@ -32,16 +32,8 @@ export default tseslint.config(
     settings: {
       "boundaries/elements": [
         {
-          type: "card",
-          pattern: "card",
-        },
-        {
-          type: "column",
-          pattern: "column",
-        },
-        {
-          type: "header",
-          pattern: "header",
+          type: "board",
+          pattern: "board",
         },
         {
           type: "modals",

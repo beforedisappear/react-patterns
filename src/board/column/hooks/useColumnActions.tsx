@@ -1,24 +1,13 @@
 import { useEffect, useState } from "react";
 import { useColumnsApi } from "./columnActionContext";
 
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
-
 interface Column {
   id: string;
   title: string;
   order: number;
 }
 
-export const useColumnActions = (
-  cards: Card[],
-  setCards: React.Dispatch<React.SetStateAction<Card[]>>,
-) => {
+export const useColumnActions = () => {
   const [columns, setColumns] = useState<Column[]>([]);
   const api = useColumnsApi();
   useEffect(() => {
@@ -44,19 +33,24 @@ export const useColumnActions = (
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
+  const updateColumns = async (updatedColumns: Column[]) => {
+    await Promise.all(
+      updatedColumns.map((col) => {
+        api.updateColumn(col.id, col.order);
+      }),
+    );
+    setColumns(updatedColumns);
+  };
+
   const deleteColumn = async (id: string) => {
     await api.deleteColumn(id);
     setColumns(columns.filter((col) => col.id !== id));
-    setCards(
-      cards.map((card) =>
-        card.columnId === id ? { ...card, columnId: null } : card,
-      ),
-    );
   };
 
   return {
     createColumn,
     updateColumn,
+    updateColumns,
     deleteColumn,
     columns,
     setColumns,

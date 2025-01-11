@@ -1,10 +1,7 @@
 import { Header } from "./header/Header";
 import { Column } from "./column/components/Column";
 import { CardUnassined } from "./card/components/CardUnassined";
-import { ModalColumnHeader } from "./modals/modalColumn/components/ModalColumnHeader";
-import { ModalColumnForm } from "./modals/modalColumn/components/ModalColumnForm";
-import { ModalCardForm } from "./modals/modalCard/components/ModalCardForm";
-import { DragHandle } from "./modals/shared/Draghandle";
+import { DragHandle } from "@/modals/shared/Draghandle";
 import { SearchColumn } from "./column/components/SearchColumn";
 import { useDragColumn } from "./column/hooks/useDragColumn";
 import { useDragCard } from "./card/hooks/useDragCard";
@@ -14,25 +11,22 @@ import { useSearchCards } from "./card/hooks/useSearchCards";
 import { useCardEdit } from "./card/hooks/useCardEdit";
 import { useColumnEdit } from "./column/hooks/useColumnEdit";
 import { useShowUnassined } from "./card/hooks/useShowUnassigned";
-import { useModalColumn } from "./modals/modalColumn/hooks/useModalColumn";
-import { ModalColumn } from "./modals/modalColumn/components/ModalColumn";
+import { useModalColumn } from "@/modals/modalColumn/hooks/useModalColumn";
 import { ModalCard } from "@/modals/modalCard/components/ModalCard";
-import { Layout } from "./router/components/Layout";
+import { BoardLayout } from "./BoardLayout";
 import ColumnList from "./column/components/ColumnList";
-import { ModalCardHeader } from "@/modals/modalCard/components/ModalCardHeader";
+import { ModalColumn } from "@/modals";
 
-function App() {
+function BoardView() {
   const { setIsColumnModalOpen } = useModalColumn();
 
   useColumnEdit();
 
   useCardEdit();
 
-  const { createCard, updateCard, deleteCard, cards, setCards } =
-    useCardActions();
+  const { updateCard, deleteCard, cards } = useCardActions();
 
-  const { createColumn, updateColumn, deleteColumn, columns, setColumns } =
-    useColumnActions(cards, setCards);
+  const { updateColumns, deleteColumn, columns } = useColumnActions();
 
   const {
     handleColumnDragStart,
@@ -40,7 +34,7 @@ function App() {
     handleColumnDrop,
     dragOverColumnId,
     dragColumnEnd,
-  } = useDragColumn(columns, setColumns);
+  } = useDragColumn(columns, updateColumns);
 
   const {
     dragOverCardId,
@@ -49,7 +43,7 @@ function App() {
     handleCardDrop,
     dragCardEnd,
     draggedCard,
-  } = useDragCard(cards, setCards, updateCard);
+  } = useDragCard(cards, updateCard);
 
   const {
     setSearchQuery,
@@ -64,13 +58,8 @@ function App() {
 
   const { showUnassigned, setShowUnassigned } = useShowUnassined();
 
-  const handleDragEnd = () => {
-    dragCardEnd();
-    dragColumnEnd();
-  };
-
   return (
-    <Layout>
+    <BoardLayout>
       <Header
         setIsColumnModalOpen={setIsColumnModalOpen}
         setShowUnassigned={setShowUnassigned}
@@ -86,7 +75,8 @@ function App() {
             handleColumnDragStart={handleColumnDragStart}
             handleColumnDragOver={handleColumnDragOver}
             handleColumnDrop={handleColumnDrop}
-            handleDragEnd={handleDragEnd}
+            dragCardEnd={dragCardEnd}
+            dragColumnEnd={dragColumnEnd}
             dragOverColumnId={dragOverColumnId}
             setIsColumnModalOpen={setIsColumnModalOpen}
             deleteColumn={deleteColumn}
@@ -118,27 +108,10 @@ function App() {
           />
         )}
       </ColumnList>
-      <ModalColumn
-        modalHeader={<ModalColumnHeader />}
-        modalForm={
-          <ModalColumnForm
-            updateColumn={updateColumn}
-            createColumn={createColumn}
-          />
-        }
-      />
-      <ModalCard
-        modalHeader={<ModalCardHeader />}
-        modalForm={
-          <ModalCardForm
-            updateCard={updateCard}
-            createCard={createCard}
-            columns={columns}
-          />
-        }
-      />
-    </Layout>
+      <ModalColumn />
+      <ModalCard />
+    </BoardLayout>
   );
 }
 
-export default App;
+export default BoardView;

@@ -1,4 +1,4 @@
-import { Card } from "@/card/components/Card";
+import { Card } from "@/board/card/components/Card";
 import { useModalCard } from "@/modals/modalCard/hooks/useModalCard";
 import { useModalColumn } from "@/modals/modalColumn/hooks/useModalColumn";
 
@@ -24,7 +24,8 @@ type Props = {
     e: React.DragEvent,
     targetColumnId: string,
   ) => Promise<void>;
-  handleDragEnd: () => void;
+  dragCardEnd: () => void;
+  dragColumnEnd: () => void;
   dragOverColumnId: string | null;
   setIsColumnModalOpen: (value: boolean) => void;
   deleteColumn: (id: string) => Promise<void>;
@@ -49,7 +50,8 @@ export const Column = ({
   handleColumnDragStart,
   handleColumnDragOver,
   handleColumnDrop,
-  handleDragEnd,
+  dragCardEnd,
+  dragColumnEnd,
   dragOverColumnId,
   setIsColumnModalOpen,
   deleteColumn,
@@ -75,7 +77,7 @@ export const Column = ({
       onDragStart={(e) => handleColumnDragStart(e, column)}
       onDragOver={(e) => handleColumnDragOver(e, column.id)}
       onDrop={(e) => handleColumnDrop(e, column.id)}
-      onDragEnd={handleDragEnd}
+      onDragEnd={dragColumnEnd}
       className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
         dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
       }`}
@@ -122,7 +124,7 @@ export const Column = ({
             handleCardDragStart={handleCardDragStart}
             handleCardDragOver={handleCardDragOver}
             handleCardDrop={handleCardDrop}
-            handleDragEnd={handleDragEnd}
+            handleDragEnd={dragCardEnd}
             draggedCard={draggedCard}
             dragOverCardId={dragOverCardId}
             setEditingCard={setEditingCard}

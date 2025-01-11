@@ -1,18 +1,22 @@
-import { Modal } from "../../shared/Modal";
-import { useModalCard } from "../hooks/useModalCard";
+import { useCardActions, useColumnActions } from "@/board";
+import { ModalCardForm } from "./ModalCardForm";
+import { ModalCardHeader } from "./ModalCardHeader";
+import { ModalCardView } from "./ModalCardView";
 
-type Props = {
-  modalHeader: React.ReactNode;
-  modalForm: React.ReactNode;
-};
-
-export const ModalCard = ({ modalHeader, modalForm }: Props) => {
-  const { isCardModalOpen } = useModalCard();
+export const ModalCard = () => {
+  const { createCard, updateCard } = useCardActions();
+  const { columns } = useColumnActions();
 
   return (
-    <Modal isModalOpen={isCardModalOpen}>
-      {modalHeader}
-      {modalForm}
-    </Modal>
+    <ModalCardView
+      modalHeader={<ModalCardHeader />}
+      modalForm={
+        <ModalCardForm
+          updateCard={updateCard}
+          createCard={createCard}
+          columns={columns}
+        />
+      }
+    />
   );
 };

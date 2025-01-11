@@ -46,14 +46,23 @@ export const useCardActions = () => {
     columnId: string | null,
     order: number,
   ) => {
-    const updatedCard = await api.updateCard(
-      id,
-      title,
-      description,
-      columnId,
-      order,
-    );
-    setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
+    await api.updateCard(id, title, description, columnId, order);
+    setCards((prevCards) => {
+      const updatedCards = prevCards.map((card) => {
+        if (card.id === id) {
+          return { ...card, columnId, order };
+        }
+        if (
+          card.columnId === columnId &&
+          card.order >= order &&
+          card.id !== id
+        ) {
+          return { ...card, order: card.order };
+        }
+        return card;
+      });
+      return updatedCards;
+    });
   };
 
   const deleteCard = async (id: string) => {
@@ -62,10 +71,9 @@ export const useCardActions = () => {
   };
 
   return {
+    cards,
     createCard,
     updateCard,
     deleteCard,
-    cards,
-    setCards,
   };
 };
