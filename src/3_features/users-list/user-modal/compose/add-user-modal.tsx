@@ -13,7 +13,8 @@ export const AddUserModal = (props: Props) => {
 
   const { open, openChange } = userModalStore.use.addUserModal();
 
-  const { dropForm, email, name, onSubmit, role, setEmail, setName, setRole } = useAddUserForm();
+  const { dropForm, onSubmit, formValues, onChangeEmail, onChangeName, onChangeRole } =
+    useAddUserForm();
 
   const handleOpenChange = (open: boolean) => {
     if (!open) dropForm();
@@ -28,12 +29,10 @@ export const AddUserModal = (props: Props) => {
   return (
     <Modal open={open} onOpenChange={handleOpenChange} className={className} title="Create user">
       <UserForm
-        email={email}
-        name={name}
-        role={role}
-        onChangeEmail={setEmail}
-        onChangeName={setName}
-        onChangeRole={setRole}
+        values={formValues}
+        onChangeEmail={onChangeEmail}
+        onChangeName={onChangeName}
+        onChangeRole={onChangeRole}
         onSubmit={handleSubmit}
         onCancelClick={() => handleOpenChange(false)}
         submitButtonText="Create"

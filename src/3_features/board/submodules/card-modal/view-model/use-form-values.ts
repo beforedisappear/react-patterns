@@ -2,12 +2,7 @@ import { TCard } from '@/services/board';
 
 import { useState } from 'react';
 
-const DEFAULT_FORM_DATA = {
-  columnId: '',
-  description: '',
-  title: '',
-  workerId: '',
-} as Omit<TCard, 'id' | 'order'>;
+const DEFAULT_FORM_DATA = {} as Partial<TCard>;
 
 export const useCardFormValues = () => {
   const [formData, setFormData] = useState(DEFAULT_FORM_DATA);

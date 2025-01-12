@@ -1,3 +1,5 @@
+import { TColumn } from '@/services/board';
+
 import { useFormValues } from './use-form-values';
 
 export const useAddColumnForm = ({
@@ -5,17 +7,17 @@ export const useAddColumnForm = ({
 }: {
   createColumn?: (columnTitle: string) => void;
 }) => {
-  const { columnTitle, dropForm, setColumnTitle } = useFormValues();
+  const { dropForm, formValues, onChangeTitle } = useFormValues();
 
-  const onSubmitCreateColumnForm = ({ columnTitle }: { columnTitle: string }) => {
-    createColumn?.(columnTitle);
+  const onSubmitCreateColumnForm = (values: Partial<TColumn>) => {
+    createColumn?.(values.title ?? '');
     dropForm();
   };
 
   return {
     onSubmitCreateColumnForm,
-    setColumnTitle,
     dropForm,
-    columnTitle,
+    formValues,
+    onChangeTitle,
   };
 };

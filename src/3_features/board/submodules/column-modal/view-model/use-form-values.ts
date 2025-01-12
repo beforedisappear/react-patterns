@@ -1,15 +1,23 @@
+import { TColumn } from '@/services/board';
+
 import { useState } from 'react';
 
+const DEFAULT_FORM_VALUES: Partial<TColumn> = {};
+
 export const useFormValues = () => {
-  const [columnTitle, setColumnTitle] = useState('');
+  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
 
   const dropForm = () => {
-    setColumnTitle('');
+    setFormValues(DEFAULT_FORM_VALUES);
+  };
+
+  const onChangeTitle = (title: string) => {
+    setFormValues((prev) => ({ ...prev, title }));
   };
 
   return {
-    columnTitle,
-    setColumnTitle,
+    formValues,
+    onChangeTitle,
     dropForm,
   };
 };

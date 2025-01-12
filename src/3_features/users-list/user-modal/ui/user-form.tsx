@@ -1,12 +1,12 @@
+import { TUser } from '@/services/user';
+
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 
 type Props = {
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
-  name?: string;
-  email?: string;
-  role?: string;
+  values: Partial<TUser>;
   onChangeName?: (v: string) => void;
   onChangeRole?: (v: string) => void;
   onChangeEmail?: (v: string) => void;
@@ -21,9 +21,7 @@ export const UserForm = (props: Props) => {
     onChangeName,
     onChangeRole,
     onCancelClick,
-    email,
-    name,
-    role,
+    values,
     submitButtonText = 'submit',
   } = props;
 
@@ -31,15 +29,15 @@ export const UserForm = (props: Props) => {
     <form onSubmit={onSubmit} className="space-y-4">
       <Label>
         Name
-        <Input value={name} onChange={onChangeName} />
+        <Input value={values.name} onChange={onChangeName} />
       </Label>
       <Label>
         Email
-        <Input value={email} onChange={onChangeEmail} />
+        <Input value={values.email} onChange={onChangeEmail} />
       </Label>
       <Label>
         Role
-        <Input value={role} onChange={onChangeRole} />
+        <Input value={values.role} onChange={onChangeRole} />
       </Label>
       <div className="flex justify-end gap-2">
         <Button variant="secondary" onClick={onCancelClick}>

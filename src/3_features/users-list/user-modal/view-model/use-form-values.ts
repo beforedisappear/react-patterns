@@ -1,23 +1,33 @@
+import { TUser } from '@/services/user';
+
 import { useState } from 'react';
 
+const DEFAULT_FORM_VALUES: Partial<TUser> = {};
+
 export const useFormValues = () => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [role, setRole] = useState('');
+  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
 
   const dropForm = () => {
-    setEmail('');
-    setRole('');
-    setName('');
+    setFormValues(DEFAULT_FORM_VALUES);
+  };
+
+  const onChangeName = (name: string) => {
+    setFormValues((prev) => ({ ...prev, name }));
+  };
+
+  const onChangeEmail = (email: string) => {
+    setFormValues((prev) => ({ ...prev, email }));
+  };
+
+  const onChangeRole = (role: string) => {
+    setFormValues((prev) => ({ ...prev, role }));
   };
 
   return {
-    name,
-    email,
-    role,
-    setRole,
-    setEmail,
-    setName,
+    formValues,
     dropForm,
+    onChangeEmail,
+    onChangeName,
+    onChangeRole,
   };
 };

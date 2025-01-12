@@ -11,7 +11,7 @@ export const AddColumnModal = () => {
   const { createColumn } = useColumns({ shouldFetch: false });
   const { open, openChange } = columnModalStore.use.addModal();
 
-  const { columnTitle, dropForm, onSubmitCreateColumnForm, setColumnTitle } = useAddColumnForm({
+  const { formValues, dropForm, onSubmitCreateColumnForm, onChangeTitle } = useAddColumnForm({
     createColumn,
   });
 
@@ -22,7 +22,7 @@ export const AddColumnModal = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    onSubmitCreateColumnForm({ columnTitle });
+    onSubmitCreateColumnForm(formValues);
     handleOpenChange(false);
   };
 
@@ -33,8 +33,8 @@ export const AddColumnModal = () => {
       open={open}
     >
       <ColumnForm
-        onChangeTitle={setColumnTitle}
-        title={columnTitle}
+        onChangeTitle={onChangeTitle}
+        title={formValues.title}
         onSubmit={handleSubmit}
         submitText="create"
         onCancelClick={() => handleOpenChange(false)}

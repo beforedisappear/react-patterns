@@ -8,7 +8,7 @@ import { Select } from '@/shared/ui/select';
 import { TextArea } from '@/shared/ui/textarea';
 
 type Props = {
-  formData?: Omit<TCard, 'id' | 'order'>;
+  formData?: Partial<TCard>;
   isEdit?: boolean;
   onChangeTitle?: (v: string) => void;
   onChangeDescription?: (v: string) => void;

@@ -105,7 +105,18 @@ export const BoardMediator = () => {
             <Column
               title={<Column.Title>Unassigned</Column.Title>}
               cards={unassigned}
-              renderCard={(c) => <Card key={c.id} card={c} />}
+              renderCard={(c) => (
+                <Card
+                  key={c.id}
+                  card={c}
+                  actions={
+                    <Card.Actions
+                      onDeleteClick={() => deleteCard(c.id)}
+                      onEditClick={() => openEditCardModal(c)}
+                    />
+                  }
+                />
+              )}
             />
           )}
         </>

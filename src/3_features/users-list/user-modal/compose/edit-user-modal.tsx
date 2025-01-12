@@ -13,9 +13,15 @@ export const EditUserModal = (props: Props) => {
 
   const { open, editingUser, openChange } = userModalStore.use.editUserModal();
 
-  const { dropForm, email, name, onSubmit, role, setEmail, setName, setRole } = useEditUserForm({
-    editingUser,
-  });
+  const { dropForm, onSubmit, onChangeEmail, onChangeName, onChangeRole, formValues } =
+    useEditUserForm({
+      editingUser,
+    });
+
+  const formState = {
+    ...editingUser,
+    ...formValues,
+  };
 
   const handleOpenChange = (open: boolean) => {
     if (!open) dropForm();
@@ -23,19 +29,17 @@ export const EditUserModal = (props: Props) => {
   };
 
   const handleSubmit = () => {
-    onSubmit();
+    onSubmit(formState);
     handleOpenChange(false);
   };
 
   return (
     <Modal open={open} onOpenChange={handleOpenChange} className={className} title="Update user">
       <UserForm
-        email={email}
-        name={name}
-        role={role}
-        onChangeEmail={setEmail}
-        onChangeName={setName}
-        onChangeRole={setRole}
+        onChangeEmail={onChangeEmail}
+        onChangeName={onChangeName}
+        onChangeRole={onChangeRole}
+        values={formState}
         onSubmit={handleSubmit}
         onCancelClick={() => handleOpenChange(false)}
         submitButtonText="Update"

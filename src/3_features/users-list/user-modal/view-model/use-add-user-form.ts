@@ -8,9 +8,9 @@ export const useAddUserForm = () => {
 
   const onSubmit = () => {
     createUser({
-      email: formState.email,
-      name: formState.name,
-      role: formState.role,
+      email: formState.formValues.email ?? '',
+      name: formState.formValues.name ?? '',
+      role: formState.formValues.role ?? '',
     });
   };
 

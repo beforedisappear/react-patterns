@@ -24,18 +24,19 @@
   "cards": [
     {
       "id": "card-1",
-      "title": "Implement Login Feature",
-      "description": "Add user authentication with JWT tokens and social login options",
-      "columnId": null,
-      "order": 4
+      "title": "asd",
+      "description": "asd",
+      "columnId": "col1",
+      "order": 4,
+      "workerId": ""
     },
     {
       "id": "card-2",
-      "title": "Fsadsadasdsasdsad",
-      "description": "Menu items not highlighting correctly in mobile view",
-      "columnId": "col2",
+      "title": "Fsadsa",
+      "description": "",
+      "columnId": null,
       "order": 17,
-      "workerId": "d192"
+      "workerId": ""
     },
     {
       "id": "card-4",
@@ -47,18 +48,18 @@
     },
     {
       "id": "card-5",
-      "title": "Implement Dark Modedsa",
-      "description": "Add system-wide dark theme support with user preferencedsa",
-      "workerId": "8f41",
-      "columnId": "col1",
+      "title": "Implement Dark",
+      "description": "",
+      "workerId": "",
+      "columnId": null,
       "order": 8
     },
     {
       "id": "card-6",
-      "title": "Optimize Performance",
-      "description": "Improve page load times and reduce bundle size",
-      "workerId": "d192",
-      "columnId": "col2",
+      "title": "Optimize Performancedasdsadas",
+      "description": "",
+      "workerId": "",
+      "columnId": null,
       "order": 19
     },
     {
@@ -145,21 +146,21 @@
   "users": [
     {
       "id": "8f41",
-      "email": "evgeny.paromov@gmail.comasd",
-      "name": "New usersdf",
-      "role": "sdfadminsad"
+      "email": "evgeny.paromov@gmail.comasdadsasd",
+      "name": "asdNew usersdfasd",
+      "role": "sdfadminsadasdsad"
     },
     {
       "id": "709d",
-      "email": "ad",
-      "name": "ad",
-      "role": "ad"
+      "email": "adasd",
+      "name": "asdad",
+      "role": "adasd"
     },
     {
       "id": "039c",
-      "email": "sdf",
-      "name": "sdf",
-      "role": "sdf"
+      "email": "sdfsad",
+      "name": "sdfasd",
+      "role": "sdfasd"
     }
   ]
 }

@@ -1,7 +1,6 @@
 import { TColumn } from '@/services/board';
 
 import { useFormValues } from './use-form-values';
-import { useEffect } from 'react';
 
 export const useEditColumnForm = ({
   editingColumn,
@@ -10,22 +9,18 @@ export const useEditColumnForm = ({
   editingColumn?: TColumn | null;
   updateColumn?: (id: string, columnTitle: string, order: number) => void;
 }) => {
-  const { columnTitle, dropForm, setColumnTitle } = useFormValues();
+  const { dropForm, formValues, onChangeTitle } = useFormValues();
 
-  useEffect(() => {
-    if (editingColumn) setColumnTitle(editingColumn.title);
-  }, [editingColumn]);
-
-  const onEditColumnFormSubmit = ({ columnTitle }: { columnTitle: string }) => {
+  const onEditColumnFormSubmit = (value: Partial<TColumn>) => {
     if (!editingColumn) return;
-    updateColumn?.(editingColumn?.id, columnTitle, editingColumn?.order);
+    updateColumn?.(editingColumn?.id, value.title ?? '', editingColumn?.order);
     dropForm();
   };
 
   return {
     dropForm,
-    columnTitle,
     onEditColumnFormSubmit,
-    setColumnTitle,
+    formValues,
+    onChangeTitle,
   };
 };

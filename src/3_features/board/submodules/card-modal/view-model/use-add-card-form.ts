@@ -16,7 +16,7 @@ export const useAddCardForm = ({
 
   const onAddCardSubmit = ({ title, description, workerId }: typeof formState.formData) => {
     if (!activeColumnId) return;
-    createCard?.(activeColumnId, title, description, workerId);
+    createCard?.(activeColumnId, title ?? '', description ?? '', workerId);
     formState.dropForm();
   };
 

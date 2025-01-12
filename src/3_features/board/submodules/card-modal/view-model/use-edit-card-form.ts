@@ -1,7 +1,6 @@
 import { TCard } from '@/services/board';
 
 import { useCardFormValues } from './use-form-values';
-import { useEffect } from 'react';
 
 export const useEditCardForm = ({
   editingCard,
@@ -19,10 +18,6 @@ export const useEditCardForm = ({
 }) => {
   const formState = useCardFormValues();
 
-  useEffect(() => {
-    if (editingCard) formState.setFormData(editingCard);
-  }, [editingCard]);
-
   const onEditCardSubmit = ({
     columnId,
     description,
@@ -30,13 +25,14 @@ export const useEditCardForm = ({
     workerId,
   }: typeof formState.formData) => {
     if (!editingCard) return;
+
     updateCard?.(
       editingCard.id,
-      title,
-      description,
-      columnId === '' ? null : columnId,
+      title ?? '',
+      description ?? '',
+      !columnId ? null : columnId,
       editingCard.order,
-      workerId
+      workerId ?? ''
     );
     formState.dropForm();
   };
