@@ -55,14 +55,14 @@
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
       "columnId": "col1",
-      "order": 12
+      "order": 16
     },
     {
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
       "columnId": "col1",
-      "order": 17
+      "order": 18
     },
     {
       "id": "card-9",
@@ -76,7 +76,7 @@
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col1",
-      "order": 16
+      "order": 17
     },
     {
       "id": "card-11",

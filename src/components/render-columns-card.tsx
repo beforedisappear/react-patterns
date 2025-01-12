@@ -1,47 +1,87 @@
+import { useState } from "react";
 import { Card, Column } from "../App";
 
-interface RenderColumnCard {
-  sortedColumns: Column[];
+interface RenderColumnCard{
+  cards: Card[];
+  columns: Column[];
+  searchQuery: string,
   handleColumnDragStart: (e: React.DragEvent, column: Column) => void;
   handleColumnDragOver: (e: React.DragEvent, id: string) => void;
   handleColumnDrop: (e: React.DragEvent, id: string) => void;
   handleDragEnd: () => void;
   dragHandle: React.ReactNode;
   renderControlActions: (column: Column) => React.ReactNode;
-  columnSearchQueries: Record<string, string>
-  setColumnSearchQueries: (update: (prev: Record<string, string>) => Record<string, string>) => void;
   handleCardDragOver: (e: React.DragEvent, id: string) => void;
   handleCardDrop: (e: React.DragEvent, id: string) => void;
-  getColumnCards: (id: string) => Card[];
   renderCardTtem: (card: Card, column: Column) => React.ReactNode;
+  renderUnassignedCardTtem:  (card: Card) => React.ReactNode;
   renderButton: (column: Column) => React.ReactNode;
   showUnassigned: boolean;
-  unassignedCard: React.ReactNode;
   draggedCard: Card | null;
   dragOverColumnId: string | null;
 }
 
 
-export default function RenderColumnsCard({
-  sortedColumns,
+export default function RenderColumnsCar({
+  cards,
+  columns,
+  searchQuery,
   handleColumnDragStart,
   handleColumnDragOver,
   handleColumnDrop,
   handleDragEnd,
   dragHandle,
   renderControlActions,
-  columnSearchQueries,
-  setColumnSearchQueries,
   handleCardDragOver,
   handleCardDrop,
-  getColumnCards,
   renderCardTtem,
+  renderUnassignedCardTtem,
   renderButton,
   showUnassigned,
-  unassignedCard,
   draggedCard,
   dragOverColumnId
 }: RenderColumnCard) {
+   const [columnSearchQueries, setColumnSearchQueries] = useState<
+      Record<string, string>
+    >({});
+
+    const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
+      return [...items].sort((a, b) => a.order - b.order);
+    };
+  
+    const filteredCards = cards.filter(
+      (card) =>
+        card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        card.description.toLowerCase().includes(searchQuery.toLowerCase()),
+    );
+  
+    const sortedColumns = sortByOrder(columns);
+
+    const getColumnCards = (columnId: string) => {
+      const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+      return sortByOrder(
+        filteredCards.filter(
+          (card) =>
+            card.columnId === columnId &&
+            (columnSearch === "" ||
+              card.title.toLowerCase().includes(columnSearch) ||
+              card.description.toLowerCase().includes(columnSearch)),
+        ),
+      );
+    };
+
+    const getUnassignedCards = () => {
+      return sortByOrder(
+        filteredCards.filter(
+          (card) =>
+            card.columnId === null ||
+            columns.every((col) => col.id !== card.columnId),
+        ),
+      );
+    };
+    
+
+
   return (
     <div className="flex gap-4 overflow-x-auto">
       {sortedColumns.map((column) => (
@@ -106,7 +146,10 @@ export default function RenderColumnsCard({
             <h2 className="text-lg font-semibold">Unassigned Cards</h2>
           </div>
           <div className="space-y-2">
-            {unassignedCard}
+            {/* {unassignedCard} */}
+            {getUnassignedCards().map((card) => (
+              renderUnassignedCardTtem(card)
+            ))}
           </div>
         </div>
       )}

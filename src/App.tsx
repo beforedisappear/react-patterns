@@ -43,9 +43,7 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
+
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -183,31 +181,6 @@ function App() {
     await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
     setCards(cards.filter((card) => card.id !== id));
   };
-
-  const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
-    return [...items].sort((a, b) => a.order - b.order);
-  };
-
-  const filteredCards = cards.filter(
-    (card) =>
-      card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      card.description.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
-
-  const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
-    return sortByOrder(
-      filteredCards.filter(
-        (card) =>
-          card.columnId === columnId &&
-          (columnSearch === "" ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
-      ),
-    );
-  };
-
   const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
     setDraggedColumn(column);
@@ -446,7 +419,9 @@ function App() {
 
 
         <RenderColumnsCard
-          sortedColumns={sortedColumns}
+          cards={cards}
+          columns={columns}
+          searchQuery={searchQuery}
           handleColumnDragStart={handleColumnDragStart}
           handleColumnDragOver={handleColumnDragOver}
           handleColumnDrop={handleColumnDrop}
@@ -460,11 +435,8 @@ function App() {
               setIsModalOpen={setIsColumnModalOpen}
             />
           )}
-          columnSearchQueries={columnSearchQueries}
-          setColumnSearchQueries={setColumnSearchQueries}
           handleCardDragOver={handleCardDragOver}
           handleCardDrop={handleCardDrop}
-          getColumnCards={getColumnCards}
           dragOverColumnId={dragOverColumnId}
           draggedCard={draggedCard}
           renderCardTtem={(card, column) => (
@@ -501,31 +473,22 @@ function App() {
           )}
 
           showUnassigned={showUnassigned}
-          unassignedCard={
-            sortByOrder(
-              filteredCards.filter(
-                (card) =>
-                  card.columnId === null ||
-                  columns.every((col) => col.id !== card.columnId),
-              ),
-            ).map((card) => (
-              <CardTtem
-                card={card}
-                dragHandle={<DragHandle />}
-                handleCardDragStart={handleCardDragStart}
-                actions={
-                  <ControlActions
-                    item={card}
-                    setEditing={setEditingCard}
-                    setIsModalOpen={setIsCardModalOpen}
-                    deleteItem={deleteCard}
-                  />
-                }
+          renderUnassignedCardTtem={(card) => (
+            <CardTtem
+              card={card}
+              dragHandle={<DragHandle />}
+              handleCardDragStart={handleCardDragStart}
+              actions={
+                <ControlActions
+                  item={card}
+                  setEditing={setEditingCard}
+                  setIsModalOpen={setIsCardModalOpen}
+                  deleteItem={deleteCard}
+                />
+              }
 
-              />
-
-            ))
-          }
+            />
+          )}
         />
         {/* Modals */}
         {isColumnModalOpen && (
