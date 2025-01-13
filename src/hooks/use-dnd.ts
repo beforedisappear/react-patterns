@@ -4,9 +4,9 @@ import { Card } from "./use-cards";
 
 export function useDnd() {
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
-  const [draggedCard, setDraggedCard] = useState<Card | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
-  const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
+  const [draggedCard, setDraggedCard] = useState<Card | null>(null);
+  const [dragOverCard, setDragOverCardId] = useState<Card | null>(null);
 
   const resetDnd = () => {
     setDraggedColumn(null);
@@ -18,13 +18,14 @@ export function useDnd() {
   return {
     draggedColumn,
     selectDraggedColumn: (column: Column | null) => setDraggedColumn(column),
-    draggedCard,
-    selectDraggedCard: (card: Card | null) => setDraggedCard(card),
+
     dragOverColumnId,
     selectDragOverColumnId: (columnId: string | null) =>
       setDragOverColumnId(columnId),
-    dragOverCardId,
-    selectDragOverCardId: (cardId: string | null) => setDragOverCardId(cardId),
+    draggedCard,
+    selectDraggedCard: (card: Card | null) => setDraggedCard(card),
+    dragOverCard,
+    selectDragOverCard: (cardId: Card | null) => setDragOverCardId(cardId),
     resetDnd,
   };
 }

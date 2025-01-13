@@ -146,54 +146,45 @@ function App() {
   };
   const handleCardDragStart = (e: React.DragEvent, card: Card) => {
     e.stopPropagation();
+
     dnd.selectDraggedCard(card);
   };
 
-  const handleCardDragOver = (
-    e: React.DragEvent,
-
-    overCardId?: string,
-  ) => {
+  const handleCardDragOver = (e: React.DragEvent, overCard: Card | null) => {
     e.preventDefault();
     e.stopPropagation();
 
-    if (dnd.draggedCard) {
-      if (overCardId && dnd.draggedCard.id !== overCardId) {
-        dnd.selectDragOverCardId(overCardId);
-      }
-      e.dataTransfer.dropEffect = "move";
+    if (!dnd.draggedCard) {
+      dnd.resetDnd();
+      return;
     }
+
+    if (dnd.draggedCard.id !== overCard?.id) {
+      dnd.selectDragOverCard(overCard);
+    }
+    e.dataTransfer.dropEffect = "move";
   };
 
   const handleCardDrop = async (
     e: React.DragEvent,
-    targetColumnId: string,
     targetCardId: string | null,
+    targetColumnId: string,
   ) => {
     e.preventDefault();
     e.stopPropagation();
 
     if (!dnd.draggedCard) {
-      dnd.selectDragOverCardId(null);
+      dnd.resetDnd();
       return;
     }
 
     // If dropping on the same card, do nothing
-    if (targetCardId === dnd.draggedCard.id) {
-      dnd.selectDragOverCardId(null);
+    if (dnd.draggedCard.id === targetCardId) {
+      dnd.resetDnd();
       return;
     }
 
-    // If dropping in the same column and position, do nothing
-    if (
-      targetColumnId === dnd.draggedCard.columnId &&
-      targetCardId === dnd.draggedCard.id
-    ) {
-      dnd.selectDragOverCardId(null);
-      return;
-    }
-
-    moveCards(dnd.draggedCard, targetCardId, targetColumnId);
+    await moveCards(dnd.draggedCard, targetCardId, targetColumnId);
 
     dnd.resetDnd();
   };
@@ -296,20 +287,20 @@ function App() {
                     ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
                     : ""
                 }`}
-                onDragOver={(e) => handleCardDragOver(e, column.id)}
-                onDrop={(e) => handleCardDrop(e, column.id, null)}
+                onDragOver={(e) => handleCardDragOver(e, null)}
+                onDrop={(e) => handleCardDrop(e, null, column.id)}
               >
                 {getColumnCards(column.id).map((card) => (
                   <div
                     key={card.id}
                     draggable
                     onDragStart={(e) => handleCardDragStart(e, card)}
-                    onDragOver={(e) => handleCardDragOver(e, card.id)}
-                    onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+                    onDragOver={(e) => handleCardDragOver(e, card)}
+                    onDrop={(e) => handleCardDrop(e, card.id, column.id)}
                     onDragEnd={handleDragEnd}
                     className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
                       dnd.draggedCard?.id === card.id ? "opacity-50" : ""
-                    } ${dnd.dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
+                    } ${dnd.dragOverCard?.id === card.id ? "border-t-4 border-t-blue-500" : ""}`}
                   >
                     <div className="flex justify-between items-start">
                       <div className="flex gap-2">
