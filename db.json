@@ -55,14 +55,14 @@
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
       "columnId": "col1",
-      "order": 16
+      "order": 18
     },
     {
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
       "columnId": "col1",
-      "order": 18
+      "order": 19
     },
     {
       "id": "card-9",
