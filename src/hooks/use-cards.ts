@@ -2,13 +2,15 @@ import { useEffect, useState } from "react";
 
 const CARDS_URL = "http://localhost:3001/cards";
 
-export interface Card {
+export type Card = {
   id: string;
   columnId: string | null;
   title: string;
   description: string;
   order: number;
-}
+};
+
+export type CreatingCard = Omit<Card, "id" | "order">;
 
 export function useCards() {
   const [cards, setCards] = useState<Card[]>([]);
@@ -43,11 +45,7 @@ export function useCards() {
     return cardsInColumnWithNewOrders.sort((a, b) => a.order - b.order);
   };
 
-  const createCard = async (
-    columnId: string,
-    title: string,
-    description: string,
-  ) => {
+  const createCard = async ({ columnId, title, description }: CreatingCard) => {
     const newCard = {
       id: crypto.randomUUID(),
       columnId,
@@ -70,13 +68,13 @@ export function useCards() {
     }
   };
 
-  const updateCard = async (
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-  ) => {
+  const updateCard = async ({
+    id,
+    title,
+    description,
+    columnId,
+    order,
+  }: Card) => {
     try {
       const response = await fetch(`${CARDS_URL}/${id}`, {
         method: "PATCH",
@@ -84,7 +82,7 @@ export function useCards() {
         body: JSON.stringify({ title, description, columnId, order }),
       });
       if (response.ok) {
-        // await fetchCards();
+        await fetchCards();
       }
     } catch (error) {
       console.error('Error "updateCard', error);

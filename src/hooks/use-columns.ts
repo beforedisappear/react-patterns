@@ -53,7 +53,7 @@ export function useColumns({
     }
   };
 
-  const updateColumn = async (id: string, title: string, order: number) => {
+  const updateColumn = async ({ id, title, order }: Column) => {
     try {
       const response = await fetch(`${COLUMNS_URL}/${id}`, {
         method: "PATCH",
