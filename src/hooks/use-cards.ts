@@ -12,7 +12,13 @@ export type Card = {
 
 export type CreatingCard = Omit<Card, "id" | "order">;
 
-export function useCards() {
+export function useCards({
+  searchQuery,
+  columnSearchQueries,
+}: {
+  searchQuery: string;
+  columnSearchQueries: Record<string, string>;
+}) {
   const [cards, setCards] = useState<Card[]>([]);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
 
@@ -34,6 +40,26 @@ export function useCards() {
 
     setCards(newDataWithNewOrders);
   };
+
+  const filteredCards = cards.filter(
+    (card) =>
+      card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      card.description.toLowerCase().includes(searchQuery.toLowerCase()),
+  );
+
+  const filteredColumnCards = filteredCards.filter((card) => {
+    const query = columnSearchQueries[card.columnId || ""]
+      ? columnSearchQueries[card.columnId || ""]
+      : "";
+    return (
+      query === "" ||
+      card.title.toLowerCase().includes(query.toLowerCase()) ||
+      card.description.toLowerCase().includes(query.toLowerCase())
+    );
+  });
+
+  const getColumnCards = (columnId: string) =>
+    filteredColumnCards.filter((card) => card.columnId === columnId);
 
   const createOrderCardsInColumn = (cards: Card[], columnId: string | null) => {
     const cardsInColumn = cards.filter((card) => card.columnId === columnId);
@@ -186,7 +212,7 @@ export function useCards() {
   }
 
   return {
-    cards,
+    cards: filteredColumnCards,
     editingCard,
     createCard,
     updateCard,
@@ -194,5 +220,6 @@ export function useCards() {
     moveCardsToUnassignedColumn,
     moveCards,
     selectEditingCard: (card: Card | null) => setEditingCard(card),
+    getColumnCards,
   };
 }

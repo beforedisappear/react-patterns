@@ -20,8 +20,17 @@ import { ColumnItemUnassigned } from "./components/column-item-unassigned";
 import { ColumnForm } from "./components/column-form";
 import { Modal } from "./components/modal";
 import { CardForm } from "./components/card-form";
+import { useSearch } from "./hooks/use-search";
+import { useModal } from "./hooks/use-modal";
 
 function App() {
+  const {
+    searchQuery,
+    columnSearchQueries,
+    setSearchQuery,
+    setColumnSearchQueries,
+  } = useSearch();
+
   const {
     cards,
     editingCard,
@@ -31,7 +40,8 @@ function App() {
     moveCardsToUnassignedColumn,
     moveCards,
     selectEditingCard,
-  } = useCards();
+    getColumnCards,
+  } = useCards({ searchQuery, columnSearchQueries });
 
   const {
     columns,
@@ -49,12 +59,15 @@ function App() {
 
   const dnd = useDnd();
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
+  const {
+    isCardModalOpen,
+    isColumnModalOpen,
+    openCardModal,
+    closeCardModal,
+    openColumnModal,
+    closeColumnModal,
+  } = useModal();
+
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
     return saved ? JSON.parse(saved) : false;
@@ -66,26 +79,6 @@ function App() {
 
   const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
     return [...items].sort((a, b) => a.order - b.order);
-  };
-
-  const filteredCards = cards.filter(
-    (card) =>
-      card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      card.description.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
-
-  const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
-    return sortByOrder(
-      filteredCards.filter(
-        (card) =>
-          card.columnId === columnId &&
-          (columnSearch === "" ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
-      ),
-    );
   };
 
   const handleColumnDragStart = (column: Column) => {
@@ -144,14 +137,14 @@ function App() {
       <Header>
         <HeaderActions
           showUnassigned={showUnassigned}
-          onAddColumn={() => setIsColumnModalOpen(true)}
+          onAddColumn={openColumnModal}
           onShowUnassigned={() => setShowUnassigned(!showUnassigned)}
         />
         <HeaderSearch searchQuery={searchQuery} onSearch={setSearchQuery} />
       </Header>
 
       <ColumnsList>
-        {sortedColumns.map((column) => (
+        {columns.map((column) => (
           <ColumnItem
             key={column.id}
             isDragOver={
@@ -170,7 +163,7 @@ function App() {
                 <ColumnActionsHeader
                   onEdit={() => {
                     selectEditingColumn(column);
-                    setIsColumnModalOpen(true);
+                    openColumnModal();
                   }}
                   onDelete={() => {
                     deleteColumn(column.id);
@@ -212,7 +205,7 @@ function App() {
                       <CardActions
                         onEdit={() => {
                           selectEditingCard(card);
-                          setIsCardModalOpen(true);
+                          openCardModal();
                         }}
                         onDelete={() => deleteCard(card.id)}
                       />
@@ -223,7 +216,7 @@ function App() {
               <ColumnActionsFooter
                 onAddCard={() => {
                   selectActiveColumnId(column.id);
-                  setIsCardModalOpen(true);
+                  openCardModal();
                 }}
               />
             </ColumnContentLayout>
@@ -234,7 +227,7 @@ function App() {
         {showUnassigned && (
           <ColumnItemUnassigned>
             {sortByOrder(
-              filteredCards.filter(
+              cards.filter(
                 (card) =>
                   card.columnId === null ||
                   columns.every((col) => col.id !== card.columnId),
@@ -251,7 +244,7 @@ function App() {
                     <CardActions
                       onEdit={() => {
                         selectEditingCard(card);
-                        setIsCardModalOpen(true);
+                        openCardModal();
                       }}
                       onDelete={() => deleteCard(card.id)}
                     />
@@ -268,7 +261,7 @@ function App() {
         <Modal
           title={editingColumn ? "Edit Column" : "Add Column"}
           onCancel={() => {
-            setIsColumnModalOpen(false);
+            closeColumnModal();
             selectEditingColumn(null);
           }}
         >
@@ -277,7 +270,7 @@ function App() {
             onUpdate={updateColumn}
             onCreate={createColumn}
             onCancel={() => {
-              setIsColumnModalOpen(false);
+              closeColumnModal();
               selectEditingColumn(null);
             }}
           />
@@ -288,7 +281,7 @@ function App() {
         <Modal
           title={editingCard ? "Edit Card" : "Add Card"}
           onCancel={() => {
-            setIsCardModalOpen(false);
+            closeCardModal();
             selectEditingCard(null);
             selectActiveColumnId(null);
           }}
@@ -300,107 +293,11 @@ function App() {
             onUpdate={(card) => updateCard(card)}
             onCreate={(card) => createCard(card)}
             onCancel={() => {
-              setIsCardModalOpen(false);
+              closeCardModal();
               selectEditingCard(null);
               selectActiveColumnId(null);
-              // setCardTitle("");
-              // setCardDescription("");
-              // setCardColumnId("");
             }}
           />
-          {/* <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const columnId = editingCard ? cardColumnId : activeColumnId;
-
-              if (editingCard) {
-                updateCard(
-                  editingCard.id,
-                  cardTitle,
-                  cardDescription,
-                  columnId === "" ? null : columnId,
-                  editingCard.order,
-                );
-              } else {
-                if (!columnId) {
-                  return;
-                }
-                createCard(columnId, cardTitle, cardDescription);
-              }
-
-              setIsCardModalOpen(false);
-              selectEditingCard(null);
-              selectActiveColumnId(null);
-              setCardTitle("");
-              setCardDescription("");
-              setCardColumnId("");
-            }}
-            className="space-y-4"
-          >
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                Title
-              </label>
-              <input
-                type="text"
-                value={cardTitle}
-                onChange={(e) => setCardTitle(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                required
-                autoFocus
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                Description
-              </label>
-              <textarea
-                value={cardDescription}
-                onChange={(e) => setCardDescription(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                rows={3}
-                required
-              />
-            </div>
-            {editingCard && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700">
-                  Column
-                </label>
-                <select
-                  value={cardColumnId}
-                  onChange={(e) => setCardColumnId(e.target.value)}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                >
-                  <option value="">No Column</option>
-                  {columns.map((column) => (
-                    <option key={column.id} value={column.id}>
-                      {column.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsCardModalOpen(false);
-                  selectEditingCard(null);
-                  selectActiveColumnId(null);
-                }}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-              >
-                {editingCard ? "Update" : "Create"}
-              </button>
-            </div>
-          </form> */}
         </Modal>
       )}
     </Layout>

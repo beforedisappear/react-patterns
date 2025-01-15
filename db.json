@@ -34,7 +34,7 @@
       "title": "Fix Navigation Bug",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "col1",
-      "order": 1
+      "order": 2
     },
     {
       "id": "card-3",
@@ -75,29 +75,29 @@
       "id": "card-9",
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
-      "columnId": "col2",
-      "order": 3
+      "columnId": "col1",
+      "order": 1
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 4
+      "order": 3
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 5
+      "order": 4
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 6
+      "order": 5
     },
     {
       "id": "card-13",
@@ -108,7 +108,7 @@
     },
     {
       "id": "card-14",
-      "title": "Analytics Dashboard",
+      "title": "Analytics Dashboard ",
       "description": "Create analytics dashboard with key metrics",
       "columnId": "col3",
       "order": 0
