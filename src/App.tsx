@@ -1,7 +1,5 @@
 import { useState, useEffect } from "react";
 import { useDnd } from "./hooks/use-dnd";
-import { Column, useColumns } from "./hooks/use-columns";
-import { Card, useCards } from "./hooks/use-cards";
 import { Header } from "./components/header";
 import { HeaderActions } from "./components/header-actions";
 import { HeaderSearch } from "./components/header-search";
@@ -22,6 +20,8 @@ import { useModalOpen } from "./modals/hooks/use-modal-open";
 import { ColumnModal } from "./modals/components/column-modal";
 import { ModalProvider } from "./modals/components/modal-context";
 import { CardModal } from "./modals/components/card-modal";
+import { useCards } from "./hooks/use-cards";
+import { useColumns } from "./hooks/use-columns";
 
 function AppAgile() {
   const {
@@ -38,7 +38,6 @@ function AppAgile() {
     deleteCard,
     moveCardsToUnassignedColumn,
     moveCards,
-
     getColumnCards,
   } = useCards({ searchQuery, columnSearchQueries });
 
@@ -47,7 +46,19 @@ function AppAgile() {
       moveCardsToUnassignedColumn,
     });
 
-  const dnd = useDnd();
+  const {
+    dndColumnStart,
+    dndColumnOver,
+    dndColumnDrop,
+    draggedColumn,
+    dragOverColumnId,
+    dndCardStart,
+    dndCardOver,
+    dndCardDrop,
+    draggedCard,
+    dragOverCardId,
+    resetDnd,
+  } = useDnd({ moveColumns, moveCards });
 
   const { openCardModal, openColumnModal } = useModalOpen();
 
@@ -62,57 +73,6 @@ function AppAgile() {
 
   const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
     return [...items].sort((a, b) => a.order - b.order);
-  };
-
-  const handleColumnDragStart = (column: Column) => {
-    dnd.selectDraggedColumn(column);
-  };
-
-  const handleColumnDragOver = (overColumnId: string) => {
-    if (!dnd.draggedColumn || dnd.draggedColumn.id === overColumnId) {
-      dnd.selectDragOverColumnId(null);
-    }
-    dnd.selectDragOverColumnId(overColumnId);
-  };
-
-  const handleColumnDrop = async (targetColumnId: string) => {
-    if (!dnd.draggedColumn || dnd.draggedColumn.id === targetColumnId) {
-      dnd.resetDnd();
-      return;
-    }
-
-    await moveColumns(dnd.draggedColumn.id, targetColumnId);
-
-    dnd.resetDnd();
-  };
-  const handleCardDragStart = (card: Card) => {
-    dnd.selectDraggedCard(card);
-  };
-
-  const handleCardDragOver = (overCardId: string | null) => {
-    if (!dnd.draggedCard || dnd.draggedCard.id === overCardId) {
-      dnd.selectDragOverCardId(null);
-      return;
-    }
-    dnd.selectDragOverCardId(overCardId);
-  };
-
-  const handleCardDrop = async (
-    targetCardId: string | null,
-    targetColumnId: string,
-  ) => {
-    if (!dnd.draggedCard || dnd.draggedCard.id === targetCardId) {
-      dnd.resetDnd();
-      return;
-    }
-
-    await moveCards(dnd.draggedCard, targetCardId, targetColumnId);
-
-    dnd.resetDnd();
-  };
-
-  const handleDragEnd = () => {
-    dnd.resetDnd();
   };
 
   return (
@@ -131,14 +91,14 @@ function AppAgile() {
           <ColumnItem
             key={column.id}
             isDragOver={
-              !!dnd.draggedColumn &&
-              dnd.draggedColumn.id !== column.id &&
-              dnd.dragOverColumnId === column.id
+              !!draggedColumn &&
+              draggedColumn.id !== column.id &&
+              dragOverColumnId === column.id
             }
-            onDragStart={() => handleColumnDragStart(column)}
-            onDragOver={() => handleColumnDragOver(column.id)}
-            onDrop={() => handleColumnDrop(column.id)}
-            onDragEnd={handleDragEnd}
+            onDragStart={() => dndColumnStart(column)}
+            onDragOver={() => dndColumnOver(column.id)}
+            onDrop={() => dndColumnDrop(column.id)}
+            onDragEnd={resetDnd}
           >
             <ColumnHeader
               title={column.title}
@@ -165,20 +125,20 @@ function AppAgile() {
             />
             <ColumnContentLayout
               isEmptyDropContent={
-                !!dnd.draggedCard && getColumnCards(column.id).length === 0
+                !!draggedCard && getColumnCards(column.id).length === 0
               }
-              onDragOver={() => handleCardDragOver(null)}
-              onDrop={() => handleCardDrop(null, column.id)}
+              onDragOver={() => dndCardOver(null)}
+              onDrop={() => dndCardDrop(null, column.id)}
             >
               {getColumnCards(column.id).map((card) => (
                 <CardItem
                   key={card.id}
-                  isDraggedCard={dnd.draggedCard?.id === card.id}
-                  isDragOverCard={dnd.dragOverCardId === card.id}
-                  onDragStart={() => handleCardDragStart(card)}
-                  onDragOver={() => handleCardDragOver(card.id)}
-                  onDrop={() => handleCardDrop(card.id, column.id)}
-                  onDragEnd={handleDragEnd}
+                  isDraggedCard={draggedCard?.id === card.id}
+                  isDragOverCard={dragOverCardId === card.id}
+                  onDragStart={() => dndCardStart(card)}
+                  onDragOver={() => dndCardOver(card.id)}
+                  onDrop={() => dndCardDrop(card.id, column.id)}
+                  onDragEnd={resetDnd}
                 >
                   <CardBody
                     title={card.title}
@@ -213,10 +173,7 @@ function AppAgile() {
                   columns.every((col) => col.id !== card.columnId),
               ),
             ).map((card) => (
-              <CardItem
-                key={card.id}
-                onDragStart={() => handleCardDragStart(card)}
-              >
+              <CardItem key={card.id} onDragStart={() => dndCardStart(card)}>
                 <CardBody
                   title={card.title}
                   description={card.description}

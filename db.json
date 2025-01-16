@@ -34,7 +34,7 @@
       "title": "Fix Navigation Bug",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "col1",
-      "order": 2
+      "order": 0
     },
     {
       "id": "card-3",
@@ -55,21 +55,21 @@
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
       "columnId": "col1",
-      "order": 0
+      "order": 3
     },
     {
       "id": "card-6",
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 3
+      "columnId": "col1",
+      "order": 2
     },
     {
       "id": "card-7",
       "title": "Add Search Feature",
       "description": "Implement global search with filters and sorting",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 4
+      "order": 2
     },
     {
       "id": "card-9",
@@ -104,7 +104,7 @@
       "title": "Database Optimization",
       "description": "Add indexes and optimize common queries",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 6
+      "order": 4
     },
     {
       "id": "card-14",
@@ -125,7 +125,7 @@
       "title": "Security Audit123",
       "description": "Perform security audit and fix vulnerabilities",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 1
+      "order": 0
     },
     {
       "id": "card-17",
@@ -146,14 +146,14 @@
       "title": "Payment Integration",
       "description": "Add support for multiple payment providers",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 5
+      "order": 3
     },
     {
       "id": "card-20",
       "title": "Performance Monitoring",
       "description": "Setup monitoring and alerting for key metrics",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 2
+      "order": 1
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
