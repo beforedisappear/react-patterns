@@ -3,7 +3,7 @@
     {
       "id": "col1",
       "title": "To Do",
-      "order": 1
+      "order": 0
     },
     {
       "id": "col2",
@@ -18,7 +18,7 @@
     {
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
       "title": "Review",
-      "order": 0
+      "order": 1
     }
   ],
   "cards": [
@@ -41,7 +41,7 @@
       "title": "Update Dependencies",
       "description": "Update all npm packages to latest versions and fix security issues",
       "columnId": "col2",
-      "order": 0
+      "order": 2
     },
     {
       "id": "card-4",
@@ -83,21 +83,21 @@
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 3
+      "order": 5
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 4
+      "order": 6
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 5
+      "order": 7
     },
     {
       "id": "card-13",
@@ -118,7 +118,7 @@
       "title": "Mobile Responsiveness",
       "description": "Ensure all pages work well on mobile devices",
       "columnId": "col2",
-      "order": 1
+      "order": 3
     },
     {
       "id": "card-16",
@@ -132,14 +132,14 @@
       "title": "Backup System",
       "description": "Implement automated backup and recovery system",
       "columnId": "col2",
-      "order": 2
+      "order": 4
     },
     {
       "id": "card-18",
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow ",
-      "columnId": null,
-      "order": 0
+      "columnId": "col2",
+      "order": 1
     },
     {
       "id": "card-19",

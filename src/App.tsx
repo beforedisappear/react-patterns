@@ -17,13 +17,13 @@ import { ColumnsList } from "./components/columns-list";
 import { CardItem } from "./components/card-item";
 import { ColumnContentLayout } from "./components/column-content-layout";
 import { ColumnItemUnassigned } from "./components/column-item-unassigned";
-import { ColumnForm } from "./components/column-form";
-import { Modal } from "./components/modal";
-import { CardForm } from "./components/card-form";
 import { useSearch } from "./hooks/use-search";
-import { useModal } from "./hooks/use-modal";
+import { useModalOpen } from "./modals/hooks/use-modal-open";
+import { ColumnModal } from "./modals/components/column-modal";
+import { ModalProvider } from "./modals/components/modal-context";
+import { CardModal } from "./modals/components/card-modal";
 
-function App() {
+function AppAgile() {
   const {
     searchQuery,
     columnSearchQueries,
@@ -33,40 +33,23 @@ function App() {
 
   const {
     cards,
-    editingCard,
     createCard,
     updateCard,
     deleteCard,
     moveCardsToUnassignedColumn,
     moveCards,
-    selectEditingCard,
+
     getColumnCards,
   } = useCards({ searchQuery, columnSearchQueries });
 
-  const {
-    columns,
-    editingColumn,
-    activeColumnId,
-    createColumn,
-    updateColumn,
-    deleteColumn,
-    moveColumns,
-    selectEditingColumn,
-    selectActiveColumnId,
-  } = useColumns({
-    moveCardsToUnassignedColumn,
-  });
+  const { columns, createColumn, updateColumn, deleteColumn, moveColumns } =
+    useColumns({
+      moveCardsToUnassignedColumn,
+    });
 
   const dnd = useDnd();
 
-  const {
-    isCardModalOpen,
-    isColumnModalOpen,
-    openCardModal,
-    closeCardModal,
-    openColumnModal,
-    closeColumnModal,
-  } = useModal();
+  const { openCardModal, openColumnModal } = useModalOpen();
 
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
@@ -137,7 +120,7 @@ function App() {
       <Header>
         <HeaderActions
           showUnassigned={showUnassigned}
-          onAddColumn={openColumnModal}
+          onAddColumn={() => openColumnModal(null)}
           onShowUnassigned={() => setShowUnassigned(!showUnassigned)}
         />
         <HeaderSearch searchQuery={searchQuery} onSearch={setSearchQuery} />
@@ -162,8 +145,7 @@ function App() {
               actions={
                 <ColumnActionsHeader
                   onEdit={() => {
-                    selectEditingColumn(column);
-                    openColumnModal();
+                    openColumnModal(column);
                   }}
                   onDelete={() => {
                     deleteColumn(column.id);
@@ -204,8 +186,7 @@ function App() {
                     actions={
                       <CardActions
                         onEdit={() => {
-                          selectEditingCard(card);
-                          openCardModal();
+                          openCardModal(card, null);
                         }}
                         onDelete={() => deleteCard(card.id)}
                       />
@@ -215,8 +196,7 @@ function App() {
               ))}
               <ColumnActionsFooter
                 onAddCard={() => {
-                  selectActiveColumnId(column.id);
-                  openCardModal();
+                  openCardModal(null, column.id);
                 }}
               />
             </ColumnContentLayout>
@@ -243,8 +223,7 @@ function App() {
                   actions={
                     <CardActions
                       onEdit={() => {
-                        selectEditingCard(card);
-                        openCardModal();
+                        openCardModal(card, null);
                       }}
                       onDelete={() => deleteCard(card.id)}
                     />
@@ -256,52 +235,20 @@ function App() {
         )}
       </ColumnsList>
 
-      {/* Modals */}
-      {isColumnModalOpen && (
-        <Modal
-          title={editingColumn ? "Edit Column" : "Add Column"}
-          onCancel={() => {
-            closeColumnModal();
-            selectEditingColumn(null);
-          }}
-        >
-          <ColumnForm
-            editingColumn={editingColumn}
-            onUpdate={updateColumn}
-            onCreate={createColumn}
-            onCancel={() => {
-              closeColumnModal();
-              selectEditingColumn(null);
-            }}
-          />
-        </Modal>
-      )}
-
-      {isCardModalOpen && (
-        <Modal
-          title={editingCard ? "Edit Card" : "Add Card"}
-          onCancel={() => {
-            closeCardModal();
-            selectEditingCard(null);
-            selectActiveColumnId(null);
-          }}
-        >
-          <CardForm
-            editingCard={editingCard}
-            activeColumnId={activeColumnId}
-            columns={columns}
-            onUpdate={(card) => updateCard(card)}
-            onCreate={(card) => createCard(card)}
-            onCancel={() => {
-              closeCardModal();
-              selectEditingCard(null);
-              selectActiveColumnId(null);
-            }}
-          />
-        </Modal>
-      )}
+      <ColumnModal updateColumn={updateColumn} createColumn={createColumn} />
+      <CardModal
+        updateCard={updateCard}
+        createCard={createCard}
+        columns={columns}
+      />
     </Layout>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ModalProvider>
+      <AppAgile />
+    </ModalProvider>
+  );
+}
