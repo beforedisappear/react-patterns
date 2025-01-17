@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Column } from "./use-columns";
+import { Column } from "../../hooks/use-columns";
 
 const DEFAULT_FORM_DATA = {
   title: "",

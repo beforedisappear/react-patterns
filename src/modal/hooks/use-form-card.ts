@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Card } from "./use-cards";
+import { Card } from "../../hooks/use-cards";
 
 const DEFAULT_FORM_DATA = {
   columnId: "",

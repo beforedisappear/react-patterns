@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Card } from "./use-cards";
-import { Column } from "./use-columns";
+import { Card } from "../../hooks/use-cards";
+import { Column } from "../../hooks/use-columns";
 
-export const UseCardModal = () => {
+export const useModal = () => {
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
