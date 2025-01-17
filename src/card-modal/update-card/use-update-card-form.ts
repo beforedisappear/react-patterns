@@ -9,8 +9,8 @@ export type FormElement =
 
 export function useUpdateCardForm({
   editingCard,
-  onSubmit,
   updateCard,
+  onSubmit,
 }: {
   editingCard: Card;
   updateCard: (
