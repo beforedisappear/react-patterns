@@ -27,14 +27,14 @@
       "title": "Implement Login Feature",
       "description": "Add user authentication with JWT tokens and social login options",
       "columnId": "col1",
-      "order": 3
+      "order": 7
     },
     {
       "id": "card-2",
       "title": "Fix Navigation Bug",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "col1",
-      "order": 8
+      "order": 7
     },
     {
       "id": "card-3",

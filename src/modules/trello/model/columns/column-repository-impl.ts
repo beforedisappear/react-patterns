@@ -1,19 +1,13 @@
-import { Column } from "../domain";
-import { API_BASE_URL } from "../ui/facade.tsx";
-
-export interface ColumnRepository {
-  getColumns(): Promise<Column[]>;
-  createColumn(title: string, order: number): Promise<Column>;
-  updateColumn(id: string, title: string, order: number): Promise<Column>;
-  deleteColumn(id: string): Promise<void>;
-}
+import { API_BASE_URL } from "../../ui/facade.tsx";
+import { ColumnRepository } from "./column-repository.tsx";
+import { ColumnId } from "../../domain";
 
 export const columnRepository: ColumnRepository = {
   getColumns: async () => {
     const response = await fetch(`${API_BASE_URL}/columns`);
     return await response.json();
   },
-  createColumn: async (title: string, order: number) => {
+  createColumn: async ({ order, title }) => {
     const response = await fetch(`${API_BASE_URL}/columns`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -21,7 +15,15 @@ export const columnRepository: ColumnRepository = {
     });
     return await response.json();
   },
-  updateColumn: async (id: string, title: string, order: number) => {
+  updateColumn: async ({
+    id,
+    title,
+    order,
+  }: {
+    id: ColumnId;
+    title: string;
+    order: number;
+  }) => {
     const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -29,7 +31,7 @@ export const columnRepository: ColumnRepository = {
     });
     return await response.json();
   },
-  deleteColumn: async (id: string) => {
+  deleteColumn: async (id: ColumnId) => {
     await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
   },
 };

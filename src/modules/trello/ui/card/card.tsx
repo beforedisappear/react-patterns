@@ -1,47 +1,24 @@
 import { DragHandle } from "../shared/drag-handle.tsx";
-import { Card } from "../../domain";
-import { ReactNode } from "react";
+import { HTMLAttributes, ReactNode } from "react";
 
 export const CardView = ({
   card,
-  onCardDragStart,
-  onCardDragOver,
-  onCardDrop,
-  onDragEnd,
   isDraggedCard,
   isDragOverCard,
   actions,
+  ...rest
 }: {
-  card: Card;
+  card: { title: string; description?: string };
   actions: ReactNode;
-  onCardDragStart: () => void;
-  onCardDragOver?: () => void;
-  onCardDrop?: () => void;
   isDraggedCard: boolean;
   isDragOverCard: boolean;
-  onDragEnd: () => void;
-}) => {
+} & HTMLAttributes<HTMLElement>) => {
   return (
     <div
-      draggable
-      onDragStart={(e) => {
-        e.stopPropagation();
-        onCardDragStart();
-        e.dataTransfer.effectAllowed = "move";
-      }}
-      onDragOver={(e) => {
-        e.preventDefault();
-        onCardDragOver?.();
-        e.dataTransfer.dropEffect = "move";
-      }}
-      onDrop={(e) => {
-        e.preventDefault();
-        onCardDrop?.();
-      }}
-      onDragEnd={onDragEnd}
       className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
         isDraggedCard ? "opacity-50" : ""
       } ${isDragOverCard ? "border-t-4 border-t-blue-500" : ""}`}
+      {...rest}
     >
       <div className="flex justify-between items-start">
         <div className="flex gap-2">
@@ -50,7 +27,9 @@ export const CardView = ({
           </div>
           <div>
             <h3 className="font-medium">{card.title}</h3>
-            <p className="text-sm text-gray-600">{card.description}</p>
+            {card.description && (
+              <p className="text-sm text-gray-600">{card.description}</p>
+            )}
           </div>
         </div>
         <div className="flex gap-2">{actions}</div>

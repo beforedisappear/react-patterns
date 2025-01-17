@@ -383,30 +383,29 @@ function App() {
         <div className="flex gap-4 overflow-x-auto">
           {sortedColumns.map((column) => (
             <ColumnView
-              column={column}
-              onColumnDrop={handleColumnDrop}
-              onColumnDragOver={handleColumnDragOver}
-              onColumnDragStart={handleColumnDragStart}
+              onDrop={(e) => handleColumnDrop(e, column.id)}
+              onDragOver={(e) => handleColumnDragOver(e, column.id)}
+              onDragStart={(e) => handleColumnDragStart(e, column.id)}
               setEditingColumn={setEditingColumn}
               onDragEnd={handleDragEnd}
               dragOverColumnId={dragOverColumnId}
-              search={
+              renderSearch={(val, onSearch) => (
                 <ColumnSearch
-                  columnSearchQueries={columnSearchQueries}
+                  columnSearchQueries={onSearch}
                   column={column}
                   setColumnSearchQueries={setColumnSearchQueries}
                 />
-              }
+              )}
               additionalActions={
                 <AdditionalsColumnActions
-                  column={column}
-                  setActiveColumnId={setActiveColumnId}
-                  setIsCardModalOpen={setIsCardModalOpen}
+                  onClickAdd={() => {
+                    setActiveColumnId(column.id);
+                    setIsCardModalOpen(true);
+                  }}
                 />
               }
               actions={
                 <ColumnActions
-                  column={column}
                   setEditingColumn={setEditingColumn}
                   deleteColumn={deleteColumn}
                   setIsColumnModalOpen={setIsColumnModalOpen}
@@ -415,9 +414,9 @@ function App() {
               cards={getColumnCards(column.id).map((card) => (
                 <CardView
                   card={card}
-                  onCardDragStart={handleCardDragStart}
-                  onCardDragOver={handleCardDragOver}
-                  onCardDrop={handleCardDrop}
+                  onDragStart={handleCardDragStart}
+                  onDragOver={handleCardDragOver}
+                  onDrop={handleCardDrop}
                   onDragEnd={handleDragEnd}
                   draggedCard={draggedCard}
                   dragOverCardId={dragOverCardId}
