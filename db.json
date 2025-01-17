@@ -24,7 +24,7 @@
   "cards": [
     {
       "id": "card-1",
-      "title": "Implement Login Feature",
+      "title": "Implement Login Feature ",
       "description": "Add user authentication with JWT tokens and social login options",
       "columnId": "col3",
       "order": 1
@@ -55,7 +55,7 @@
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
       "columnId": "col1",
-      "order": 3
+      "order": 4
     },
     {
       "id": "card-6",

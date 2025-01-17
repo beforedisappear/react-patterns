@@ -1,12 +1,7 @@
-import { useContext } from "react";
-import { modalContext } from "../components/modal-context";
+import { useModalContext } from "../components/modal-context";
 
 export function useModalOpen() {
-  const context = useContext(modalContext);
-
-  if (!context) {
-    throw new Error("useModalOpen must be used within a ModalProvider");
-  }
+  const context = useModalContext();
 
   return {
     openCardModal: context.openCardModal,

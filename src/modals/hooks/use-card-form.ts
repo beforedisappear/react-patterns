@@ -45,8 +45,11 @@ export function useCardForm({
     onClose();
   };
 
+  const isEditCard = !!editingCard;
+
   return {
     card,
+    isEditCard,
     handleCardField,
     handleSubmit,
   };

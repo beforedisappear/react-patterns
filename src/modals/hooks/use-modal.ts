@@ -10,9 +10,9 @@ export function useModal() {
 
   const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
   const openCardModal = (card: Card | null, columnId: string | null) => {
-    setIsCardModalOpen(true);
     setEditingCard(card);
     setActiveColumnId(columnId);
+    setIsCardModalOpen(true);
   };
 
   const openColumnModal = (column: Column | null) => {
@@ -28,6 +28,9 @@ export function useModal() {
     setActiveColumnId(null);
   };
 
+  const isEditColumn = !!editingColumn;
+  const isEditCard = !!editingCard;
+
   return {
     isColumnModalOpen,
     isCardModalOpen,
@@ -37,5 +40,7 @@ export function useModal() {
     openCardModal,
     openColumnModal,
     closeModal,
+    isEditColumn,
+    isEditCard,
   };
 }

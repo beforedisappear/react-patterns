@@ -145,9 +145,7 @@ function AppAgile() {
                     description={card.description}
                     actions={
                       <CardActions
-                        onEdit={() => {
-                          openCardModal(card, null);
-                        }}
+                        onEdit={() => openCardModal(card, null)}
                         onDelete={() => deleteCard(card.id)}
                       />
                     }

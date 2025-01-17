@@ -1,4 +1,4 @@
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 import { useModal } from "../hooks/use-modal";
 
 type ModalContext = ReturnType<typeof useModal>;
@@ -11,3 +11,13 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
     <modalContext.Provider value={modal}>{children}</modalContext.Provider>
   );
 }
+
+export const useModalContext = () => {
+  const context = useContext(modalContext);
+
+  if (!context) {
+    throw new Error("useModalContext must be used within a ModalProvider");
+  }
+
+  return context;
+};

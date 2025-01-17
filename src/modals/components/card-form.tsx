@@ -3,15 +3,17 @@ import { Card, Column, InitCard } from "../types";
 
 export function CardForm({
   editingCard,
-  activeColumnId,
+  isEditCard,
   columns,
+  activeColumnId,
   onUpdate,
   onCreate,
   onClose,
 }: {
   editingCard: Card | null;
-  activeColumnId: string | null;
+  isEditCard: boolean;
   columns: Column[];
+  activeColumnId: string | null;
   onUpdate: (card: Card) => Promise<void>;
   onCreate: (card: InitCard) => Promise<void>;
   onClose: () => void;
@@ -23,7 +25,6 @@ export function CardForm({
     onCreate,
     onClose,
   });
-
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
@@ -51,7 +52,7 @@ export function CardForm({
           required
         />
       </div>
-      {editingCard && (
+      {isEditCard && (
         <div>
           <label className="block text-sm font-medium text-gray-700">
             Column
@@ -83,7 +84,7 @@ export function CardForm({
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {editingCard ? "Update" : "Create"}
+          {isEditCard ? "Update" : "Create"}
         </button>
       </div>
     </form>

@@ -1,21 +1,22 @@
-import { Column } from "../../hooks/use-columns";
 import { useColumnForm } from "../hooks/use-column-form";
+import { Column } from "../types";
 
 export function ColumnForm({
   editingColumn,
+  isEditColumn,
   onUpdate,
   onCreate,
   onClose,
 }: {
   editingColumn: Column | null;
+  isEditColumn: boolean;
   onUpdate: (column: Column) => Promise<void>;
   onCreate: (title: string) => Promise<void>;
   onClose: () => void;
 }) {
-  const hasEditingColumn = !!editingColumn;
-
   const { column, handleColumnField, handleSubmit } = useColumnForm({
     editingColumn,
+    isEditColumn,
     onUpdate,
     onCreate,
     onClose,
@@ -47,7 +48,7 @@ export function ColumnForm({
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {hasEditingColumn ? "Update" : "Create"}
+          {isEditColumn ? "Update" : "Create"}
         </button>
       </div>
     </form>

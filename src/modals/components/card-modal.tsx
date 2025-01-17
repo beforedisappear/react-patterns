@@ -1,7 +1,6 @@
-import { useContext } from "react";
 import { CardForm } from "./card-form";
 import { ModalLayout } from "./modal-layout";
-import { modalContext } from "./modal-context";
+import { useModalContext } from "./modal-context";
 import { Card, Column, InitCard } from "../types";
 
 export function CardModal({
@@ -13,13 +12,13 @@ export function CardModal({
   updateCard: (card: Card) => Promise<void>;
   createCard: (card: InitCard) => Promise<void>;
 }) {
-  const context = useContext(modalContext);
-
-  if (!context) {
-    throw new Error("useModalOpen must be used within a ModalProvider");
-  }
-
-  const { isCardModalOpen, editingCard, closeModal, activeColumnId } = context;
+  const {
+    isCardModalOpen,
+    editingCard,
+    isEditCard,
+    closeModal,
+    activeColumnId,
+  } = useModalContext();
 
   if (!isCardModalOpen) {
     return null;
@@ -27,12 +26,13 @@ export function CardModal({
 
   return (
     <ModalLayout
-      title={editingCard ? "Edit Card" : "New Card"}
+      title={isEditCard ? "Edit Card" : "New Card"}
       onClose={closeModal}
     >
       <CardForm
         editingCard={editingCard}
         activeColumnId={activeColumnId}
+        isEditCard={isEditCard}
         columns={columns}
         onUpdate={updateCard}
         onCreate={createCard}

@@ -7,11 +7,13 @@ const initColumn: InitColumn = {
 
 export function useColumnForm({
   editingColumn,
+  isEditColumn,
   onUpdate,
   onCreate,
   onClose,
 }: {
   editingColumn: Column | null;
+  isEditColumn: boolean;
   onUpdate: (column: Column) => Promise<void>;
   onCreate: (title: string) => Promise<void>;
   onClose: () => void;
@@ -26,8 +28,8 @@ export function useColumnForm({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (editingColumn) {
-      await onUpdate({ ...editingColumn, title: column.title });
+    if (isEditColumn) {
+      await onUpdate(column as Column);
     } else {
       await onCreate(column.title);
     }
