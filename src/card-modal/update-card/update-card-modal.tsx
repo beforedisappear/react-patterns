@@ -1,8 +1,8 @@
 import { Column } from "../../hooks/use-columns";
 import { UpdateCardForm } from "./update-card-form";
-import { useCardModalContext } from "../common/card-modal-context";
 import { CardModalView } from "../common/card-modal-view";
 import { useUpdateCardForm } from "./use-update-card-form";
+import { useModalsContext } from "../../hooks/modals-context";
 
 export function UpdateCardModal({
   columns,
@@ -17,28 +17,26 @@ export function UpdateCardModal({
     order: number,
   ) => Promise<void>;
 }) {
-  const { editingCard, isCardModalOpen, closeCardModal } =
-    useCardModalContext();
+  const { editingCard, isEditCardModalOpen, closeEditCardModal } =
+    useModalsContext();
 
   const { formData, handleChange, cardFormSubmit } = useUpdateCardForm({
     editingCard: editingCard!,
-    onSubmit: closeCardModal,
     updateCard,
+    onSubmit: closeEditCardModal,
   });
 
-  if (!isCardModalOpen) {
-    return null;
-  }
+  if (!isEditCardModalOpen) return null;
 
   return (
-    <CardModalView title={"Update Card"} closeCardModal={closeCardModal}>
+    <CardModalView title={"Update Card"} closeCardModal={closeEditCardModal}>
       <UpdateCardForm
         submitText="Update"
         formData={formData}
         columns={columns}
         formSubmit={cardFormSubmit}
         handleChange={handleChange}
-        onCancel={closeCardModal}
+        onCancel={closeEditCardModal}
       />
     </CardModalView>
   );

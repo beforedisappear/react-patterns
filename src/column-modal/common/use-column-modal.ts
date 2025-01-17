@@ -3,26 +3,34 @@ import { Column } from "../../hooks/use-columns";
 
 export function useColumnModal() {
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
-
-  const editColumn = (column: Column) => {
-    setEditingColumn(column);
-    openModal();
+  const openCreateModal = () => {
+    setIsCreateModalOpen(true);
   };
 
-  const closeColumnModal = () => {
-    closeModal();
+  const closeCreateModal = () => {
+    setIsCreateModalOpen(false);
+  };
+
+  const openEditModal = (column: Column) => {
+    setEditingColumn(column);
+    setIsEditModalOpen(true);
+  };
+
+  const closeEditModal = () => {
     setEditingColumn(null);
+    setIsEditModalOpen(false);
   };
 
   return {
     editingColumn,
-    isColumnModalOpen: isModalOpen,
-    openColumnModal: openModal,
-    editColumn,
-    closeColumnModal,
+    isCreateModalOpen,
+    isEditModalOpen,
+    openCreateModal,
+    closeCreateModal,
+    openEditModal,
+    closeEditModal,
   };
 }
