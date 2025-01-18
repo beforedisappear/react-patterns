@@ -1,5 +1,5 @@
-import { DragEvent, FC, ReactNode } from "react";
-import { Column as TColumn, Card as TCard } from "../App";
+import { DragEvent, FC } from "react";
+import { Column as TColumn, Card as TCard, Card } from "../App";
 
 type TPropsCards = {
   handleCardDragStart: (e: DragEvent<HTMLDivElement>, card: TCard) => void;
@@ -14,7 +14,7 @@ type TPropsCards = {
   column: TColumn;
   draggedCard: TCard | null;
   dragOverCardId: string | null;
-  children: ReactNode;
+  renderCardItem: (card: Card) => React.ReactNode
 };
 
 export const Cards: FC<TPropsCards> = ({
@@ -26,7 +26,7 @@ export const Cards: FC<TPropsCards> = ({
   column,
   draggedCard,
   dragOverCardId,
-  children
+  renderCardItem,
 }) => {
   return (
     <div
@@ -39,7 +39,7 @@ export const Cards: FC<TPropsCards> = ({
         draggedCard?.id === card.id ? "opacity-50" : ""
       } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
     >
-        {children}
+      {renderCardItem(card)}
     </div>
   );
 };

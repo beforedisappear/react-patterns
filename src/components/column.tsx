@@ -1,9 +1,9 @@
-import { FC, ReactNode } from "react";
+import { FC, ReactNode, useState } from "react";
 import { Card, Column as ColumnType } from "../App";
 import { DragHandle } from "./drag-handle";
+import { sortByOrder } from "../shared/utils/sort-by-order";
 
 type TColumnProps = {
-    
   handleColumnDragStart: (e: React.DragEvent, column: ColumnType) => void;
   handleColumnDragOver: (e: React.DragEvent, columnId: string) => void;
   handleColumnDrop: (
@@ -14,10 +14,6 @@ type TColumnProps = {
   setEditingColumn: (value: React.SetStateAction<ColumnType | null>) => void;
   setIsColumnModalOpen: (value: React.SetStateAction<boolean>) => void;
   deleteColumn: (id: string) => Promise<void>;
-  setColumnSearchQueries: (
-    value: React.SetStateAction<Record<string, string>>,
-  ) => void;
-  getColumnCards: (columnId: string) => Card[];
   handleCardDragOver: (e: React.DragEvent, cardId?: string) => void;
   handleCardDrop: (
     e: React.DragEvent,
@@ -26,18 +22,16 @@ type TColumnProps = {
   ) => Promise<void>;
   setActiveColumnId: (value: React.SetStateAction<string | null>) => void;
   setIsCardModalOpen: (value: React.SetStateAction<boolean>) => void;
-  children: (card: Card) => ReactNode;
   column: ColumnType;
   dragOverColumnId: string | null;
-  columnSearchQueries: Record<string, string>
   draggedCard: Card | null;
+  renderCadrs: (card: Card) => ReactNode;
+  filteredCards: Card[];
 };
 
 export const Column: FC<TColumnProps> = ({
-  children,
   column,
   dragOverColumnId,
-  columnSearchQueries,
   draggedCard,
   handleColumnDragStart,
   handleColumnDragOver,
@@ -46,13 +40,30 @@ export const Column: FC<TColumnProps> = ({
   setEditingColumn,
   setIsColumnModalOpen,
   deleteColumn,
-  setColumnSearchQueries,
-  getColumnCards,
   handleCardDragOver,
   handleCardDrop,
   setActiveColumnId,
-  setIsCardModalOpen
+  setIsCardModalOpen,
+  renderCadrs,
+  filteredCards,
 }) => {
+  const [columnSearchQueries, setColumnSearchQueries] = useState<
+    Record<string, string>
+  >({});
+
+  const getColumnCards = (columnId: string): Card[] => {
+    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+    return sortByOrder(
+      filteredCards.filter(
+        (card) =>
+          card.columnId === columnId &&
+          (columnSearch === "" ||
+            card.title.toLowerCase().includes(columnSearch) ||
+            card.description.toLowerCase().includes(columnSearch)),
+      ),
+    );
+  };
+
   return (
     <div
       draggable
@@ -113,7 +124,7 @@ export const Column: FC<TColumnProps> = ({
         onDragOver={(e) => handleCardDragOver(e, column.id)}
         onDrop={(e) => handleCardDrop(e, column.id)}
       >
-        {getColumnCards(column.id).map((card) => children(card))}
+        {getColumnCards(column.id).map((card) => renderCadrs(card))}
         <button
           onClick={() => {
             setActiveColumnId(column.id);
