@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { useModal } from "../hooks/use-modal";
+import { useModal } from "./use-modal";
 
 type ModalContext = ReturnType<typeof useModal>;
 

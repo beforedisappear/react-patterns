@@ -1,17 +1,17 @@
-import { Column, InitColumn } from "../types";
+import { Column, InitColumn } from "./types";
 
 export function ColumnForm({
   column,
-  isEditColumn,
   handleColumnField,
   handleSubmit,
   onClose,
+  submitText,
 }: {
   column: Column | InitColumn;
-  isEditColumn: boolean;
   handleColumnField: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => Promise<void>;
   onClose: () => void;
+  submitText: string;
 }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -39,7 +39,7 @@ export function ColumnForm({
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {isEditColumn ? "Update" : "Create"}
+          {submitText}
         </button>
       </div>
     </form>

@@ -16,10 +16,14 @@ import { CardItem } from "./components/card-item";
 import { ColumnContentLayout } from "./components/column-content-layout";
 import { ColumnItemUnassigned } from "./components/column-item-unassigned";
 import { useSearch } from "./hooks/use-search";
-import { useModalOpen } from "./modals/hooks/use-modal-open";
-import { ColumnModal } from "./modals/components/column-modal";
-import { ModalProvider } from "./modals/components/modal-context";
-import { CardModal } from "./modals/components/card-modal";
+import {
+  useModalOpen,
+  ModalProvider,
+  AddColumnModal,
+  AddCardModal,
+  EditColumnModal,
+  EditCardModal,
+} from "./modals";
 import { useCards } from "./hooks/use-cards";
 import { useColumns } from "./hooks/use-columns";
 
@@ -60,7 +64,12 @@ function AppAgile() {
     resetDnd,
   } = useDnd({ moveColumns, moveCards });
 
-  const { openCardModal, openColumnModal } = useModalOpen();
+  const {
+    openAddCardModal,
+    openAddColumnModal,
+    openEditCardModal,
+    openEditColumnModal,
+  } = useModalOpen();
 
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
@@ -80,7 +89,7 @@ function AppAgile() {
       <Header>
         <HeaderActions
           showUnassigned={showUnassigned}
-          onAddColumn={() => openColumnModal(null)}
+          onAddColumn={openAddColumnModal}
           onShowUnassigned={() => setShowUnassigned(!showUnassigned)}
         />
         <HeaderSearch searchQuery={searchQuery} onSearch={setSearchQuery} />
@@ -105,7 +114,7 @@ function AppAgile() {
               actions={
                 <ColumnActionsHeader
                   onEdit={() => {
-                    openColumnModal(column);
+                    openEditColumnModal(column);
                   }}
                   onDelete={() => {
                     deleteColumn(column.id);
@@ -145,7 +154,7 @@ function AppAgile() {
                     description={card.description}
                     actions={
                       <CardActions
-                        onEdit={() => openCardModal(card, null)}
+                        onEdit={() => openEditCardModal(card)}
                         onDelete={() => deleteCard(card.id)}
                       />
                     }
@@ -154,7 +163,7 @@ function AppAgile() {
               ))}
               <ColumnActionsFooter
                 onAddCard={() => {
-                  openCardModal(null, column.id);
+                  openAddCardModal(column.id);
                 }}
               />
             </ColumnContentLayout>
@@ -178,7 +187,7 @@ function AppAgile() {
                   actions={
                     <CardActions
                       onEdit={() => {
-                        openCardModal(card, null);
+                        openEditCardModal(card);
                       }}
                       onDelete={() => deleteCard(card.id)}
                     />
@@ -190,12 +199,10 @@ function AppAgile() {
         )}
       </ColumnsList>
 
-      <ColumnModal updateColumn={updateColumn} createColumn={createColumn} />
-      <CardModal
-        updateCard={updateCard}
-        createCard={createCard}
-        columns={columns}
-      />
+      <AddColumnModal createColumn={createColumn} />
+      <AddCardModal createCard={createCard} />
+      <EditColumnModal updateColumn={updateColumn} />
+      <EditCardModal updateCard={updateCard} columns={columns} />
     </Layout>
   );
 }

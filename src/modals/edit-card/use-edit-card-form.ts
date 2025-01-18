@@ -1,39 +1,30 @@
-import { useEffect, useMemo, useState } from "react";
-import { Card, InitCard } from "../types";
+import { useEffect, useState } from "react";
+import { Card, InitCard } from "../common/types";
 
-export function useCardForm({
+export function useEditCardForm({
   editingCard,
-  activeColumnId,
   updateCard,
-  createCard,
   closeModal,
 }: {
   editingCard: Card | null;
-  activeColumnId: string | null;
   updateCard: (card: Card) => Promise<void>;
-  createCard: (card: InitCard) => Promise<void>;
   closeModal: () => void;
 }) {
   const isEditCard = !!editingCard;
 
-  const initCard: InitCard = useMemo(
-    () => ({
-      title: "",
-      description: "",
-      columnId: activeColumnId || "",
-    }),
-    [activeColumnId],
-  );
+  const defaultCard: InitCard = {
+    title: "",
+    description: "",
+    columnId: "",
+  };
 
-  const [card, setCard] = useState<Card | InitCard>(initCard);
+  const [card, setCard] = useState<Card | InitCard>(defaultCard);
 
   useEffect(() => {
-    if (isEditCard) {
+    if (editingCard) {
       setCard(editingCard as Card);
-    } else {
-      setCard(initCard as InitCard);
     }
-  }, [editingCard, isEditCard, initCard]);
+  }, [editingCard]);
 
   const handleCardField = (
     e: React.ChangeEvent<
@@ -47,14 +38,13 @@ export function useCardForm({
     e.preventDefault();
     if (editingCard) {
       await updateCard({ ...card, columnId: card.columnId || null } as Card);
-    } else {
-      await createCard({
-        ...card,
-        columnId: card.columnId || null,
-      } as InitCard);
     }
-    setCard(initCard);
+    resetCard();
     closeModal();
+  };
+
+  const resetCard = () => {
+    setCard(defaultCard);
   };
 
   return {

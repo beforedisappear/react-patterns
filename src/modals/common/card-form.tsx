@@ -1,4 +1,4 @@
-import { Card, Column, InitCard } from "../types";
+import { Card, Column, InitCard } from "./types";
 
 export function CardForm({
   card,
@@ -7,10 +7,11 @@ export function CardForm({
   handleCardField,
   handleSubmit,
   onClose,
+  submitText,
 }: {
   card: Card | InitCard;
-  isEditCard: boolean;
-  columns: Column[];
+  isEditCard?: boolean;
+  columns?: Column[];
   handleCardField: (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -18,6 +19,7 @@ export function CardForm({
   ) => void;
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => Promise<void>;
   onClose: () => void;
+  submitText: string;
 }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -55,10 +57,10 @@ export function CardForm({
             value={card.columnId || ""}
             name="columnId"
             onChange={handleCardField}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
+            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 disabled:cursor-not-allowed disabled:bg-gray-300"
           >
             <option value="">No Column</option>
-            {columns.map((column) => (
+            {columns?.map((column) => (
               <option key={column.id} value={column.id}>
                 {column.title}
               </option>
@@ -78,7 +80,7 @@ export function CardForm({
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {isEditCard ? "Update" : "Create"}
+          {submitText}
         </button>
       </div>
     </form>

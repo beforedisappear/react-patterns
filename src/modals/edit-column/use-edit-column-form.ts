@@ -1,50 +1,45 @@
 import { useEffect, useState } from "react";
-import { Column, InitColumn } from "../types";
+import { Column, InitColumn } from "../common/types";
 
 const initColumn: InitColumn = {
   title: "",
 };
 
-export function useColumnForm({
+export function useEditColumnForm({
   editingColumn,
   updateColumn,
-  createColumn,
   closeModal,
 }: {
   editingColumn: Column | null;
   updateColumn: (column: Column) => Promise<void>;
-  createColumn: (title: string) => Promise<void>;
   closeModal: () => void;
 }) {
-  const isEditColumn = !!editingColumn;
-
   const [column, setColumn] = useState<Column | InitColumn>(initColumn);
 
   useEffect(() => {
-    if (isEditColumn) {
+    if (editingColumn) {
       setColumn(editingColumn as Column);
-    } else {
-      setColumn(initColumn as InitColumn);
     }
-  }, [isEditColumn, editingColumn]);
+  }, [editingColumn]);
   const handleColumnField = (e: React.ChangeEvent<HTMLInputElement>) => {
     setColumn({ ...column, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (isEditColumn) {
+    if (editingColumn) {
       await updateColumn(column as Column);
-    } else {
-      await createColumn(column.title);
     }
-    setColumn(initColumn);
+    resetColumn();
     closeModal();
+  };
+
+  const resetColumn = () => {
+    setColumn(initColumn);
   };
 
   return {
     column,
-    isEditColumn,
     handleColumnField,
     handleSubmit,
   };
