@@ -1,28 +1,39 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card, InitCard } from "../types";
 
 export function useCardForm({
   editingCard,
   activeColumnId,
-  onUpdate,
-  onCreate,
-  onClose,
+  updateCard,
+  createCard,
+  closeModal,
 }: {
   editingCard: Card | null;
   activeColumnId: string | null;
-  onUpdate: (card: Card) => Promise<void>;
-  onCreate: (card: InitCard) => Promise<void>;
-  onClose: () => void;
+  updateCard: (card: Card) => Promise<void>;
+  createCard: (card: InitCard) => Promise<void>;
+  closeModal: () => void;
 }) {
-  const initCard: InitCard = {
-    title: "",
-    description: "",
-    columnId: activeColumnId || "",
-  };
+  const isEditCard = !!editingCard;
 
-  const [card, setCard] = useState<Card | InitCard>(
-    () => editingCard || initCard,
+  const initCard: InitCard = useMemo(
+    () => ({
+      title: "",
+      description: "",
+      columnId: activeColumnId || "",
+    }),
+    [activeColumnId],
   );
+
+  const [card, setCard] = useState<Card | InitCard>(initCard);
+
+  useEffect(() => {
+    if (isEditCard) {
+      setCard(editingCard as Card);
+    } else {
+      setCard(initCard as InitCard);
+    }
+  }, [editingCard, isEditCard, initCard]);
 
   const handleCardField = (
     e: React.ChangeEvent<
@@ -35,17 +46,16 @@ export function useCardForm({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (editingCard) {
-      await onUpdate({ ...card, columnId: card.columnId || null } as Card);
+      await updateCard({ ...card, columnId: card.columnId || null } as Card);
     } else {
-      await onCreate({
+      await createCard({
         ...card,
         columnId: card.columnId || null,
       } as InitCard);
     }
-    onClose();
+    setCard(initCard);
+    closeModal();
   };
-
-  const isEditCard = !!editingCard;
 
   return {
     card,

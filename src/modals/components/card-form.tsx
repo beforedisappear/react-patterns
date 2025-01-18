@@ -1,30 +1,24 @@
-import { useCardForm } from "../hooks/use-card-form";
 import { Card, Column, InitCard } from "../types";
 
 export function CardForm({
-  editingCard,
+  card,
   isEditCard,
   columns,
-  activeColumnId,
-  onUpdate,
-  onCreate,
+  handleCardField,
+  handleSubmit,
   onClose,
 }: {
-  editingCard: Card | null;
+  card: Card | InitCard;
   isEditCard: boolean;
   columns: Column[];
-  activeColumnId: string | null;
-  onUpdate: (card: Card) => Promise<void>;
-  onCreate: (card: InitCard) => Promise<void>;
+  handleCardField: (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => void;
+  handleSubmit: (e: React.FormEvent<HTMLFormElement>) => Promise<void>;
   onClose: () => void;
 }) {
-  const { card, handleCardField, handleSubmit } = useCardForm({
-    editingCard,
-    activeColumnId,
-    onUpdate,
-    onCreate,
-    onClose,
-  });
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>

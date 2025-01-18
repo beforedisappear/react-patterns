@@ -1,27 +1,18 @@
-import { useColumnForm } from "../hooks/use-column-form";
-import { Column } from "../types";
+import { Column, InitColumn } from "../types";
 
 export function ColumnForm({
-  editingColumn,
+  column,
   isEditColumn,
-  onUpdate,
-  onCreate,
+  handleColumnField,
+  handleSubmit,
   onClose,
 }: {
-  editingColumn: Column | null;
+  column: Column | InitColumn;
   isEditColumn: boolean;
-  onUpdate: (column: Column) => Promise<void>;
-  onCreate: (title: string) => Promise<void>;
+  handleColumnField: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  handleSubmit: (e: React.FormEvent<HTMLFormElement>) => Promise<void>;
   onClose: () => void;
 }) {
-  const { column, handleColumnField, handleSubmit } = useColumnForm({
-    editingColumn,
-    isEditColumn,
-    onUpdate,
-    onCreate,
-    onClose,
-  });
-
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>

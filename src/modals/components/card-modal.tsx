@@ -2,6 +2,7 @@ import { CardForm } from "./card-form";
 import { ModalLayout } from "./modal-layout";
 import { useModalContext } from "./modal-context";
 import { Card, Column, InitCard } from "../types";
+import { useCardForm } from "../hooks/use-card-form";
 
 export function CardModal({
   columns,
@@ -12,13 +13,16 @@ export function CardModal({
   updateCard: (card: Card) => Promise<void>;
   createCard: (card: InitCard) => Promise<void>;
 }) {
-  const {
-    isCardModalOpen,
+  const { isCardModalOpen, editingCard, closeModal, activeColumnId } =
+    useModalContext();
+
+  const { card, isEditCard, handleCardField, handleSubmit } = useCardForm({
     editingCard,
-    isEditCard,
-    closeModal,
     activeColumnId,
-  } = useModalContext();
+    updateCard,
+    createCard,
+    closeModal,
+  });
 
   if (!isCardModalOpen) {
     return null;
@@ -30,12 +34,11 @@ export function CardModal({
       onClose={closeModal}
     >
       <CardForm
-        editingCard={editingCard}
-        activeColumnId={activeColumnId}
+        card={card}
         isEditCard={isEditCard}
         columns={columns}
-        onUpdate={updateCard}
-        onCreate={createCard}
+        handleCardField={handleCardField}
+        handleSubmit={handleSubmit}
         onClose={closeModal}
       />
     </ModalLayout>

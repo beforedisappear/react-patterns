@@ -28,9 +28,6 @@ export function useModal() {
     setActiveColumnId(null);
   };
 
-  const isEditColumn = !!editingColumn;
-  const isEditCard = !!editingCard;
-
   return {
     isColumnModalOpen,
     isCardModalOpen,
@@ -40,7 +37,5 @@ export function useModal() {
     openCardModal,
     openColumnModal,
     closeModal,
-    isEditColumn,
-    isEditCard,
   };
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Column, InitColumn } from "../types";
 
 const initColumn: InitColumn = {
@@ -7,21 +7,26 @@ const initColumn: InitColumn = {
 
 export function useColumnForm({
   editingColumn,
-  isEditColumn,
-  onUpdate,
-  onCreate,
-  onClose,
+  updateColumn,
+  createColumn,
+  closeModal,
 }: {
   editingColumn: Column | null;
-  isEditColumn: boolean;
-  onUpdate: (column: Column) => Promise<void>;
-  onCreate: (title: string) => Promise<void>;
-  onClose: () => void;
+  updateColumn: (column: Column) => Promise<void>;
+  createColumn: (title: string) => Promise<void>;
+  closeModal: () => void;
 }) {
-  const [column, setColumn] = useState<Column | InitColumn>(
-    () => editingColumn || initColumn,
-  );
+  const isEditColumn = !!editingColumn;
 
+  const [column, setColumn] = useState<Column | InitColumn>(initColumn);
+
+  useEffect(() => {
+    if (isEditColumn) {
+      setColumn(editingColumn as Column);
+    } else {
+      setColumn(initColumn as InitColumn);
+    }
+  }, [isEditColumn, editingColumn]);
   const handleColumnField = (e: React.ChangeEvent<HTMLInputElement>) => {
     setColumn({ ...column, [e.target.name]: e.target.value });
   };
@@ -29,16 +34,17 @@ export function useColumnForm({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isEditColumn) {
-      await onUpdate(column as Column);
+      await updateColumn(column as Column);
     } else {
-      await onCreate(column.title);
+      await createColumn(column.title);
     }
     setColumn(initColumn);
-    onClose();
+    closeModal();
   };
 
   return {
     column,
+    isEditColumn,
     handleColumnField,
     handleSubmit,
   };

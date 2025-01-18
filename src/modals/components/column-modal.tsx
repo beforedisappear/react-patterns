@@ -2,6 +2,7 @@ import { Column } from "../../hooks/use-columns";
 import { ModalLayout } from "./modal-layout";
 import { ColumnForm } from "./column-form";
 import { useModalContext } from "./modal-context";
+import { useColumnForm } from "../hooks/use-column-form";
 
 export function ColumnModal({
   updateColumn,
@@ -10,8 +11,15 @@ export function ColumnModal({
   updateColumn: (column: Column) => Promise<void>;
   createColumn: (title: string) => Promise<void>;
 }) {
-  const { isColumnModalOpen, editingColumn, isEditColumn, closeModal } =
-    useModalContext();
+  const { isColumnModalOpen, editingColumn, closeModal } = useModalContext();
+
+  const { column, handleColumnField, handleSubmit, isEditColumn } =
+    useColumnForm({
+      editingColumn,
+      updateColumn,
+      createColumn,
+      closeModal,
+    });
 
   if (!isColumnModalOpen) {
     return null;
@@ -23,10 +31,10 @@ export function ColumnModal({
       onClose={closeModal}
     >
       <ColumnForm
-        editingColumn={editingColumn}
+        column={column}
         isEditColumn={isEditColumn}
-        onUpdate={updateColumn}
-        onCreate={createColumn}
+        handleColumnField={handleColumnField}
+        handleSubmit={handleSubmit}
         onClose={closeModal}
       />
     </ModalLayout>
