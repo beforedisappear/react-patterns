@@ -75,8 +75,8 @@
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
-      "columnId": "card-10",
-      "order": 0
+      "columnId": "card-16",
+      "order": 1
     },
     {
       "id": "card-9",
@@ -90,7 +90,7 @@
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col3",
-      "order": 1
+      "order": 2
     },
     {
       "id": "card-11",
@@ -107,18 +107,11 @@
       "order": 7
     },
     {
-      "id": "card-15",
-      "title": "Mobile Responsiveness",
-      "description": "Ensure all pages work well on mobile devices",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 5
-    },
-    {
       "id": "card-16",
       "title": "Security Audit",
       "description": "Perform security audit and fix vulnerabilities",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 1
+      "order": 2
     },
     {
       "id": "card-17",
@@ -131,8 +124,8 @@
       "id": "card-18",
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow",
-      "columnId": "card-15",
-      "order": 3
+      "columnId": "card-10",
+      "order": 1
     },
     {
       "id": "card-20",

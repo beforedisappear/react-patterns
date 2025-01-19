@@ -1,10 +1,16 @@
-import { ReactNode, useState } from "react";
+import { DragEventHandler, ReactNode, useState } from "react";
 
 interface Props {
   title: string;
   dragHandle?: ReactNode;
   actions?: ReactNode;
   renderContent: (searchQuery: string) => React.ReactNode;
+  draggable?: boolean;
+  onDragStart?: DragEventHandler<HTMLDivElement>;
+  onDragOver?: DragEventHandler<HTMLDivElement>;
+  onDrop?: DragEventHandler<HTMLDivElement>;
+  onDragEnd?: DragEventHandler<HTMLDivElement>;
+  isDragOverColumn?: boolean;
 }
 
 export const TaskColumn = ({
@@ -12,11 +18,26 @@ export const TaskColumn = ({
   title,
   actions,
   renderContent,
+  draggable,
+  onDragStart,
+  onDragOver,
+  onDrop,
+  onDragEnd,
+  isDragOverColumn,
 }: Props) => {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <>
+    <div
+      draggable={draggable}
+      onDragStart={onDragStart}
+      onDragOver={onDragOver}
+      onDrop={onDrop}
+      onDragEnd={onDragEnd}
+      className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
+        isDragOverColumn ? "border-2 border-blue-500" : ""
+      }`}
+    >
       <div className="flex justify-between items-center mb-4">
         <div className="flex items-center gap-2">
           {dragHandle && (
@@ -36,6 +57,6 @@ export const TaskColumn = ({
         className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
       />
       {renderContent(searchQuery)}
-    </>
+    </div>
   );
 };
