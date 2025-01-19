@@ -26,7 +26,8 @@ import { CreateColumnModal } from "./column-modal/create-column/create-column-mo
 import { UpdateColumnModal } from "./column-modal/update-column/update-column-modal";
 import { CreateCardModal } from "./card-modal/create-card/create-card-modal";
 import { UpdateCardModal } from "./card-modal/update-card/update-card-modal";
-import { useModalsContext } from "./hooks/modals-context";
+import { useCardModalOpen } from "./card-modal/use-card-modal-open";
+import { useColumnModalOpen } from "./column-modal/use-column-modal-open";
 
 export default function App() {
   const { columns, createColumn, updateColumn, deleteColumn, reorderColumns } =
@@ -49,12 +50,8 @@ export default function App() {
 
   const { showUnassigned, toggleUnassignedColumn } = useShowUnassigned();
 
-  const {
-    openCreateCardModal,
-    openEditCardModal,
-    openCreateColumnModal,
-    openEditColumnModal,
-  } = useModalsContext();
+  const { openCardModal, editCard } = useCardModalOpen();
+  const { openColumnModal, editColumn } = useColumnModalOpen();
 
   const handleDragEnd = () => {
     columnDrag.dragEnd();
@@ -67,7 +64,7 @@ export default function App() {
         headerActions={
           <HeaderActions
             showUnassigned={showUnassigned}
-            onOpenColumnModal={openCreateColumnModal}
+            onOpenColumnModal={openColumnModal}
             toggleUnassignedColumn={toggleUnassignedColumn}
           />
         }
@@ -96,7 +93,7 @@ export default function App() {
                       deleteColumn(columnId);
                       resetCardsColumn(columnId);
                     }}
-                    onEditColumn={openEditColumnModal}
+                    onEditColumn={editColumn}
                   />
                 }
               />
@@ -126,7 +123,7 @@ export default function App() {
                     cardActions={
                       <CardActions
                         card={card}
-                        onEditCard={openEditCardModal}
+                        onEditCard={editCard}
                         onDeleteCard={deleteCard}
                       />
                     }
@@ -145,9 +142,7 @@ export default function App() {
               />
             )}
             addCardButton={
-              <AddCardButton
-                onCreateCard={() => openCreateCardModal(column.id)}
-              />
+              <AddCardButton onCreateCard={() => openCardModal(column.id)} />
             }
             dragHandlers={{
               onDragStart: columnDrag.dragStart,
@@ -185,7 +180,7 @@ export default function App() {
                       cardActions={
                         <CardActions
                           card={card}
-                          onEditCard={openEditCardModal}
+                          onEditCard={editCard}
                           onDeleteCard={deleteCard}
                         />
                       }
