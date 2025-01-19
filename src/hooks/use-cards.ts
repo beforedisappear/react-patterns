@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-
-const CARDS_URL = "http://localhost:3001/cards";
+import { useCardsApi } from "./cards-api-context";
 
 export type Card = {
   id: string;
@@ -19,22 +18,22 @@ export function useCards({
   searchQuery: string;
   columnSearchQueries: Record<string, string>;
 }) {
+  const api = useCardsApi();
+
   const [cards, setCards] = useState<Card[]>([]);
-  const [editingCard, setEditingCard] = useState<Card | null>(null);
 
   useEffect(() => {
     fetchCards();
   }, []);
 
   const fetchCards = async () => {
-    const response = await fetch(CARDS_URL);
-    const data = (await response.json()) as Card[];
+    const data = await api.fetchCards();
     const sortedData = [...data].sort((a, b) => a.order - b.order);
-    const columns = [
+    const uniqueColumns = [
       ...new Set<string | null>(data.map((card) => card.columnId)),
     ];
 
-    const newDataWithNewOrders = columns.reduce((acc, columnId) => {
+    const newDataWithNewOrders = uniqueColumns.reduce((acc, columnId) => {
       return [...acc, ...createOrderCardsInColumn(sortedData, columnId)];
     }, [] as Card[]);
 
@@ -80,18 +79,8 @@ export function useCards({
       order: cards.filter((card) => card.columnId === columnId).length,
     };
 
-    try {
-      const response = await fetch(CARDS_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newCard),
-      });
-      if (response.ok) {
-        await fetchCards();
-      }
-    } catch (error) {
-      console.error('Error "createCard', error);
-    }
+    await api.createCard(newCard);
+    await fetchCards();
   };
 
   const updateCard = async ({
@@ -101,48 +90,20 @@ export function useCards({
     columnId,
     order,
   }: Card) => {
-    try {
-      const response = await fetch(`${CARDS_URL}/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, description, columnId, order }),
-      });
-      if (response.ok) {
-        await fetchCards();
-      }
-    } catch (error) {
-      console.error('Error "updateCard', error);
-    }
+    await api.updateCard({ id, title, description, columnId, order });
+    await fetchCards();
   };
 
   const deleteCard = async (id: string) => {
-    try {
-      const response = await fetch(`${CARDS_URL}/${id}`, {
-        method: "DELETE",
-      });
-      if (response.ok) {
-        await fetchCards();
-      }
-    } catch (error) {
-      console.error('Error "deleteCard', error);
-    }
+    await api.deleteCard(id);
+    await fetchCards();
   };
 
   async function moveCardsToUnassignedColumn(columnId: string) {
     const targetCards = cards.filter((card) => card.columnId === columnId);
-    try {
-      await Promise.all(
-        targetCards.map((card) =>
-          fetch(`${CARDS_URL}/${card.id}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ columnId: null }),
-          }),
-        ),
-      );
-    } catch (error) {
-      console.error('Error "moveCardsToUnassignedColumn', error);
-    }
+    await Promise.all(
+      targetCards.map((card) => api.updateCard({ ...card, columnId: null })),
+    );
   }
 
   async function moveCards(
@@ -192,34 +153,17 @@ export function useCards({
 
     const updatedCards = [...updatedDraggedCards, ...updatedTargetCards];
 
-    try {
-      await Promise.all(
-        updatedCards.map((card) =>
-          fetch(`${CARDS_URL}/${card.id}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              columnId: card.columnId,
-              order: card.order,
-            }),
-          }),
-        ),
-      );
-      await fetchCards();
-    } catch (error) {
-      console.error('Error "moveCards', error);
-    }
+    await Promise.all(updatedCards.map(api.updateCard));
+    await fetchCards();
   }
 
   return {
     cards: filteredColumnCards,
-    editingCard,
     createCard,
     updateCard,
     deleteCard,
     moveCardsToUnassignedColumn,
     moveCards,
-    selectEditingCard: (card: Card | null) => setEditingCard(card),
     getColumnCards,
   };
 }
