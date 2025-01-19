@@ -1,4 +1,4 @@
-import { Card } from "../../App";
+import { Card } from "../../hooks/use-cards";
 
 export function CardActions({
   card,
