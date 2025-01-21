@@ -1,4 +1,4 @@
-import { sortByOrder } from "../shared/utils/sort-by-order";
+import { sortByOrder } from "@/shared/utils/sort-by-order";
 import { Card } from "./use-cards";
 
 export function useCardsFilter(cards: Card[], searchQuery: string) {

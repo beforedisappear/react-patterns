@@ -1,35 +1,41 @@
 import { useState } from "react";
-import { CardActions } from "./components/card/card-actions";
-import { CardContent } from "./components/card/card-content";
-import { ColumnActions } from "./components/column/column-actions";
-import { ColumnHeader } from "./components/column/column-header";
-import { AddCardButton } from "./components/card/add-card-button";
-import { AssignedCard } from "./components/card/assigned-card";
-import { DraggableCardsList } from "./components/card/draggable-cards-list";
-import { DraggableColumn } from "./components/column/draggable-column";
-import { Header } from "./components/layout/header";
-import { HeaderActions } from "./components/layout/header-actions";
-import { HeaderSearch } from "./components/layout/header-search";
-import { Root } from "./components/layout/root";
-import { StaticColumn } from "./components/column/static-column";
-import { StaticCardsList } from "./components/card/static-cards-list";
-import { UnassignedCard } from "./components/card/unassigned-card";
-import { Columns } from "./components/column/columns";
-import { sortByOrder } from "./shared/utils/sort-by-order";
-import { useColumns } from "./hooks/use-columns";
-import { useCards } from "./hooks/use-cards";
-import { useCardsFilter } from "./hooks/use-cards-filter";
-import { useColumnDrag } from "./hooks/use-column-drag";
-import { useCardDrag } from "./hooks/use-card-drag";
-import { useShowUnassigned } from "./hooks/use-show-unassigned";
-import { CreateColumnModal } from "./column-modal/create-column/create-column-modal";
-import { UpdateColumnModal } from "./column-modal/update-column/update-column-modal";
-import { CreateCardModal } from "./card-modal/create-card/create-card-modal";
-import { UpdateCardModal } from "./card-modal/update-card/update-card-modal";
-import { useCardModalOpen } from "./card-modal/use-card-modal-open";
-import { useColumnModalOpen } from "./column-modal/use-column-modal-open";
+import { Header } from "./header";
+import { HeaderActions } from "./header-actions";
+import { HeaderSearch } from "./header-search";
+import { Root } from "./root";
+import {
+  useCardDrag,
+  useCards,
+  useCardsFilter,
+  CardActions,
+  CardContent,
+  AddCardButton,
+  AssignedCard,
+  StaticCardsList,
+  UnassignedCard,
+  DraggableCardsList,
+} from "@/card";
+import {
+  useColumnDrag,
+  useColumns,
+  useShowUnassigned,
+  DraggableColumn,
+  StaticColumn,
+  Columns,
+  ColumnActions,
+  ColumnHeader,
+} from "@/column";
+import {
+  CreateCardModal,
+  CreateColumnModal,
+  UpdateCardModal,
+  UpdateColumnModal,
+  useCardModalOpen,
+  useColumnModalOpen,
+} from "@/modals";
+import { sortByOrder } from "@/shared/utils/sort-by-order";
 
-export default function App() {
+export default function Board() {
   const { columns, createColumn, updateColumn, deleteColumn, reorderColumns } =
     useColumns();
   const {
@@ -64,7 +70,7 @@ export default function App() {
         headerActions={
           <HeaderActions
             showUnassigned={showUnassigned}
-            onOpenColumnModal={openColumnModal}
+            onCreateColumn={openColumnModal}
             toggleUnassignedColumn={toggleUnassignedColumn}
           />
         }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_BASE_URL } from "../constants";
+import { API_BASE_URL } from "@/shared/utils/constants";
 
 export interface Card {
   id: string;

@@ -1,16 +1,16 @@
 export function HeaderActions({
   showUnassigned,
-  onOpenColumnModal,
+  onCreateColumn,
   toggleUnassignedColumn,
 }: {
   showUnassigned: boolean;
-  onOpenColumnModal: () => void;
+  onCreateColumn: () => void;
   toggleUnassignedColumn: () => void;
 }) {
   return (
     <div className="flex gap-4 items-center">
       <button
-        onClick={onOpenColumnModal}
+        onClick={onCreateColumn}
         className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
       >
         Add Column

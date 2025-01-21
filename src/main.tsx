@@ -1,16 +1,15 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import App from "./App.tsx";
-import { ModalsProvider } from "./hooks/modals-context.tsx";
-import { useModals } from "./services/modals.ts";
+import Board from "./board/components/board.tsx";
+import { ModalsProvider, useModals } from "@/modals";
 
 const Root = () => {
   const modalsService = useModals();
 
   return (
     <ModalsProvider value={modalsService}>
-      <App />
+      <Board />
     </ModalsProvider>
   );
 };

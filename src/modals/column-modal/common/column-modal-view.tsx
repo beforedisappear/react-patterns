@@ -1,6 +1,6 @@
-import { Modal } from "../../components/modals/modal";
-import { ModalContent } from "../../components/modals/modal-content";
-import { ModalHeader } from "../../components/modals/modal-header";
+import { Modal } from "../../components/modal";
+import { ModalContent } from "../../components/modal-content";
+import { ModalHeader } from "../../components/modal-header";
 
 export function ColumnModalView({
   title,

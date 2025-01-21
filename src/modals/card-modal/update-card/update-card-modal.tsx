@@ -1,4 +1,4 @@
-import { Column } from "../../hooks/use-columns";
+import { Column } from "@/column";
 import { UpdateCardForm } from "./update-card-form";
 import { CardModalView } from "../common/card-modal-view";
 import { useUpdateCardForm } from "./use-update-card-form";
