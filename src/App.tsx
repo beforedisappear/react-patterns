@@ -122,9 +122,8 @@ export default function App() {
                     }
                     cardActions={
                       <CardActions
-                        card={card}
-                        onEditCard={editCard}
-                        onDeleteCard={deleteCard}
+                        onEditCard={() => editCard(card)}
+                        onDeleteCard={() => deleteCard(card.id)}
                       />
                     }
                     dragHandlers={{
@@ -179,9 +178,8 @@ export default function App() {
                       }
                       cardActions={
                         <CardActions
-                          card={card}
-                          onEditCard={editCard}
-                          onDeleteCard={deleteCard}
+                          onEditCard={() => editCard(card)}
+                          onDeleteCard={() => deleteCard(card.id)}
                         />
                       }
                     />
