@@ -88,12 +88,11 @@ export default function App() {
                 columnTitle={column.title}
                 columnActions={
                   <ColumnActions
-                    column={column}
-                    onDeleteColumn={(columnId) => {
-                      deleteColumn(columnId);
-                      resetCardsColumn(columnId);
+                    onDeleteColumn={() => {
+                      deleteColumn(column.id);
+                      resetCardsColumn(column.id);
                     }}
-                    onEditColumn={editColumn}
+                    onEditColumn={() => editColumn(column)}
                   />
                 }
               />
