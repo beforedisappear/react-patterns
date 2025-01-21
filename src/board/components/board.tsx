@@ -35,7 +35,7 @@ import {
 } from "@/modals";
 import { sortByOrder } from "@/shared/utils/sort-by-order";
 
-export default function Board() {
+export function Board() {
   const { columns, createColumn, updateColumn, deleteColumn, reorderColumns } =
     useColumns();
   const {

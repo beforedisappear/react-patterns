@@ -5,6 +5,6 @@ export { UpdateCardModal } from "./card-modal/update-card/update-card-modal";
 export { useCardModalOpen } from "./card-modal/use-card-modal-open";
 export { useColumnModalOpen } from "./column-modal/use-column-modal-open";
 
-export { ModalsProvider, useModalsContext } from "./hooks/modals-context";
+export { ModalsProvider } from "./hooks/modals-context";
 
 export { useModals } from "./services/modals";
