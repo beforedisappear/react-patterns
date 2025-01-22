@@ -1,3 +1,5 @@
+import { useUsers } from '@/services/user';
+
 import { Modal } from '@/shared/ui/modal';
 
 import { userModalStore } from '../model/user-modal.store';
@@ -13,8 +15,10 @@ export const AddUserModal = (props: Props) => {
 
   const { open, openChange } = userModalStore.use.addUserModal();
 
+  const { createUser } = useUsers({ shouldFetch: false });
+
   const { dropForm, onSubmit, formValues, onChangeEmail, onChangeName, onChangeRole } =
-    useAddUserForm();
+    useAddUserForm({ createUser });
 
   const handleOpenChange = (open: boolean) => {
     if (!open) dropForm();

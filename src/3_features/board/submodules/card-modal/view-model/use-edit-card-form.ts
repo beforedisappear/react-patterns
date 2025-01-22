@@ -40,5 +40,9 @@ export const useEditCardForm = ({
   return {
     onEditCardSubmit,
     ...formState,
+    formData: {
+      ...editingCard,
+      ...formState.formData,
+    },
   };
 };

@@ -1,3 +1,5 @@
+import { useUsers } from '@/services/user';
+
 import { Modal } from '@/shared/ui/modal';
 
 import { userModalStore } from '../model/user-modal.store';
@@ -12,16 +14,13 @@ export const EditUserModal = (props: Props) => {
   const { className } = props;
 
   const { open, editingUser, openChange } = userModalStore.use.editUserModal();
+  const { updateUser } = useUsers({ shouldFetch: false });
 
   const { dropForm, onSubmit, onChangeEmail, onChangeName, onChangeRole, formValues } =
     useEditUserForm({
       editingUser,
+      updateUser,
     });
-
-  const formState = {
-    ...editingUser,
-    ...formValues,
-  };
 
   const handleOpenChange = (open: boolean) => {
     if (!open) dropForm();
@@ -29,7 +28,7 @@ export const EditUserModal = (props: Props) => {
   };
 
   const handleSubmit = () => {
-    onSubmit(formState);
+    onSubmit(formValues);
     handleOpenChange(false);
   };
 
@@ -39,7 +38,7 @@ export const EditUserModal = (props: Props) => {
         onChangeEmail={onChangeEmail}
         onChangeName={onChangeName}
         onChangeRole={onChangeRole}
-        values={formState}
+        values={formValues}
         onSubmit={handleSubmit}
         onCancelClick={() => handleOpenChange(false)}
         submitButtonText="Update"

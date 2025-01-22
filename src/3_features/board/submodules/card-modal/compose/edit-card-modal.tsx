@@ -25,11 +25,6 @@ export const EditCardModal = () => {
     updateCard,
   });
 
-  const formState = {
-    ...editingCard,
-    ...formData,
-  };
-
   const handleOpenChange = (open: boolean) => {
     openChange(open);
     if (!open) dropForm();
@@ -37,14 +32,14 @@ export const EditCardModal = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    onEditCardSubmit({ ...formState });
+    onEditCardSubmit({ ...formData });
     handleOpenChange(false);
   };
 
   return (
     <Modal title={'Редактирование'} onOpenChange={handleOpenChange} open={open}>
       <CardForm
-        formData={formState}
+        formData={formData}
         onChangeColumn={onChangeColumnId}
         onChangeWorkerId={onChangeWorkerId}
         onChangeTitle={onChangeTitle}

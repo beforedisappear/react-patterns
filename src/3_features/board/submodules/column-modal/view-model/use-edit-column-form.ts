@@ -20,7 +20,10 @@ export const useEditColumnForm = ({
   return {
     dropForm,
     onEditColumnFormSubmit,
-    formValues,
+    formValues: {
+      ...editingColumn,
+      ...formValues,
+    },
     onChangeTitle,
   };
 };

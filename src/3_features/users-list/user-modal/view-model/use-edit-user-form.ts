@@ -1,10 +1,15 @@
-import { TUser, useUsers } from '@/services/user';
+import { TUser } from '@/services/user';
 
 import { useFormValues } from './use-form-values';
 
-export const useEditUserForm = ({ editingUser }: { editingUser: TUser | null }) => {
+export const useEditUserForm = ({
+  editingUser,
+  updateUser,
+}: {
+  editingUser: TUser | null;
+  updateUser: (user: TUser) => void;
+}) => {
   const formState = useFormValues();
-  const { updateUser } = useUsers({ shouldFetch: false });
 
   const onSubmit = (values: Partial<TUser>) => {
     if (!editingUser) return;
@@ -15,9 +20,12 @@ export const useEditUserForm = ({ editingUser }: { editingUser: TUser | null }) 
       role: values.role ?? '',
     });
   };
-
   return {
     ...formState,
+    formValues: {
+      ...editingUser,
+      ...formState.formValues,
+    },
     onSubmit,
   };
 };

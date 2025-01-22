@@ -1,9 +1,12 @@
-import { useUsers } from '@/services/user';
+import { TUser } from '@/services/user';
 
 import { useFormValues } from './use-form-values';
 
-export const useAddUserForm = () => {
-  const { createUser } = useUsers({ shouldFetch: false });
+export const useAddUserForm = ({
+  createUser,
+}: {
+  createUser: (user: Omit<TUser, 'id'>) => void;
+}) => {
   const formState = useFormValues();
 
   const onSubmit = () => {

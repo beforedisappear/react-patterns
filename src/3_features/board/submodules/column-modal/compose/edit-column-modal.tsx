@@ -21,14 +21,9 @@ export const EditColumnModal = () => {
     openChange(open);
   };
 
-  const formState = {
-    ...editingColumn,
-    ...formValues,
-  };
-
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    onEditColumnFormSubmit(formState);
+    onEditColumnFormSubmit(formValues);
     handleOpenChange(false);
   };
 
@@ -40,7 +35,7 @@ export const EditColumnModal = () => {
     >
       <ColumnForm
         onChangeTitle={onChangeTitle}
-        title={formState.title}
+        title={formValues.title}
         onSubmit={handleSubmit}
         submitText="update"
         onCancelClick={() => openChange(false)}

@@ -2,12 +2,12 @@
   "columns": [
     {
       "id": "col1",
-      "title": "To Doапав",
+      "title": "To Doапавdasdas",
       "order": 0
     },
     {
       "id": "col2",
-      "title": "In Progress",
+      "title": "In Progressdsa",
       "order": 1
     },
     {
@@ -146,21 +146,21 @@
   "users": [
     {
       "id": "8f41",
-      "email": "evgeny.paromov@gmail.comasdadsasd",
-      "name": "asdNew usersdfasd",
-      "role": "sdfadminsadasdsad"
+      "email": "evgeny.paromov@gmail.comasdadsasdasd",
+      "name": "asdNew usersdfasdsad",
+      "role": "sdfadminsadasdsadsad"
     },
     {
       "id": "709d",
-      "email": "adasd",
-      "name": "asdad",
-      "role": "adasd"
+      "email": "adasd12",
+      "name": "asdad12",
+      "role": "12"
     },
     {
       "id": "039c",
-      "email": "sdfsad",
-      "name": "sdfasd",
-      "role": "sdfasd"
+      "email": "asdsdfsad",
+      "name": "asdsdfasd",
+      "role": "asdsdfasd"
     }
   ]
 }
