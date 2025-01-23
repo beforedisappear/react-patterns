@@ -1,7 +1,7 @@
 import { useModalColumn } from "../hooks/useModalColumn";
 
 export const ModalColumnHeader = () => {
-  const { setIsColumnModalOpen, setEditingColumn, editingColumn } =
+  const { toggleColumnModal, updateEditingColumn, editingColumn } =
     useModalColumn();
   return (
     <div className="flex justify-between items-center mb-4">
@@ -10,8 +10,8 @@ export const ModalColumnHeader = () => {
       </h2>
       <button
         onClick={() => {
-          setIsColumnModalOpen(false);
-          setEditingColumn(null);
+          toggleColumnModal(false);
+          updateEditingColumn(null);
         }}
         className="text-gray-500 hover:text-gray-700"
       >

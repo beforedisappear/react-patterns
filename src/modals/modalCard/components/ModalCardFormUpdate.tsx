@@ -27,12 +27,12 @@ type Props = {
 
 export const ModalCardFormUpdate = ({ updateCard, columns }: Props) => {
   const {
-    setIsCardModalOpen,
-    setEditingCard,
-    setActiveColumnId,
-    setCardTitle,
-    setCardDescription,
-    setCardColumnId,
+    toggleCardModal,
+    updateEditingCard,
+    updateActiveColumnId,
+    updateCardTitle,
+    updateCardDescription,
+    updateCardColumnId,
     cardTitle,
     cardDescription,
     cardColumnId,
@@ -40,25 +40,25 @@ export const ModalCardFormUpdate = ({ updateCard, columns }: Props) => {
   const handleSubmit = useHandleSubmitUpdate(updateCard);
   return (
     <Form handleSubmit={handleSubmit}>
-      <Input setCardTitle={setCardTitle} label="Title" value={cardTitle} />
+      <Input onChange={updateCardTitle} label="Title" value={cardTitle} />
       <TextArea
         label="Description"
         value={cardDescription}
-        onChange={setCardDescription}
+        onChange={updateCardDescription}
       />
       <Dropdown
         options={columns}
         value={cardColumnId}
-        handleSelect={setCardColumnId}
+        handleSelect={updateCardColumnId}
         label="Column"
       />
       <FormActions>
         <ButtonCancel
           text="Cancel"
           handleClick={() => {
-            setIsCardModalOpen(false);
-            setEditingCard(null);
-            setActiveColumnId(null);
+            toggleCardModal(false);
+            updateEditingCard(null);
+            updateActiveColumnId(null);
           }}
         />
         <ButtonSubmit text="Update" />

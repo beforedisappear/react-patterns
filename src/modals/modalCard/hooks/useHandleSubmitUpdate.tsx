@@ -12,12 +12,12 @@ export const useHandleSubmitUpdate = (
 ) => {
   const {
     editingCard,
-    setIsCardModalOpen,
-    setEditingCard,
-    setActiveColumnId,
-    setCardTitle,
-    setCardDescription,
-    setCardColumnId,
+    toggleCardModal,
+    updateEditingCard,
+    updateActiveColumnId,
+    updateCardTitle,
+    updateCardDescription,
+    updateCardColumnId,
     cardTitle,
     cardDescription,
     cardColumnId,
@@ -35,12 +35,12 @@ export const useHandleSubmitUpdate = (
           editingCard.order,
         );
       }
-      setIsCardModalOpen(false);
-      setEditingCard(null);
-      setActiveColumnId(null);
-      setCardTitle("");
-      setCardDescription("");
-      setCardColumnId("");
+      toggleCardModal(false);
+      updateEditingCard(null);
+      updateActiveColumnId(null);
+      updateCardTitle("");
+      updateCardDescription("");
+      updateCardColumnId("");
     },
     [
       editingCard,
@@ -48,12 +48,12 @@ export const useHandleSubmitUpdate = (
       cardDescription,
       cardColumnId,
       updateCard,
-      setIsCardModalOpen,
-      setEditingCard,
-      setActiveColumnId,
-      setCardTitle,
-      setCardDescription,
-      setCardColumnId,
+      toggleCardModal,
+      updateEditingCard,
+      updateActiveColumnId,
+      updateCardTitle,
+      updateCardDescription,
+      updateCardColumnId,
     ],
   );
 

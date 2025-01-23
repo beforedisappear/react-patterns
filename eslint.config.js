@@ -57,7 +57,7 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["card", "column", "header", "modals", "router"],
+              target: ["board", "modals", "router"],
               allow: "index.ts",
             },
           ],

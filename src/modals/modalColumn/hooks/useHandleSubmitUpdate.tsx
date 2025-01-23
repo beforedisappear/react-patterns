@@ -5,11 +5,11 @@ export const useHandleSubmitUpdate = (
   updateColumn: (id: string, order: number, title?: string) => Promise<void>,
 ) => {
   const {
-    setIsColumnModalOpen,
-    setEditingColumn,
+    toggleColumnModal,
+    updateEditingColumn,
     columnTitle,
     editingColumn,
-    setColumnTitle,
+    updateColumnTitle,
   } = useModalColumn();
   const handleSubmit = useCallback(
     async (e: React.FormEvent<HTMLFormElement>) => {
@@ -17,16 +17,16 @@ export const useHandleSubmitUpdate = (
       if (editingColumn) {
         await updateColumn(editingColumn.id, editingColumn.order, columnTitle);
       }
-      setIsColumnModalOpen(false);
-      setEditingColumn(null);
-      setColumnTitle("");
+      toggleColumnModal(false);
+      updateEditingColumn(null);
+      updateColumnTitle("");
     },
     [
-      setIsColumnModalOpen,
-      setEditingColumn,
+      toggleColumnModal,
+      updateEditingColumn,
       columnTitle,
       editingColumn,
-      setColumnTitle,
+      updateColumnTitle,
       updateColumn,
     ],
   );

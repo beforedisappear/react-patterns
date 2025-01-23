@@ -1,4 +1,4 @@
-import { create } from 'zustand'
+import { create } from "zustand";
 
 interface Card {
   id: string;
@@ -12,17 +12,17 @@ interface ModalCardState {
   isCardModalOpen: boolean;
   editingCard: Card | null;
   columnTitle: string;
-  setIsCardModalOpen: (value: boolean) => void
-  setEditingCard: (value: Card | null) => void;
-  setColumnTitle: (value: string) => void;
+  toggleCardModal: (value: boolean) => void;
+  updateEditingCard: (value: Card | null) => void;
+  updateColumnTitle: (value: string) => void;
   activeColumnId: string | null;
-  setActiveColumnId: (value: string | null) => void;
+  updateActiveColumnId: (value: string | null) => void;
   cardTitle: string;
-  setCardTitle:  (value: string) => void;
+  updateCardTitle: (value: string) => void;
   cardDescription: string;
-  setCardDescription: (value: string) => void;
+  updateCardDescription: (value: string) => void;
   cardColumnId: string;
-  setCardColumnId: (value: string) => void;
+  updateCardColumnId: (value: string) => void;
 }
 
 export const useModalCard = create<ModalCardState>()((set) => ({
@@ -33,12 +33,14 @@ export const useModalCard = create<ModalCardState>()((set) => ({
   cardTitle: "",
   cardDescription: "",
   cardColumnId: "",
-  setIsCardModalOpen: (value) =>
-   set({ isCardModalOpen: value }),
-  setEditingCard: (value) => set({ editingCard: value }),
-  setColumnTitle: (value) => set({ columnTitle: value }),
-  setActiveColumnId: (value) => set({ activeColumnId: value }),
-  setCardTitle: (value) => set({ cardTitle: value }),
-  setCardDescription: (value) => set({ cardDescription: value }),
-  setCardColumnId: (value) => set({ cardColumnId: value }),
-}))
+  toggleCardModal: (value) => set({ isCardModalOpen: value }),
+  updateEditingCard: (value) => set({ editingCard: value }),
+  updateColumnTitle: (value) => set({ columnTitle: value }),
+  updateActiveColumnId: (value) => set({ activeColumnId: value }),
+  updateCardTitle: (value) => set({ cardTitle: value }),
+  updateCardDescription: (value) => set({ cardDescription: value }),
+  // setCardColumnId: (value) => set({ cardColumnId: value }),
+  updateCardColumnId: (value) => set({ cardColumnId: value }),
+  // updateEditingColumn: (value) => set({ editingColumn: value }),
+  // updateColumnTitle: (value) => set({ columnTitle: value }),
+}));

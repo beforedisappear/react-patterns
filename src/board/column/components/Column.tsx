@@ -1,5 +1,3 @@
-import { Card } from "@/board/card/components/Card";
-import { useModalCard } from "@/modals/modalCard/hooks/useModalCard";
 import { useModalColumn } from "@/modals/modalColumn/hooks/useModalColumn";
 
 interface Column {
@@ -7,76 +5,42 @@ interface Column {
   title: string;
   order: number;
 }
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
-
 type Props = {
   column: Column;
-  handleColumnDragStart: (e: React.DragEvent, column: Column) => void;
-  handleColumnDragOver: (e: React.DragEvent, columnId: string) => void;
-  handleColumnDrop: (
-    e: React.DragEvent,
-    targetColumnId: string,
-  ) => Promise<void>;
-  dragCardEnd: () => void;
+  onColumnDragStart: (e: React.DragEvent, column: Column) => void;
+  onColumnDragOver: (e: React.DragEvent, columnId: string) => void;
+  onColumnDrop: (e: React.DragEvent, targetColumnId: string) => Promise<void>;
   dragColumnEnd: () => void;
   dragOverColumnId: string | null;
-  setIsColumnModalOpen: (value: boolean) => void;
+  toggleColumnModal: (value: boolean) => void;
   deleteColumn: (id: string) => Promise<void>;
-  draggedCard: Card | null;
-  getColumnCards: (columnId: string) => Card[];
-  handleCardDragOver: (e: React.DragEvent, cardId?: string) => void;
-  handleCardDrop: (
-    e: React.DragEvent,
-    targetColumnId: string,
-    targetCardId?: string,
-  ) => Promise<void>;
-  //
-  handleCardDragStart: (e: React.DragEvent, card: Card) => void;
-  dragOverCardId: string | null;
-  deleteCard: (id: string) => Promise<void>;
+  updateEditingColumn: (value: Column | null) => void;
   cursor: React.ReactNode;
   renderSearch: (id: string) => React.ReactNode;
+  children: React.ReactNode;
 };
 
 export const Column = ({
   column,
-  handleColumnDragStart,
-  handleColumnDragOver,
-  handleColumnDrop,
-  dragCardEnd,
+  onColumnDragStart,
+  onColumnDragOver,
+  onColumnDrop,
   dragColumnEnd,
   dragOverColumnId,
-  setIsColumnModalOpen,
+  toggleColumnModal,
   deleteColumn,
-  draggedCard,
-  getColumnCards,
-  handleCardDragOver,
-  handleCardDrop,
-  //
-  handleCardDragStart,
-  dragOverCardId,
-  deleteCard,
+  updateEditingColumn,
   cursor,
   renderSearch,
+  children,
 }: Props) => {
-  const { setEditingColumn } = useModalColumn();
-  const { setEditingCard, setActiveColumnId, setIsCardModalOpen } =
-    useModalCard();
-
   return (
     <div
       key={column.id}
       draggable
-      onDragStart={(e) => handleColumnDragStart(e, column)}
-      onDragOver={(e) => handleColumnDragOver(e, column.id)}
-      onDrop={(e) => handleColumnDrop(e, column.id)}
+      onDragStart={(e) => onColumnDragStart(e, column)}
+      onDragOver={(e) => onColumnDragOver(e, column.id)}
+      onDrop={(e) => onColumnDrop(e, column.id)}
       onDragEnd={dragColumnEnd}
       className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
         dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
@@ -90,8 +54,8 @@ export const Column = ({
         <div className="flex gap-2">
           <button
             onClick={() => {
-              setEditingColumn(column);
-              setIsColumnModalOpen(true);
+              updateEditingColumn(column);
+              toggleColumnModal(true);
             }}
             className="text-gray-600 hover:text-gray-800"
           >
@@ -106,43 +70,7 @@ export const Column = ({
         </div>
       </div>
       <div className="mb-4">{renderSearch(column.id)}</div>
-
-      <div
-        className={`space-y-2 min-h-[50px] ${
-          draggedCard && getColumnCards(column.id).length === 0
-            ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-            : ""
-        }`}
-        onDragOver={(e) => handleCardDragOver(e, column.id)}
-        onDrop={(e) => handleCardDrop(e, column.id)}
-      >
-        {getColumnCards(column.id).map((card) => (
-          <Card
-            key={card.id}
-            card={card}
-            columnId={column.id}
-            handleCardDragStart={handleCardDragStart}
-            handleCardDragOver={handleCardDragOver}
-            handleCardDrop={handleCardDrop}
-            handleDragEnd={dragCardEnd}
-            draggedCard={draggedCard}
-            dragOverCardId={dragOverCardId}
-            setEditingCard={setEditingCard}
-            setIsCardModalOpen={setIsCardModalOpen}
-            deleteCard={deleteCard}
-            cursor={cursor}
-          />
-        ))}
-        <button
-          onClick={() => {
-            setActiveColumnId(column.id);
-            setIsCardModalOpen(true);
-          }}
-          className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
-        >
-          + Add Card
-        </button>
-      </div>
+      {children}
     </div>
   );
 };

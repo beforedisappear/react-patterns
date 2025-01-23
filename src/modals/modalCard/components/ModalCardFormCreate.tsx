@@ -17,30 +17,30 @@ type Props = {
 
 export const ModalCardFormCreate = ({ createCard }: Props) => {
   const {
-    setIsCardModalOpen,
-    setEditingCard,
-    setActiveColumnId,
-    setCardTitle,
-    setCardDescription,
+    toggleCardModal,
+    updateEditingCard,
+    updateActiveColumnId,
+    updateCardTitle,
+    updateCardDescription,
     cardTitle,
     cardDescription,
   } = useModalCard();
   const handleSubmit = useHandleSubmitCreate(createCard);
   return (
     <Form handleSubmit={handleSubmit}>
-      <Input setCardTitle={setCardTitle} label="Title" value={cardTitle} />
+      <Input onChange={updateCardTitle} label="Title" value={cardTitle} />
       <TextArea
         label="Description"
         value={cardDescription}
-        onChange={setCardDescription}
+        onChange={updateCardDescription}
       />
       <FormActions>
         <ButtonCancel
           text="Cancel"
           handleClick={() => {
-            setIsCardModalOpen(false);
-            setEditingCard(null);
-            setActiveColumnId(null);
+            toggleCardModal(false);
+            updateEditingCard(null);
+            updateActiveColumnId(null);
           }}
         />
         <ButtonSubmit text="Create" />

@@ -10,16 +10,16 @@ interface ModalColumnState {
   isColumnModalOpen: boolean;
   editingColumn: Column | null;
   columnTitle: string;
-  setIsColumnModalOpen: (value: boolean) => void;
-  setEditingColumn: (value: Column | null) => void;
-  setColumnTitle: (value: string) => void;
+  toggleColumnModal: (value: boolean) => void;
+  updateEditingColumn: (value: Column | null) => void;
+  updateColumnTitle: (value: string) => void;
 }
 
 export const useModalColumn = create<ModalColumnState>()((set) => ({
   isColumnModalOpen: false,
   editingColumn: null,
   columnTitle: "",
-  setIsColumnModalOpen: (value) => set({ isColumnModalOpen: value }),
-  setEditingColumn: (value) => set({ editingColumn: value }),
-  setColumnTitle: (value) => set({ columnTitle: value }),
+  toggleColumnModal: (value) => set({ isColumnModalOpen: value }),
+  updateEditingColumn: (value) => set({ editingColumn: value }),
+  updateColumnTitle: (value) => set({ columnTitle: value }),
 }));

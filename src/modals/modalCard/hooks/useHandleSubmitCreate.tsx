@@ -6,12 +6,12 @@ export const useHandleSubmitCreate = (
 ) => {
   const {
     editingCard,
-    setIsCardModalOpen,
-    setEditingCard,
-    setActiveColumnId,
-    setCardTitle,
-    setCardDescription,
-    setCardColumnId,
+    toggleCardModal,
+    updateEditingCard,
+    updateActiveColumnId,
+    updateCardTitle,
+    updateCardDescription,
+    updateCardColumnId,
     cardTitle,
     cardDescription,
     activeColumnId,
@@ -24,12 +24,12 @@ export const useHandleSubmitCreate = (
         return;
       }
       createCard(activeColumnId, cardTitle, cardDescription);
-      setIsCardModalOpen(false);
-      setEditingCard(null);
-      setActiveColumnId(null);
-      setCardTitle("");
-      setCardDescription("");
-      setCardColumnId("");
+      toggleCardModal(false);
+      updateEditingCard(null);
+      updateActiveColumnId(null);
+      updateCardTitle("");
+      updateCardDescription("");
+      updateCardColumnId("");
     },
     [
       editingCard,
@@ -37,12 +37,12 @@ export const useHandleSubmitCreate = (
       cardDescription,
       activeColumnId,
       createCard,
-      setIsCardModalOpen,
-      setEditingCard,
-      setActiveColumnId,
-      setCardTitle,
-      setCardDescription,
-      setCardColumnId,
+      toggleCardModal,
+      updateEditingCard,
+      updateActiveColumnId,
+      updateCardTitle,
+      updateCardDescription,
+      updateCardColumnId,
     ],
   );
 

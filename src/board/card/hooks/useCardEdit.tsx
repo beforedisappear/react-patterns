@@ -5,19 +5,19 @@ export const useCardEdit = () => {
   const {
     editingCard,
     activeColumnId,
-    setCardTitle,
-    setCardDescription,
-    setCardColumnId,
+    updateCardTitle,
+    updateCardDescription,
+    updateCardColumnId,
   } = useModalCard();
   useEffect(() => {
     if (editingCard) {
-      setCardTitle(editingCard.title);
-      setCardDescription(editingCard.description);
-      setCardColumnId(editingCard.columnId ?? "");
+      updateCardTitle(editingCard.title);
+      updateCardDescription(editingCard.description);
+      updateCardColumnId(editingCard.columnId ?? "");
     } else {
-      setCardTitle("");
-      setCardDescription("");
-      setCardColumnId(activeColumnId || "");
+      updateCardTitle("");
+      updateCardDescription("");
+      updateCardColumnId(activeColumnId || "");
     }
   }, [editingCard, activeColumnId]);
 };

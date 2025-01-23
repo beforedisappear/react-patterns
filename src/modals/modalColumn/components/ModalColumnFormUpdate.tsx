@@ -8,20 +8,20 @@ type Props = {
 };
 export const ModalColumnFormUpdate = ({ updateColumn }: Props) => {
   const {
-    setIsColumnModalOpen,
-    setEditingColumn,
+    toggleColumnModal,
+    updateEditingColumn,
     columnTitle,
-    setColumnTitle,
+    updateColumnTitle,
   } = useModalColumn();
   const handleSubmit = useHandleSubmitUpdate(updateColumn);
   return (
     <Form handleSubmit={handleSubmit}>
       <ModalColumnFormBody
         title="update"
-        setIsColumnModalOpen={setIsColumnModalOpen}
-        setEditingColumn={setEditingColumn}
+        toggleColumnModal={toggleColumnModal}
+        updateEditingColumn={updateEditingColumn}
         columnTitle={columnTitle}
-        setColumnTitle={setColumnTitle}
+        updateColumnTitle={updateColumnTitle}
       />
     </Form>
   );

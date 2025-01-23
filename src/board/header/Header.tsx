@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Props = {
-  setIsColumnModalOpen: (value: boolean) => void;
+  toggleColumnModal: (value: boolean) => void;
   setShowUnassigned: React.Dispatch<any>;
   showUnassigned: any;
   setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
@@ -8,7 +8,7 @@ type Props = {
 };
 
 export const Header = ({
-  setIsColumnModalOpen,
+  toggleColumnModal,
   setShowUnassigned,
   showUnassigned,
   searchQuery,
@@ -18,7 +18,7 @@ export const Header = ({
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">
         <button
-          onClick={() => setIsColumnModalOpen(true)}
+          onClick={() => toggleColumnModal(true)}
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Add Column

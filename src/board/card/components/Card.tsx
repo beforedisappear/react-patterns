@@ -9,18 +9,18 @@ interface Card {
 type Props = {
   card: Card;
   columnId: string;
-  handleCardDragStart: (e: React.DragEvent, card: Card) => void;
-  handleCardDragOver: (e: React.DragEvent, cardId?: string) => void;
-  handleCardDrop: (
+  onCardDragStart: (e: React.DragEvent, card: Card) => void;
+  onCardDragOver: (e: React.DragEvent, cardId?: string) => void;
+  onCardDrop: (
     e: React.DragEvent,
     targetColumnId: string,
     targetCardId?: string,
   ) => Promise<void>;
-  handleDragEnd: () => void;
+  onDragEnd: () => void;
   draggedCard: Card | null;
   dragOverCardId: string | null;
-  setEditingCard: (value: Card | null) => void;
-  setIsCardModalOpen: (value: boolean) => void;
+  updateEditingCard: (value: Card | null) => void;
+  toggleCardModal: (value: boolean) => void;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;
 };
@@ -28,14 +28,14 @@ type Props = {
 export const Card = ({
   card,
   columnId,
-  handleCardDragStart,
-  handleCardDragOver,
-  handleCardDrop,
-  handleDragEnd,
+  onCardDragStart,
+  onCardDragOver,
+  onCardDrop,
+  onDragEnd,
   draggedCard,
   dragOverCardId,
-  setEditingCard,
-  setIsCardModalOpen,
+  updateEditingCard,
+  toggleCardModal,
   deleteCard,
   cursor,
 }: Props) => {
@@ -43,10 +43,10 @@ export const Card = ({
     <div
       key={card.id}
       draggable
-      onDragStart={(e) => handleCardDragStart(e, card)}
-      onDragOver={(e) => handleCardDragOver(e, card.id)}
-      onDrop={(e) => handleCardDrop(e, columnId, card.id)}
-      onDragEnd={handleDragEnd}
+      onDragStart={(e) => onCardDragStart(e, card)}
+      onDragOver={(e) => onCardDragOver(e, card.id)}
+      onDrop={(e) => onCardDrop(e, columnId, card.id)}
+      onDragEnd={onDragEnd}
       className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
         draggedCard?.id === card.id ? "opacity-50" : ""
       } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
@@ -64,8 +64,8 @@ export const Card = ({
         <div className="flex gap-2">
           <button
             onClick={() => {
-              setEditingCard(card);
-              setIsCardModalOpen(true);
+              updateEditingCard(card);
+              toggleCardModal(true);
             }}
             className="text-gray-600 hover:text-gray-800 text-sm"
           >

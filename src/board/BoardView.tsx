@@ -16,10 +16,11 @@ import { ModalCard } from "@/modals/modalCard/components/ModalCard";
 import { BoardLayout } from "./BoardLayout";
 import ColumnList from "./column/components/ColumnList";
 import { ModalColumn } from "@/modals";
+import { CardList } from "./card/components/CardList";
+import { Card } from "./card/components/Card";
+import { useModalCard } from "@/modals/modalCard/hooks/useModalCard";
 
 function BoardView() {
-  const { setIsColumnModalOpen } = useModalColumn();
-
   useColumnEdit();
 
   useCardEdit();
@@ -57,11 +58,13 @@ function BoardView() {
   } = useSearchCards(cards, columns);
 
   const { showUnassigned, setShowUnassigned } = useShowUnassined();
-
+  const { updateActiveColumnId, toggleCardModal, updateEditingCard } =
+    useModalCard();
+  const { toggleColumnModal, updateEditingColumn } = useModalColumn();
   return (
     <BoardLayout>
       <Header
-        setIsColumnModalOpen={setIsColumnModalOpen}
+        toggleColumnModal={toggleColumnModal}
         setShowUnassigned={setShowUnassigned}
         showUnassigned={showUnassigned}
         searchQuery={searchQuery}
@@ -72,21 +75,14 @@ function BoardView() {
           <Column
             key={column.id}
             column={column}
-            handleColumnDragStart={handleColumnDragStart}
-            handleColumnDragOver={handleColumnDragOver}
-            handleColumnDrop={handleColumnDrop}
-            dragCardEnd={dragCardEnd}
+            onColumnDragStart={handleColumnDragStart}
+            onColumnDragOver={handleColumnDragOver}
+            onColumnDrop={handleColumnDrop}
             dragColumnEnd={dragColumnEnd}
             dragOverColumnId={dragOverColumnId}
-            setIsColumnModalOpen={setIsColumnModalOpen}
+            toggleColumnModal={toggleColumnModal}
             deleteColumn={deleteColumn}
-            draggedCard={draggedCard}
-            getColumnCards={getColumnCards}
-            handleCardDragOver={handleCardDragOver}
-            handleCardDrop={handleCardDrop}
-            handleCardDragStart={handleCardDragStart}
-            dragOverCardId={dragOverCardId}
-            deleteCard={deleteCard}
+            updateEditingColumn={updateEditingColumn}
             cursor={<DragHandle />}
             renderSearch={(columnId) => (
               <SearchColumn
@@ -95,15 +91,43 @@ function BoardView() {
                 columnId={columnId}
               />
             )}
-          />
+          >
+            <CardList
+              columnId={column.id}
+              draggedCard={draggedCard}
+              getColumnCards={getColumnCards}
+              onCardDragOver={handleCardDragOver}
+              onCardDrop={handleCardDrop}
+              toggleCardModal={toggleCardModal}
+              updateActiveColumnId={updateActiveColumnId}
+              renderCard={(card) => (
+                <Card
+                  card={card}
+                  columnId={column.id}
+                  draggedCard={draggedCard}
+                  onCardDragOver={handleCardDragOver}
+                  onCardDrop={handleCardDrop}
+                  onCardDragStart={handleCardDragStart}
+                  onDragEnd={dragCardEnd}
+                  updateEditingCard={updateEditingCard}
+                  toggleCardModal={toggleCardModal}
+                  dragOverCardId={dragOverCardId}
+                  deleteCard={deleteCard}
+                  cursor={<DragHandle />}
+                />
+              )}
+            />
+          </Column>
         ))}
         {showUnassigned && (
           <CardUnassined
             sortByOrder={sortByOrder}
             filteredCards={filteredCards}
             columns={columns}
-            handleCardDragStart={handleCardDragStart}
+            onCardDragStart={handleCardDragStart}
             deleteCard={deleteCard}
+            updateEditingCard={updateEditingCard}
+            toggleCardModal={toggleCardModal}
             cursor={<DragHandle />}
           />
         )}

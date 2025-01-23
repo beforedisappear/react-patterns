@@ -11,28 +11,28 @@ interface Column {
 
 type Props = {
   title: string;
-  setIsColumnModalOpen: (value: boolean) => void;
-  setEditingColumn: (value: Column | null) => void;
+  toggleColumnModal: (value: boolean) => void;
+  updateEditingColumn: (value: Column | null) => void;
   columnTitle: string;
-  setColumnTitle: (value: string) => void;
+  updateColumnTitle: (value: string) => void;
 };
 
 export const ModalColumnFormBody = ({
   title,
-  setIsColumnModalOpen,
-  setEditingColumn,
+  toggleColumnModal,
+  updateEditingColumn,
   columnTitle,
-  setColumnTitle,
+  updateColumnTitle,
 }: Props) => {
   return (
     <>
-      <Input setCardTitle={setColumnTitle} label="Title" value={columnTitle} />
+      <Input onChange={updateColumnTitle} label="Title" value={columnTitle} />
       <FormActions>
         <ButtonCancel
           text="Cancel"
           handleClick={() => {
-            setIsColumnModalOpen(false);
-            setEditingColumn(null);
+            toggleColumnModal(false);
+            updateEditingColumn(null);
           }}
         />
         <ButtonSubmit text={title} />

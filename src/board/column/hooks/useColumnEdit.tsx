@@ -2,12 +2,12 @@ import { useEffect } from "react";
 import { useModalColumn } from "@/modals/modalColumn/hooks/useModalColumn";
 
 export const useColumnEdit = () => {
-  const { editingColumn, setColumnTitle } = useModalColumn();
+  const { editingColumn, updateColumnTitle } = useModalColumn();
   useEffect(() => {
     if (editingColumn) {
-      setColumnTitle(editingColumn.title);
+      updateColumnTitle(editingColumn.title);
     } else {
-      setColumnTitle("");
+      updateColumnTitle("");
     }
   }, [editingColumn]);
 };

@@ -3,15 +3,15 @@ import { ModalHeader } from "../../shared/ModalHeader";
 import { useModalCard } from "../hooks/useModalCard";
 
 export const ModalCardHeaderCreate = () => {
-  const { setIsCardModalOpen, setEditingCard, setActiveColumnId } =
+  const { toggleCardModal, updateEditingCard, updateActiveColumnId } =
     useModalCard();
   return (
     <ModalHeader title="Add Card">
       <ButtonClose
         handleClick={() => {
-          setIsCardModalOpen(false);
-          setEditingCard(null);
-          setActiveColumnId(null);
+          toggleCardModal(false);
+          updateEditingCard(null);
+          updateActiveColumnId(null);
         }}
         text="X"
       />

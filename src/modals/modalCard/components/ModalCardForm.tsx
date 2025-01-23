@@ -1,10 +1,17 @@
-import { useModalCard } from "../hooks/useModalCard";
 import { ModalCardFormCreate } from "./ModalCardFormCreate";
 import { ModalCardFormUpdate } from "./ModalCardFormUpdate";
 
 interface Column {
   id: string;
   title: string;
+  order: number;
+}
+
+interface Card {
+  id: string;
+  columnId: string | null;
+  title: string;
+  description: string;
   order: number;
 }
 
@@ -22,10 +29,15 @@ type Props = {
     description: string,
   ) => Promise<void>;
   columns: Column[];
+  editingCard: Card | null;
 };
 
-export const ModalCardForm = ({ updateCard, createCard, columns }: Props) => {
-  const { editingCard } = useModalCard();
+export const ModalCardForm = ({
+  updateCard,
+  createCard,
+  columns,
+  editingCard,
+}: Props) => {
   return editingCard ? (
     <ModalCardFormUpdate updateCard={updateCard} columns={columns} />
   ) : (
