@@ -1,5 +1,3 @@
-import { useModalColumn } from "@/modals/modalColumn/hooks/useModalColumn";
-
 interface Column {
   id: string;
   title: string;
