@@ -2,17 +2,12 @@ import { ButtonCancel } from "../../shared/ButtonCancel";
 import { FormActions } from "../../shared/FormActions";
 import { Input } from "../../shared/Input";
 import { ButtonSubmit } from "../../shared/ButtonSubmit";
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { ColumnType } from "../../shared/types";
 
 type Props = {
   title: string;
   toggleColumnModal: (value: boolean) => void;
-  updateEditingColumn: (value: Column | null) => void;
+  updateEditingColumn: (value: ColumnType | null) => void;
   columnTitle: string;
   updateColumnTitle: (value: string) => void;
 };

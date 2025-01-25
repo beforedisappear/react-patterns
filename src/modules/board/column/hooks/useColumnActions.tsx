@@ -1,14 +1,9 @@
 import { useEffect, useState } from "react";
 import { useColumnsApi } from "./columnActionContext";
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { ColumnType } from "../shared/types";
 
 export const useColumnActions = () => {
-  const [columns, setColumns] = useState<Column[]>([]);
+  const [columns, setColumns] = useState<ColumnType[]>([]);
   const api = useColumnsApi();
   useEffect(() => {
     const getColumns = async () => {
@@ -33,7 +28,7 @@ export const useColumnActions = () => {
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
-  const updateColumns = async (updatedColumns: Column[]) => {
+  const updateColumns = async (updatedColumns: ColumnType[]) => {
     await Promise.all(
       updatedColumns.map((col) => {
         api.updateColumn(col.id, col.order);

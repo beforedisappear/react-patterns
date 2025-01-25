@@ -1,13 +1,8 @@
 import React from "react";
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { ColumnType } from "../shared/types";
 
 export interface ColumnsApi {
-  fetchColumns: () => Promise<Column[]>;
+  fetchColumns: () => Promise<ColumnType[]>;
   createColumn: ({
     id,
     title,
@@ -17,7 +12,11 @@ export interface ColumnsApi {
     title: string;
     order: number;
   }) => void;
-  updateColumn: (id: string, order: number, title?: string) => Promise<Column>;
+  updateColumn: (
+    id: string,
+    order: number,
+    title?: string,
+  ) => Promise<ColumnType>;
   deleteColumn: (id: string) => void;
 }
 

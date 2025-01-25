@@ -1,15 +1,8 @@
 import React from "react";
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType } from "../shared/types";
 
 export interface CardsApi {
-  fetchCards: () => Promise<Card[]>;
+  fetchCards: () => Promise<CardType[]>;
   createCard: ({
     id,
     columnId,
@@ -29,7 +22,7 @@ export interface CardsApi {
     description: string,
     columnId: string | null,
     order: number,
-  ) => Promise<Card>;
+  ) => Promise<CardType>;
   deleteCard: (id: string) => void;
 }
 

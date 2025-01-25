@@ -1,15 +1,9 @@
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType } from "../shared/types";
 
 type Props = {
-  card: Card;
+  card: CardType;
   columnId: string;
-  onCardDragStart: (e: React.DragEvent, card: Card) => void;
+  onCardDragStart: (e: React.DragEvent, card: CardType) => void;
   onCardDragOver: (e: React.DragEvent, cardId?: string) => void;
   onCardDrop: (
     e: React.DragEvent,
@@ -17,9 +11,9 @@ type Props = {
     targetCardId?: string,
   ) => Promise<void>;
   onDragEnd: () => void;
-  draggedCard: Card | null;
+  draggedCard: CardType | null;
   dragOverCardId: string | null;
-  updateEditingCard: (value: Card | null) => void;
+  updateEditingCard: (value: CardType | null) => void;
   toggleCardModal: (value: boolean) => void;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;

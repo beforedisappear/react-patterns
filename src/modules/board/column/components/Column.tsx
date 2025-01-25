@@ -1,18 +1,22 @@
+<<<<<<< HEAD:src/modules/board/column/components/Column.tsx
 interface Column {
   id: string;
   title: string;
   order: number;
 }
+=======
+import { ColumnType } from "../shared/types";
+>>>>>>> 4127e2c (lesson-17: bounded types):src/board/column/components/Column.tsx
 type Props = {
-  column: Column;
-  onColumnDragStart: (e: React.DragEvent, column: Column) => void;
+  column: ColumnType;
+  onColumnDragStart: (e: React.DragEvent, column: ColumnType) => void;
   onColumnDragOver: (e: React.DragEvent, columnId: string) => void;
   onColumnDrop: (e: React.DragEvent, targetColumnId: string) => Promise<void>;
   dragColumnEnd: () => void;
   dragOverColumnId: string | null;
   toggleColumnModal: (value: boolean) => void;
   deleteColumn: (id: string) => Promise<void>;
-  updateEditingColumn: (value: Column | null) => void;
+  updateEditingColumn: (value: ColumnType | null) => void;
   cursor: React.ReactNode;
   renderSearch: (id: string) => React.ReactNode;
   children: React.ReactNode;

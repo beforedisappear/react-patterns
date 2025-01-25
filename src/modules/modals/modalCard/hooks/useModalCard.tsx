@@ -1,16 +1,9 @@
 import { create } from "zustand";
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType } from "../../shared/types";
 
 interface ModalCardState {
   isCardModalOpen: boolean;
-  editingCard: Card | null;
+  editingCard: CardType | null;
   columnTitle: string;
   toggleCardModal: (value: boolean) => void;
   updateEditingCard: (value: Card | null) => void;
@@ -39,8 +32,5 @@ export const useModalCard = create<ModalCardState>()((set) => ({
   updateActiveColumnId: (value) => set({ activeColumnId: value }),
   updateCardTitle: (value) => set({ cardTitle: value }),
   updateCardDescription: (value) => set({ cardDescription: value }),
-  // setCardColumnId: (value) => set({ cardColumnId: value }),
   updateCardColumnId: (value) => set({ cardColumnId: value }),
-  // updateEditingColumn: (value) => set({ editingColumn: value }),
-  // updateColumnTitle: (value) => set({ columnTitle: value }),
 }));

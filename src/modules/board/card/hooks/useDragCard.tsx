@@ -1,15 +1,8 @@
 import { useState } from "react";
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType } from "../shared/types";
 
 export const useDragCard = (
-  cards: Card[],
+  cards: CardType[],
   updateCard: (
     id: string,
     title: string,
@@ -18,9 +11,9 @@ export const useDragCard = (
     order: number,
   ) => Promise<void>,
 ) => {
-  const [draggedCard, setDraggedCard] = useState<Card | null>(null);
+  const [draggedCard, setDraggedCard] = useState<CardType | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
-  const handleCardDragStart = (e: React.DragEvent, card: Card) => {
+  const handleCardDragStart = (e: React.DragEvent, card: CardType) => {
     e.stopPropagation();
     setDraggedCard(card);
     e.dataTransfer.effectAllowed = "move";

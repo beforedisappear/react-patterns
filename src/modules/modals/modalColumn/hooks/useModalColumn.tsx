@@ -1,17 +1,12 @@
 import { create } from "zustand";
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { ColumnType } from "../../shared/types";
 
 interface ModalColumnState {
   isColumnModalOpen: boolean;
-  editingColumn: Column | null;
+  editingColumn: ColumnType | null;
   columnTitle: string;
   toggleColumnModal: (value: boolean) => void;
-  updateEditingColumn: (value: Column | null) => void;
+  updateEditingColumn: (value: ColumnType | null) => void;
   updateColumnTitle: (value: string) => void;
 }
 

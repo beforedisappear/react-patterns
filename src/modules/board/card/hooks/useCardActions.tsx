@@ -1,16 +1,9 @@
 import { useEffect, useState } from "react";
 import { useCardApi } from "./cardActionContext";
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType } from "../shared/types";
 
 export const useCardActions = () => {
-  const [cards, setCards] = useState<Card[]>([]);
+  const [cards, setCards] = useState<CardType[]>([]);
 
   const api = useCardApi();
 

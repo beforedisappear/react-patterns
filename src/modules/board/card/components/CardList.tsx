@@ -1,24 +1,16 @@
-import { Card } from "./Card";
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType } from "../shared/types";
 
 type Props = {
   columnId: string;
-  draggedCard: Card | null;
-  getColumnCards: (columnId: string) => Card[];
+  draggedCard: CardType | null;
+  getColumnCards: (columnId: string) => CardType[];
   onCardDragOver: (e: React.DragEvent, cardId?: string) => void;
   onCardDrop: (
     e: React.DragEvent,
     targetColumnId: string,
     targetCardId?: string,
   ) => Promise<void>;
-  renderCard: (card: Card) => React.ReactNode;
+  renderCard: (card: CardType) => React.ReactNode;
   updateActiveColumnId: (value: string | null) => void;
   toggleCardModal: (value: boolean) => void;
 };

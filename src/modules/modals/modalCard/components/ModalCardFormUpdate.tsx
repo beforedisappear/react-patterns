@@ -7,12 +7,7 @@ import { TextArea } from "../../shared/TextArea";
 import { ButtonSubmit } from "../../shared/ButtonSubmit";
 import { useHandleSubmitUpdate } from "../hooks/useHandleSubmitUpdate";
 import { useModalCard } from "../hooks/useModalCard";
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { ColumnType } from "../../shared/types";
 
 type Props = {
   updateCard: (
@@ -22,7 +17,7 @@ type Props = {
     columnId: string | null,
     order: number,
   ) => Promise<void>;
-  columns: Column[];
+  columns: ColumnType[];
 };
 
 export const ModalCardFormUpdate = ({ updateCard, columns }: Props) => {

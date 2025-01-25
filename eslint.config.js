@@ -38,7 +38,7 @@ export default tseslint.config(
         {
           type: "modules",
           pattern: "modules/*",
-          capture: ["module"]
+          capture: ["module"],
         },
         {
           type: "interfaces",
@@ -64,35 +64,37 @@ export default tseslint.config(
           ],
         },
       ],
-     "boundaries/element-types": [2, {
-      // disallow all local imports by default
-      "default": "disallow",
-      "rules": [
+      "boundaries/element-types": [
+        2,
         {
-          // from helper elements
-          "from": ["interfaces"],
-          // allow importing helper elements
-          "disallow": ["router", "modules"],
-        },
-        {
-          from: ["modules"],
-          disallow: ["router"]
-        },
-        {
-          from: ["modules"],
-          message: "Module mustnt import other feature",
-          disallow : [
-            [
-              "modules",
-              { 
-                module: "!${module}",
-              }
-            ]
+          // disallow all local imports by default
+          default: "disallow",
+          rules: [
+            {
+              // from helper elements
+              from: ["interfaces"],
+              // allow importing helper elements
+              disallow: ["router", "modules"],
+            },
+            {
+              from: ["modules"],
+              disallow: ["router"],
+            },
+            {
+              from: ["modules"],
+              message: "Module mustnt import other feature",
+              disallow: [
+                [
+                  "modules",
+                  {
+                    module: "!${module}",
+                  },
+                ],
+              ],
+            },
           ],
-        }
-      ]
-    }
-  ]
+        },
+      ],
     },
   },
 );

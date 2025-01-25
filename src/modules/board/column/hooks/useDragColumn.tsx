@@ -1,18 +1,13 @@
 import { useState } from "react";
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { ColumnType } from "../shared/types";
 
 export const useDragColumn = (
-  columns: Column[],
-  updateColumns: (updatedColumns: Column[]) => void,
+  columns: ColumnType[],
+  updateColumns: (updatedColumns: ColumnType[]) => void,
 ) => {
-  const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
+  const [draggedColumn, setDraggedColumn] = useState<ColumnType | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
-  const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
+  const handleColumnDragStart = (e: React.DragEvent, column: ColumnType) => {
     e.stopPropagation();
     setDraggedColumn(column);
     e.dataTransfer.effectAllowed = "move";

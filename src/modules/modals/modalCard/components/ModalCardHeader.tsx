@@ -1,16 +1,9 @@
 import { ModalCardHeaderCreate } from "./ModalCardHeaderCreate";
 import { ModalCardHeaderUpdate } from "./ModalCardHeaderUpdate";
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType } from "../../shared/types";
 
 type Props = {
-  editingCard: Card | null;
+  editingCard: CardType | null;
 };
 
 export const ModalCardHeader = ({ editingCard }: Props) => {

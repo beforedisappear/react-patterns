@@ -1,15 +1,9 @@
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType } from "../shared/types";
 
 type Props = {
-  card: Card;
-  onCardDragStart: (e: React.DragEvent, card: Card) => void;
-  updateEditingCard: (value: Card | null) => void;
+  card: CardType;
+  onCardDragStart: (e: React.DragEvent, card: CardType) => void;
+  updateEditingCard: (value: CardType | null) => void;
   toggleCardModal: (value: boolean) => void;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;

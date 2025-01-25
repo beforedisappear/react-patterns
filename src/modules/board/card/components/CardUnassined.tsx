@@ -1,18 +1,5 @@
 import { CardUnassinedItem } from "./CardUnassinedItem";
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import { CardType, ColumnType } from "../shared/types";
 
 type Props = {
   sortByOrder: <
@@ -22,12 +9,12 @@ type Props = {
   >(
     items: T[],
   ) => T[];
-  filteredCards: Card[];
-  columns: Column[];
-  onCardDragStart: (e: React.DragEvent, card: Card) => void;
+  filteredCards: CardType[];
+  columns: ColumnType[];
+  onCardDragStart: (e: React.DragEvent, card: CardType) => void;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;
-  updateEditingCard: (value: Card | null) => void;
+  updateEditingCard: (value: CardType | null) => void;
   toggleCardModal: (value: boolean) => void;
 };
 

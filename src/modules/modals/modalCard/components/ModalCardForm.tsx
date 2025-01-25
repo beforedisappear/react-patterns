@@ -1,19 +1,6 @@
 import { ModalCardFormCreate } from "./ModalCardFormCreate";
 import { ModalCardFormUpdate } from "./ModalCardFormUpdate";
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
-
-interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
+import { CardType, ColumnType } from "../../shared/types";
 
 type Props = {
   updateCard: (
@@ -28,8 +15,8 @@ type Props = {
     title: string,
     description: string,
   ) => Promise<void>;
-  columns: Column[];
-  editingCard: Card | null;
+  columns: ColumnType[];
+  editingCard: CardType | null;
 };
 
 export const ModalCardForm = ({
