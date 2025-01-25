@@ -5,20 +5,20 @@ type Props = {
   className?: string;
 };
 
-export const ColumnSearch = (props: Props) => {
+export const ColumnSearch = ({ value, setValue, columnId }: Props) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = {
-      ...props.value,
-      [props.columnId]: e.target.value,
+      ...value,
+      [columnId]: e.target.value,
     };
-    props.setValue(newValue);
+    setValue(newValue);
   };
   return (
-    <div className={props.className}>
+    <div className={"mb-4 w-[300px]"}>
       <input
         type="text"
         placeholder="Search in column..."
-        value={props.value[props.columnId] || ""}
+        value={value[columnId] || ""}
         onChange={handleChange}
         className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
       />
