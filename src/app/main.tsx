@@ -4,10 +4,10 @@ import "./index.css";
 
 
 import { Layout } from "./Layout";
-import { ColumnApiProvider } from "@/pages/board/column/hooks/columnActionContext";
-import { CardApiProvider } from "@/pages/board/card/hooks/cardActionContext";
-import { columnsApi } from "@/pages/board/column/services/columnsApi";
-import { cardsApi } from "@/pages/board/card/services/cardsApi";
+import { ColumnApiProvider } from "@/features/board/column/hooks/columnActionContext";
+import { CardApiProvider } from "@/features/board/card/hooks/cardActionContext";
+import { columnsApi } from "@/features/board/column/services/columnsApi";
+import { cardsApi } from "@/features/board/card/services/cardsApi";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

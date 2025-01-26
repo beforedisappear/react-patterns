@@ -1,9 +1,11 @@
-import { Board } from "@/pages/board/mediator/Board";
+import { useModalCard } from "@/features/modals/modalCard/hooks/useModalCard";
 import "./index.css";
-import { ModalColumn } from "@/widgets/modals/modalColumn/components/ModalColumn";
-import { ModalCard } from "@/widgets/modals/modalCard/components/ModalCard";
-import { useModalColumn } from "@/widgets/modals/modalColumn/hooks/useModalColumn";
-import { useModalCard } from "@/widgets/modals/modalCard/hooks/useModalCard";
+
+import { ModalColumn } from "@/features/modals/modalColumn/components/ModalColumn";
+import { ModalCard } from "@/features/modals/modalCard/components/ModalCard";
+import { useModalColumn } from "@/features/modals/modalColumn/hooks/useModalColumn";
+import { Board } from "@/features/board/mediator/Board";
+
 
 
 export const Layout = () => {
