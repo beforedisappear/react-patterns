@@ -1,3 +1,5 @@
+import { EventEmmiter } from "@/shared/event-emmiter";
+
 export interface CardType {
   id: string;
   columnId: string | null;
@@ -17,4 +19,6 @@ export type ModalEvents = {
   updateEditingColumn: ColumnType;
 }
 
-        
+type GlobalEvents = ModalEvents
+
+export const globalEventEmmiter = new EventEmmiter<GlobalEvents>()

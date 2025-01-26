@@ -1,13 +1,12 @@
-import { ButtonCancel } from "../../shared/ButtonCancel";
-import Dropdown from "../../shared/Dropdown";
 import { Form } from "../../shared/Form";
 import { FormActions } from "../../shared/FormActions";
-import { Input } from "../../shared/Input";
-import { TextArea } from "../../shared/TextArea";
-import { ButtonSubmit } from "../../shared/ButtonSubmit";
 import { useHandleSubmitUpdate } from "../hooks/useHandleSubmitUpdate";
 import { useModalCard } from "../hooks/useModalCard";
 import { ColumnType } from "../../shared/types";
+import { Button } from "@/shared/ui/button";
+import { Dropdown } from "@/shared/ui/Dropdown";
+import { TextArea } from "@/shared/ui/TextArea";
+import { Input } from "@/shared/ui/Input";
 
 type Props = {
   updateCard: (
@@ -48,7 +47,8 @@ export const ModalCardFormUpdate = ({ updateCard, columns }: Props) => {
         label="Column"
       />
       <FormActions>
-        <ButtonCancel
+        <Button
+          kind="Cancel"
           text="Cancel"
           handleClick={() => {
             toggleCardModal(false);
@@ -56,7 +56,7 @@ export const ModalCardFormUpdate = ({ updateCard, columns }: Props) => {
             updateActiveColumnId(null);
           }}
         />
-        <ButtonSubmit text="Update" />
+        <Button kind="Submit" text="Update" />
       </FormActions>
     </Form>
   );

@@ -1,4 +1,4 @@
-import { Modal } from "../../shared/Modal";
+import { Modal } from "@/shared/ui/Modal";
 import { useModalColumn } from "../hooks/useModalColumn";
 
 type Props = {

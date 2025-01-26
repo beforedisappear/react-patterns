@@ -1,6 +1,6 @@
 type Props = {
   text: string;
-  handleClick: () => void;
+  handleClick?: () => void;
 };
 
 export const ButtonClose = ({ text, handleClick }: Props) => (

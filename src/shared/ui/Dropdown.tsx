@@ -10,7 +10,7 @@ type Props = {
   label?: string
 }
 
-const Dropdown = ({ options, value, handleSelect, label }: Props) => {
+export const Dropdown = ({ options, value, handleSelect, label }: Props) => {
   return (
     <div>
       {label && (
@@ -33,5 +33,3 @@ const Dropdown = ({ options, value, handleSelect, label }: Props) => {
     </div>
   );
 };
-
-export default Dropdown;

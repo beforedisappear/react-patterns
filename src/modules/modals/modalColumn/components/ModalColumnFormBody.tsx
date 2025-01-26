@@ -1,8 +1,8 @@
-import { ButtonCancel } from "../../shared/ButtonCancel";
+
+import { Input } from "@/shared/ui/Input";
 import { FormActions } from "../../shared/FormActions";
-import { Input } from "../../shared/Input";
-import { ButtonSubmit } from "../../shared/ButtonSubmit";
 import { ColumnType } from "../../shared/types";
+import { Button } from "@/shared/ui/button";
 
 type Props = {
   title: string;
@@ -23,14 +23,15 @@ export const ModalColumnFormBody = ({
     <>
       <Input onChange={updateColumnTitle} label="Title" value={columnTitle} />
       <FormActions>
-        <ButtonCancel
+        <Button
+          kind="Cancel"
           text="Cancel"
           handleClick={() => {
             toggleColumnModal(false);
             updateEditingColumn(null);
           }}
         />
-        <ButtonSubmit text={title} />
+        <Button kind="Submit" text={title} />
       </FormActions>
     </>
   );

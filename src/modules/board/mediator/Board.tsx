@@ -1,25 +1,25 @@
-import { Header } from "./header/Header";
-import { Column } from "./column/components/Column";
-import { CardUnassined } from "./card/components/CardUnassined";
+import { Header } from "../header/Header";
+import { Column } from "../column/components/Column";
+import { CardUnassined } from "../card/components/CardUnassined";
 
-import { SearchColumn } from "./column/components/SearchColumn";
-import { useDragColumn } from "./column/hooks/useDragColumn";
-import { useDragCard } from "./card/hooks/useDragCard";
-import { useColumnActions } from "./column/hooks/useColumnActions";
-import { useCardActions } from "./card/hooks/useCardActions";
-import { useSearchCards } from "./card/hooks/useSearchCards";
-import { useCardEdit } from "./card/hooks/useCardEdit";
-import { useColumnEdit } from "./column/hooks/useColumnEdit";
-import { useShowUnassined } from "./card/hooks/useShowUnassigned";
+import { SearchColumn } from "../column/components/SearchColumn";
+import { useDragColumn } from "../column/hooks/useDragColumn";
+import { useDragCard } from "../card/hooks/useDragCard";
+import { useColumnActions } from "../column/hooks/useColumnActions";
+import { useCardActions } from "../card/hooks/useCardActions";
+import { useSearchCards } from "../card/hooks/useSearchCards";
+import { useCardEdit } from "../card/hooks/useCardEdit";
+import { useColumnEdit } from "../column/hooks/useColumnEdit";
+import { useShowUnassined } from "../card/hooks/useShowUnassigned";
 
-import { BoardLayout } from "./BoardLayout";
-import ColumnList from "./column/components/ColumnList";
+import { BoardLayout } from "../BoardLayout";
+import ColumnList from "../column/components/ColumnList";
 
-import { CardList } from "./card/components/CardList";
-import { Card } from "./card/components/Card";
+import { CardList } from "../card/components/CardList";
+import { Card } from "../card/components/Card";
 
-import { DragHandle } from "../../shared/Draghandle";
-import { CardType, ColumnType } from "./card/shared/types";
+import { CardType, ColumnType } from "../card/shared/types";
+import { DragHandle } from "@/shared/ui/Draghandle";
 
 type Props = {
   updateActiveColumnId: (value: string | null) => void;

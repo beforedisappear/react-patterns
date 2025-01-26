@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { ModalEvents } from "./modal-events";
 
 type Event = (arg: unknown) => void;
 
@@ -10,7 +9,6 @@ export class EventEmmiter<T extends Record<string, unknown>> {
     if (!this.events.has(event)) {
       this.events.set(event, new Set());
     }
-
     this.events.get(event)!.add(callback as Event);
   }
 
@@ -25,20 +23,16 @@ export class EventEmmiter<T extends Record<string, unknown>> {
       this.events.get(event)!.forEach((callback) => callback(data));
     }
   }
+
+  useEvent = <K extends keyof T> (
+    event: K,
+    callback: (data: T[K]) => void
+  ) => {
+    useEffect(()=>{
+      this.on(event, callback);
+      return this.off(event, callback)
+    },[event, callback])
+  }
 }
 
 
-
-type GlobalEvents = ModalEvents
-
-export const globalEventEmmiter = new EventEmmiter<GlobalEvents>()
-
-export function useEvent<K extends keyof GlobalEvents> (
-  event: K,
-  callback: (data: GlobalEvents[K]) => void
-) {
-  useEffect(()=>{
-    globalEventEmmiter.on(event, callback);
-    return globalEventEmmiter.off(event, callback)
-  },[event, callback])
-}

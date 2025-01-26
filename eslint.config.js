@@ -32,8 +32,8 @@ export default tseslint.config(
     settings: {
       "boundaries/elements": [
         {
-          type: "router",
-          pattern: "router/*",
+          type: "app",
+          pattern: "app",
         },
         {
           type: "modules",
@@ -44,6 +44,10 @@ export default tseslint.config(
           type: "interfaces",
           pattern: "interfaces/*",
         },
+        {
+          type: "shared",
+          pattern: "shared/*",
+        }
       ],
       "import/resolver": {
         typescript: {
@@ -58,8 +62,16 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["interfaces", "modules", "router"],
+              target: ["modules"],
               allow: "index.ts",
+            },
+            {
+              target: ["interfaces", "app"],
+              allow: "*",
+            },
+            {
+              target: ["shared"],
+              allow: ["*", "*/index.ts"],
             },
           ],
         },
@@ -70,12 +82,16 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              from: ["interfaces"],
-              disallow: ["router", "modules"],
+              from: ["modules"],
+              disallow: ["app"],
             },
             {
-              from: ["modules"],
-              disallow: ["router"],
+              from: ["interfaces"],
+              disallow: ["app", "modules"],
+            },
+            {
+              from: ["shared"],
+              disallow: ["interfaces", "modules", "app"],
             },
             {
               from: ["modules"],
