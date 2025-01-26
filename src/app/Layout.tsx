@@ -1,9 +1,10 @@
+import { Board } from "@/pages/board/mediator/Board";
 import "./index.css";
-import { ModalColumn } from "@/modules/modals/modalColumn/components/ModalColumn";
-import { ModalCard } from "@/modules/modals/modalCard/components/ModalCard";
-import { useModalCard } from "@/modules/modals/modalCard/hooks/useModalCard";
-import { useModalColumn } from "@/modules/modals/modalColumn/hooks/useModalColumn";
-import { Board } from "@/modules/board/mediator/Board";
+import { ModalColumn } from "@/widgets/modals/modalColumn/components/ModalColumn";
+import { ModalCard } from "@/widgets/modals/modalCard/components/ModalCard";
+import { useModalColumn } from "@/widgets/modals/modalColumn/hooks/useModalColumn";
+import { useModalCard } from "@/widgets/modals/modalCard/hooks/useModalCard";
+
 
 export const Layout = () => {
   const { updateActiveColumnId, toggleCardModal, updateEditingCard } =

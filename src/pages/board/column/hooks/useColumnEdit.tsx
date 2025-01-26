@@ -1,4 +1,4 @@
-import { useModalColumn } from "@/modules/modals/modalColumn/hooks/useModalColumn";
+import { useModalColumn } from "@/widgets/modals/modalColumn/hooks/useModalColumn";
 import { useEffect } from "react";
 
 export const useColumnEdit = () => {
