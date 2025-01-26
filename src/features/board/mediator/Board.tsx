@@ -12,7 +12,6 @@ import { useCardEdit } from "../card/hooks/useCardEdit";
 import { useColumnEdit } from "../column/hooks/useColumnEdit";
 import { useShowUnassined } from "../card/hooks/useShowUnassigned";
 
-import { BoardLayout } from "../BoardLayout";
 import ColumnList from "../column/components/ColumnList";
 
 import { CardList } from "../card/components/CardList";
@@ -75,7 +74,7 @@ export const Board = ({
   const { showUnassigned, setShowUnassigned } = useShowUnassined();
 
   return (
-    <BoardLayout>
+    <>
       <Header
         toggleColumnModal={toggleColumnModal}
         setShowUnassigned={setShowUnassigned}
@@ -145,6 +144,6 @@ export const Board = ({
           />
         )}
       </ColumnList>
-    </BoardLayout>
+    </>
   );
 };
