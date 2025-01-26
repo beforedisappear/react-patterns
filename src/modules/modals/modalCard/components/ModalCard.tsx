@@ -1,8 +1,9 @@
-import { useCardActions, useColumnActions } from "@/board";
 import { ModalCardForm } from "./ModalCardForm";
 import { ModalCardHeader } from "./ModalCardHeader";
 import { ModalCardView } from "./ModalCardView";
 import { useModalCard } from "../hooks/useModalCard";
+import { useCardActions } from "@/modules/board/card/hooks/useCardActions";
+import { useColumnActions } from "@/modules/board/column/hooks/useColumnActions";
 
 export const ModalCard = () => {
   const { createCard, updateCard } = useCardActions();

@@ -67,13 +67,10 @@ export default tseslint.config(
       "boundaries/element-types": [
         2,
         {
-          // disallow all local imports by default
           default: "disallow",
           rules: [
             {
-              // from helper elements
               from: ["interfaces"],
-              // allow importing helper elements
               disallow: ["router", "modules"],
             },
             {

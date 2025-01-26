@@ -1,12 +1,4 @@
-<<<<<<< HEAD:src/modules/board/column/components/Column.tsx
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
-=======
 import { ColumnType } from "../shared/types";
->>>>>>> 4127e2c (lesson-17: bounded types):src/board/column/components/Column.tsx
 type Props = {
   column: ColumnType;
   onColumnDragStart: (e: React.DragEvent, column: ColumnType) => void;
