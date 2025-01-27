@@ -65,13 +65,6 @@
       "order": 5
     },
     {
-      "id": "card-7",
-      "title": "Add Search Feature",
-      "description": "Implement global search with filters and sorting",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 0
-    },
-    {
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
@@ -83,28 +76,28 @@
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
       "columnId": "col2",
-      "order": 2
+      "order": 3
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 3
+      "order": 4
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 4
+      "order": 2
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-13",
@@ -133,13 +126,6 @@
       "description": "Perform security audit and fix vulnerabilities",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
       "order": 1
-    },
-    {
-      "id": "card-17",
-      "title": "Backup System",
-      "description": "Implement automated backup and recovery system",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 3
     },
     {
       "id": "card-18",

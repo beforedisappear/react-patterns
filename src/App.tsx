@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Cards } from "./components/card";
-import { ColumnModal } from "./components/column-modal";
-import { CardModal } from "./components/card-modal";
+import { ColumnModal, MODAL_COLUMN } from "./components/column-modal";
+import { CardModal, MODAL_CARD } from "./components/card-modal";
 import { Column } from "./components/column";
 import { CardItem } from "./components/card-item";
 import { Header } from "./components/header";
@@ -10,6 +10,7 @@ import { useDragAndDropColumn } from "./hooks/use-dragAndDrop-column";
 import { useCards } from "./hooks/use-card";
 import { useColumn } from "./hooks/useColumn";
 import { useDragAndDropCard } from "./hooks/use-dragAndDrop-card";
+import { useModal } from "./shared/modal/useModal";
 
 export interface Card {
   id: string;
@@ -56,8 +57,6 @@ function App() {
   } = useDragAndDropCard(cards, updateCard, setCards);
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
@@ -69,6 +68,8 @@ function App() {
   const [cardTitle, setCardTitle] = useState("");
   const [cardDescription, setCardDescription] = useState("");
   const [cardColumnId, setCardColumnId] = useState<string>("");
+
+  const { openModal } = useModal();
 
   useEffect(() => {
     localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
@@ -111,7 +112,7 @@ function App() {
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="mb-8">
         <Header
-          setIsColumnModalOpen={setIsColumnModalOpen}
+          setIsColumnModalOpen={() => openModal(MODAL_COLUMN)}
           setShowUnassigned={setShowUnassigned}
           setSearchQuery={setSearchQuery}
           showUnassigned={showUnassigned}
@@ -125,12 +126,12 @@ function App() {
               handleColumnDrop={handleColumnDrop}
               handleDragEnd={handleDragEndColumn}
               setEditingColumn={setEditingColumn}
-              setIsColumnModalOpen={setIsColumnModalOpen}
+              setIsColumnModalOpen={() => openModal(MODAL_COLUMN)}
               deleteColumn={deleteColumn}
               handleCardDragOver={handleCardDragOver}
               handleCardDrop={handleCardDrop}
               setActiveColumnId={setActiveColumnId}
-              setIsCardModalOpen={setIsCardModalOpen}
+              setIsCardModalOpen={() => openModal(MODAL_CARD)}
               column={column}
               dragOverColumnId={dragOverColumnId}
               draggedCard={draggedCard}
@@ -148,7 +149,7 @@ function App() {
                   renderCardItem={(card) => (
                     <CardItem
                       setEditingCard={setEditingCard}
-                      setIsCardModalOpen={setIsCardModalOpen}
+                      setIsCardModalOpen={() => openModal(MODAL_CARD)}
                       deleteCard={deleteCard}
                       card={card}
                     />
@@ -180,7 +181,7 @@ function App() {
                   >
                     <CardItem
                       setEditingCard={setEditingCard}
-                      setIsCardModalOpen={setIsCardModalOpen}
+                      setIsCardModalOpen={() => openModal(MODAL_CARD)}
                       deleteCard={deleteCard}
                       card={card}
                     />
@@ -192,36 +193,30 @@ function App() {
         </div>
 
         {/* Modals */}
-        {isColumnModalOpen && (
-          <ColumnModal
-            editingColumn={editingColumn}
-            setIsColumnModalOpen={setIsColumnModalOpen}
-            setEditingColumn={setEditingColumn}
-            updateColumn={updateColumn}
-            createColumn={createColumn}
-            setColumnTitle={setColumnTitle}
-            columnTitle={columnTitle}
-          />
-        )}
+        <ColumnModal
+          editingColumn={editingColumn}
+          setEditingColumn={setEditingColumn}
+          updateColumn={updateColumn}
+          createColumn={createColumn}
+          setColumnTitle={setColumnTitle}
+          columnTitle={columnTitle}
+        />
 
-        {isCardModalOpen && (
-          <CardModal
-            editingCard={editingCard}
-            setEditingCard={setEditingCard}
-            setActiveColumnId={setActiveColumnId}
-            updateCard={updateCard}
-            setCardTitle={setCardTitle}
-            setCardDescription={setCardDescription}
-            setCardColumnId={setCardColumnId}
-            createCard={createCard}
-            cardColumnId={cardColumnId}
-            activeColumnId={activeColumnId}
-            cardDescription={cardDescription}
-            cardTitle={cardTitle}
-            columns={columns}
-            setIsCardModalOpen={setIsCardModalOpen}
-          />
-        )}
+        <CardModal
+          editingCard={editingCard}
+          setEditingCard={setEditingCard}
+          setActiveColumnId={setActiveColumnId}
+          updateCard={updateCard}
+          setCardTitle={setCardTitle}
+          setCardDescription={setCardDescription}
+          setCardColumnId={setCardColumnId}
+          createCard={createCard}
+          cardColumnId={cardColumnId}
+          activeColumnId={activeColumnId}
+          cardDescription={cardDescription}
+          cardTitle={cardTitle}
+          columns={columns}
+        />
       </div>
     </div>
   );
