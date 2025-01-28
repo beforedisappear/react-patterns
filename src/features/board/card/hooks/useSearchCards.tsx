@@ -1,4 +1,4 @@
-import { CardType, ColumnType } from "@/interfaces/types";
+import { CardType, ColumnType } from "@/kernel/types";
 import { useState } from "react";
 
 export const useSearchCards = (cards: CardType[], columns: ColumnType[]) => {

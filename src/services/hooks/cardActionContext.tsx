@@ -1,4 +1,4 @@
-import { CardType } from "@/interfaces/types";
+import { CardType } from "@/kernel/types";
 import React from "react";
 
 export interface CardsApi {

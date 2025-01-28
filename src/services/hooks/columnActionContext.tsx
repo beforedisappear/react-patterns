@@ -1,4 +1,4 @@
-import { ColumnType } from "@/interfaces/events";
+import { ColumnType } from "@/kernel/events";
 import React from "react";
 
 export interface ColumnsApi {

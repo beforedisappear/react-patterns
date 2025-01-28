@@ -14,7 +14,7 @@ import { Card } from "../card/components/Card";
 import { DragHandle } from "@/shared/ui/Draghandle";
 import { useCardActions } from "@/services/hooks/useCardActions";
 import { useColumnActions } from "@/services/hooks/useColumnActions";
-import { CardType, ColumnType } from "@/interfaces/types";
+import { CardType, ColumnType } from "@/kernel/types";
 
 type Props = {
   updateActiveColumnId: (value: string | null) => void;

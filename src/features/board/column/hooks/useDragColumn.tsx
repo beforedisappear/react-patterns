@@ -1,4 +1,4 @@
-import { ColumnType } from "@/interfaces/types";
+import { ColumnType } from "@/kernel/types";
 import { useState } from "react";
 
 
