@@ -16,6 +16,7 @@ import { useCardActions } from "@/services/hooks/useCardActions";
 import { useColumnActions } from "@/services/hooks/useColumnActions";
 import { CardType, ColumnType } from "@/kernel/types";
 
+
 type Props = {
   updateActiveColumnId: (value: string | null) => void;
   toggleCardModal: (value: boolean) => void;

@@ -4,7 +4,7 @@ import { ModalCard } from "@/features/manage-board/modalCard/components/ModalCar
 import { useModalColumn } from "@/features/manage-board/modalColumn/hooks/useModalColumn";
 import { Board } from "@/features/board/mediator/Board";
 
-export const Layout = () => {
+export const BoardPage = () => {
   const { updateActiveColumnId, toggleCardModal, updateEditingCard } =
     useModalCard();
   const { toggleColumnModal, updateEditingColumn } = useModalColumn();
