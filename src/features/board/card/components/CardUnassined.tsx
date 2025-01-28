@@ -1,5 +1,5 @@
+import { CardType, ColumnType } from "@/interfaces/types";
 import { CardUnassinedItem } from "./CardUnassinedItem";
-import { CardType, ColumnType } from "../shared/types";
 
 type Props = {
   sortByOrder: <

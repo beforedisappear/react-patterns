@@ -1,4 +1,5 @@
-import { CardType } from "../shared/types";
+import { CardType } from "@/interfaces/types";
+
 
 type Props = {
   columnId: string;

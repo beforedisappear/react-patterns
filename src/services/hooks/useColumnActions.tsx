@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useColumnsApi } from "./columnActionContext";
-import { ColumnType } from "../shared/types";
+import { ColumnType } from "@/interfaces/types";
 
 export const useColumnActions = () => {
   const [columns, setColumns] = useState<ColumnType[]>([]);

@@ -1,4 +1,5 @@
-import { ColumnType } from "../shared/types";
+import { ColumnType } from "@/interfaces/types";
+
 type Props = {
   column: ColumnType;
   onColumnDragStart: (e: React.DragEvent, column: ColumnType) => void;

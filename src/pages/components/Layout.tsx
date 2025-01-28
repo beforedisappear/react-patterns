@@ -1,11 +1,8 @@
 import { useModalCard } from "@/features/manage-board/modalCard/hooks/useModalCard";
-
 import { ModalColumn } from "@/features/manage-board/modalColumn/components/ModalColumn";
 import { ModalCard } from "@/features/manage-board/modalCard/components/ModalCard";
 import { useModalColumn } from "@/features/manage-board/modalColumn/hooks/useModalColumn";
 import { Board } from "@/features/board/mediator/Board";
-
-
 
 export const Layout = () => {
   const { updateActiveColumnId, toggleCardModal, updateEditingCard } =

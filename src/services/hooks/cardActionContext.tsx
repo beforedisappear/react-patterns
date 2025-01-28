@@ -1,5 +1,5 @@
+import { CardType } from "@/interfaces/types";
 import React from "react";
-import { CardType } from "../shared/types";
 
 export interface CardsApi {
   fetchCards: () => Promise<CardType[]>;

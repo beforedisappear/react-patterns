@@ -1,5 +1,5 @@
+import { CardType } from "@/interfaces/types";
 import { useState } from "react";
-import { CardType } from "../shared/types";
 
 export const useDragCard = (
   cards: CardType[],

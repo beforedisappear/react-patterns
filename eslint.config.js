@@ -46,6 +46,19 @@ export default tseslint.config(
           capture: ["feature"],
         },
         {
+          type: "services",
+          pattern: "services/",
+          capture: ["service"],
+        },
+        {
+          type: "hooks",
+          pattern: "services/hooks/*"
+        },
+        {
+          type: "api",
+          pattern: "services/api/*"
+        },
+        {
           type: "interfaces",
           pattern: "interfaces/*",
         },
@@ -67,8 +80,8 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["pages", "features"],
-              allow: "index.ts",
+              target: ["pages", "features", "services"],
+              allow: ["index.ts"],
             },
             {
               target: ["interfaces", "app"],
@@ -95,12 +108,27 @@ export default tseslint.config(
               disallow: ["app", "pages"],
             },
             {
-              from: ["interfaces"],
+              from: ["services"],
+              allow: ["services", "hooks", "api"],
               disallow: ["app", "pages", "features"],
             },
             {
+              from: ["hooks"],
+              allow: ["services", "hooks", "api"],
+              disallow: ["app", "pages", "features"],
+            },
+            {
+              from: ["api"],
+              allow: ["services", "hooks", "api"],
+              disallow: ["app", "pages", "features"],
+            },
+            {
+              from: ["interfaces"],
+              disallow: ["app", "pages", "features", "services"],
+            },
+            {
               from: ["shared"],
-              disallow: [ "app", "pages", "pages", "interfaces"],
+              disallow: [ "app", "pages", "pages", "services", "interfaces"],
             },
             {
               from: ["pages"],

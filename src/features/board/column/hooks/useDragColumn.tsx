@@ -1,5 +1,6 @@
+import { ColumnType } from "@/interfaces/types";
 import { useState } from "react";
-import { ColumnType } from "../shared/types";
+
 
 export const useDragColumn = (
   columns: ColumnType[],

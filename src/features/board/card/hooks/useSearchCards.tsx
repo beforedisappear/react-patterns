@@ -1,5 +1,5 @@
+import { CardType, ColumnType } from "@/interfaces/types";
 import { useState } from "react";
-import { CardType, ColumnType } from "../shared/types";
 
 export const useSearchCards = (cards: CardType[], columns: ColumnType[]) => {
   const [searchQuery, setSearchQuery] = useState("");

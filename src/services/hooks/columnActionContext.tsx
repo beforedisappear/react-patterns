@@ -1,5 +1,5 @@
+import { ColumnType } from "@/interfaces/events";
 import React from "react";
-import { ColumnType } from "../shared/types";
 
 export interface ColumnsApi {
   fetchColumns: () => Promise<ColumnType[]>;

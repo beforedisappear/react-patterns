@@ -1,4 +1,5 @@
-import { useColumnActions } from "@/features/board/column/hooks/useColumnActions";
+
+import { useColumnActions } from "@/services";
 import { ModalColumnForm } from "./ModalColumnForm";
 import { ModalColumnHeader } from "./ModalColumnHeader";
 import { ModalColumnView } from "./ModalColumnView";
