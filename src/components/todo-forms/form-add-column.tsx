@@ -1,25 +1,23 @@
-import { FormEvent } from "react";
+import { FormEvent, useState } from "react";
 import { Column } from "../../App";
 
 interface FormAddColumnProps {
   editingColumn: Column | null;
-  columnTitle: string;
   onUpdateColumn: (d: string, title: string, order: number) => void;
   onCreateColumn: (title: string) => void;
-  setColumnTitle: (value: React.SetStateAction<string>) => void;
   onCancel: () => void;
   onReset: () => void;
 }
 
 export const FormAddColumn = ({
   editingColumn,
-  columnTitle,
   onUpdateColumn,
   onCreateColumn,
-  setColumnTitle,
   onCancel,
   onReset,
 }: FormAddColumnProps) => {
+  const [columnTitle, setColumnTitle] = useState(editingColumn?.title || "");
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 

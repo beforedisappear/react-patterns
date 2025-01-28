@@ -72,13 +72,13 @@ function App() {
     fetchCards();
   }, []);
 
-  useEffect(() => {
-    if (editingColumn) {
-      setColumnTitle(editingColumn.title);
-    } else {
-      setColumnTitle("");
-    }
-  }, [editingColumn]);
+  // useEffect(() => {
+  //   if (editingColumn) {
+  //     setColumnTitle(editingColumn.title);
+  //   } else {
+  //     setColumnTitle("");
+  //   }
+  // }, [editingColumn]);
 
   // useEffect(() => {
   //   if (editingCard) {
@@ -532,10 +532,8 @@ function App() {
             form={
               <FormAddColumn
                 editingColumn={editingColumn}
-                columnTitle={columnTitle}
                 onUpdateColumn={updateColumn}
                 onCreateColumn={createColumn}
-                setColumnTitle={setColumnTitle}
                 onCancel={() => {
                   setIsColumnModalOpen(false);
                   setEditingColumn(null);
