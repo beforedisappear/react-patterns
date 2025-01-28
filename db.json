@@ -2,7 +2,7 @@
   "columns": [
     {
       "id": "col1",
-      "title": "To Do",
+      "title": "g",
       "order": 0
     },
     {
@@ -19,31 +19,35 @@
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
       "title": "Review",
       "order": 2
-    },
-    {
-      "id": "6581be67-5f49-4154-9d02-0f7d14daafe8",
-      "title": "adsasdad",
-      "order": 4
-    },
-    {
-      "id": "ee4239ba-db8f-4bb0-a8c0-734d39a99b34",
-      "title": "asdadsad",
-      "order": 5
     }
   ],
   "cards": [
     {
-      "id": "card-6",
-      "title": "Optimize Performance",
-      "description": "Improve page load times and reduce bundle size",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "id": "f0d1fc79-150c-4745-a5f3-f0f98663ece6",
+      "columnId": null,
+      "title": "asd",
+      "description": "f",
+      "order": 1
+    },
+    {
+      "id": "d7136cf2-5f36-41d2-8062-9228b828381f",
+      "columnId": null,
+      "title": "1",
+      "description": "1",
       "order": 0
     },
     {
-      "id": "4248fc20-7da6-4d9a-af13-f8609cb9a059",
-      "columnId": "6581be67-5f49-4154-9d02-0f7d14daafe8",
-      "title": "asfdafsaf",
-      "description": "asda",
+      "id": "067ae2e3-cd98-4e60-925f-f1e3bea60893",
+      "columnId": "col3",
+      "title": "1",
+      "description": "1",
+      "order": 0
+    },
+    {
+      "id": "580fb392-9883-4873-98e6-c63b4b6849aa",
+      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "title": "g",
+      "description": "g",
       "order": 0
     }
   ]

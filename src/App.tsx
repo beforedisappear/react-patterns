@@ -59,9 +59,9 @@ function App() {
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
   const [columnTitle, setColumnTitle] = useState("");
-  const [cardTitle, setCardTitle] = useState("");
-  const [cardDescription, setCardDescription] = useState("");
-  const [cardColumnId, setCardColumnId] = useState<string>("");
+  // const [cardTitle, setCardTitle] = useState("");
+  // const [cardDescription, setCardDescription] = useState("");
+  // const [cardColumnId, setCardColumnId] = useState<string>("");
 
   useEffect(() => {
     localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
@@ -80,17 +80,17 @@ function App() {
     }
   }, [editingColumn]);
 
-  useEffect(() => {
-    if (editingCard) {
-      setCardTitle(editingCard.title);
-      setCardDescription(editingCard.description);
-      setCardColumnId(editingCard.columnId ?? "");
-    } else {
-      setCardTitle("");
-      setCardDescription("");
-      setCardColumnId(activeColumnId || "");
-    }
-  }, [editingCard, activeColumnId]);
+  // useEffect(() => {
+  //   if (editingCard) {
+  //     setCardTitle(editingCard.title);
+  //     setCardDescription(editingCard.description);
+  //     setCardColumnId(editingCard.columnId ?? "");
+  //   } else {
+  //     setCardTitle("");
+  //     setCardDescription("");
+  //     setCardColumnId(activeColumnId || "");
+  //   }
+  // }, [editingCard, activeColumnId]);
 
   const fetchColumns = async () => {
     const response = await fetch(`${API_BASE_URL}/columns`);
@@ -560,17 +560,9 @@ function App() {
             }}
             form={
               <FormAddCard
-                changeActions={{
-                  setCardTitle,
-                  setCardDescription,
-                  setCardColumnId,
-                }}
                 activeColumnId={activeColumnId}
-                cardDescription={cardDescription}
-                cardTitle={cardTitle}
                 onCreateCard={createCard}
                 onUpdateCard={updateCard}
-                cardColumnId={cardColumnId}
                 columns={columns}
                 editingCard={editingCard}
                 onCancel={() => {

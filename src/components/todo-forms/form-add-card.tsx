@@ -1,20 +1,10 @@
-import { FormEvent, SetStateAction } from "react";
+import { FormEvent, useState } from "react";
 import { Card, Column } from "../../App";
-
-interface FormChangeInputs {
-  setCardTitle: (value: SetStateAction<string>) => void;
-  setCardDescription: (value: SetStateAction<string>) => void;
-  setCardColumnId: (value: SetStateAction<Card["id"]>) => void;
-}
 
 interface FormAddCardProps {
   editingCard: Card | null;
-  cardTitle: string;
-  cardDescription: string;
   columns: Column[];
-  cardColumnId: Card["id"];
   activeColumnId: Card["id"] | null;
-  changeActions: FormChangeInputs;
   onUpdateCard: (
     id: string,
     title: string,
@@ -27,30 +17,36 @@ interface FormAddCardProps {
   onReset: () => void;
 }
 
+interface IFormData {
+  title: string;
+  description: string;
+  columnId: Column["id"];
+}
+
 export const FormAddCard = ({
-  cardColumnId,
   columns,
   editingCard,
   onUpdateCard,
   onCreateCard,
-  changeActions,
-  cardTitle,
-  cardDescription,
   activeColumnId,
   onCancel,
   onReset,
 }: FormAddCardProps) => {
-  const { setCardTitle, setCardDescription, setCardColumnId } = changeActions;
+  const [formData, setFormData] = useState<IFormData>({
+    title: editingCard?.title || "",
+    description: editingCard?.description || "",
+    columnId: editingCard?.columnId || "",
+  });
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const columnId = editingCard ? cardColumnId : activeColumnId;
+    const columnId = editingCard ? formData.columnId : activeColumnId;
 
     if (editingCard) {
       onUpdateCard(
         editingCard.id,
-        cardTitle,
-        cardDescription,
+        formData.title,
+        formData.description,
         columnId === "" ? null : columnId,
         editingCard.order,
       );
@@ -58,7 +54,7 @@ export const FormAddCard = ({
       if (!columnId) {
         return;
       }
-      onCreateCard(columnId, cardTitle, cardDescription);
+      onCreateCard(columnId, formData.title, formData.description);
     }
 
     onCancel();
@@ -71,8 +67,10 @@ export const FormAddCard = ({
         <label className="block text-sm font-medium text-gray-700">Title</label>
         <input
           type="text"
-          value={cardTitle}
-          onChange={(e) => setCardTitle(e.target.value)}
+          value={formData.title}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, title: e.target.value }))
+          }
           className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
           required
           autoFocus
@@ -83,8 +81,10 @@ export const FormAddCard = ({
           Description
         </label>
         <textarea
-          value={cardDescription}
-          onChange={(e) => setCardDescription(e.target.value)}
+          value={formData.description}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, description: e.target.value }))
+          }
           className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
           rows={3}
           required
@@ -96,8 +96,10 @@ export const FormAddCard = ({
             Column
           </label>
           <select
-            value={cardColumnId}
-            onChange={(e) => setCardColumnId(e.target.value)}
+            value={formData.columnId}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, columnId: e.target.value }))
+            }
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
           >
             <option value="">No Column</option>
