@@ -1,9 +1,9 @@
 
 import { useColumnActions } from "@/services";
-import { ModalColumnHeader } from "./ModalColumnHeader";
-import { ModalColumnView } from "./ModalColumnView";
-import { ModalColumnFormUpdate } from "./ModalColumnFormUpdate";
-import { ModalColumnFormCreate } from "./ModalColumnFormCreate";
+import { ModalColumnHeader } from "../ui/ModalColumnHeader";
+import { ModalColumnView } from "../ui/ModalColumnView";
+import { ModalColumnFormUpdate } from "../ui/ModalColumnFormUpdate";
+import { ModalColumnFormCreate } from "../ui/ModalColumnFormCreate";
 import { useModalColumn } from "../model/useModalColumn";
 
 export const ModalColumn = () => {

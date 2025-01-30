@@ -1,5 +1,5 @@
-export { ModalCard } from "./manage-board/modalCard/ui/ModalCard"
+export { ModalCard } from "./manage-board/modalCard/compose/ModalCard"
 export { useModalCard }  from "./manage-board/modalCard/model/useModalCard"
-export { ModalColumn } from "./manage-board/modalColumn/ui/ModalColumn"
+export { ModalColumn } from "./manage-board/modalColumn/compose/ModalColumn"
 export { useModalColumn } from "./manage-board/modalColumn/model/useModalColumn"
 export { Board } from "./board/mediator/Board"

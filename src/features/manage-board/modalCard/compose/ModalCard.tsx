@@ -1,10 +1,12 @@
 import { ModalCardHeader } from "./ModalCardHeader";
-import { ModalCardView } from "./ModalCardView";
+import { ModalCardView } from "../ui/ModalCardView";
 import { useModalCard } from "../model/useModalCard";
 import { useCardActions } from "@/services/hooks/useCardActions";
 import { useColumnActions } from "@/services/hooks/useColumnActions";
-import { ModalCardFormUpdate } from "./ModalCardFormUpdate";
-import { ModalCardFormCreate } from "./ModalCardFormCreate";
+import { ModalCardFormUpdate } from "../ui/ModalCardFormUpdate";
+import { ModalCardFormCreate } from "../ui/ModalCardFormCreate";
+import { ModalCardHeaderUpdate } from "../ui/ModalCardHeaderUpdate";
+import { ModalCardHeaderCreate } from "../ui/ModalCardHeaderCreate";
 
 
 export const ModalCard = () => {
@@ -14,7 +16,7 @@ export const ModalCard = () => {
 
   return (
     <ModalCardView
-      modalHeader={<ModalCardHeader editingCard={editingCard} />}
+      modalHeader={editingCard ? <ModalCardHeaderUpdate /> : <ModalCardHeaderCreate />}
       modalForm={
         editingCard ? (
           <ModalCardFormUpdate updateCard={updateCard} columns={columns} />
