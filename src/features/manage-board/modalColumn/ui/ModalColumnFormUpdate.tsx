@@ -1,7 +1,7 @@
 import { Form } from "../../shared/Form";
 import { ModalColumnFormBody } from "./ModalColumnFormBody";
-import { useHandleSubmitUpdate } from "../hooks/useHandleSubmitUpdate";
-import { useModalColumn } from "../hooks/useModalColumn";
+import { useHandleSubmitUpdate } from "../model/useHandleSubmitUpdate";
+import { useModalColumn } from "../model/useModalColumn";
 
 type Props = {
   updateColumn: (id: string, order: number, title?: string) => Promise<void>;

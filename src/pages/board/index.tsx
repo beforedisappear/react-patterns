@@ -1,8 +1,8 @@
-import { useModalCard } from "@/features/manage-board/modalCard/hooks/useModalCard";
-import { ModalColumn } from "@/features/manage-board/modalColumn/components/ModalColumn";
-import { ModalCard } from "@/features/manage-board/modalCard/components/ModalCard";
-import { useModalColumn } from "@/features/manage-board/modalColumn/hooks/useModalColumn";
-import { Board } from "@/features/board/mediator/Board";
+import { useModalCard } from "@/features/index"
+import { ModalColumn } from "@/features/index";
+import { ModalCard } from "@/features/index";
+import { useModalColumn } from "@/features/index";
+import { Board } from "@/features/index";
 
 export const BoardPage = () => {
   const { updateActiveColumnId, toggleCardModal, updateEditingCard } =

@@ -1,4 +1,4 @@
-import { useModalColumn } from "../hooks/useModalColumn";
+import { useModalColumn } from "../model/useModalColumn";
 
 export const ModalColumnHeader = () => {
   const { toggleColumnModal, updateEditingColumn, editingColumn } =

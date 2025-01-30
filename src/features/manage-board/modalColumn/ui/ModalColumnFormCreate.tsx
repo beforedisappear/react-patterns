@@ -1,6 +1,6 @@
 import { ModalColumnFormBody } from "./ModalColumnFormBody";
-import { useHandleSubmitCreate } from "../hooks/useHandleSubmitCreate";
-import { useModalColumn } from "../hooks/useModalColumn";
+import { useHandleSubmitCreate } from "../model/useHandleSubmitCreate";
+import { useModalColumn } from "../model/useModalColumn";
 import { Form } from "../../shared/Form";
 
 type Props = {

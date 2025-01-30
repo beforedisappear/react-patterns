@@ -6,7 +6,7 @@ interface ModalCardState {
   editingCard: CardType | null;
   columnTitle: string;
   toggleCardModal: (value: boolean) => void;
-  updateEditingCard: (value: Card | null) => void;
+  updateEditingCard: (value: CardType | null) => void;
   updateColumnTitle: (value: string) => void;
   activeColumnId: string | null;
   updateActiveColumnId: (value: string | null) => void;

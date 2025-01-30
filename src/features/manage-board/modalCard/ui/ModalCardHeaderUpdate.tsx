@@ -1,12 +1,12 @@
 import { Button } from "@/shared/ui/button";
 import { ModalHeader } from "../../shared/ModalHeader";
-import { useModalCard } from "../hooks/useModalCard";
+import { useModalCard } from "../model/useModalCard";
 
-export const ModalCardHeaderCreate = () => {
+export const ModalCardHeaderUpdate = () => {
   const { toggleCardModal, updateEditingCard, updateActiveColumnId } =
     useModalCard();
   return (
-    <ModalHeader title="Add Card">
+    <ModalHeader title="Edit Card">
       <Button
         kind="Close"
         handleClick={() => {

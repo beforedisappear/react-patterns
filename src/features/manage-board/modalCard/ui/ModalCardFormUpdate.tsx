@@ -1,7 +1,7 @@
 import { Form } from "../../shared/Form";
 import { FormActions } from "../../shared/FormActions";
-import { useHandleSubmitUpdate } from "../hooks/useHandleSubmitUpdate";
-import { useModalCard } from "../hooks/useModalCard";
+import { useHandleSubmitUpdate } from "../model/useHandleSubmitUpdate";
+import { useModalCard } from "../model/useModalCard";
 import { ColumnType } from "../../shared/types";
 import { Button } from "@/shared/ui/button";
 import { Dropdown } from "@/shared/ui/Dropdown";

@@ -1,5 +1,5 @@
 import { Modal } from "@/shared/ui/Modal";
-import { useModalColumn } from "../hooks/useModalColumn";
+import { useModalColumn } from "../model/useModalColumn";
 
 type Props = {
   modalHeader: React.ReactNode;

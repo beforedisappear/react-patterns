@@ -1,5 +1,5 @@
 import { Modal } from "@/shared/ui/Modal";
-import { useModalCard } from "../hooks/useModalCard";
+import { useModalCard } from "../model/useModalCard";
 
 type Props = {
   modalHeader: React.ReactNode;

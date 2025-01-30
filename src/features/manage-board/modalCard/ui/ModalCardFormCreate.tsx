@@ -1,7 +1,7 @@
 import { Form } from "../../shared/Form";
 import { FormActions } from "../../shared/FormActions";
-import { useHandleSubmitCreate } from "../hooks/useHandleSubmitCreate";
-import { useModalCard } from "../hooks/useModalCard";
+import { useHandleSubmitCreate } from "../model/useHandleSubmitCreate";
+import { useModalCard } from "../model/useModalCard";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/Input";
 import { TextArea } from "@/shared/ui/TextArea";
