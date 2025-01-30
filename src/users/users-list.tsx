@@ -14,7 +14,10 @@ interface UsersListSelectProps {
   selectedUserId?: string;
 }
 
-export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectProps) {
+export function UsersListSelect({
+  onSelect,
+  selectedUserId,
+}: UsersListSelectProps) {
   const [users, setUsers] = useState<User[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -33,17 +36,18 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
     }
   };
 
-  const selectedUser = users.find(user => user.id === selectedUserId);
-  
-  const filteredUsers = users.filter(user =>
-    user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.role.toLowerCase().includes(searchQuery.toLowerCase())
+  const selectedUser = users.find((user) => user.id === selectedUserId);
+
+  const filteredUsers = users.filter(
+    (user) =>
+      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.role.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
     <div className="relative">
-      <div 
+      <div
         className="border rounded p-2 cursor-pointer flex justify-between items-center"
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
       >
@@ -54,7 +58,12 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
           stroke="currentColor"
           viewBox="0 0 24 24"
         >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M19 9l-7 7-7-7"
+          />
         </svg>
       </div>
 
@@ -91,7 +100,7 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
   );
 }
 
-function UsersList() {
+export function UsersList() {
   const [users, setUsers] = useState<User[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -151,7 +160,9 @@ function UsersList() {
         body: JSON.stringify({ name, email, role }),
       });
       const updatedUser = await response.json();
-      setUsers(users.map(user => user.id === editingUser.id ? updatedUser : user));
+      setUsers(
+        users.map((user) => (user.id === editingUser.id ? updatedUser : user)),
+      );
       setIsModalOpen(false);
       resetForm();
     } catch (error) {
@@ -162,7 +173,7 @@ function UsersList() {
   const deleteUser = async (id: string) => {
     try {
       await fetch(`${API_BASE_URL}/users/${id}`, { method: "DELETE" });
-      setUsers(users.filter(user => user.id !== id));
+      setUsers(users.filter((user) => user.id !== id));
     } catch (error) {
       console.error("Error deleting user:", error);
     }
@@ -175,10 +186,11 @@ function UsersList() {
     setRole("");
   };
 
-  const filteredUsers = users.filter(user =>
-    user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.role.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredUsers = users.filter(
+    (user) =>
+      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.role.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
@@ -288,5 +300,3 @@ function UsersList() {
     </div>
   );
 }
-
-export default UsersList;

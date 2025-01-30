@@ -1,11 +1,11 @@
 export function HeaderActions({
   showUnassigned,
-  onAddColumn,
   onShowUnassigned,
+  onAddColumn,
 }: {
   showUnassigned: boolean;
-  onAddColumn: () => void;
   onShowUnassigned: () => void;
+  onAddColumn: () => void;
 }) {
   return (
     <div className="flex gap-4 items-center">

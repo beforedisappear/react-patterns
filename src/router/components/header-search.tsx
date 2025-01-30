@@ -1,9 +1,9 @@
 export function HeaderSearch({
   searchQuery,
-  onSearch,
+  onChangeSearch,
 }: {
   searchQuery: string;
-  onSearch: (query: string) => void;
+  onChangeSearch: (q: string) => void;
 }) {
   return (
     <div className="w-64">
@@ -11,7 +11,7 @@ export function HeaderSearch({
         type="text"
         placeholder="Search cards..."
         value={searchQuery}
-        onChange={(e) => onSearch(e.target.value)}
+        onChange={(e) => onChangeSearch(e.target.value)}
         className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
     </div>

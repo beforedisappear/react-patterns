@@ -1,39 +1,33 @@
-import { useState, useEffect } from "react";
-import { useDnd } from "./hooks/use-dnd";
-import { Header } from "./components/header";
-import { HeaderActions } from "./components/header-actions";
-import { HeaderSearch } from "./components/header-search";
-import { Layout } from "./components/layout";
-import { ColumnHeader } from "./components/column-header";
-import { ColumnActionsHeader } from "./components/column-actions-header";
-import { ColumnSearch } from "./components/column-search";
-import { CardBody } from "./components/card-body";
-import { CardActions } from "./components/card-actions";
-import { ColumnActionsFooter } from "./components/column-actions-footer";
-import { ColumnItem } from "./components/column-item";
-import { ColumnsList } from "./components/columns-list";
-import { CardItem } from "./components/card-item";
-import { ColumnContentLayout } from "./components/column-content-layout";
-import { ColumnItemUnassigned } from "./components/column-item-unassigned";
-import { useSearch } from "./hooks/use-search";
+import { useDnd } from "../hooks/use-dnd";
+import { ColumnHeader } from "./column-header";
+import { ColumnActionsHeader } from "./column-actions-header";
+import { ColumnSearch } from "./column-search";
+import { CardBody } from "./card-body";
+import { CardActions } from "./card-actions";
+import { ColumnActionsFooter } from "./column-actions-footer";
+import { ColumnItem } from "./column-item";
+import { ColumnsList } from "./columns-list";
+import { CardItem } from "./card-item";
+import { ColumnContentLayout } from "./column-content-layout";
+import { ColumnItemUnassigned } from "./column-item-unassigned";
 import {
   useModalOpen,
-  ModalProvider,
   AddColumnModal,
   AddCardModal,
   EditColumnModal,
   EditCardModal,
-} from "./modals";
-import { useCards } from "./hooks/use-cards";
-import { useColumns } from "./hooks/use-columns";
+} from "../../modals";
+import { useCards } from "../hooks/use-cards";
+import { useColumns } from "../hooks/use-columns";
+import { useSearchColumn } from "../hooks/use-search-column";
+import { useUnassignedStorageContext } from "./unassigned-storage-context";
+import { useSearchBoardContext } from "./search-board-context";
+import { useSort } from "../hooks/use-sort";
+import { useFilter } from "../hooks/use-filter";
 
-function AppAgile() {
-  const {
-    searchQuery,
-    columnSearchQueries,
-    setSearchQuery,
-    setColumnSearchQueries,
-  } = useSearch();
+export function Board() {
+  const { columnSearchQueries, setColumnSearchQueries } = useSearchColumn();
+  const { searchQuery } = useSearchBoardContext();
 
   const {
     cards,
@@ -42,12 +36,23 @@ function AppAgile() {
     deleteCard,
     moveCardsToUnassignedColumn,
     moveCards,
-    getColumnCards,
-  } = useCards({ searchQuery, columnSearchQueries });
+  } = useCards();
 
   const { columns, createColumn, updateColumn, deleteColumn, moveColumns } =
     useColumns({
       moveCardsToUnassignedColumn,
+    });
+
+  const { filteredCards } = useFilter({
+    cards,
+    searchQuery,
+    columnSearchQueries,
+  });
+
+  const { getSortedCardsInColumn, sortedColumns, sortedUnassignedCards } =
+    useSort({
+      cards: filteredCards,
+      columns,
     });
 
   const {
@@ -64,39 +69,15 @@ function AppAgile() {
     resetDnd,
   } = useDnd({ moveColumns, moveCards });
 
-  const {
-    openAddCardModal,
-    openAddColumnModal,
-    openEditCardModal,
-    openEditColumnModal,
-  } = useModalOpen();
+  const { openAddCardModal, openEditCardModal, openEditColumnModal } =
+    useModalOpen();
 
-  const [showUnassigned, setShowUnassigned] = useState(() => {
-    const saved = localStorage.getItem("showUnassigned");
-    return saved ? JSON.parse(saved) : false;
-  });
-
-  useEffect(() => {
-    localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
-  }, [showUnassigned]);
-
-  const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
-    return [...items].sort((a, b) => a.order - b.order);
-  };
+  const { showUnassigned } = useUnassignedStorageContext();
 
   return (
-    <Layout>
-      <Header>
-        <HeaderActions
-          showUnassigned={showUnassigned}
-          onAddColumn={openAddColumnModal}
-          onShowUnassigned={() => setShowUnassigned(!showUnassigned)}
-        />
-        <HeaderSearch searchQuery={searchQuery} onSearch={setSearchQuery} />
-      </Header>
-
+    <>
       <ColumnsList>
-        {columns.map((column) => (
+        {sortedColumns.map((column) => (
           <ColumnItem
             key={column.id}
             isDragOver={
@@ -134,12 +115,12 @@ function AppAgile() {
             />
             <ColumnContentLayout
               isEmptyDropContent={
-                !!draggedCard && getColumnCards(column.id).length === 0
+                !!draggedCard && getSortedCardsInColumn(column.id).length === 0
               }
               onDragOver={() => dndCardOver(null)}
               onDrop={() => dndCardDrop(null, column.id)}
             >
-              {getColumnCards(column.id).map((card) => (
+              {getSortedCardsInColumn(column.id).map((card) => (
                 <CardItem
                   key={card.id}
                   isDraggedCard={draggedCard?.id === card.id}
@@ -170,16 +151,9 @@ function AppAgile() {
           </ColumnItem>
         ))}
 
-        {/* Unassigned Cards */}
         {showUnassigned && (
           <ColumnItemUnassigned>
-            {sortByOrder(
-              cards.filter(
-                (card) =>
-                  card.columnId === null ||
-                  columns.every((col) => col.id !== card.columnId),
-              ),
-            ).map((card) => (
+            {sortedUnassignedCards.map((card) => (
               <CardItem key={card.id} onDragStart={() => dndCardStart(card)}>
                 <CardBody
                   title={card.title}
@@ -203,14 +177,6 @@ function AppAgile() {
       <AddCardModal createCard={createCard} />
       <EditColumnModal updateColumn={updateColumn} />
       <EditCardModal updateCard={updateCard} columns={columns} />
-    </Layout>
-  );
-}
-
-export default function App() {
-  return (
-    <ModalProvider>
-      <AppAgile />
-    </ModalProvider>
+    </>
   );
 }

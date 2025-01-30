@@ -11,13 +11,7 @@ export type Card = {
 
 export type CreatingCard = Omit<Card, "id" | "order">;
 
-export function useCards({
-  searchQuery,
-  columnSearchQueries,
-}: {
-  searchQuery: string;
-  columnSearchQueries: Record<string, string>;
-}) {
+export function useCards() {
   const api = useCardsApi();
 
   const [cards, setCards] = useState<Card[]>([]);
@@ -28,46 +22,7 @@ export function useCards({
 
   const fetchCards = async () => {
     const data = await api.fetchCards();
-    const sortedData = [...data].sort((a, b) => a.order - b.order);
-    const uniqueColumns = [
-      ...new Set<string | null>(data.map((card) => card.columnId)),
-    ];
-
-    const newDataWithNewOrders = uniqueColumns.reduce((acc, columnId) => {
-      return [...acc, ...createOrderCardsInColumn(sortedData, columnId)];
-    }, [] as Card[]);
-
-    setCards(newDataWithNewOrders);
-  };
-
-  const filteredCards = cards.filter(
-    (card) =>
-      card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      card.description.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
-
-  const filteredColumnCards = filteredCards.filter((card) => {
-    const query = columnSearchQueries[card.columnId || ""]
-      ? columnSearchQueries[card.columnId || ""]
-      : "";
-    return (
-      query === "" ||
-      card.title.toLowerCase().includes(query.toLowerCase()) ||
-      card.description.toLowerCase().includes(query.toLowerCase())
-    );
-  });
-
-  const getColumnCards = (columnId: string) =>
-    filteredColumnCards.filter((card) => card.columnId === columnId);
-
-  const createOrderCardsInColumn = (cards: Card[], columnId: string | null) => {
-    const cardsInColumn = cards.filter((card) => card.columnId === columnId);
-
-    const cardsInColumnWithNewOrders = cardsInColumn.map((card, index) => ({
-      ...card,
-      order: index,
-    }));
-    return cardsInColumnWithNewOrders.sort((a, b) => a.order - b.order);
+    setCards(data);
   };
 
   const createCard = async ({ columnId, title, description }: CreatingCard) => {
@@ -158,12 +113,11 @@ export function useCards({
   }
 
   return {
-    cards: filteredColumnCards,
+    cards,
     createCard,
     updateCard,
     deleteCard,
     moveCardsToUnassignedColumn,
     moveCards,
-    getColumnCards,
   };
 }

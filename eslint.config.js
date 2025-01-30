@@ -3,6 +3,7 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
+import boundaries from "eslint-plugin-boundaries";
 
 export default tseslint.config(
   { ignores: ["dist"] },
@@ -24,6 +25,50 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       "react-hooks/exhaustive-deps": "off",
+    },
+  },
+  {
+    plugins: {
+      boundaries,
+    },
+    settings: {
+      "boundaries/elements": [
+        {
+          type: "router",
+          pattern: "router*",
+        },
+        {
+          type: "board",
+          pattern: "board",
+        },
+        {
+          type: "users",
+          pattern: "users",
+        },
+        {
+          type: "modals",
+          pattern: "modals",
+        },
+      ],
+      "import/resolver": {
+        typescript: {
+          alwaysTryTypes: true,
+        },
+      },
+    },
+    rules: {
+      "boundaries/entry-point": [
+        2,
+        {
+          default: "disallow",
+          rules: [
+            {
+              target: ["router", "board", "users", "modals"],
+              allow: "index.ts",
+            },
+          ],
+        },
+      ],
     },
   },
 );
