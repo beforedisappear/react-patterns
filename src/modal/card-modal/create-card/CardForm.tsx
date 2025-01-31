@@ -1,6 +1,5 @@
 import { FC } from "react";
-import { Card } from "../../hooks/use-cards";
-import { Column } from "../../hooks/use-columns";
+import { Card } from "../../../hooks/use-cards";
 
 interface CardFormProps {
   formData: Omit<Card, "id" | "order">;
@@ -11,8 +10,6 @@ interface CardFormProps {
   ) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onCancel: () => void;
-  isEdit: boolean;
-  columns: Column[];
 }
 
 const CardForm: FC<CardFormProps> = ({
@@ -20,8 +17,6 @@ const CardForm: FC<CardFormProps> = ({
   onCancel,
   onInputChange,
   onSubmit,
-  isEdit,
-  columns,
 }) => {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
@@ -50,26 +45,6 @@ const CardForm: FC<CardFormProps> = ({
           required
         />
       </div>
-      {isEdit && (
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Column
-          </label>
-          <select
-            name="columnId"
-            value={formData.columnId || ""}
-            onChange={onInputChange}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-          >
-            <option value="">No Column</option>
-            {columns.map((column) => (
-              <option key={column.id} value={column.id}>
-                {column.title}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
       <div className="flex justify-end gap-2">
         <button
           type="button"
@@ -82,7 +57,7 @@ const CardForm: FC<CardFormProps> = ({
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {isEdit ? "Update" : "Create"}
+          {"Create"}
         </button>
       </div>
     </form>

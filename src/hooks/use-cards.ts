@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_BASE_URL } from "../App";
+import { useCardsApi } from "./cards-api-context";
 
 export interface Card {
   id: string;
@@ -12,21 +12,21 @@ export interface Card {
 export const useCards = () => {
   const [cards, setCards] = useState<Card[]>([]);
 
-  const fetchCards = async () => {
-    const response = await fetch(`${API_BASE_URL}/cards`);
-    const data = await response.json();
-    setCards(data);
-  };
+  const api = useCardsApi();
 
   useEffect(() => {
     fetchCards();
   }, []);
 
+  const fetchCards = async () => {
+    const data = await api.fetchCards();
+    setCards(data);
+  };
+
   const deleteCardsByColumnId = async (columnId: Card["columnId"]) => {
-    setCards(
-      cards.map((card) =>
-        card.columnId === columnId ? { ...card, columnId: null } : card,
-      ),
+    const targetCards = cards.filter((card) => card.columnId === columnId);
+    await Promise.all(
+      targetCards.map((card) => api.updateCard({ ...card, columnId: null })),
     );
   };
 
@@ -37,55 +37,44 @@ export const useCards = () => {
     const newCard = {
       id: crypto.randomUUID(),
       ...card,
+      columnId: columnId,
       order: cards.filter((card) => card.columnId === columnId).length,
     };
 
-    await fetch(`${API_BASE_URL}/cards`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newCard),
-    });
-
-    setCards([...cards, newCard]);
+    await api.createCard(newCard);
+    fetchCards();
   };
 
   const updateCard = async (card: Card) => {
-    const { id, ...rest } = card;
-    const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(rest),
-    });
-    const updatedCard = await response.json();
-    setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
+    api.updateCard(card);
+    fetchCards();
   };
 
   const deleteCard = async (id: string) => {
-    await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
-    setCards(cards.filter((card) => card.id !== id));
+    api.deleteCard(id);
+    fetchCards();
   };
 
-  const moveCard = (
+  const moveCard = async (
     draggedCard: Card,
     targetColumnId: Card["columnId"],
     newOrder: Card["order"],
   ) => {
-    setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
-          return { ...card, columnId: targetColumnId, order: newOrder };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCard.id
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
-      return updatedCards;
+    const updatedCards = cards.map((card) => {
+      if (card.id === draggedCard.id) {
+        return { ...card, columnId: targetColumnId, order: newOrder };
+      }
+      if (
+        card.columnId === targetColumnId &&
+        card.order >= newOrder &&
+        card.id !== draggedCard.id
+      ) {
+        return { ...card, order: card.order + 1 };
+      }
+      return card;
     });
+    await Promise.all(updatedCards.map(api.updateCard));
+    await fetchCards();
   };
 
   return {

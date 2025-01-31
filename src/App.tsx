@@ -9,14 +9,24 @@ import { useUnassignedCards } from "./hooks/use-unasigned-cards";
 import { sortByOrder } from "./utils";
 import { UseCardDnd } from "./hooks/use-card-dnd";
 import { UseColumnDnd } from "./hooks/use-column-dnd";
-import { Modal } from "./modal/Modal";
-import { useModalOpen } from "./modal/use-modal-open";
-import { ModalProvider } from "./modal";
 import { DragHandle } from "./components/DragHandle";
 import { BoardLayout } from "./components/BoardLayout";
 import { BoardActions } from "./components/ColumnActions";
 import { CardGroup } from "./components/CardGroup";
 import ColumnList from "./components/ColumnList";
+import { BoardModalProvider } from "./hooks/board-modals-context";
+import {
+  CreateCardModal,
+  UpdateCardModal,
+  useCardModalOpen,
+} from "./modal/card-modal";
+import {
+  CreateColumnModal,
+  UpdateColumnModal,
+  useColumnModalOpen,
+} from "./modal/column-modal";
+import { useModal as useCardModal } from "./modal/card-modal/hooks/use-card-modal";
+import { useModal as useColumnModal } from "./modal/column-modal/hooks/use-column-modal";
 
 export const API_BASE_URL = "http://localhost:3001";
 
@@ -30,8 +40,9 @@ function AppContent() {
     moveCard,
   } = useCards();
 
-  const { editCardClick, addCardClick, addColumnClick, editColumnClick } =
-    useModalOpen();
+  const { addColumnClick, editColumnClick } = useColumnModalOpen();
+
+  const { editCardClick, addCardClick } = useCardModalOpen();
 
   const { columns, deleteColumn, updateColumn, createColumn, moveColumn } =
     useColumns(deleteCardsByColumnId);
@@ -172,22 +183,20 @@ function AppContent() {
           />
         )}
       </ColumnList>
-
-      <Modal
-        columns={columns}
-        updateCard={updateCard}
-        createCard={createCard}
-        createColumn={createColumn}
-        updateColumn={updateColumn}
-      />
+      <CreateCardModal createCard={createCard} />
+      <UpdateCardModal columns={columns} updateCard={updateCard} />
+      <CreateColumnModal createColumn={createColumn} />
+      <UpdateColumnModal updateColumn={updateColumn} />
     </BoardLayout>
   );
 }
 
 export default function App() {
+  const cardModal = useCardModal();
+  const columnModal = useColumnModal();
   return (
-    <ModalProvider>
+    <BoardModalProvider value={{ ...cardModal, ...columnModal }}>
       <AppContent />
-    </ModalProvider>
+    </BoardModalProvider>
   );
 }

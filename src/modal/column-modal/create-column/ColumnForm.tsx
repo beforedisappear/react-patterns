@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { Column } from "../../hooks/use-columns";
+import { Column } from "../../../hooks/use-columns";
 
 interface ColumnFormProps {
   formData: Omit<Column, "id" | "order">;
@@ -10,14 +10,12 @@ interface ColumnFormProps {
   ) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onCancel: () => void;
-  isEdit: boolean;
 }
 
 export const ColumnForm: FC<ColumnFormProps> = ({
   onSubmit,
   formData,
   onInputChange,
-  isEdit,
   onCancel,
 }) => {
   return (
@@ -46,7 +44,7 @@ export const ColumnForm: FC<ColumnFormProps> = ({
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {isEdit ? "Update" : "Create"}
+          {"Create"}
         </button>
       </div>
     </form>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Column } from "../../hooks/use-columns";
+import { Column } from "../../../hooks/use-columns";
 
 const DEFAULT_FORM_DATA = {
   title: "",
@@ -7,11 +7,9 @@ const DEFAULT_FORM_DATA = {
 
 export const useFormColumn = ({
   updateColumn,
-  createColumn,
   editingColumn,
 }: {
   editingColumn: Column | null;
-  createColumn: (title: string) => void;
   updateColumn: (id: string, title: string, order: number) => void;
 }) => {
   const [formData, setFormData] = useState(DEFAULT_FORM_DATA);
@@ -19,8 +17,6 @@ export const useFormColumn = ({
   useEffect(() => {
     if (editingColumn) {
       setFormData({ title: editingColumn.title });
-    } else {
-      setFormData({ title: "editingColumn.title" });
     }
   }, [editingColumn]);
 
@@ -40,11 +36,8 @@ export const useFormColumn = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (editingColumn) {
-      updateColumn(editingColumn.id, formData.title, editingColumn.order);
-    } else {
-      createColumn(formData.title);
-    }
+    if (!editingColumn) return;
+    updateColumn(editingColumn.id, formData.title, editingColumn.order);
     resetColumnForm();
   };
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Card } from "../../hooks/use-cards";
+import { Card } from "../../../hooks/use-cards";
 
 const DEFAULT_FORM_DATA = {
   columnId: "",
@@ -9,16 +9,11 @@ const DEFAULT_FORM_DATA = {
 
 export const useFormCard = ({
   updateCard,
-  createCard,
   editingCard,
   activeColumnId,
 }: {
   editingCard: Card | null;
   activeColumnId: string | null;
-  createCard: (
-    columnId: Card["columnId"],
-    card: Omit<Card, "id" | "order">,
-  ) => void;
   updateCard: (card: Card) => void;
 }) => {
   const [formData, setFormData] = useState(DEFAULT_FORM_DATA);
@@ -61,15 +56,6 @@ export const useFormCard = ({
         description: formData.description,
         columnId: columnId === "" ? null : columnId,
         order: editingCard.order,
-      });
-    } else {
-      if (!columnId) {
-        return;
-      }
-      createCard(columnId, {
-        title: formData.title,
-        description: formData.description,
-        columnId: null,
       });
     }
 

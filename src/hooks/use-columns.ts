@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Card } from "./use-cards";
-import { API_BASE_URL } from "../App";
+import { useColumnsApi } from "./columns-api-context";
 
 export interface Column {
   id: string;
@@ -16,10 +16,10 @@ export const useColumns = (
   }, []);
 
   const [columns, setColumns] = useState<Column[]>([]);
+  const api = useColumnsApi();
 
   const fetchColumns = async () => {
-    const response = await fetch(`${API_BASE_URL}/columns`);
-    const data = await response.json();
+    const data = await api.fetchColumns();
     setColumns(data);
   };
 
@@ -30,28 +30,18 @@ export const useColumns = (
       order: columns.length,
     };
 
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
-
-    setColumns([...columns, newColumn]);
+    api.createColumn(newColumn);
+    fetchColumns();
   };
 
   const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
-    });
-    const updatedColumn = await response.json();
-    setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
+    api.updateColumn(id, title, order);
+    fetchColumns();
   };
 
   const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
-    setColumns(columns.filter((col) => col.id !== id));
+    api.deleteColumn(id);
+    fetchColumns();
     deleteCardsByColumnId(id);
   };
 
@@ -75,13 +65,7 @@ export const useColumns = (
 
     // Update all columns in the backend
     await Promise.all(
-      updatedColumns.map((col) =>
-        fetch(`${API_BASE_URL}/columns/${col.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order: col.order }),
-        }),
-      ),
+      updatedColumns.map((col) => api.moveColumn(col.id, col.order)),
     );
   };
 
