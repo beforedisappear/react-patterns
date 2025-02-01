@@ -7,7 +7,6 @@ import { useDragCard } from "../card/view-model/useDragCard";
 import { useSearchCards } from "../card/model/useSearchCards";
 import { useCardEdit } from "../card/model/useCardEdit";
 import { useColumnEdit } from "../column/model/useColumnEdit";
-import { useShowUnassined } from "../card/model/useShowUnassigned";
 import ColumnList from "../column/ui/ColumnList";
 import { CardList } from "../card/ui/CardList";
 import { Card } from "../card/ui/Card";
@@ -15,6 +14,7 @@ import { DragHandle } from "@/shared/ui/Draghandle";
 import { useCardActions } from "@/services/hooks/useCardActions";
 import { useColumnActions } from "@/services/hooks/useColumnActions";
 import { CardType, ColumnType } from "@/kernel/types";
+import { useShowUnassined } from "../card/model/useShowUnassigned";
 
 
 type Props = {
@@ -132,7 +132,7 @@ export const Board = ({
             toggleCardModal={toggleCardModal}
             cursor={<DragHandle />}
           />
-        )}
+        )} 
       </ColumnList>
     </>
   );

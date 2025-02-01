@@ -1,10 +1,10 @@
 import { CardType } from "@/kernel/types";
 
 type DragAndDropProps = {
-  onDragStart: () => void;
-  onDragOver: () => void;
-  onDrop: () => void;
-  onDragEnd: () => void;
+  onDragStart: (e: React.DragEvent) => void;
+  onDragOver: (e: React.DragEvent) => void;
+  onDrop: (e: React.DragEvent) => void;
+  onDragEnd: (e: React.DragEvent) => void;
   state?: "dragging" | "dragover";
 };
 
