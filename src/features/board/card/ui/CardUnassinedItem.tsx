@@ -1,9 +1,16 @@
 import { CardType } from "@/kernel/types";
 
+type DragAndDropProps = {
+  onDragStart: () => void;
+  onDragOver: () => void;
+  onDrop: () => void;
+  onDragEnd: () => void;
+  state?: "dragging" | "dragover";
+};
 
 type Props = {
   card: CardType;
-  onCardDragStart: (e: React.DragEvent, card: CardType) => void;
+  dnd: DragAndDropProps;
   updateEditingCard: (value: CardType | null) => void;
   toggleCardModal: (value: boolean) => void;
   deleteCard: (id: string) => Promise<void>;
@@ -12,7 +19,7 @@ type Props = {
 
 export const CardUnassinedItem = ({
   card,
-  onCardDragStart,
+  dnd,
   updateEditingCard,
   toggleCardModal,
   deleteCard,
@@ -22,7 +29,7 @@ export const CardUnassinedItem = ({
     <div
       key={card.id}
       draggable
-      onDragStart={(e) => onCardDragStart(e, card)}
+      onDragStart={dnd.onDragStart}
       className="bg-gray-50 p-3 rounded border border-gray-200"
     >
       <div className="flex justify-between items-start">

@@ -1,19 +1,18 @@
 import { CardType } from "@/kernel/types";
 
+type DragAndDropProps = {
+  onDragStart: () => void;
+  onDragOver: () => void;
+  onDrop: () => void;
+  onDragEnd: () => void;
+  state?: "dragging" | "dragover";
+};
+
 
 type Props = {
   card: CardType;
   columnId: string;
-  onCardDragStart: (e: React.DragEvent, card: CardType) => void;
-  onCardDragOver: (e: React.DragEvent, cardId?: string) => void;
-  onCardDrop: (
-    e: React.DragEvent,
-    targetColumnId: string,
-    targetCardId?: string,
-  ) => Promise<void>;
-  onDragEnd: () => void;
-  draggedCard: CardType | null;
-  dragOverCardId: string | null;
+  dnd: DragAndDropProps;
   updateEditingCard: (value: CardType | null) => void;
   toggleCardModal: (value: boolean) => void;
   deleteCard: (id: string) => Promise<void>;
@@ -22,13 +21,7 @@ type Props = {
 
 export const Card = ({
   card,
-  columnId,
-  onCardDragStart,
-  onCardDragOver,
-  onCardDrop,
-  onDragEnd,
-  draggedCard,
-  dragOverCardId,
+  dnd,
   updateEditingCard,
   toggleCardModal,
   deleteCard,
@@ -38,13 +31,13 @@ export const Card = ({
     <div
       key={card.id}
       draggable
-      onDragStart={(e) => onCardDragStart(e, card)}
-      onDragOver={(e) => onCardDragOver(e, card.id)}
-      onDrop={(e) => onCardDrop(e, columnId, card.id)}
-      onDragEnd={onDragEnd}
+      onDragStart={dnd.onDragStart}
+      onDragOver={dnd.onDragOver}
+      onDrop={dnd.onDrop}
+      onDragEnd={dnd.onDragEnd}
       className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-        draggedCard?.id === card.id ? "opacity-50" : ""
-      } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
+        dnd.state === "dragging" ? "opacity-50" : ""
+      } ${dnd.state ===  "dragover" ? "border-t-4 border-t-blue-500" : ""}`}
     >
       <div className="flex justify-between items-start">
         <div className="flex gap-2">

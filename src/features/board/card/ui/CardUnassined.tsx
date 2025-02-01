@@ -1,6 +1,14 @@
 import { CardType, ColumnType } from "@/kernel/types";
 import { CardUnassinedItem } from "./CardUnassinedItem";
 
+type DragAndDropProps = {
+  onDragStart: () => void;
+  onDragOver: () => void;
+  onDrop: () => void;
+  onDragEnd: () => void;
+  state?: "dragging" | "dragover";
+};
+
 type Props = {
   sortByOrder: <
     T extends {
@@ -9,9 +17,9 @@ type Props = {
   >(
     items: T[],
   ) => T[];
+  getCardDnD: (targetColumnId: string, card: CardType) => DragAndDropProps;
   filteredCards: CardType[];
   columns: ColumnType[];
-  onCardDragStart: (e: React.DragEvent, card: CardType) => void;
   deleteCard: (id: string) => Promise<void>;
   cursor: React.ReactNode;
   updateEditingCard: (value: CardType | null) => void;
@@ -22,7 +30,7 @@ export const CardUnassined = ({
   sortByOrder,
   filteredCards,
   columns,
-  onCardDragStart,
+  getCardDnD,
   deleteCard,
   cursor,
   updateEditingCard,
@@ -44,7 +52,7 @@ export const CardUnassined = ({
           <CardUnassinedItem
             key={card.id}
             card={card}
-            onCardDragStart={onCardDragStart}
+            dnd={getCardDnD(card.columnId || "", card)}
             updateEditingCard={updateEditingCard}
             toggleCardModal={toggleCardModal}
             deleteCard={deleteCard}

@@ -2,12 +2,29 @@ import { ColumnType } from "@/kernel/types";
 import { useState } from "react";
 
 
+export type DragState = "dragging" | "dragover" | undefined;
+
+export type DragAndDropProps = {
+  columnState: DragState;
+  onDragStart: (e: React.DragEvent) => void;
+  onDragOver: (e: React.DragEvent) => void;
+  onDrop: (e: React.DragEvent) => void;
+  onDragEnd: (e: React.DragEvent) => void;
+};
+
 export const useDragColumn = (
   columns: ColumnType[],
   updateColumns: (updatedColumns: ColumnType[]) => void,
 ) => {
   const [draggedColumn, setDraggedColumn] = useState<ColumnType | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
+  const getDragColumnStyle = (column?: ColumnType) => {
+      if (draggedColumn?.id === column?.id) {
+        return "dragging";
+      }
+      return undefined;
+    };
+
   const handleColumnDragStart = (e: React.DragEvent, column: ColumnType) => {
     e.stopPropagation();
     setDraggedColumn(column);
@@ -59,11 +76,11 @@ export const useDragColumn = (
     setDragOverColumnId(null);
   };
 
-  return {
-    handleColumnDragStart,
-    handleColumnDragOver,
-    handleColumnDrop,
-    dragOverColumnId,
-    dragColumnEnd,
-  };
+  return (column:ColumnType,  columnId: string, targetColumnId: string ): DragAndDropProps => ({
+      columnState: getDragColumnStyle(column),
+      onDragStart: (e) => handleColumnDragStart(e, column),
+      onDragOver: (e) => handleColumnDragOver(e, columnId),
+      onDrop: (e) => handleColumnDrop(e,targetColumnId),
+      onDragEnd: dragColumnEnd,
+  });
 };

@@ -2,8 +2,8 @@ import { Header } from "../header/Header";
 import { Column } from "../column/ui/Column";
 import { CardUnassined } from "../card/ui/CardUnassined";
 import { SearchColumn } from "../column/ui/SearchColumn";
-import { useDragColumn } from "../column/model/useDragColumn";
-import { useDragCard } from "../card/model/useDragCard";
+import { useDragColumn } from "../column/view-model/useDragColumn";
+import { useDragCard } from "../card/view-model/useDragCard";
 import { useSearchCards } from "../card/model/useSearchCards";
 import { useCardEdit } from "../card/model/useCardEdit";
 import { useColumnEdit } from "../column/model/useColumnEdit";
@@ -40,22 +40,26 @@ export const Board = ({
 
   const { updateColumns, deleteColumn, columns } = useColumnActions();
 
-  const {
-    handleColumnDragStart,
-    handleColumnDragOver,
-    handleColumnDrop,
-    dragOverColumnId,
-    dragColumnEnd,
-  } = useDragColumn(columns, updateColumns);
+  // const {
+  //   handleColumnDragStart,
+  //   handleColumnDragOver,
+  //   handleColumnDrop,
+  //   dragOverColumnId,
+  //   dragColumnEnd,
+  // } = useDragColumn(columns, updateColumns);
 
-  const {
-    dragOverCardId,
-    handleCardDragStart,
-    handleCardDragOver,
-    handleCardDrop,
-    dragCardEnd,
-    draggedCard,
-  } = useDragCard(cards, updateCard);
+  const getColumnDnD = useDragColumn(columns, updateColumns);
+
+  // const {
+  //   dragOverCardId,
+  //   handleCardDragStart,
+  //   handleCardDragOver,
+  //   handleCardDrop,
+  //   dragCardEnd,
+  //   draggedCard,
+  // } = useDragCard(cards, updateCard);
+
+  const getCardDnD = useDragCard(cards, updateCard);
 
   const {
     setSearchQuery,
@@ -84,11 +88,7 @@ export const Board = ({
           <Column
             key={column.id}
             column={column}
-            onColumnDragStart={handleColumnDragStart}
-            onColumnDragOver={handleColumnDragOver}
-            onColumnDrop={handleColumnDrop}
-            dragColumnEnd={dragColumnEnd}
-            dragOverColumnId={dragOverColumnId}
+            dnd={getColumnDnD(column, column.id, column.id)}
             toggleColumnModal={toggleColumnModal}
             deleteColumn={deleteColumn}
             updateEditingColumn={updateEditingColumn}
@@ -103,24 +103,17 @@ export const Board = ({
           >
             <CardList
               columnId={column.id}
-              draggedCard={draggedCard}
               getColumnCards={getColumnCards}
-              onCardDragOver={handleCardDragOver}
-              onCardDrop={handleCardDrop}
+              dnd={getCardDnD(column.id)}
               toggleCardModal={toggleCardModal}
               updateActiveColumnId={updateActiveColumnId}
               renderCard={(card) => (
                 <Card
                   card={card}
                   columnId={column.id}
-                  draggedCard={draggedCard}
-                  onCardDragOver={handleCardDragOver}
-                  onCardDrop={handleCardDrop}
-                  onCardDragStart={handleCardDragStart}
-                  onDragEnd={dragCardEnd}
+                  dnd={getCardDnD(column.id, card)}
                   updateEditingCard={updateEditingCard}
                   toggleCardModal={toggleCardModal}
-                  dragOverCardId={dragOverCardId}
                   deleteCard={deleteCard}
                   cursor={<DragHandle />}
                 />
@@ -133,7 +126,7 @@ export const Board = ({
             sortByOrder={sortByOrder}
             filteredCards={filteredCards}
             columns={columns}
-            onCardDragStart={handleCardDragStart}
+            getCardDnD={getCardDnD}
             deleteCard={deleteCard}
             updateEditingCard={updateEditingCard}
             toggleCardModal={toggleCardModal}

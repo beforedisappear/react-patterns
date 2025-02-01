@@ -1,16 +1,18 @@
 import { CardType } from "@/kernel/types";
 
+type DragAndDropProps = {
+  onDragStart: () => void;
+  onDragOver: () => void;
+  onDrop: () => void;
+  onDragEnd: () => void;
+  state?: "dragging" | "dragover";
+};
+
 
 type Props = {
   columnId: string;
-  draggedCard: CardType | null;
   getColumnCards: (columnId: string) => CardType[];
-  onCardDragOver: (e: React.DragEvent, cardId?: string) => void;
-  onCardDrop: (
-    e: React.DragEvent,
-    targetColumnId: string,
-    targetCardId?: string,
-  ) => Promise<void>;
+  dnd: DragAndDropProps;
   renderCard: (card: CardType) => React.ReactNode;
   updateActiveColumnId: (value: string | null) => void;
   toggleCardModal: (value: boolean) => void;
@@ -18,10 +20,8 @@ type Props = {
 
 export const CardList = ({
   columnId,
-  draggedCard,
   getColumnCards,
-  onCardDragOver,
-  onCardDrop,
+  dnd,
   renderCard,
   updateActiveColumnId,
   toggleCardModal,
@@ -29,12 +29,12 @@ export const CardList = ({
   return (
     <div
       className={`space-y-2 min-h-[50px] ${
-        draggedCard && getColumnCards(columnId).length === 0
+        dnd.state === "dragging" && getColumnCards(columnId).length === 0
           ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
           : ""
       }`}
-      onDragOver={(e) => onCardDragOver(e, columnId)}
-      onDrop={(e) => onCardDrop(e, columnId)}
+      onDragOver={(e) =>{e.stopPropagation; dnd.onDragOver}}
+      onDrop={(e) => {e.stopPropagation; dnd.onDrop}}
     >
       {getColumnCards(columnId).map((card) => renderCard(card))}
       <button

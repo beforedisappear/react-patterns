@@ -9,5 +9,5 @@ export const useColumnEdit = () => {
     } else {
       updateColumnTitle("");
     }
-  }, [editingColumn]);
+  }, [editingColumn, updateColumnTitle]);
 };

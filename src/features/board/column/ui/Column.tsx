@@ -1,12 +1,18 @@
 import { ColumnType } from "@/kernel/types";
 
+export type DragState = "dragging" | "dragover" | undefined;
+
+export type DragAndDropProps = {
+  columnState: DragState;
+  onDragStart: (e: React.DragEvent) => void;
+  onDragOver: (e: React.DragEvent) => void;
+  onDrop: (e: React.DragEvent) => void;
+  onDragEnd: (e: React.DragEvent) => void;
+};
+
 type Props = {
   column: ColumnType;
-  onColumnDragStart: (e: React.DragEvent, column: ColumnType) => void;
-  onColumnDragOver: (e: React.DragEvent, columnId: string) => void;
-  onColumnDrop: (e: React.DragEvent, targetColumnId: string) => Promise<void>;
-  dragColumnEnd: () => void;
-  dragOverColumnId: string | null;
+  dnd: DragAndDropProps;
   toggleColumnModal: (value: boolean) => void;
   deleteColumn: (id: string) => Promise<void>;
   updateEditingColumn: (value: ColumnType | null) => void;
@@ -17,11 +23,7 @@ type Props = {
 
 export const Column = ({
   column,
-  onColumnDragStart,
-  onColumnDragOver,
-  onColumnDrop,
-  dragColumnEnd,
-  dragOverColumnId,
+  dnd,
   toggleColumnModal,
   deleteColumn,
   updateEditingColumn,
@@ -33,12 +35,12 @@ export const Column = ({
     <div
       key={column.id}
       draggable
-      onDragStart={(e) => onColumnDragStart(e, column)}
-      onDragOver={(e) => onColumnDragOver(e, column.id)}
-      onDrop={(e) => onColumnDrop(e, column.id)}
-      onDragEnd={dragColumnEnd}
+      onDragStart={dnd.onDragStart}
+      onDragOver={dnd.onDragOver}
+      onDrop={dnd.onDrop}
+      onDragEnd={dnd.onDragEnd}
       className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
-        dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
+        dnd.columnState === "dragging" ? "border-2 border-blue-500" : ""
       }`}
     >
       <div className="flex justify-between items-center mb-4">

@@ -1,6 +1,16 @@
 import { CardType } from "@/kernel/types";
 import { useState } from "react";
 
+export type DragState = "dragging" | "dragover" | undefined;
+
+export type DragAndDropProps = {
+  state: DragState;
+  onDragStart: (e: React.DragEvent) => void;
+  onDragOver: (e: React.DragEvent) => void;
+  onDrop: (e: React.DragEvent) => void;
+  onDragEnd: (e: React.DragEvent) => void;
+};
+
 export const useDragCard = (
   cards: CardType[],
   updateCard: (
@@ -13,36 +23,36 @@ export const useDragCard = (
 ) => {
   const [draggedCard, setDraggedCard] = useState<CardType | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
-  const handleCardDragStart = (e: React.DragEvent, card: CardType) => {
+
+  const getDragCardStyle = (card?: CardType) => {
+    if (draggedCard?.id === card?.id) {
+      return "dragging";
+    }
+    if (dragOverCardId === card?.id) {
+      return "dragover";
+    }
+    return undefined;
+  };
+
+  const handleCardDragStart = (e: React.DragEvent, card?: CardType) => {
     e.stopPropagation();
-    setDraggedCard(card);
+    if (card) {
+      setDraggedCard(card);
+    }
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleCardDragOver = (
-    e: React.DragEvent,
-
-    cardId?: string,
-  ) => {
+  const handleCardDragOver = (e: React.DragEvent, cardId?: string) => {
     e.preventDefault();
     e.stopPropagation();
-
-    if (draggedCard) {
-      if (cardId && draggedCard.id !== cardId) {
-        setDragOverCardId(cardId);
-      }
-      e.dataTransfer.dropEffect = "move";
+    if (draggedCard && cardId && draggedCard.id !== cardId) {
+      setDragOverCardId(cardId);
     }
   };
 
-  const handleCardDrop = async (
-    e: React.DragEvent,
-    targetColumnId: string,
-    targetCardId?: string,
-  ) => {
+  const handleCardDrop = async (e: React.DragEvent, targetColumnId?: string, targetCardId?: string) => {
     e.preventDefault();
     e.stopPropagation();
-
     if (!draggedCard) {
       setDragOverCardId(null);
       return;
@@ -66,6 +76,7 @@ export const useDragCard = (
     const targetCards = cards.filter(
       (card) => card.columnId === targetColumnId,
     );
+    
     let newOrder: number;
 
     if (targetCardId) {
@@ -104,7 +115,7 @@ export const useDragCard = (
       draggedCard.id,
       draggedCard.title,
       draggedCard.description,
-      targetColumnId,
+      targetColumnId || "",
       newOrder,
     );
 
@@ -112,17 +123,18 @@ export const useDragCard = (
     setDragOverCardId(null);
   };
 
-  const dragCardEnd = () => {
+  const dragCardEnd = (e: React.DragEvent) => {
     setDraggedCard(null);
     setDragOverCardId(null);
   };
 
-  return {
-    dragOverCardId,
-    handleCardDragStart,
-    handleCardDragOver,
-    handleCardDrop,
-    dragCardEnd,
-    draggedCard,
-  };
+
+
+  return (targetColumnId?: string, card?: CardType): DragAndDropProps => ({
+    state: getDragCardStyle(card),
+    onDragStart: (e) => handleCardDragStart(e, card),
+    onDragOver: (e) => handleCardDragOver(e, card?.id),
+    onDrop: (e) => handleCardDrop(e, targetColumnId, card?.id),
+    onDragEnd: dragCardEnd,
+  });
 };
