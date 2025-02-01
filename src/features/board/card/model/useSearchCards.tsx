@@ -1,8 +1,8 @@
 import { CardType, ColumnType } from "@/kernel/types";
 import { useState } from "react";
 import { sortByOrder } from "../lib/sortByOrder";
-import { getFilterCards } from "../lib/getFilteredCards";
-import { getFilteredCardInColumn } from "../lib/getFilteredColumn";
+import { getFilterCards } from "../domain/getFilteredCards";
+import { getFilteredCardInColumn } from "../domain/getFilteredColumn";
 
 
 export const useSearchCards = (cards: CardType[], columns: ColumnType[]) => {
