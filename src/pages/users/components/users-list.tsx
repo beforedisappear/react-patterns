@@ -3,7 +3,7 @@ import { UsersTableActions } from "./users-table-actions";
 import { UsersHeader } from "./users-header";
 import { UsersTable } from "./users-table";
 
-import { AddUserModal, EditUserModal } from "@/modules/modals";
+import { AddUserModal, EditUserModal } from "@/widgets/modals";
 import { useUsers } from "../hooks/use-users";
 import { globalEventEmitter } from "@/interfaces/modal-events";
 

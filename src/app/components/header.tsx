@@ -1,7 +1,7 @@
 import {
   useSearchBoardContext,
   useUnassignedStorageContext,
-} from "@/modules/board";
+} from "@/pages/board";
 import { HeaderActions } from "./header-actions";
 import { HeaderLayout } from "./header-layout";
 import { HeaderNav } from "./header-nav";

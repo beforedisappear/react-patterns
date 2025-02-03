@@ -8,8 +8,8 @@ import {
   CardsApiProvider,
   columnsApi,
   ColumnsApiProvider,
-} from "@/modules/board";
-import { usersApi, UsersApiProvider } from "@/modules/users";
+} from "@/pages/board";
+import { usersApi, UsersApiProvider } from "@/pages/users";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

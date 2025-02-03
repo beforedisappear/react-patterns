@@ -6,8 +6,8 @@ import {
   AddColumnModal,
   EditCardModal,
   EditColumnModal,
-} from "@/modules/modals";
-import { useCards, useColumns } from "@/modules/board";
+} from "@/widgets/modals";
+import { useCards, useColumns } from "@/pages/board";
 
 export function App() {
   const { moveCardsToUnassignedColumn, createCard, updateCard } = useCards({

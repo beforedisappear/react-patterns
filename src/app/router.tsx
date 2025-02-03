@@ -3,8 +3,8 @@ import {
   SearchBoardProvider,
   UnassignedStorageProvider,
   Board,
-} from "@/modules/board";
-import { UsersList, UsersListSelect } from "@/modules/users";
+} from "@/pages/board";
+import { UsersList, UsersListSelect } from "@/pages/users";
 import { App } from "./components/app";
 
 export const router = createBrowserRouter([
