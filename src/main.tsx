@@ -3,9 +3,22 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
 import { router } from "@/router";
 import "./index.css";
+import {
+  cardsApi,
+  CardsApiProvider,
+  columnsApi,
+  ColumnsApiProvider,
+} from "./modules/board";
+import { usersApi, UsersApiProvider } from "./modules/users";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <UsersApiProvider value={usersApi}>
+      <CardsApiProvider value={cardsApi}>
+        <ColumnsApiProvider value={columnsApi}>
+          <RouterProvider router={router} />
+        </ColumnsApiProvider>
+      </CardsApiProvider>
+    </UsersApiProvider>
   </StrictMode>,
 );

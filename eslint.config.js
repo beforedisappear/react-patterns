@@ -35,19 +35,16 @@ export default tseslint.config(
       "boundaries/elements": [
         {
           type: "router",
-          pattern: "router*",
+          pattern: "router",
         },
         {
-          type: "board",
-          pattern: "board",
+          type: "modules",
+          pattern: "modules/*",
+          capture: ["module"],
         },
         {
-          type: "users",
-          pattern: "users",
-        },
-        {
-          type: "modals",
-          pattern: "modals",
+          type: "interfaces",
+          pattern: "interfaces/*",
         },
       ],
       "import/resolver": {
@@ -63,8 +60,40 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["router", "board", "users", "modals"],
+              target: ["router", "modules"],
               allow: "index.ts",
+            },
+            {
+              target: ["interfaces"],
+              allow: "*",
+            },
+          ],
+        },
+      ],
+      "boundaries/element-types": [
+        2,
+        {
+          default: "allow",
+          rules: [
+            {
+              from: ["interfaces"],
+              disallow: ["modules", "router"],
+            },
+            {
+              from: ["modules"],
+              disallow: ["router"],
+            },
+            {
+              from: ["modules", "@/modules"],
+              message: "Do not import module from other module",
+              disallow: [
+                [
+                  "modules",
+                  {
+                    module: "!${module}",
+                  },
+                ],
+              ],
             },
           ],
         },
