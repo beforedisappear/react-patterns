@@ -27,9 +27,7 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
+
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -179,15 +177,14 @@ function App() {
   );
 
   const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+  const getColumnCards = (columnId: string, searchQuery: string) => {
     return sortByOrder(
       filteredCards.filter(
         (card) =>
           card.columnId === columnId &&
-          (columnSearch === "" ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
+          (searchQuery === "" ||
+            card.title.toLowerCase().includes(searchQuery) ||
+            card.description.toLowerCase().includes(searchQuery)),
       ),
     );
   };
@@ -438,56 +435,56 @@ function App() {
                   </div>
                 </>
               }
-              search={
+              renderSearch={({ value, onChange }) => (
                 <input
                   type="text"
                   placeholder="Search in column..."
-                  value={columnSearchQueries[column.id] || ""}
-                  onChange={(e) =>
-                    setColumnSearchQueries((prev) => ({
-                      ...prev,
-                      [column.id]: e.target.value,
-                    }))
-                  }
+                  value={value}
+                  onChange={onChange}
                   className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
+              )}
+              bodyClassName={(searchQuery) =>
+                `min-h-[50px] ${
+                  draggedCard &&
+                  getColumnCards(column.id, searchQuery).length === 0
+                    ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
+                    : ""
+                }`
               }
-              bodyClassName={`min-h-[50px] ${
-                draggedCard && getColumnCards(column.id).length === 0
-                  ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-                  : ""
-              }`}
               cardDragActions={{
                 onDragOver: (e) => handleCardDragOver(e, column.id),
                 onDrop: (e) => handleCardDrop(e, column.id),
               }}
-              body={getColumnCards(column.id).map((card) => (
-                <CardTile
-                  key={card.id}
-                  card={card}
-                  actions={
-                    <EditActions
-                      onEdit={() => {
-                        setEditingCard(card);
-                        setIsCardModalOpen(true);
-                      }}
-                      onDelete={() => deleteCard(card.id)}
-                      className={"text-sm"}
-                    />
-                  }
-                  draggedCardId={draggedCard?.id}
-                  dragOverCardId={dragOverCardId}
-                  drugHandle={<DragHandle />}
-                  dragActions={{
-                    onDragStart: (e) => handleCardDragStart(e, card),
-                    onDragOver: (e) => handleCardDragOver(e, card.id),
-                    onDragEnd: handleDragEnd,
-                  }}
-                  dropActions={{
-                    onDrop: (e) => handleCardDrop(e, column.id, card.id),
-                  }}
-                />
-              ))}
+              renderBody={(searchQuery) =>
+                getColumnCards(column.id, searchQuery).map((card) => (
+                  <CardTile
+                    key={card.id}
+                    card={card}
+                    actions={
+                      <EditActions
+                        onEdit={() => {
+                          setEditingCard(card);
+                          setIsCardModalOpen(true);
+                        }}
+                        onDelete={() => deleteCard(card.id)}
+                        className={"text-sm"}
+                      />
+                    }
+                    draggedCardId={draggedCard?.id}
+                    dragOverCardId={dragOverCardId}
+                    drugHandle={<DragHandle />}
+                    dragActions={{
+                      onDragStart: (e) => handleCardDragStart(e, card),
+                      onDragOver: (e) => handleCardDragOver(e, card.id),
+                      onDragEnd: handleDragEnd,
+                    }}
+                    dropActions={{
+                      onDrop: (e) => handleCardDrop(e, column.id, card.id),
+                    }}
+                  />
+                ))
+              }
               actionButton={
                 <button
                   onClick={() => {
@@ -508,32 +505,34 @@ function App() {
               header={
                 <h2 className="text-lg font-semibold">Unassigned Cards</h2>
               }
-              body={sortByOrder(
-                filteredCards.filter(
-                  (card) =>
-                    card.columnId === null ||
-                    columns.every((col) => col.id !== card.columnId),
-                ),
-              ).map((card) => (
-                <CardTile
-                  key={card.id}
-                  card={card}
-                  actions={
-                    <EditActions
-                      onEdit={() => {
-                        setEditingCard(card);
-                        setIsCardModalOpen(true);
-                      }}
-                      onDelete={() => deleteCard(card.id)}
-                      className={"text-sm"}
-                    />
-                  }
-                  drugHandle={<DragHandle />}
-                  dragActions={{
-                    onDragStart: (e) => handleCardDragStart(e, card),
-                  }}
-                />
-              ))}
+              renderBody={() =>
+                sortByOrder(
+                  filteredCards.filter(
+                    (card) =>
+                      card.columnId === null ||
+                      columns.every((col) => col.id !== card.columnId),
+                  ),
+                ).map((card) => (
+                  <CardTile
+                    key={card.id}
+                    card={card}
+                    actions={
+                      <EditActions
+                        onEdit={() => {
+                          setEditingCard(card);
+                          setIsCardModalOpen(true);
+                        }}
+                        onDelete={() => deleteCard(card.id)}
+                        className={"text-sm"}
+                      />
+                    }
+                    drugHandle={<DragHandle />}
+                    dragActions={{
+                      onDragStart: (e) => handleCardDragStart(e, card),
+                    }}
+                  />
+                ))
+              }
             />
           )}
         </div>

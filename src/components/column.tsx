@@ -1,16 +1,27 @@
-import type { FC, ReactNode, DragEvent, PropsWithChildren } from "react";
+import { useState } from "react";
+import type {
+  FC,
+  ReactNode,
+  DragEvent,
+  PropsWithChildren,
+  ChangeEvent,
+} from "react";
 import { Column } from "../shared/types";
 
 export const ColumnComponent: FC<PropsWithChildren<ColumnProps>> = ({
   columnDragActions,
   headerClassName,
   header,
-  search,
+  renderSearch,
   bodyClassName,
   cardDragActions,
-  body,
+  renderBody,
   actionButton,
 }) => {
+  const [columnSearchQueries, setColumnSearchQueries] = useState("");
+  const onSearchHandler = (e: ChangeEvent<HTMLInputElement>) =>
+    setColumnSearchQueries(e.target.value);
+
   return (
     <div
       className={
@@ -20,13 +31,20 @@ export const ColumnComponent: FC<PropsWithChildren<ColumnProps>> = ({
       {...(columnDragActions && columnDragActions)}
     >
       <div className="flex justify-between items-center mb-4">{header}</div>
-      {search && <div className="mb-4">{search}</div>}
+      {renderSearch && (
+        <div className="mb-4">
+          {renderSearch({
+            value: columnSearchQueries ?? "",
+            onChange: onSearchHandler,
+          })}
+        </div>
+      )}
 
       <div
-        className={"space-y-2 " + bodyClassName}
+        className={"space-y-2 " + bodyClassName?.(columnSearchQueries)}
         {...(cardDragActions && cardDragActions)}
       >
-        {body}
+        {renderBody(columnSearchQueries)}
         {actionButton}
       </div>
     </div>
@@ -42,8 +60,14 @@ type ColumnProps = {
   };
   headerClassName?: string;
   header: ReactNode;
-  search?: ReactNode;
-  bodyClassName?: string;
+  renderSearch?: ({
+    value,
+    onChange,
+  }: {
+    value: string;
+    onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  }) => ReactNode;
+  bodyClassName?: (searchQuery: string) => string;
   cardDragActions?: {
     onDragOver: (e: DragEvent, cardId?: string) => void;
     onDrop: (
@@ -52,6 +76,6 @@ type ColumnProps = {
       targetCardId?: string,
     ) => Promise<void>;
   };
-  body: ReactNode;
+  renderBody: (searchQuery: string) => ReactNode;
   actionButton?: ReactNode;
 };
