@@ -169,6 +169,12 @@
       "name": "New user",
       "email": "evgeny.paromov@gmail.com",
       "role": "admin"
+    },
+    {
+      "id": "48c12195-54a4-46f1-8f6d-e7003501a989",
+      "name": "qwe",
+      "email": "qwe@qwe.qwe",
+      "role": "qwe"
     }
   ]
 }

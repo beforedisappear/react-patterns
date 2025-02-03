@@ -1,4 +1,4 @@
-export function HeaderSearch({
+export function BoardHeaderSearch({
   searchQuery,
   onChangeSearch,
 }: {

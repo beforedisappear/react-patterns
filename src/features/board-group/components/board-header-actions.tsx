@@ -1,4 +1,4 @@
-export function HeaderActions({
+export function BoardHeaderActions({
   showUnassigned,
   onShowUnassigned,
   onAddColumn,

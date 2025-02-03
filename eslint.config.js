@@ -43,9 +43,9 @@ export default tseslint.config(
           capture: ["page"],
         },
         {
-          type: "widgets",
-          pattern: "widgets/*",
-          capture: ["widget"],
+          type: "features",
+          pattern: "features/*",
+          capture: ["feature"],
         },
         {
           type: "interfaces",
@@ -69,7 +69,7 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["pages", "widgets"],
+              target: ["pages", "features"],
               allow: "index.ts",
             },
             {
@@ -93,17 +93,17 @@ export default tseslint.config(
               disallow: ["app"],
             },
             {
-              from: ["widgets"],
+              from: ["features"],
               disallow: ["app", "pages"],
             },
             {
               from: ["interfaces"],
-              disallow: ["app", "pages", "widgets"],
+              disallow: ["app", "pages", "features"],
             },
 
             {
               from: ["shared"],
-              disallow: ["app", "pages", "widgets", "interfaces"],
+              disallow: ["app", "pages", "features", "interfaces"],
             },
             {
               from: ["pages"],
@@ -118,13 +118,13 @@ export default tseslint.config(
               ],
             },
             {
-              from: ["widgets"],
-              message: "Do not import widgetModule from another widgetModule",
+              from: ["features"],
+              message: "Do not import featureModule from another featureModule",
               disallow: [
                 [
-                  "widgets",
+                  "features",
                   {
-                    module: "!${widget}",
+                    module: "!${feature}",
                   },
                 ],
               ],

@@ -34,5 +34,11 @@ export const useUsers = () => {
     fetchUsers();
   };
 
-  return { users, fetchUsers, createUser, deleteUser, updateUser };
+  return {
+    users,
+    fetchUsers,
+    createUser,
+    deleteUser,
+    updateUser,
+  };
 };

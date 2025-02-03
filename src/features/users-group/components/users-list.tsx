@@ -1,35 +1,27 @@
-import { useState } from "react";
 import { UsersTableActions } from "./users-table-actions";
-import { UsersHeader } from "./users-header";
 import { UsersTable } from "./users-table";
 
-import { AddUserModal, EditUserModal } from "@/widgets/modals";
+import { AddUserModal, EditUserModal } from "@/features/manage-group";
 import { useUsers } from "../hooks/use-users";
 import { globalEventEmitter } from "@/interfaces/modal-events";
+import { useUsersSearchContext } from "./users-search-context";
 
 export function UsersList() {
-  const [searchQuery, setSearchQuery] = useState("");
-
   const { users, createUser, deleteUser, updateUser } = useUsers();
 
-  const openAddUserModal = globalEventEmitter.bindEmit("openAddUserModal");
   const openEditUserModal = globalEventEmitter.bindEmit("openEditUserModal");
+
+  const { usersSearch } = useUsersSearchContext();
 
   const filteredUsers = users.filter(
     (user) =>
-      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.role.toLowerCase().includes(searchQuery.toLowerCase()),
+      user.name.toLowerCase().includes(usersSearch.toLowerCase()) ||
+      user.email.toLowerCase().includes(usersSearch.toLowerCase()) ||
+      user.role.toLowerCase().includes(usersSearch.toLowerCase()),
   );
 
   return (
-    <div className="container mx-auto p-4">
-      <UsersHeader
-        q={searchQuery}
-        onChangeQ={setSearchQuery}
-        onAddUser={openAddUserModal}
-      />
-
+    <>
       <UsersTable
         filteredUsers={filteredUsers}
         tableActions={(user) => (
@@ -42,6 +34,6 @@ export function UsersList() {
 
       <AddUserModal createUser={createUser} />
       <EditUserModal updateUser={updateUser} />
-    </div>
+    </>
   );
 }

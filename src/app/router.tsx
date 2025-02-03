@@ -2,10 +2,11 @@ import { createBrowserRouter, redirect } from "react-router";
 import {
   SearchBoardProvider,
   UnassignedStorageProvider,
-  Board,
-} from "@/pages/board";
-import { UsersList, UsersListSelect } from "@/pages/users";
+} from "@/features/board-group";
+import { BoardPage } from "@/pages/board-page";
+import { UsersPage } from "@/pages/users-page";
 import { App } from "./components/app";
+import { UsersSearchProvider } from "@/features/users-group";
 
 export const router = createBrowserRouter([
   {
@@ -13,7 +14,9 @@ export const router = createBrowserRouter([
     element: (
       <SearchBoardProvider>
         <UnassignedStorageProvider>
-          <App />
+          <UsersSearchProvider>
+            <App />
+          </UsersSearchProvider>
         </UnassignedStorageProvider>
       </SearchBoardProvider>
     ),
@@ -24,16 +27,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "/board",
-        element: <Board />,
+        element: <BoardPage />,
       },
       {
         path: "/users",
-        element: (
-          <>
-            <UsersList />
-            <UsersListSelect selectedUserId="1" onSelect={() => {}} />
-          </>
-        ),
+        element: <UsersPage />,
       },
     ],
   },

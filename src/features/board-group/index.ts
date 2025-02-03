@@ -14,4 +14,7 @@ export { useColumns } from "./hooks/use-columns";
 export { cardsApi } from "./services/cards-api";
 export { columnsApi } from "./services/columns-api";
 
+export { BoardHeaderActions } from "./components/board-header-actions";
+export { BoardHeaderSearch } from "./components/board-header-search";
+
 export { Board } from "./mediator/board";
