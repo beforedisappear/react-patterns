@@ -1,5 +1,4 @@
 import { useEvent } from "@/interfaces/event-emitter";
-// import { useModalContext } from "../common/modal-context";
 import { ModalLayout } from "../common/modal-layout";
 import { DefaultUser } from "../common/types";
 import { useModal } from "../common/use-modal";
@@ -11,8 +10,6 @@ export function AddUserModal({
 }: {
   createUser: (user: DefaultUser) => Promise<void>;
 }) {
-  // const { isAddUserModalOpen, closeModal } = useModalContext();
-
   const { isAddUserModalOpen, closeModal, openAddUserModal } = useModal();
 
   useEvent("openAddUserModal", openAddUserModal);

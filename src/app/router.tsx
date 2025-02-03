@@ -4,7 +4,6 @@ import {
   UnassignedStorageProvider,
   Board,
 } from "@/modules/board";
-// import { ModalProvider } from "@/modules/modals";
 import { UsersList, UsersListSelect } from "@/modules/users";
 import { App } from "./components/app";
 
@@ -12,13 +11,11 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      // <ModalProvider>
       <SearchBoardProvider>
         <UnassignedStorageProvider>
           <App />
         </UnassignedStorageProvider>
       </SearchBoardProvider>
-      // </ModalProvider>
     ),
     children: [
       {

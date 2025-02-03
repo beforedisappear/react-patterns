@@ -1,5 +1,4 @@
 import { ColumnForm } from "../common/column-form";
-// import { useModalContext } from "../common/modal-context";
 import { ModalLayout } from "../common/modal-layout";
 import { useEditColumnForm } from "./use-edit-column-form";
 import { Column } from "../common/types";
@@ -11,9 +10,6 @@ export function EditColumnModal({
 }: {
   updateColumn: (column: Column) => Promise<void>;
 }) {
-  // const { isEditColumnModalOpen, editingColumn, closeModal } =
-  //   useModalContext();
-
   const {
     isEditColumnModalOpen,
     editingColumn,

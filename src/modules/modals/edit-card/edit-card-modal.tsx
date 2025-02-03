@@ -1,5 +1,4 @@
 import { CardForm } from "../common/card-form";
-// import { useModalContext } from "../common/modal-context";
 import { ModalLayout } from "../common/modal-layout";
 import { useEditCardForm } from "./use-edit-card-form";
 import { Card, Column } from "../common/types";
@@ -13,8 +12,6 @@ export function EditCardModal({
   columns: Column[];
   updateCard: (card: Card) => Promise<void>;
 }) {
-  // const { isEditCardModalOpen, editingCard, closeModal } = useModalContext();
-
   const { isEditCardModalOpen, editingCard, closeModal, openEditCardModal } =
     useModal();
 

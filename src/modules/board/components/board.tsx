@@ -17,7 +17,6 @@ import { useUnassignedStorageContext } from "./unassigned-storage-context";
 import { useSearchBoardContext } from "./search-board-context";
 import { useSort } from "../hooks/use-sort";
 import { useFilter } from "../hooks/use-filter";
-// import { useGlobalModalContext } from "@/interfaces/global-modal.context";
 import { globalEventEmitter } from "@/interfaces/event-emitter";
 
 export function Board() {
@@ -56,9 +55,6 @@ export function Board() {
     dragOverCardId,
     resetDnd,
   } = useDnd({ moveColumns, moveCards });
-
-  // const { openAddCardModal, openEditCardModal, openEditColumnModal } =
-  //   useGlobalModalContext();
 
   const openAddCardModal = globalEventEmitter.emit.bind(
     globalEventEmitter,

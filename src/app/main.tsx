@@ -1,15 +1,15 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
-import { router } from "@/router";
+import { router } from "./router";
 import "./index.css";
 import {
   cardsApi,
   CardsApiProvider,
   columnsApi,
   ColumnsApiProvider,
-} from "./modules/board";
-import { usersApi, UsersApiProvider } from "./modules/users";
+} from "@/modules/board";
+import { usersApi, UsersApiProvider } from "@/modules/users";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

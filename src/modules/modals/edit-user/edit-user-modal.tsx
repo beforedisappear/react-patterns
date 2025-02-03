@@ -1,5 +1,4 @@
 import { useEvent } from "@/interfaces/event-emitter";
-// import { useModalContext } from "../common/modal-context";
 import { ModalLayout } from "../common/modal-layout";
 import { User } from "../common/types";
 import { useModal } from "../common/use-modal";
@@ -11,8 +10,6 @@ export function EditUserModal({
 }: {
   updateUser: (user: User) => Promise<void>;
 }) {
-  // const { editingUser, isEditUserModalOpen, closeModal } = useModalContext();
-
   const { editingUser, isEditUserModalOpen, closeModal, openEditUserModal } =
     useModal();
 

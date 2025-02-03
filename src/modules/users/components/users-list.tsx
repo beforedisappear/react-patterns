@@ -6,14 +6,11 @@ import { UsersTable } from "./users-table";
 import { AddUserModal, EditUserModal } from "@/modules/modals";
 import { useUsers } from "../hooks/use-users";
 import { globalEventEmitter } from "@/interfaces/event-emitter";
-// import { useGlobalModalContext } from "@/interfaces/global-modal.context";
 
 export function UsersList() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const { users, createUser, deleteUser, updateUser } = useUsers();
-
-  // const { openAddUserModal, openEditUserModal } = useGlobalModalContext();
 
   const openAddUserModal = globalEventEmitter.emit.bind(
     globalEventEmitter,

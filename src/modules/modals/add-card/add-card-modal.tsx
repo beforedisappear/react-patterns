@@ -1,6 +1,5 @@
 import { useEvent } from "@/interfaces/event-emitter";
 import { CardForm } from "../common/card-form";
-// import { useModalContext } from "../common/modal-context";
 import { ModalLayout } from "../common/modal-layout";
 import { DefaultCard } from "../common/types";
 import { useModal } from "../common/use-modal";
@@ -11,8 +10,6 @@ export function AddCardModal({
 }: {
   createCard: (card: DefaultCard) => Promise<void>;
 }) {
-  // const { isAddCardModalOpen, closeModal, activeColumnId } = useModalContext();
-
   const { isAddCardModalOpen, closeModal, activeColumnId, openAddCardModal } =
     useModal();
 
