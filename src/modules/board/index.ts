@@ -14,4 +14,4 @@ export { useColumns } from "./hooks/use-columns";
 export { cardsApi } from "./services/cards-api";
 export { columnsApi } from "./services/columns-api";
 
-export { Board } from "./components/board";
+export { Board } from "./mediator/board";

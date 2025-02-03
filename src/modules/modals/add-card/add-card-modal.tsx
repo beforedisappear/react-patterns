@@ -1,9 +1,9 @@
-import { useEvent } from "@/interfaces/event-emitter";
 import { CardForm } from "../common/card-form";
 import { ModalLayout } from "../common/modal-layout";
 import { DefaultCard } from "../common/types";
 import { useModal } from "../common/use-modal";
 import { useAddCardForm } from "./use-add-card-form";
+import { globalEventEmitter } from "@/interfaces/modal-events";
 
 export function AddCardModal({
   createCard,
@@ -13,7 +13,7 @@ export function AddCardModal({
   const { isAddCardModalOpen, closeModal, activeColumnId, openAddCardModal } =
     useModal();
 
-  useEvent("openAddCardModal", openAddCardModal);
+  globalEventEmitter.useEvent("openAddCardModal", openAddCardModal);
 
   const { card, handleCardField, handleSubmit } = useAddCardForm({
     activeColumnId,

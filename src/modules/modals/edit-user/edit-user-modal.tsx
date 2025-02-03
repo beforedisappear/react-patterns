@@ -1,9 +1,9 @@
-import { useEvent } from "@/interfaces/event-emitter";
 import { ModalLayout } from "../common/modal-layout";
 import { User } from "../common/types";
 import { useModal } from "../common/use-modal";
 import { UserForm } from "../common/user-form";
 import { useEditUserForm } from "./use-edit-user-form";
+import { globalEventEmitter } from "@/interfaces/modal-events";
 
 export function EditUserModal({
   updateUser,
@@ -13,7 +13,7 @@ export function EditUserModal({
   const { editingUser, isEditUserModalOpen, closeModal, openEditUserModal } =
     useModal();
 
-  useEvent("openEditUserModal", openEditUserModal);
+  globalEventEmitter.useEvent("openEditUserModal", openEditUserModal);
 
   const { user, handleUserField, handleSubmit } = useEditUserForm({
     editingUser,

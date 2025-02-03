@@ -3,7 +3,7 @@ import { ModalLayout } from "../common/modal-layout";
 import { useEditColumnForm } from "./use-edit-column-form";
 import { Column } from "../common/types";
 import { useModal } from "../common/use-modal";
-import { useEvent } from "@/interfaces/event-emitter";
+import { globalEventEmitter } from "@/interfaces/modal-events";
 
 export function EditColumnModal({
   updateColumn,
@@ -17,7 +17,7 @@ export function EditColumnModal({
     openEditColumnModal,
   } = useModal();
 
-  useEvent("openEditColumnModal", openEditColumnModal);
+  globalEventEmitter.useEvent("openEditColumnModal", openEditColumnModal);
 
   const { column, handleColumnField, handleSubmit } = useEditColumnForm({
     editingColumn,

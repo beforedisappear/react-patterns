@@ -1,23 +1,23 @@
 import { useDnd } from "../hooks/use-dnd";
-import { ColumnHeader } from "./column-header";
-import { ColumnActionsHeader } from "./column-actions-header";
-import { ColumnSearch } from "./column-search";
-import { CardBody } from "./card-body";
-import { CardActions } from "./card-actions";
-import { ColumnActionsFooter } from "./column-actions-footer";
-import { ColumnItem } from "./column-item";
-import { ColumnsList } from "./columns-list";
-import { CardItem } from "./card-item";
-import { ColumnContentLayout } from "./column-content-layout";
-import { ColumnItemUnassigned } from "./column-item-unassigned";
+import { ColumnHeader } from "../components/column-header";
+import { ColumnActionsHeader } from "../components/column-actions-header";
+import { ColumnSearch } from "../components/column-search";
+import { CardBody } from "../components/card-body";
+import { CardActions } from "../components/card-actions";
+import { ColumnActionsFooter } from "../components/column-actions-footer";
+import { ColumnItem } from "../components/column-item";
+import { ColumnsList } from "../components/columns-list";
+import { CardItem } from "../components/card-item";
+import { ColumnContentLayout } from "../components/column-content-layout";
+import { ColumnItemUnassigned } from "../components/column-item-unassigned";
 import { useCards } from "../hooks/use-cards";
 import { useColumns } from "../hooks/use-columns";
 import { useSearchColumn } from "../hooks/use-search-column";
-import { useUnassignedStorageContext } from "./unassigned-storage-context";
-import { useSearchBoardContext } from "./search-board-context";
+import { useUnassignedStorageContext } from "../components/unassigned-storage-context";
+import { useSearchBoardContext } from "../components/search-board-context";
 import { useSort } from "../hooks/use-sort";
 import { useFilter } from "../hooks/use-filter";
-import { globalEventEmitter } from "@/interfaces/event-emitter";
+import { globalEventEmitter } from "@/interfaces/modal-events";
 
 export function Board() {
   const { columnSearchQueries, setColumnSearchQueries } = useSearchColumn();
@@ -56,16 +56,9 @@ export function Board() {
     resetDnd,
   } = useDnd({ moveColumns, moveCards });
 
-  const openAddCardModal = globalEventEmitter.emit.bind(
-    globalEventEmitter,
-    "openAddCardModal",
-  );
-  const openEditCardModal = globalEventEmitter.emit.bind(
-    globalEventEmitter,
-    "openEditCardModal",
-  );
-  const openEditColumnModal = globalEventEmitter.emit.bind(
-    globalEventEmitter,
+  const openAddCardModal = globalEventEmitter.bindEmit("openAddCardModal");
+  const openEditCardModal = globalEventEmitter.bindEmit("openEditCardModal");
+  const openEditColumnModal = globalEventEmitter.bindEmit(
     "openEditColumnModal",
   );
 

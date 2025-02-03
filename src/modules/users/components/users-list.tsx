@@ -5,21 +5,15 @@ import { UsersTable } from "./users-table";
 
 import { AddUserModal, EditUserModal } from "@/modules/modals";
 import { useUsers } from "../hooks/use-users";
-import { globalEventEmitter } from "@/interfaces/event-emitter";
+import { globalEventEmitter } from "@/interfaces/modal-events";
 
 export function UsersList() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const { users, createUser, deleteUser, updateUser } = useUsers();
 
-  const openAddUserModal = globalEventEmitter.emit.bind(
-    globalEventEmitter,
-    "openAddUserModal",
-  );
-  const openEditUserModal = globalEventEmitter.emit.bind(
-    globalEventEmitter,
-    "openEditUserModal",
-  );
+  const openAddUserModal = globalEventEmitter.bindEmit("openAddUserModal");
+  const openEditUserModal = globalEventEmitter.bindEmit("openEditUserModal");
 
   const filteredUsers = users.filter(
     (user) =>

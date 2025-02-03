@@ -3,7 +3,7 @@ import { ModalLayout } from "../common/modal-layout";
 import { useEditCardForm } from "./use-edit-card-form";
 import { Card, Column } from "../common/types";
 import { useModal } from "../common/use-modal";
-import { useEvent } from "@/interfaces/event-emitter";
+import { globalEventEmitter } from "@/interfaces/modal-events";
 
 export function EditCardModal({
   columns,
@@ -15,7 +15,7 @@ export function EditCardModal({
   const { isEditCardModalOpen, editingCard, closeModal, openEditCardModal } =
     useModal();
 
-  useEvent("openEditCardModal", openEditCardModal);
+  globalEventEmitter.useEvent("openEditCardModal", openEditCardModal);
 
   const { card, isEditCard, handleCardField, handleSubmit } = useEditCardForm({
     editingCard,

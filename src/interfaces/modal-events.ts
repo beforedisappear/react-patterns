@@ -1,3 +1,5 @@
+import { EventEmitter } from "@/shared/event-emitter";
+
 export type Card = {
   id: string;
   title: string;
@@ -27,3 +29,7 @@ export type ModalEvents = {
   openAddUserModal: void;
   openEditUserModal: User;
 };
+
+type GlobalEvents = ModalEvents;
+
+export const globalEventEmitter = new EventEmitter<GlobalEvents>();

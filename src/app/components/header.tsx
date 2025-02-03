@@ -6,15 +6,12 @@ import { HeaderActions } from "./header-actions";
 import { HeaderLayout } from "./header-layout";
 import { HeaderNav } from "./header-nav";
 import { HeaderSearch } from "./header-search";
-import { globalEventEmitter } from "@/interfaces/event-emitter";
+import { globalEventEmitter } from "@/interfaces/modal-events";
 
 export function Header() {
   const { searchQuery, setSearchQuery } = useSearchBoardContext();
 
-  const openAddColumnModal = globalEventEmitter.emit.bind(
-    globalEventEmitter,
-    "openAddColumnModal",
-  );
+  const openAddColumnModal = globalEventEmitter.bindEmit("openAddColumnModal");
 
   const { showUnassigned, toggleShowUnassigned } =
     useUnassignedStorageContext();
