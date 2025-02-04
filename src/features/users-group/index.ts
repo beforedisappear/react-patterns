@@ -11,3 +11,5 @@ export {
   useUsersSearchContext,
   UsersSearchProvider,
 } from "./components/users-search-context";
+
+export { useUsers } from "./hooks/use-users";

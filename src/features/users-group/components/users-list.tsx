@@ -1,13 +1,12 @@
 import { UsersTableActions } from "./users-table-actions";
 import { UsersTable } from "./users-table";
 
-import { AddUserModal, EditUserModal } from "@/features/manage-group";
 import { useUsers } from "../hooks/use-users";
 import { globalEventEmitter } from "@/interfaces/modal-events";
 import { useUsersSearchContext } from "./users-search-context";
 
 export function UsersList() {
-  const { users, createUser, deleteUser, updateUser } = useUsers();
+  const { users, deleteUser } = useUsers();
 
   const openEditUserModal = globalEventEmitter.bindEmit("openEditUserModal");
 
@@ -31,9 +30,6 @@ export function UsersList() {
           />
         )}
       />
-
-      <AddUserModal createUser={createUser} />
-      <EditUserModal updateUser={updateUser} />
     </>
   );
 }
