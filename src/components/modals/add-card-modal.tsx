@@ -1,4 +1,4 @@
-import { Card, Column } from "../App.tsx";
+import { Card, Column } from "../../App.tsx";
 
 export function AddCardModal({
   editingCard,

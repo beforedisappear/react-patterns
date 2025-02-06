@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-import { Header } from "./components/header.tsx";
-import { ColumnHeader } from "./components/column-header.tsx";
-import { ColumnSearch } from "./components/column-search.tsx";
-import { ColumnTask } from "./components/column-task.tsx";
-import { AddCard } from "./components/add-card.tsx";
-import { UnassignedCard } from "./components/unassigned-card.tsx";
-import { AddColumnModal } from "./components/add-column-modal.tsx";
-import { AddCardModal } from "./components/add-card-modal.tsx";
+import { Header } from "./components/header/header.tsx";
+import { ColumnHeader } from "./components/column/column-header.tsx";
+import { ColumnSearch } from "./components/column/column-search.tsx";
+import { UnassignedCard } from "./components/ui/unassigned-card.tsx";
+import { AddColumnModal } from "./components/modals/add-column-modal.tsx";
+import { AddCardModal } from "./components/modals/add-card-modal.tsx";
+import { ColumnBody } from "./components/column/column-body.tsx";
+import { CardsGroup } from "./components/column/cards-group.tsx";
+import { ColumnCardItem } from "./components/column/column-card-item.tsx";
 
 export interface Card {
   id: string;
@@ -28,9 +29,7 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
+
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -180,7 +179,11 @@ function App() {
   );
 
   const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
+
+  const getColumnCards = (
+    columnId: string,
+    columnSearchQueries: Record<string, string>,
+  ) => {
     const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
     return sortByOrder(
       filteredCards.filter(
@@ -387,65 +390,60 @@ function App() {
 
         <div className="flex gap-4 overflow-x-auto">
           {sortedColumns.map((column) => (
-            <div
+            <ColumnBody
+              column={column}
+              handleDragEnd={handleDragEnd}
+              dragOverColumnId={dragOverColumnId}
               key={column.id}
-              draggable
-              onDragStart={(e) => handleColumnDragStart(e, column)}
-              onDragOver={(e) => handleColumnDragOver(e, column.id)}
-              onDrop={(e) => handleColumnDrop(e, column.id)}
-              onDragEnd={handleDragEnd}
-              className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
-                dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
-              }`}
-            >
-              <ColumnHeader
-                column={column}
-                deleteColumn={deleteColumn}
-                setEditingColumn={setEditingColumn}
-                setIsColumnModalOpen={setIsColumnModalOpen}
-              ></ColumnHeader>
-              <ColumnSearch
-                column={column}
-                columnSearchQueries={columnSearchQueries}
-                setColumnSearchQueries={setColumnSearchQueries}
-              ></ColumnSearch>
+              handleColumnDragOver={handleColumnDragOver}
+              handleColumnDrop={handleColumnDrop}
+              handleColumnDragStart={handleColumnDragStart}
+              children={(columnSearchQueries, setColumnSearchQueries) => {
+                return (
+                  <>
+                    <ColumnHeader
+                      column={column}
+                      deleteColumn={deleteColumn}
+                      setEditingColumn={setEditingColumn}
+                      setIsColumnModalOpen={setIsColumnModalOpen}
+                    ></ColumnHeader>
+                    <ColumnSearch
+                      column={column}
+                      columnSearchQueries={columnSearchQueries}
+                      setColumnSearchQueries={setColumnSearchQueries}
+                    ></ColumnSearch>
 
-              <div
-                className={`space-y-2 min-h-[50px] ${
-                  draggedCard && getColumnCards(column.id).length === 0
-                    ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-                    : ""
-                }`}
-                onDragOver={(e) => handleCardDragOver(e, column.id)}
-                onDrop={(e) => handleCardDrop(e, column.id)}
-              >
-                {getColumnCards(column.id).map((card) => (
-                  <div
-                    key={card.id}
-                    draggable
-                    onDragStart={(e) => handleCardDragStart(e, card)}
-                    onDragOver={(e) => handleCardDragOver(e, card.id)}
-                    onDrop={(e) => handleCardDrop(e, column.id, card.id)}
-                    onDragEnd={handleDragEnd}
-                    className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-                      draggedCard?.id === card.id ? "opacity-50" : ""
-                    } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
-                  >
-                    <ColumnTask
-                      card={card}
-                      setIsCardModalOpen={setIsColumnModalOpen}
-                      deleteCard={deleteCard}
-                      setEditingCard={setEditingCard}
-                    ></ColumnTask>
-                  </div>
-                ))}
-                <AddCard
-                  setIsCardModalOpen={setIsCardModalOpen}
-                  column={column}
-                  setActiveColumnId={setActiveColumnId}
-                ></AddCard>
-              </div>
-            </div>
+                    <CardsGroup
+                      column={column}
+                      setActiveColumnId={setActiveColumnId}
+                      setIsCardModalOpen={setIsCardModalOpen}
+                      handleCardDragStart={handleCardDragStart}
+                      draggedCard={draggedCard}
+                      handleCardDragOver={handleCardDragOver}
+                      handleCardDrop={handleCardDrop}
+                      cards={getColumnCards(column.id, columnSearchQueries).map(
+                        (card) => (
+                          <ColumnCardItem
+                            column={column}
+                            key={card.id}
+                            card={card}
+                            setIsCardModalOpen={setIsCardModalOpen}
+                            setEditingCard={setEditingCard}
+                            handleCardDragOver={handleCardDragOver}
+                            handleCardDrop={handleCardDrop}
+                            draggedCard={draggedCard}
+                            handleCardDragStart={handleCardDragStart}
+                            deleteCard={deleteCard}
+                            dragOverCardId={dragOverCardId}
+                            handleDragEnd={handleDragEnd}
+                          ></ColumnCardItem>
+                        ),
+                      )}
+                    ></CardsGroup>
+                  </>
+                );
+              }}
+            ></ColumnBody>
           ))}
 
           {/* Unassigned Cards */}

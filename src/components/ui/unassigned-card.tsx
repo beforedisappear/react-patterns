@@ -1,5 +1,5 @@
 import { DragHande } from "./drag-hande.tsx";
-import { Card, Column } from "../App.tsx";
+import { Card, Column } from "../../App.tsx";
 
 export function UnassignedCard({
   filteredCards,

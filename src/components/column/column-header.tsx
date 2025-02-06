@@ -1,5 +1,5 @@
-import { DragHande } from "./drag-hande.tsx";
-import { Column } from "../App.tsx";
+import { DragHande } from "../ui/drag-hande.tsx";
+import { Column } from "../../App.tsx";
 
 export function ColumnHeader({
   column,

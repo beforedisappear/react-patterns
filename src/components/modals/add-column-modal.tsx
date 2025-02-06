@@ -1,4 +1,4 @@
-import { Column } from "../App.tsx";
+import { Column } from "../../App.tsx";
 
 export function AddColumnModal({
   editingColumn,

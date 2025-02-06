@@ -1,4 +1,4 @@
-import { Column } from "../App.tsx";
+import { Column } from "../../App.tsx";
 
 export function ColumnSearch({
   column,
@@ -7,11 +7,7 @@ export function ColumnSearch({
 }: {
   column: Column;
   columnSearchQueries: Record<string, string>;
-  setColumnSearchQueries: (
-    columnSearchQueries: (
-      prev: Record<string, string>,
-    ) => Record<string, string>,
-  ) => void;
+  setColumnSearchQueries: (columnSearchQueries: Record<string, string>) => void;
 }) {
   return (
     <div className="mb-4">
