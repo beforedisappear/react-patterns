@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Column } from "../shared/types";
+import type { Column } from "../../shared/types";
 
 export function useColumnEdit() {
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);

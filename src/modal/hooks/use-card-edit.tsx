@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Card } from "../shared/types";
+import type { Card } from "../../shared/types";
 
 export function useCardEdit(activeColumnId: null | string) {
   const [editingCard, setEditingCard] = useState<Card | null>(null);

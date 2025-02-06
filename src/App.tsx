@@ -2,18 +2,20 @@ import { useState } from "react";
 import { CardTile } from "./components/card-tile";
 import { EditActions } from "./components/editActions";
 import { ColumnComponent } from "./components/column";
-import { Modal } from "./components/modal";
 import {
   useCards,
   useColumns,
   useUnassigned,
-  useColumnEdit,
-  useCardEdit,
   useColumnDrag,
   useCardDrag,
 } from "./hooks";
 import { cardsFilters } from "./shared/cards-filters";
 import { sortByOrder } from "./shared/utils";
+import { ModalProvider } from "./modal/modal-provider";
+import { useCardModalOpen } from "./modal/use-card-modal-open";
+import { useColumnModalOpen } from "./modal/use-column-modal-open";
+import { ColumnModal } from "./modal/components/column";
+import { CardModal } from "./modal/components/card";
 
 const DragHandle = () => (
   <svg
@@ -31,11 +33,12 @@ const DragHandle = () => (
   </svg>
 );
 
-function App() {
+function AppComponent() {
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
+  const { addCard, editCard } = useCardModalOpen();
+  const { addColumn, editColumn, activeColumnId, setActiveColumnId } =
+    useColumnModalOpen();
 
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
   const {
@@ -48,26 +51,6 @@ function App() {
   } = useColumns({ cards, setCards });
 
   const { showUnassigned, toggleUnassigned } = useUnassigned();
-
-  const {
-    editingColumn,
-    setEditingColumn,
-    columnTitle,
-    setColumnTitle,
-    activeColumnId,
-    setActiveColumnId,
-  } = useColumnEdit();
-
-  const {
-    editingCard,
-    setEditingCard,
-    cardTitle,
-    setCardTitle,
-    cardDescription,
-    setCardDescription,
-    cardColumnId,
-    setCardColumnId,
-  } = useCardEdit(activeColumnId);
 
   const {
     dragOverColumnId,
@@ -103,7 +86,7 @@ function App() {
         <div className="flex justify-between items-center mb-4">
           <div className="flex gap-4 items-center">
             <button
-              onClick={() => setIsColumnModalOpen(true)}
+              onClick={addColumn}
               className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
             >
               Add Column
@@ -154,10 +137,7 @@ function App() {
                   <div className="flex gap-2">
                     <EditActions
                       onDelete={() => deleteColumn(column.id)}
-                      onEdit={() => {
-                        setEditingColumn(column);
-                        setIsColumnModalOpen(true);
-                      }}
+                      onEdit={() => editColumn(column)}
                     />
                   </div>
                 </>
@@ -190,10 +170,7 @@ function App() {
                     card={card}
                     actions={
                       <EditActions
-                        onEdit={() => {
-                          setEditingCard(card);
-                          setIsCardModalOpen(true);
-                        }}
+                        onEdit={() => editCard(card)}
                         onDelete={() => deleteCard(card.id)}
                         className={"text-sm"}
                       />
@@ -214,10 +191,7 @@ function App() {
               }
               actionButton={
                 <button
-                  onClick={() => {
-                    setActiveColumnId(column.id);
-                    setIsCardModalOpen(true);
-                  }}
+                  onClick={() => addCard(column.id)}
                   className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
                 >
                   + Add Card
@@ -245,10 +219,7 @@ function App() {
                     card={card}
                     actions={
                       <EditActions
-                        onEdit={() => {
-                          setEditingCard(card);
-                          setIsCardModalOpen(true);
-                        }}
+                        onEdit={() => editCard(card)}
                         onDelete={() => deleteCard(card.id)}
                         className={"text-sm"}
                       />
@@ -265,175 +236,24 @@ function App() {
         </div>
 
         {/* Modals */}
-        {isColumnModalOpen && (
-          <Modal
-            header={editingColumn ? "Edit Column" : "Add Column"}
-            onClose={() => {
-              setIsColumnModalOpen(false);
-              setEditingColumn(null);
-            }}
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (editingColumn) {
-                updateColumn(
-                  editingColumn.id,
-                  columnTitle,
-                  editingColumn.order,
-                );
-              } else {
-                createColumn(columnTitle);
-              }
+        <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
 
-              setIsColumnModalOpen(false);
-              setEditingColumn(null);
-              setColumnTitle("");
-            }}
-            body={
-              <div>
-                <label className="block text-sm font-medium text-gray-700">
-                  Title
-                </label>
-                <input
-                  type="text"
-                  value={columnTitle}
-                  onChange={(e) => setColumnTitle(e.target.value)}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                  required
-                  autoFocus
-                />
-              </div>
-            }
-            actionButtons={
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsColumnModalOpen(false);
-                    setEditingColumn(null);
-                  }}
-                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-                >
-                  {editingColumn ? "Update" : "Create"}
-                </button>
-              </>
-            }
-          />
-        )}
-
-        {isCardModalOpen && (
-          <Modal
-            header={editingCard ? "Edit Card" : "Add Card"}
-            onClose={() => {
-              setIsCardModalOpen(false);
-              setEditingCard(null);
-              setActiveColumnId(null);
-            }}
-            onSubmit={(e) => {
-              e.preventDefault();
-              const columnId = editingCard ? cardColumnId : activeColumnId;
-
-              if (editingCard) {
-                updateCard(
-                  editingCard.id,
-                  cardTitle,
-                  cardDescription,
-                  columnId === "" ? null : columnId,
-                  editingCard.order,
-                );
-              } else {
-                if (!columnId) {
-                  return;
-                }
-                createCard(columnId, cardTitle, cardDescription);
-              }
-
-              setIsCardModalOpen(false);
-              setEditingCard(null);
-              setActiveColumnId(null);
-              setCardTitle("");
-              setCardDescription("");
-              setCardColumnId("");
-            }}
-            body={
-              <>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Title
-                  </label>
-                  <input
-                    type="text"
-                    value={cardTitle}
-                    onChange={(e) => setCardTitle(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    required
-                    autoFocus
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Description
-                  </label>
-                  <textarea
-                    value={cardDescription}
-                    onChange={(e) => setCardDescription(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    rows={3}
-                    required
-                  />
-                </div>
-                {editingCard && (
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Column
-                    </label>
-                    <select
-                      value={cardColumnId}
-                      onChange={(e) => setCardColumnId(e.target.value)}
-                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                    >
-                      <option value="">No Column</option>
-                      {columns.map((column) => (
-                        <option key={column.id} value={column.id}>
-                          {column.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-              </>
-            }
-            actionButtons={
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsCardModalOpen(false);
-                    setEditingCard(null);
-                    setActiveColumnId(null);
-                  }}
-                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-                >
-                  {editingCard ? "Update" : "Create"}
-                </button>
-              </>
-            }
-          />
-        )}
+        <CardModal
+          columns={columns}
+          createCard={createCard}
+          updateCard={updateCard}
+          activeColumnId={activeColumnId}
+          setActiveColumnId={setActiveColumnId}
+        />
       </div>
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ModalProvider>
+      <AppComponent />
+    </ModalProvider>
+  );
+}
