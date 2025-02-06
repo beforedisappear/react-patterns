@@ -1,28 +1,10 @@
 import { useLocation } from "react-router-dom";
-import {
-  useSearchBoardContext,
-  useUnassignedStorageContext,
-} from "@/features/board-group";
-import { BoardHeaderSearch, BoardHeaderActions } from "@/features/board-group";
-import { globalEventEmitter } from "@/interfaces/modal-events";
-import { UsersHeaderActions } from "@/features/users-group";
-import {
-  useUsersSearchContext,
-  UsersHeaderSearch,
-} from "@/features/users-group";
+import { BoardHeaderSearch, BoardHeaderActions } from "@/features/board";
+import { UsersHeaderActions } from "@/features/users";
+import { UsersHeaderSearch } from "@/features/users";
 import { HeaderNav } from "./header-nav";
 
 export function Header() {
-  const { searchQuery, setSearchQuery } = useSearchBoardContext();
-
-  const { showUnassigned, toggleShowUnassigned } =
-    useUnassignedStorageContext();
-
-  const { usersSearch, setUsersSearch } = useUsersSearchContext();
-
-  const openAddUserModal = globalEventEmitter.bindEmit("openAddUserModal");
-  const openAddColumnModal = globalEventEmitter.bindEmit("openAddColumnModal");
-
   const location = useLocation();
   const isBoardPage = location.pathname === "/board";
   const isUsersPage = location.pathname === "/users";
@@ -32,23 +14,16 @@ export function Header() {
       <div className="flex gap-4 items-center justify-between">
         {isBoardPage && (
           <>
-            <BoardHeaderActions
-              showUnassigned={showUnassigned}
-              onAddColumn={openAddColumnModal}
-              onShowUnassigned={toggleShowUnassigned}
-            />
+            <BoardHeaderActions />
             <HeaderNav />
-            <BoardHeaderSearch
-              searchQuery={searchQuery}
-              onChangeSearch={setSearchQuery}
-            />
+            <BoardHeaderSearch />
           </>
         )}
         {isUsersPage && (
           <>
-            <UsersHeaderSearch q={usersSearch} onChangeQ={setUsersSearch} />
+            <UsersHeaderSearch />
             <HeaderNav />
-            <UsersHeaderActions onAddUser={openAddUserModal} />
+            <UsersHeaderActions />
           </>
         )}
       </div>

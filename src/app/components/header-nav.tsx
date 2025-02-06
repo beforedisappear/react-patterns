@@ -1,3 +1,4 @@
+import { routes } from "@/kernel/routes";
 import { NavLink } from "react-router-dom";
 
 export function HeaderNav() {
@@ -7,7 +8,7 @@ export function HeaderNav() {
         className={({ isActive }) =>
           isActive ? "text-blue-600 underline" : ""
         }
-        to="/board"
+        to={routes.board}
       >
         Board
       </NavLink>
@@ -15,7 +16,7 @@ export function HeaderNav() {
         className={({ isActive }) =>
           isActive ? "text-blue-600 underline" : ""
         }
-        to="/users"
+        to={routes.users}
       >
         Users
       </NavLink>

@@ -48,8 +48,13 @@ export default tseslint.config(
           capture: ["feature"],
         },
         {
-          type: "interfaces",
-          pattern: "interfaces/*",
+          type: "services",
+          pattern: "services/*",
+          capture: ["service"],
+        },
+        {
+          type: "kernel",
+          pattern: "kernel/*",
         },
         {
           type: "shared",
@@ -69,11 +74,11 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["pages", "features"],
+              target: ["pages", "features", "services"],
               allow: "index.ts",
             },
             {
-              target: ["interfaces", "app"],
+              target: ["kernel", "app"],
               allow: "*",
             },
             {
@@ -97,13 +102,16 @@ export default tseslint.config(
               disallow: ["app", "pages"],
             },
             {
-              from: ["interfaces"],
+              from: ["services"],
               disallow: ["app", "pages", "features"],
             },
-
+            {
+              from: ["kernel"],
+              disallow: ["app", "pages", "features", "services"],
+            },
             {
               from: ["shared"],
-              disallow: ["app", "pages", "features", "interfaces"],
+              disallow: ["app", "pages", "features", "services", "kernel"],
             },
             {
               from: ["pages"],
@@ -125,6 +133,18 @@ export default tseslint.config(
                   "features",
                   {
                     module: "!${feature}",
+                  },
+                ],
+              ],
+            },
+            {
+              from: ["services"],
+              message: "Do not import serviceModule from another serviceModule",
+              disallow: [
+                [
+                  "services",
+                  {
+                    module: "!${service}",
                   },
                 ],
               ],

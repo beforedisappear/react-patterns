@@ -8,8 +8,9 @@ import {
   CardsApiProvider,
   columnsApi,
   ColumnsApiProvider,
-} from "@/features/board-group";
-import { usersApi, UsersApiProvider } from "@/features/users-group";
+  usersApi,
+  UsersApiProvider,
+} from "@/services/board";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
