@@ -5,6 +5,7 @@ import { Modal } from "./modal";
 
 import type { Column } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
+import { ButtonBlue, ButtonGray } from "../../components/button";
 
 export function CardModal({
   columns,
@@ -89,19 +90,11 @@ export function CardModal({
       }
       actionButtons={
         <>
-          <button
-            type="button"
-            onClick={closeCardModal}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-          >
+          <ButtonGray onClick={closeCardModal}>Cancel</ButtonGray>
+
+          <ButtonBlue size="medium" type="submit">
             {editingCard ? "Update" : "Create"}
-          </button>
+          </ButtonBlue>
         </>
       }
     />

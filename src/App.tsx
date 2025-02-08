@@ -11,27 +11,21 @@ import {
 } from "./hooks";
 import { cardsFilters } from "./shared/cards-filters";
 import { sortByOrder } from "./shared/utils";
-import { ModalProvider } from "./modal/modal-provider";
-import { useCardModalOpen } from "./modal/use-card-modal-open";
-import { useColumnModalOpen } from "./modal/use-column-modal-open";
-import { ColumnModal } from "./modal/components/column";
-import { CardModal } from "./modal/components/card";
-
-const DragHandle = () => (
-  <svg
-    className="w-4 h-4 text-gray-400 cursor-move"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M4 8h16M4 16h16"
-    />
-  </svg>
-);
+import {
+  CardModal,
+  ColumnModal,
+  ModalProvider,
+  useCardModalOpen,
+  useColumnModalOpen,
+} from "./modal";
+import { AppLayot, ColumnsWrapper } from "./components/app-layout";
+import { AppHeader, ColumnHeader, H2Header } from "./components/header";
+import { DragHandle } from "./components/drag-handle";
+import {
+  ButtonAddCard,
+  ButtonBlue,
+  ButtonUnassigned,
+} from "./components/button";
 
 function AppComponent() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -81,172 +75,142 @@ function AppComponent() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex gap-4 items-center">
-            <button
-              onClick={addColumn}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-            >
+    <AppLayot>
+      <AppHeader
+        actions={
+          <>
+            <ButtonBlue onClick={addColumn} size="large">
               Add Column
-            </button>
-            <button
+            </ButtonBlue>
+            <ButtonUnassigned
               onClick={toggleUnassigned}
-              className={`px-4 py-2 rounded border ${
-                showUnassigned
-                  ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
-                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-              }`}
-            >
-              {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
-            </button>
-          </div>
-          <div className="w-64">
-            <input
-              type="text"
-              placeholder="Search cards..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              unassigned={showUnassigned}
             />
-          </div>
-        </div>
+          </>
+        }
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+      />
 
-        <div className="flex gap-4 overflow-x-auto">
-          {sortedColumns.map((column) => (
-            <ColumnComponent
-              key={column.id}
-              columnDragActions={{
-                onDragStart: (e) => handleColumnDragStart(e, column),
-                onDragOver: (e) => handleColumnDragOver(e, column.id),
-                onDrop: (e) => handleColumnDrop(e, column.id),
-                onDragEnd: handleDragEnd,
-              }}
-              headerClassName={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
-                dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
-              }`}
-              header={
-                <>
-                  <div className="flex items-center gap-2">
-                    <div className="cursor-grab active:cursor-grabbing">
-                      <DragHandle />
-                    </div>
-                    <h2 className="text-lg font-semibold">{column.title}</h2>
-                  </div>
-                  <div className="flex gap-2">
+      <ColumnsWrapper>
+        {sortedColumns.map((column) => (
+          <ColumnComponent
+            key={column.id}
+            columnDragActions={{
+              onDragStart: (e) => handleColumnDragStart(e, column),
+              onDragOver: (e) => handleColumnDragOver(e, column.id),
+              onDrop: (e) => handleColumnDrop(e, column.id),
+              onDragEnd: handleDragEnd,
+            }}
+            headerClassName={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
+              dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
+            }`}
+            header={
+              <ColumnHeader
+                title={<H2Header>{column.title}</H2Header>}
+                actions={
+                  <EditActions
+                    onDelete={() => deleteColumn(column.id)}
+                    onEdit={() => editColumn(column)}
+                  />
+                }
+              />
+            }
+            renderSearch={({ value, onChange }) => (
+              <input
+                type="text"
+                placeholder="Search in column..."
+                value={value}
+                onChange={onChange}
+                className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+              />
+            )}
+            bodyClassName={(searchQuery) =>
+              `min-h-[50px] ${
+                draggedCard &&
+                getColumnCards(column.id, searchQuery).length === 0
+                  ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
+                  : ""
+              }`
+            }
+            cardDragActions={{
+              onDragOver: (e) => handleCardDragOver(e, column.id),
+              onDrop: (e) => handleCardDrop(e, column.id),
+            }}
+            renderBody={(searchQuery) =>
+              getColumnCards(column.id, searchQuery).map((card) => (
+                <CardTile
+                  key={card.id}
+                  card={card}
+                  actions={
                     <EditActions
-                      onDelete={() => deleteColumn(column.id)}
-                      onEdit={() => editColumn(column)}
+                      onEdit={() => editCard(card)}
+                      onDelete={() => deleteCard(card.id)}
+                      className={"text-sm"}
                     />
-                  </div>
-                </>
-              }
-              renderSearch={({ value, onChange }) => (
-                <input
-                  type="text"
-                  placeholder="Search in column..."
-                  value={value}
-                  onChange={onChange}
-                  className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  }
+                  draggedCardId={draggedCard?.id}
+                  dragOverCardId={dragOverCardId}
+                  drugHandle={<DragHandle />}
+                  dragActions={{
+                    onDragStart: (e) => handleCardDragStart(e, card),
+                    onDragOver: (e) => handleCardDragOver(e, card.id),
+                    onDragEnd: handleDragEnd,
+                  }}
+                  dropActions={{
+                    onDrop: (e) => handleCardDrop(e, column.id, card.id),
+                  }}
                 />
-              )}
-              bodyClassName={(searchQuery) =>
-                `min-h-[50px] ${
-                  draggedCard &&
-                  getColumnCards(column.id, searchQuery).length === 0
-                    ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
-                    : ""
-                }`
-              }
-              cardDragActions={{
-                onDragOver: (e) => handleCardDragOver(e, column.id),
-                onDrop: (e) => handleCardDrop(e, column.id),
-              }}
-              renderBody={(searchQuery) =>
-                getColumnCards(column.id, searchQuery).map((card) => (
-                  <CardTile
-                    key={card.id}
-                    card={card}
-                    actions={
-                      <EditActions
-                        onEdit={() => editCard(card)}
-                        onDelete={() => deleteCard(card.id)}
-                        className={"text-sm"}
-                      />
-                    }
-                    draggedCardId={draggedCard?.id}
-                    dragOverCardId={dragOverCardId}
-                    drugHandle={<DragHandle />}
-                    dragActions={{
-                      onDragStart: (e) => handleCardDragStart(e, card),
-                      onDragOver: (e) => handleCardDragOver(e, card.id),
-                      onDragEnd: handleDragEnd,
-                    }}
-                    dropActions={{
-                      onDrop: (e) => handleCardDrop(e, column.id, card.id),
-                    }}
-                  />
-                ))
-              }
-              actionButton={
-                <button
-                  onClick={() => addCard(column.id)}
-                  className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
-                >
-                  + Add Card
-                </button>
-              }
-            />
-          ))}
+              ))
+            }
+            actionButton={<ButtonAddCard onClick={() => addCard(column.id)} />}
+          />
+        ))}
 
-          {/* Unassigned Cards */}
-          {showUnassigned && (
-            <ColumnComponent
-              header={
-                <h2 className="text-lg font-semibold">Unassigned Cards</h2>
-              }
-              renderBody={() =>
-                sortByOrder(
-                  filteredCards.filter(
-                    (card) =>
-                      card.columnId === null ||
-                      columns.every((col) => col.id !== card.columnId),
-                  ),
-                ).map((card) => (
-                  <CardTile
-                    key={card.id}
-                    card={card}
-                    actions={
-                      <EditActions
-                        onEdit={() => editCard(card)}
-                        onDelete={() => deleteCard(card.id)}
-                        className={"text-sm"}
-                      />
-                    }
-                    drugHandle={<DragHandle />}
-                    dragActions={{
-                      onDragStart: (e) => handleCardDragStart(e, card),
-                    }}
-                  />
-                ))
-              }
-            />
-          )}
-        </div>
+        {/* Unassigned Cards */}
+        {showUnassigned && (
+          <ColumnComponent
+            header={<H2Header>Unassigned Cards</H2Header>}
+            renderBody={() =>
+              sortByOrder(
+                filteredCards.filter(
+                  (card) =>
+                    card.columnId === null ||
+                    columns.every((col) => col.id !== card.columnId),
+                ),
+              ).map((card) => (
+                <CardTile
+                  key={card.id}
+                  card={card}
+                  actions={
+                    <EditActions
+                      onEdit={() => editCard(card)}
+                      onDelete={() => deleteCard(card.id)}
+                      className={"text-sm"}
+                    />
+                  }
+                  drugHandle={<DragHandle />}
+                  dragActions={{
+                    onDragStart: (e) => handleCardDragStart(e, card),
+                  }}
+                />
+              ))
+            }
+          />
+        )}
+      </ColumnsWrapper>
 
-        {/* Modals */}
-        <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
+      {/* Modals */}
+      <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
 
-        <CardModal
-          columns={columns}
-          createCard={createCard}
-          updateCard={updateCard}
-          activeColumnId={activeColumnId}
-          setActiveColumnId={setActiveColumnId}
-        />
-      </div>
-    </div>
+      <CardModal
+        columns={columns}
+        createCard={createCard}
+        updateCard={updateCard}
+        activeColumnId={activeColumnId}
+        setActiveColumnId={setActiveColumnId}
+      />
+    </AppLayot>
   );
 }
 
