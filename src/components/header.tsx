@@ -1,0 +1,48 @@
+import type { FC, PropsWithChildren, ReactNode, SetStateAction } from "react";
+import { DragHandle } from "./drag-handle";
+
+export const H2Header: FC<PropsWithChildren> = ({ children }) => (
+  <h2 className="text-lg font-semibold">{children}</h2>
+);
+
+export const AppHeader: FC<AppHeaderProps> = ({
+  actions,
+  searchQuery,
+  setSearchQuery,
+}) => (
+  <div className="flex justify-between items-center mb-4">
+    <div className="flex gap-4 items-center">{actions}</div>
+    <div className="w-64">
+      <input
+        type="text"
+        placeholder="Search cards..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+  </div>
+);
+
+type AppHeaderProps = {
+  actions: ReactNode;
+  searchQuery: string;
+  setSearchQuery: (value: SetStateAction<string>) => void;
+};
+
+export const ColumnHeader: FC<ColumnHeaderProps> = ({ title, actions }) => (
+  <>
+    <div className="flex items-center gap-2">
+      <div className="cursor-grab active:cursor-grabbing">
+        <DragHandle />
+      </div>
+      {title}
+    </div>
+    <div className="flex gap-2">{actions}</div>
+  </>
+);
+
+type ColumnHeaderProps = {
+  title: ReactNode;
+  actions: ReactNode;
+};

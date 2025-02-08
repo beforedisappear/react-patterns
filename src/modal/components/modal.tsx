@@ -1,4 +1,5 @@
 import type { FC, ReactNode, FormEvent } from "react";
+import { ButtonX } from "../../components/button";
 
 export const Modal: FC<ModalProps> = ({
   header,
@@ -12,12 +13,7 @@ export const Modal: FC<ModalProps> = ({
       <div className="bg-white rounded-lg p-6 w-full max-w-md">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold">{header}</h2>
-          <button
-            onClick={onClose}
-            className="text-gray-500 hover:text-gray-700"
-          >
-            ✕
-          </button>
+          <ButtonX onClick={onClose} />
         </div>
         <form onSubmit={onSubmit} className="space-y-4">
           {body}
