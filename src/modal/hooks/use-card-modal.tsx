@@ -10,8 +10,8 @@ export function useCardModal({
   activeColumnId: null | string;
   setActiveColumnId: Dispatch<SetStateAction<string | null>>;
 }) {
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
-
+  const [isCreateCardModalOpen, setIsCreateCardModalOpen] = useState(false);
+  const [isEditCardModalOpen, setIsEditCardModalOpen] = useState(false);
   const {
     editingCard,
     setEditingCard,
@@ -25,22 +25,24 @@ export function useCardModal({
 
   const editCard = (card: Card) => {
     setEditingCard(card);
-    setIsCardModalOpen(true);
+    setIsEditCardModalOpen(true);
   };
 
   const addCard = (columnId: Column["id"]) => {
     setActiveColumnId(columnId);
-    setIsCardModalOpen(true);
+    setIsCreateCardModalOpen(true);
   };
 
   const closeCardModal = () => {
-    setIsCardModalOpen(false);
+    setIsCreateCardModalOpen(false);
+    setIsEditCardModalOpen(false);
     setEditingCard(null);
     setActiveColumnId(null);
   };
 
   return {
-    isCardModalOpen,
+    isCreateCardModalOpen,
+    isEditCardModalOpen,
     cardEdit: {
       editingCard,
       setEditingCard,
@@ -51,7 +53,8 @@ export function useCardModal({
       cardColumnId,
       setCardColumnId,
     },
-    setIsCardModalOpen,
+    setIsCreateCardModalOpen,
+    setIsEditCardModalOpen,
     editCard,
     addCard,
     closeCardModal,

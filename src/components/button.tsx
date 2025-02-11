@@ -8,6 +8,15 @@ export const ButtonAddCard: FC<ButtonProps> = (props) => (
   </button>
 );
 
+export const ButtonAddTask: FC<ButtonProps> = (props) => (
+  <button
+    {...props}
+    className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
+  >
+    + Add Task
+  </button>
+);
+
 export const ButtonUnassigned: FC<ButtonProps & { unassigned: boolean }> = ({
   unassigned = true,
   ...rest
