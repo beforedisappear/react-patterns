@@ -1,28 +1,13 @@
-import { Card, Column } from "../../App.tsx";
+import { Column } from "../../../App";
+import { useCardModal } from "../model/use-card-modal";
 
 export function AddCardModal({
-  editingCard,
-  setIsCardModalOpen,
-  setEditingCard,
-  cardTitle,
-  setCardTitle,
-  cardDescription,
-  setCardDescription,
   createCard,
-  setActiveColumnId,
-  cardColumnId,
   updateCard,
-  activeColumnId,
-  setCardColumnId,
   columns,
+  setActiveColumnId,
+  activeColumnId,
 }: {
-  editingCard: Card | null;
-  setIsCardModalOpen: (isOpen: boolean) => void;
-  setEditingCard: (card: Card | null) => void;
-  cardTitle: string;
-  setCardTitle: (title: string) => void;
-  cardDescription: string;
-  setCardDescription: (description: string) => void;
   createCard: (columnId: string, title: string, description: string) => void;
   updateCard: (
     cardId: string,
@@ -31,13 +16,24 @@ export function AddCardModal({
     columnId: string | null,
     order: number,
   ) => void;
-  activeColumnId: string | null;
-  setActiveColumnId: (columnId: string | null) => void;
-  cardColumnId: string;
-  setCardColumnId: (columnId: string) => void;
   columns: Column[];
+  setActiveColumnId: (columnId: string | null) => void;
+  activeColumnId: string | null;
 }) {
-  return (
+  const {
+    isOpen,
+    cardColumnId,
+    cardDescription,
+    cardTitle,
+    editingCard,
+    setCardColumnId,
+    setCardDescription,
+    setCardTitle,
+    setEditingCard,
+    setIsOpen,
+  } = useCardModal();
+
+  return isOpen ? (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md">
         <div className="flex justify-between items-center mb-4">
@@ -46,7 +42,7 @@ export function AddCardModal({
           </h2>
           <button
             onClick={() => {
-              setIsCardModalOpen(false);
+              setIsOpen(false);
               setEditingCard(null);
               setActiveColumnId(null);
             }}
@@ -75,7 +71,7 @@ export function AddCardModal({
               createCard(columnId, cardTitle, cardDescription);
             }
 
-            setIsCardModalOpen(false);
+            setIsOpen(false);
             setEditingCard(null);
             setActiveColumnId(null);
             setCardTitle("");
@@ -132,7 +128,7 @@ export function AddCardModal({
             <button
               type="button"
               onClick={() => {
-                setIsCardModalOpen(false);
+                setIsOpen(false);
                 setEditingCard(null);
                 setActiveColumnId(null);
               }}
@@ -150,5 +146,5 @@ export function AddCardModal({
         </form>
       </div>
     </div>
-  );
+  ) : null;
 }

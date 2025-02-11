@@ -1,23 +1,22 @@
-import { Column } from "../../App.tsx";
+import { useColumnModal } from "../model/use-column-modal.ts";
 
 export function AddColumnModal({
-  editingColumn,
-  setIsColumnModalOpen,
-  setEditingColumn,
-  columnTitle,
-  setColumnTitle,
   createColumn,
   updateColumn,
 }: {
-  editingColumn: Column | null;
-  setIsColumnModalOpen: (isOpen: boolean) => void;
-  setEditingColumn: (column: Column | null) => void;
-  columnTitle: string;
-  setColumnTitle: (title: string) => void;
   createColumn: (title: string) => void;
   updateColumn: (id: string, title: string, order: number) => void;
 }) {
-  return (
+  const {
+    columnTitle,
+    editingColumn,
+    isOpen,
+    setColumnTitle,
+    setEditingColumn,
+    setIsOpen,
+  } = useColumnModal();
+
+  return isOpen ? (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md">
         <div className="flex justify-between items-center mb-4">
@@ -26,7 +25,7 @@ export function AddColumnModal({
           </h2>
           <button
             onClick={() => {
-              setIsColumnModalOpen(false);
+              setIsOpen(false);
               setEditingColumn(null);
             }}
             className="text-gray-500 hover:text-gray-700"
@@ -43,7 +42,7 @@ export function AddColumnModal({
               createColumn(columnTitle);
             }
 
-            setIsColumnModalOpen(false);
+            setIsOpen(false);
             setEditingColumn(null);
             setColumnTitle("");
           }}
@@ -66,7 +65,7 @@ export function AddColumnModal({
             <button
               type="button"
               onClick={() => {
-                setIsColumnModalOpen(false);
+                setIsOpen(false);
                 setEditingColumn(null);
               }}
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
@@ -83,5 +82,5 @@ export function AddColumnModal({
         </form>
       </div>
     </div>
-  );
+  ) : null;
 }

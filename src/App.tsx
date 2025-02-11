@@ -3,8 +3,8 @@ import { Header } from "./components/header/header.tsx";
 import { ColumnHeader } from "./components/column/column-header.tsx";
 import { ColumnSearch } from "./components/column/column-search.tsx";
 import { UnassignedCard } from "./components/ui/unassigned-card.tsx";
-import { AddColumnModal } from "./components/modals/add-column-modal.tsx";
-import { AddCardModal } from "./components/modals/add-card-modal.tsx";
+import { AddColumnModal, useModals } from "./modules/modals/index.ts";
+import { AddCardModal } from "./modules/modals/index.ts";
 import { ColumnBody } from "./components/column/column-body.tsx";
 import { CardsGroup } from "./components/column/cards-group.tsx";
 import { ColumnCardItem } from "./components/column/column-card-item.tsx";
@@ -26,14 +26,25 @@ export interface Column {
 const API_BASE_URL = "http://localhost:3001";
 
 function App() {
+  const {
+    cardIsOpen,
+    editingCard,
+    editingColumn,
+    columnIsOpen,
+    setCardColumnId,
+    setCardDescription,
+    setCardTitle,
+    setEditingCard,
+    setIsCardModalOpen,
+    setColumnTitle,
+    setEditingColumn,
+    setIsColumnModalOpen,
+  } = useModals();
+
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
-  const [editingColumn, setEditingColumn] = useState<Column | null>(null);
-  const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
@@ -43,10 +54,6 @@ function App() {
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
-  const [columnTitle, setColumnTitle] = useState("");
-  const [cardTitle, setCardTitle] = useState("");
-  const [cardDescription, setCardDescription] = useState("");
-  const [cardColumnId, setCardColumnId] = useState<string>("");
 
   useEffect(() => {
     localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
@@ -449,7 +456,7 @@ function App() {
           {/* Unassigned Cards */}
           {showUnassigned && (
             <UnassignedCard
-              setIsCardModalOpen={setIsColumnModalOpen}
+              setIsCardModalOpen={setIsCardModalOpen}
               deleteCard={deleteCard}
               setEditingCard={setEditingCard}
               filteredCards={filteredCards}
@@ -461,33 +468,19 @@ function App() {
         </div>
 
         {/* Modals */}
-        {isColumnModalOpen && (
+        {columnIsOpen && (
           <AddColumnModal
-            setIsColumnModalOpen={setIsColumnModalOpen}
-            setEditingColumn={setEditingColumn}
-            columnTitle={columnTitle}
             createColumn={createColumn}
-            editingColumn={editingColumn}
-            setColumnTitle={setColumnTitle}
             updateColumn={updateColumn}
           ></AddColumnModal>
         )}
 
-        {isCardModalOpen && (
+        {cardIsOpen && (
           <AddCardModal
-            cardColumnId={cardColumnId}
-            setIsCardModalOpen={setIsCardModalOpen}
-            setEditingCard={setEditingCard}
             columns={columns}
             setActiveColumnId={setActiveColumnId}
-            cardTitle={cardTitle}
             activeColumnId={activeColumnId}
-            cardDescription={cardDescription}
-            setCardColumnId={setCardColumnId}
             createCard={createCard}
-            editingCard={editingCard}
-            setCardDescription={setCardDescription}
-            setCardTitle={setCardTitle}
             updateCard={updateCard}
           ></AddCardModal>
         )}
