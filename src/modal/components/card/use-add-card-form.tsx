@@ -1,59 +1,39 @@
 import { type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 
-import { useCardEdit } from "./use-card-edit";
+import { useCardEdit } from "../../hooks/use-card-edit";
 
-export function useCardForm({
+export function useAddCardForm({
   activeColumnId,
   setActiveColumnId,
-  setIsCardModalOpen,
+  setIsCreateCardModalOpen,
   cardEdit: {
-    editingCard,
-    setEditingCard,
     cardTitle,
     setCardTitle,
     cardDescription,
     setCardDescription,
-    cardColumnId,
+    setEditingCard,
     setCardColumnId,
   },
 }: {
   activeColumnId: null | string;
   setActiveColumnId: Dispatch<SetStateAction<string | null>>;
-  setIsCardModalOpen: Dispatch<SetStateAction<boolean>>;
+  setIsCreateCardModalOpen: Dispatch<SetStateAction<boolean>>;
   cardEdit: ReturnType<typeof useCardEdit>;
 }) {
   const onSubmitCard = (
-    updateCard: (
-      id: string,
-      title: string,
-      description: string,
-      columnId: string | null,
-      order: number,
-    ) => Promise<void>,
     createCard: (
       columnId: string,
       title: string,
       description: string,
     ) => Promise<void>,
   ) => {
-    const columnId = editingCard ? cardColumnId : activeColumnId;
-
-    if (editingCard) {
-      updateCard(
-        editingCard.id,
-        cardTitle,
-        cardDescription,
-        columnId === "" ? null : columnId,
-        editingCard.order,
-      );
-    } else {
-      if (!columnId) {
-        return;
-      }
-      createCard(columnId, cardTitle, cardDescription);
+    if (!activeColumnId) {
+      return;
     }
 
-    setIsCardModalOpen(false);
+    createCard(activeColumnId, cardTitle, cardDescription);
+
+    setIsCreateCardModalOpen(false);
     setEditingCard(null);
     setActiveColumnId(null);
     setCardTitle("");

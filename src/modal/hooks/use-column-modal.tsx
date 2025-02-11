@@ -4,7 +4,8 @@ import { useColumnEdit } from "./use-column-edit";
 import { Column } from "../../shared/types";
 
 export function useColumnModal() {
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
+  const [isCreateColumnModalOpen, setIsCreateColumnModalOpen] = useState(false);
+  const [isEditColumnModalOpen, setIsEditColumnModalOpen] = useState(false);
 
   const {
     setEditingColumn,
@@ -15,20 +16,22 @@ export function useColumnModal() {
     setColumnTitle,
   } = useColumnEdit();
 
-  const addColumn = () => setIsColumnModalOpen(true);
+  const addColumn = () => setIsCreateColumnModalOpen(true);
 
   const editColumn = (column: Column) => {
     setEditingColumn(column);
-    setIsColumnModalOpen(true);
+    setIsEditColumnModalOpen(true);
   };
 
   const closeColumnModal = () => {
-    setIsColumnModalOpen(false);
+    setIsCreateColumnModalOpen(false);
+    setIsEditColumnModalOpen(false);
     setEditingColumn(null);
   };
 
   return {
-    isColumnModalOpen,
+    isCreateColumnModalOpen,
+    isEditColumnModalOpen,
     activeColumnId,
     columnEdit: {
       editingColumn,
@@ -37,7 +40,8 @@ export function useColumnModal() {
       setColumnTitle,
     },
     setActiveColumnId,
-    setIsColumnModalOpen,
+    setIsCreateColumnModalOpen,
+    setIsEditColumnModalOpen,
     addColumn,
     editColumn,
     closeColumnModal,

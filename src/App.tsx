@@ -12,8 +12,10 @@ import {
 import { cardsFilters } from "./shared/cards-filters";
 import { sortByOrder } from "./shared/utils";
 import {
-  CardModal,
-  ColumnModal,
+  AddCardModal,
+  EditCardModal,
+  AddColumnModal,
+  EditColumnModal,
   ModalProvider,
   useCardModalOpen,
   useColumnModalOpen,
@@ -91,7 +93,6 @@ function AppComponent() {
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
-
       <ColumnsWrapper>
         {sortedColumns.map((column) => (
           <ColumnComponent
@@ -199,15 +200,19 @@ function AppComponent() {
           />
         )}
       </ColumnsWrapper>
-
       {/* Modals */}
-      <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
 
-      <CardModal
-        columns={columns}
+      <AddColumnModal createColumn={createColumn} />
+      <EditColumnModal updateColumn={updateColumn} />
+
+      <AddCardModal
         createCard={createCard}
-        updateCard={updateCard}
         activeColumnId={activeColumnId}
+        setActiveColumnId={setActiveColumnId}
+      />
+      <EditCardModal
+        columns={columns}
+        updateCard={updateCard}
         setActiveColumnId={setActiveColumnId}
       />
     </AppLayot>

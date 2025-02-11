@@ -1,32 +1,35 @@
-import { useColumnForm } from "../hooks";
-import { useColumnModalContext } from "./modal-context";
-import { Modal } from "./modal";
-import { ButtonBlue, ButtonGray } from "../../components/button";
+import { useEditColumnForm } from "./use-edit-column-form";
+import { useColumnModalContext } from "../modal-context";
+import { Modal } from "../modal";
+import { ButtonBlue, ButtonGray } from "../../../components/button";
+import { ColumnModalProps } from "../../../shared/types";
 
-export function ColumnModal({ createColumn, updateColumn }: ColumnModalProps) {
+export function EditColumnModal({
+  updateColumn,
+}: Pick<ColumnModalProps, "updateColumn">) {
   const {
-    isColumnModalOpen,
+    isEditColumnModalOpen,
     columnEdit,
-    setIsColumnModalOpen,
+    setIsEditColumnModalOpen,
     closeColumnModal,
   } = useColumnModalContext();
-  const { editingColumn, columnTitle } = columnEdit;
+  const { columnTitle } = columnEdit;
 
-  const { onSubmitColumn, changeColumnTitle } = useColumnForm({
-    setIsColumnModalOpen,
+  const { onSubmitColumn, changeColumnTitle } = useEditColumnForm({
+    setIsEditColumnModalOpen,
     columnEdit,
   });
 
-  if (!isColumnModalOpen) return null;
+  if (!isEditColumnModalOpen) return null;
 
   return (
     <Modal
-      header={editingColumn ? "Edit Column" : "Add Column"}
+      header={"Edit Column"}
       onClose={closeColumnModal}
       onSubmit={(e) => {
         e.preventDefault();
 
-        onSubmitColumn(updateColumn, createColumn);
+        onSubmitColumn(updateColumn);
       }}
       body={
         <div>
@@ -48,15 +51,10 @@ export function ColumnModal({ createColumn, updateColumn }: ColumnModalProps) {
           <ButtonGray onClick={closeColumnModal}>Cancel</ButtonGray>
 
           <ButtonBlue size="medium" type="submit">
-            {editingColumn ? "Update" : "Create"}
+            Update
           </ButtonBlue>
         </>
       }
     />
   );
 }
-
-export type ColumnModalProps = {
-  createColumn: (title: string) => Promise<void>;
-  updateColumn: (id: string, title: string, order: number) => Promise<void>;
-};
