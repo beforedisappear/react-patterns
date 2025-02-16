@@ -1,6 +1,6 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
 import type { Column } from "../shared/types";
-import { API_BASE_URL } from "../shared/consts";
+import { useColumnsAPI } from "./columns-api-context";
 
 export function useColumnDrag({
   columns,
@@ -11,6 +11,7 @@ export function useColumnDrag({
 }) {
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
+  const api = useColumnsAPI();
 
   const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
@@ -58,15 +59,7 @@ export function useColumnDrag({
     setDragOverColumnId(null);
 
     // Update all columns in the backend
-    await Promise.all(
-      updatedColumns.map((col) =>
-        fetch(`${API_BASE_URL}/columns/${col.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order: col.order }),
-        }),
-      ),
-    );
+    await Promise.all(updatedColumns.map((col) => api.updateColumn(col)));
   };
 
   return {
