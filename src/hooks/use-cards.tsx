@@ -1,19 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import type { Card } from "../shared/types";
-import { API_BASE_URL } from "../shared/consts";
+import { useCardsAPI } from "./cardss-api-context";
 
 export function useCards() {
   const [cards, setCards] = useState<Card[]>([]);
+  const api = useCardsAPI();
+
+  const fetchCards = useCallback(async () => {
+    const data = await api.fetchCards();
+    setCards(data);
+  }, [api]);
 
   useEffect(() => {
     fetchCards();
-  }, []);
-
-  const fetchCards = async () => {
-    const response = await fetch(`${API_BASE_URL}/cards`);
-    const data = await response.json();
-    setCards(data);
-  };
+  }, [fetchCards]);
 
   const createCard = async (
     columnId: string,
@@ -28,11 +28,7 @@ export function useCards() {
       order: cards.filter((card) => card.columnId === columnId).length,
     };
 
-    await fetch(`${API_BASE_URL}/cards`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newCard),
-    });
+    await api.createCard(newCard);
 
     setCards([...cards, newCard]);
   };
@@ -44,17 +40,19 @@ export function useCards() {
     columnId: string | null,
     order: number,
   ) => {
-    const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, description, columnId, order }),
+    const updatedCard = await api.updateCard({
+      id,
+      title,
+      order,
+      description,
+      columnId,
     });
-    const updatedCard = await response.json();
+
     setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
   };
 
   const deleteCard = async (id: string) => {
-    await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
+    await api.deleteCard(id);
     setCards(cards.filter((card) => card.id !== id));
   };
 

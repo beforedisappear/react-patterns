@@ -1,7 +1,13 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import {
+  useEffect,
+  useState,
+  useCallback,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import type { Card, Column } from "../shared/types";
-import { API_BASE_URL } from "../shared/consts";
 import { sortByOrder } from "../shared/utils";
+import { useColumnsAPI } from "./columns-api-context";
 
 export function useColumns({
   cards,
@@ -11,18 +17,18 @@ export function useColumns({
   setCards: Dispatch<SetStateAction<Card[]>>;
 }) {
   const [columns, setColumns] = useState<Column[]>([]);
-
-  useEffect(() => {
-    fetchColumns();
-  }, []);
+  const api = useColumnsAPI();
 
   const sortedColumns = sortByOrder(columns);
 
-  const fetchColumns = async () => {
-    const response = await fetch(`${API_BASE_URL}/columns`);
-    const data = await response.json();
+  const fetchColumns = useCallback(async () => {
+    const data = await api.fetchColumns();
     setColumns(data);
-  };
+  }, [api]);
+
+  useEffect(() => {
+    fetchColumns();
+  }, [fetchColumns]);
 
   const createColumn = async (title: string) => {
     const newColumn = {
@@ -31,27 +37,18 @@ export function useColumns({
       order: columns.length,
     };
 
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
+    await api.createColumn(newColumn);
 
     setColumns([...columns, newColumn]);
   };
 
   const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
-    });
-    const updatedColumn = await response.json();
+    const updatedColumn = await api.updateColumn({ id, title, order });
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
   const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
+    await api.deleteColumn(id);
     setColumns(columns.filter((col) => col.id !== id));
     setCards(
       cards.map((card) =>
