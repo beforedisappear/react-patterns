@@ -1,7 +1,7 @@
+import { Column } from "@/column";
 import { ModalForm } from "../../components/form/form";
 import { ModalFormActions } from "../../components/form/form-actions";
 import { TextField } from "../../components/form/text-field";
-import { Column } from "../../hooks/use-columns";
 
 export function ColumnForm({
   submitText,

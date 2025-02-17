@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Column } from "../../hooks/use-columns";
+import { Column } from "@/column";
 import { useFormData } from "../common/use-form-data";
 
 export function useUpdateColumnForm({

@@ -1,5 +1,5 @@
+import { Card } from "@/card";
 import { useState } from "react";
-import { Card } from "../../hooks/use-cards";
 
 export function useCardModal() {
   const [editingCard, setEditingCard] = useState<Card | null>(null);

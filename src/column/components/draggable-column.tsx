@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Column } from "../../hooks/use-columns";
+import { Column } from "../hooks/use-columns";
 
 export function DraggableColumn({
   column,

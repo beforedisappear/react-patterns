@@ -2,10 +2,10 @@ import { ModalForm } from "../../components/form/form";
 import { ModalFormActions } from "../../components/form/form-actions";
 import { TextField } from "../../components/form/text-field";
 import { TextAreaField } from "../../components/form/text-area-field";
-import { Card } from "../../hooks/use-cards";
-import { Column } from "../../hooks/use-columns";
 import { FormElement } from "./use-update-card-form";
 import { SelectField } from "../../components/form/select-field";
+import { Card } from "@/card";
+import { Column } from "@/column";
 
 export function UpdateCardForm({
   submitText,
