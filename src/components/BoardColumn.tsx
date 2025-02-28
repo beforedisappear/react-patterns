@@ -57,6 +57,7 @@ export const BoardColumn = ({
   handleCardDragStart,
   dragOverCardId,
   filteredCards,
+  className,
 }: ColumnProps) => {
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
@@ -87,7 +88,7 @@ export const BoardColumn = ({
   };
 
   return (
-    <>
+    <div className={className}>
       {/* HEADER */}
       <div className="flex justify-between items-center mb-4">
         <div className="flex items-center gap-2">
@@ -170,6 +171,6 @@ export const BoardColumn = ({
       >
         + Add Card
       </button>
-    </>
+    </div>
   );
 };
