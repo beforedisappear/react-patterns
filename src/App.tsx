@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { BlockActions } from './components/block-actions';
 import { CardAddButton } from './components/card-add-button';
 import { Card } from './components/card';
-import { ColumnBody } from './components/column-body';
 import { Column } from './components/column';
 import { SearchInput } from './components/search-input';
 import { HeaderActions } from './components/head-actions';
@@ -11,6 +10,7 @@ import { ColumnUnassign } from './components/column-unassign';
 import { CardUnassign } from './components/card-unassing';
 import { ColumnAddModal } from './components/column-modal';
 import { CardModal } from './components/card-modal';
+import { sortByOrder } from './helpers/sortByOrder';
 
 const API_BASE_URL = 'http://localhost:3001';
 
@@ -18,7 +18,6 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [columnSearchQueries, setColumnSearchQueries] = useState<Record<string, string>>({});
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -149,10 +148,6 @@ function App() {
     setCards(cards.filter(card => card.id !== id));
   };
 
-  const sortByOrder = <T extends { order: number }>(items: T[]): T[] => {
-    return [...items].sort((a, b) => a.order - b.order);
-  };
-
   const filteredCards = cards.filter(
     card =>
       card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -160,18 +155,6 @@ function App() {
   );
 
   const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || '';
-    return sortByOrder(
-      filteredCards.filter(
-        card =>
-          card.columnId === columnId &&
-          (columnSearch === '' ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
-      ),
-    );
-  };
 
   const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
@@ -366,12 +349,16 @@ function App() {
             <Column
               key={column.id}
               column={column}
+              cards={filteredCards}
               dragEvents={{
                 dragOverColumnId,
                 onColumnDragStart: (e: React.DragEvent) => handleColumnDragStart(e, column),
                 onColumnDragOver: (e: React.DragEvent) => handleColumnDragOver(e, column.id),
                 onColumnDrop: (e: React.DragEvent) => handleColumnDrop(e, column.id),
                 onDragEnd: handleDragEnd,
+                isDraggedCard: !!draggedCard && draggedCard.columnId === column.id,
+                onCardDragOver: (e: React.DragEvent) => handleCardDragOver(e, column.id),
+                onCardDrop: (e: React.DragEvent) => handleCardDrop(e, column.id),
               }}
               actions={
                 <BlockActions
@@ -382,64 +369,55 @@ function App() {
                   onDelete={() => deleteColumn(column.id)}
                 />
               }
-              searchQuery={
+              renderSearchQuery={({ value, onChange }) => (
                 <SearchInput
-                  value={columnSearchQueries[column.id] || ''}
+                  value={value}
                   placeholder="Search in column..."
-                  onChange={e =>
-                    setColumnSearchQueries(prev => ({ ...prev, [column.id]: e.target.value }))
-                  }
+                  onChange={onChange}
                   className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
-              }
-            >
-              <ColumnBody
-                isDraggedCard={!!draggedCard && getColumnCards(column.id).length === 0}
-                onCardDragOver={e => handleCardDragOver(e, column.id)}
-                onCardDrop={e => handleCardDrop(e, column.id)}
-              >
-                {getColumnCards(column.id).map(card => (
-                  <Card
-                    key={card.id}
-                    columnId={column.id}
-                    dragEvents={{
-                      draggedCardId: draggedCard?.id,
-                      dragOverCardId: dragOverCardId || undefined,
-                      onCardDragOver: handleCardDragOver,
-                      onCardDragStart: handleCardDragStart,
-                      onCardDrop: handleCardDrop,
-                      onDragEnd: handleDragEnd,
-                    }}
-                    card={card}
-                    actions={
-                      <BlockActions
-                        onEdit={() => {
-                          setEditingCard(card);
-                          setIsCardModalOpen(true);
-                        }}
-                        onDelete={() => deleteCard(card.id)}
-                      />
-                    }
-                  />
-                ))}
+              )}
+              renderCards={card => (
+                <Card
+                  key={card.id}
+                  columnId={column.id}
+                  dragEvents={{
+                    draggedCardId: draggedCard?.id,
+                    dragOverCardId: dragOverCardId || undefined,
+                    onCardDragOver: handleCardDragOver,
+                    onCardDragStart: handleCardDragStart,
+                    onCardDrop: handleCardDrop,
+                    onDragEnd: handleDragEnd,
+                  }}
+                  card={card}
+                  actions={
+                    <BlockActions
+                      onEdit={() => {
+                        setEditingCard(card);
+                        setIsCardModalOpen(true);
+                      }}
+                      onDelete={() => deleteCard(card.id)}
+                    />
+                  }
+                />
+              )}
+              addButton={
                 <CardAddButton
                   onAdd={() => {
                     setActiveColumnId(column.id);
                     setIsCardModalOpen(true);
                   }}
                 />
-              </ColumnBody>
-            </Column>
+              }
+            />
           ))}
 
           {/* Unassigned Cards */}
           {showUnassigned && (
-            <ColumnUnassign>
-              {sortByOrder(
-                filteredCards.filter(
-                  card => card.columnId === null || columns.every(col => col.id !== card.columnId),
-                ),
-              ).map(card => (
+            <ColumnUnassign
+              cards={filteredCards}
+              columns={sortedColumns}
+              renderCards={card => (
                 <CardUnassign
                   key={card.id}
                   card={card}
@@ -454,8 +432,8 @@ function App() {
                     />
                   }
                 />
-              ))}
-            </ColumnUnassign>
+              )}
+            />
           )}
         </div>
 
