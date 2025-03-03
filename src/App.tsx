@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { Button, DragHandle } from "./components";
+import { ButtonColor, ButtonSize, ButtonView } from "./components/Button/types";
 
 interface Card {
   id: string;
@@ -15,22 +17,6 @@ interface Column {
 }
 
 const API_BASE_URL = "http://localhost:3001";
-
-const DragHandle = () => (
-  <svg
-    className="w-4 h-4 text-gray-400 cursor-move"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M4 8h16M4 16h16"
-    />
-  </svg>
-);
 
 function App() {
   const [columns, setColumns] = useState<Column[]>([]);
@@ -82,7 +68,7 @@ function App() {
     } else {
       setCardTitle("");
       setCardDescription("");
-      setCardColumnId(activeColumnId || "");
+      setCardColumnId(activeColumnId ?? "");
     }
   }, [editingCard, activeColumnId]);
 
@@ -387,23 +373,21 @@ function App() {
       <div className="mb-8">
         <div className="flex justify-between items-center mb-4">
           <div className="flex gap-4 items-center">
-            <button
+            <Button
               onClick={() => setIsColumnModalOpen(true)}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+              color={ButtonColor.Blue}
             >
               Add Column
-            </button>
-            <button
+            </Button>
+
+            <Button
               onClick={() => setShowUnassigned(!showUnassigned)}
-              className={`px-4 py-2 rounded border ${
-                showUnassigned
-                  ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
-                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-              }`}
+              color={ButtonColor[showUnassigned ? "Gray" : "White"]}
             >
               {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
-            </button>
+            </Button>
           </div>
+
           <div className="w-64">
             <input
               type="text"
@@ -415,9 +399,9 @@ function App() {
           </div>
         </div>
 
-        <div className="flex gap-4 overflow-x-auto">
+        <ul className="flex gap-4 overflow-x-auto">
           {sortedColumns.map((column) => (
-            <div
+            <li
               key={column.id}
               draggable
               onDragStart={(e) => handleColumnDragStart(e, column)}
@@ -433,26 +417,32 @@ function App() {
                   <div className="cursor-grab active:cursor-grabbing">
                     <DragHandle />
                   </div>
+
                   <h2 className="text-lg font-semibold">{column.title}</h2>
                 </div>
+
                 <div className="flex gap-2">
-                  <button
+                  <Button
                     onClick={() => {
                       setEditingColumn(column);
                       setIsColumnModalOpen(true);
                     }}
-                    className="text-gray-600 hover:text-gray-800"
+                    color={ButtonColor['Gray']}
+                    view={ButtonView['Pseudo']}
                   >
                     Edit
-                  </button>
-                  <button
+                  </Button>
+
+                  <Button
                     onClick={() => deleteColumn(column.id)}
-                    className="text-red-600 hover:text-red-800"
+                    color={ButtonColor['Red']}
+                    view={ButtonView['Pseudo']}
                   >
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </div>
+
               <div className="mb-4">
                 <input
                   type="text"
@@ -468,7 +458,7 @@ function App() {
                 />
               </div>
 
-              <div
+              <ul
                 className={`space-y-2 min-h-[50px] ${
                   draggedCard && getColumnCards(column.id).length === 0
                     ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
@@ -478,7 +468,7 @@ function App() {
                 onDrop={(e) => handleCardDrop(e, column.id)}
               >
                 {getColumnCards(column.id).map((card) => (
-                  <div
+                  <li
                     key={card.id}
                     draggable
                     onDragStart={(e) => handleCardDragStart(e, card)}
@@ -494,6 +484,7 @@ function App() {
                         <div className="cursor-grab active:cursor-grabbing mt-1">
                           <DragHandle />
                         </div>
+
                         <div>
                           <h3 className="font-medium">{card.title}</h3>
                           <p className="text-sm text-gray-600">
@@ -501,37 +492,47 @@ function App() {
                           </p>
                         </div>
                       </div>
+
                       <div className="flex gap-2">
-                        <button
+                        <Button
                           onClick={() => {
                             setEditingCard(card);
                             setIsCardModalOpen(true);
                           }}
-                          className="text-gray-600 hover:text-gray-800 text-sm"
+                          color={ButtonColor['Gray']}
+                          view={ButtonView['Pseudo']}
+                          size={ButtonSize['Small']}
                         >
                           Edit
-                        </button>
-                        <button
+                        </Button>
+
+                        <Button
                           onClick={() => deleteCard(card.id)}
-                          className="text-red-600 hover:text-red-800 text-sm"
+                          color={ButtonColor['Red']}
+                          view={ButtonView['Pseudo']}
+                          size={ButtonSize['Small']}
                         >
                           Delete
-                        </button>
+                        </Button>
                       </div>
                     </div>
-                  </div>
+                  </li>
                 ))}
-                <button
+
+                <Button
                   onClick={() => {
                     setActiveColumnId(column.id);
                     setIsCardModalOpen(true);
                   }}
-                  className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
+                  color={ButtonColor['Gray']}
+                  view={ButtonView['Pseudo']}
+                  size={ButtonSize['Small']}
+                  className="w-full mt-2"
                 >
                   + Add Card
-                </button>
-              </div>
-            </div>
+                </Button>
+              </ul>
+            </li>
           ))}
 
           {/* Unassigned Cards */}
@@ -540,7 +541,8 @@ function App() {
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-lg font-semibold">Unassigned Cards</h2>
               </div>
-              <div className="space-y-2">
+
+              <ul className="space-y-2">
                 {sortByOrder(
                   filteredCards.filter(
                     (card) =>
@@ -548,7 +550,7 @@ function App() {
                       columns.every((col) => col.id !== card.columnId),
                   ),
                 ).map((card) => (
-                  <div
+                  <li
                     key={card.id}
                     draggable
                     onDragStart={(e) => handleCardDragStart(e, card)}
@@ -559,6 +561,7 @@ function App() {
                         <div className="cursor-grab active:cursor-grabbing mt-1">
                           <DragHandle />
                         </div>
+
                         <div>
                           <h3 className="font-medium">{card.title}</h3>
                           <p className="text-sm text-gray-600">
@@ -566,30 +569,36 @@ function App() {
                           </p>
                         </div>
                       </div>
+
                       <div className="flex gap-2">
-                        <button
+                        <Button
                           onClick={() => {
                             setEditingCard(card);
                             setIsCardModalOpen(true);
                           }}
-                          className="text-gray-600 hover:text-gray-800 text-sm"
+                          color={ButtonColor['Gray']}
+                          view={ButtonView['Pseudo']}
+                          size={ButtonSize['Small']}
                         >
                           Edit
-                        </button>
-                        <button
+                        </Button>
+
+                        <Button
                           onClick={() => deleteCard(card.id)}
-                          className="text-red-600 hover:text-red-800 text-sm"
+                          color={ButtonColor['Red']}
+                          view={ButtonView['Pseudo']}
+                          size={ButtonSize['Small']}
                         >
                           Delete
-                        </button>
+                        </Button>
                       </div>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
-        </div>
+        </ul>
 
         {/* Modals */}
         {isColumnModalOpen && (
@@ -599,19 +608,23 @@ function App() {
                 <h2 className="text-xl font-semibold">
                   {editingColumn ? "Edit Column" : "Add Column"}
                 </h2>
-                <button
+
+                <Button
                   onClick={() => {
                     setIsColumnModalOpen(false);
                     setEditingColumn(null);
                   }}
-                  className="text-gray-500 hover:text-gray-700"
+                  color={ButtonColor['Gray']}
+                  view={ButtonView['Pseudo']}
                 >
                   ✕
-                </button>
+                </Button>
               </div>
+
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+
                   if (editingColumn) {
                     updateColumn(
                       editingColumn.id,
@@ -629,9 +642,10 @@ function App() {
                 className="space-y-4"
               >
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-gray-700" htmlFor='column-title'>
                     Title
                   </label>
+
                   <input
                     type="text"
                     value={columnTitle}
@@ -639,25 +653,28 @@ function App() {
                     className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
                     required
                     autoFocus
+                    id='column-title'
                   />
                 </div>
+
                 <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
+                  <Button
                     onClick={() => {
                       setIsColumnModalOpen(false);
                       setEditingColumn(null);
                     }}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
+                    color={ButtonColor['Gray']}
+                    type='reset'
                   >
                     Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+                  </Button>
+
+                  <Button
+                    color={ButtonColor['Blue']}
+                    type='submit'
                   >
                     {editingColumn ? "Update" : "Create"}
-                  </button>
+                  </Button>
                 </div>
               </form>
             </div>
@@ -671,20 +688,24 @@ function App() {
                 <h2 className="text-xl font-semibold">
                   {editingCard ? "Edit Card" : "Add Card"}
                 </h2>
-                <button
+
+                <Button
                   onClick={() => {
                     setIsCardModalOpen(false);
                     setEditingCard(null);
                     setActiveColumnId(null);
                   }}
-                  className="text-gray-500 hover:text-gray-700"
+                  color={ButtonColor['Gray']}
+                  view={ButtonView['Pseudo']}
                 >
                   ✕
-                </button>
+                </Button>
               </div>
+
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+
                   const columnId = editingCard ? cardColumnId : activeColumnId;
 
                   if (editingCard) {
@@ -699,6 +720,7 @@ function App() {
                     if (!columnId) {
                       return;
                     }
+
                     createCard(columnId, cardTitle, cardDescription);
                   }
 
@@ -712,9 +734,10 @@ function App() {
                 className="space-y-4"
               >
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-gray-700" htmlFor='card-title'>
                     Title
                   </label>
+
                   <input
                     type="text"
                     value={cardTitle}
@@ -722,31 +745,39 @@ function App() {
                     className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
                     required
                     autoFocus
+                    id='card-title'
                   />
                 </div>
+
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-gray-700" htmlFor='card-desc'>
                     Description
                   </label>
+
                   <textarea
                     value={cardDescription}
                     onChange={(e) => setCardDescription(e.target.value)}
                     className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
                     rows={3}
                     required
+                    id='card-desc'
                   />
                 </div>
+
                 {editingCard && (
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-gray-700" htmlFor='card-column-id'>
                       Column
                     </label>
+
                     <select
                       value={cardColumnId}
                       onChange={(e) => setCardColumnId(e.target.value)}
                       className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
+                      id='card-column-id'
                     >
                       <option value="">No Column</option>
+
                       {columns.map((column) => (
                         <option key={column.id} value={column.id}>
                           {column.title}
@@ -755,24 +786,26 @@ function App() {
                     </select>
                   </div>
                 )}
+
                 <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
+                  <Button
                     onClick={() => {
                       setIsCardModalOpen(false);
                       setEditingCard(null);
                       setActiveColumnId(null);
                     }}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
+                    color={ButtonColor['Gray']}
+                    type='reset'
                   >
                     Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+                  </Button>
+
+                  <Button
+                    color={ButtonColor['Blue']}
+                    type='submit'
                   >
-                    {editingCard ? "Update" : "Create"}
-                  </button>
+                    {editingColumn ? "Update" : "Create"}
+                  </Button>
                 </div>
               </form>
             </div>
