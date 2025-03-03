@@ -1,16 +1,20 @@
 import { Card, DragHandle } from "../App";
+import { useModalStore } from "../shared/ui/Modal/store";
 
 type ColumnCardProps = {
   card: Card;
   className?: string;
   setEditingCard: (card: Card) => void;
-  setIsCardModalOpen: (isOpen: boolean) => void;
   deleteCard: (id: string) => void;
 };
 
-export const ColumnCard = (props: ColumnCardProps) => {
-  const { card, className, setEditingCard, setIsCardModalOpen, deleteCard } =
-    props;
+export const ColumnCard = ({
+  card,
+  className,
+  setEditingCard,
+  deleteCard,
+}: ColumnCardProps) => {
+  const { toggleModal } = useModalStore();
 
   return (
     <div className={className}>
@@ -28,7 +32,7 @@ export const ColumnCard = (props: ColumnCardProps) => {
           <button
             onClick={() => {
               setEditingCard(card);
-              setIsCardModalOpen(true);
+              toggleModal("editCard");
             }}
             className="text-gray-600 hover:text-gray-800 text-sm"
           >

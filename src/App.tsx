@@ -2,7 +2,6 @@ import { useState } from "react";
 import { BoardColumn } from "./components/BoardColumn";
 import { Header } from "./components/Header";
 import { ColumnCard } from "./components/ColumnCard";
-import { Modal } from "./components/Modal";
 import { sortByOrder } from "./utils/sordByOrder";
 import { DragAndDrop } from "./components/DragAndDrop";
 import { AddColumn } from "./components/AddColumn";
@@ -11,6 +10,8 @@ import { SearchCards } from "./components/SearchCards";
 import { useColumns } from "./hooks/useColumns";
 import { useCards } from "./hooks/useCards";
 import { useDrag } from "./hooks/useDrag";
+import { useModalStore } from "./shared/ui/Modal/store";
+import { Modal } from "./shared/ui";
 
 export interface Card {
   id: string;
@@ -46,8 +47,7 @@ export const DragHandle = () => (
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
+  const { toggleModal } = useModalStore();
 
   const {
     columns,
@@ -109,7 +109,9 @@ function App() {
         <Header
           leftPart={
             <>
-              <AddColumn setIsColumnModalOpen={setIsColumnModalOpen} />
+              <AddColumn
+                setIsColumnModalOpen={() => toggleModal("addColumn")}
+              />
               <ShowUnassigned
                 setShowUnassigned={setShowUnassigned}
                 showUnassigned={showUnassigned}
@@ -136,7 +138,8 @@ function App() {
               <BoardColumn
                 handleCardDragStart={handleCardDragStart}
                 setActiveColumnId={setActiveColumnId}
-                setIsCardModalOpen={setIsCardModalOpen}
+                setEditingColumn={setEditingColumn}
+                setEditingCard={setEditingCard}
                 draggedCard={draggedCard}
                 handleCardDragOver={handleCardDragOver}
                 handleCardDrop={handleCardDrop}
@@ -146,9 +149,6 @@ function App() {
                 columns={columns}
                 setCards={setCards}
                 cards={cards}
-                setEditingColumn={setEditingColumn}
-                setIsColumnModalOpen={setIsColumnModalOpen}
-                setEditingCard={setEditingCard}
                 deleteCard={deleteCard}
                 dragOverCardId={dragOverCardId}
                 filteredCards={filteredCards}
@@ -184,7 +184,6 @@ function App() {
                   >
                     <ColumnCard
                       setEditingCard={setEditingCard}
-                      setIsCardModalOpen={setIsCardModalOpen}
                       deleteCard={deleteCard}
                       card={card}
                       className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
@@ -201,10 +200,9 @@ function App() {
         {/* Modals */}
 
         <Modal
-          isOpen={isColumnModalOpen}
+          modalId={editingColumn ? "editColumn" : "addColumn"}
           title={editingColumn ? "Edit Column" : "Add Column"}
           handleClose={() => {
-            setIsColumnModalOpen(false);
             setEditingColumn(null);
           }}
         >
@@ -221,7 +219,7 @@ function App() {
                 createColumn(columnTitle);
               }
 
-              setIsColumnModalOpen(false);
+              toggleModal(editingColumn ? "editColumn" : "addColumn");
               setEditingColumn(null);
               setColumnTitle("");
             }}
@@ -244,7 +242,7 @@ function App() {
               <button
                 type="button"
                 onClick={() => {
-                  setIsColumnModalOpen(false);
+                  toggleModal(editingColumn ? "editColumn" : "addColumn");
                   setEditingColumn(null);
                 }}
                 className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
@@ -262,10 +260,9 @@ function App() {
         </Modal>
 
         <Modal
-          isOpen={isCardModalOpen}
+          modalId={editingCard ? "editCard" : "addCard"}
           title={editingCard ? "Edit Card" : "Add Card"}
           handleClose={() => {
-            setIsCardModalOpen(false);
             setEditingCard(null);
             setActiveColumnId(null);
           }}
@@ -290,7 +287,7 @@ function App() {
                 createCard(columnId, cardTitle, cardDescription);
               }
 
-              setIsCardModalOpen(false);
+              toggleModal(editingCard ? "editCard" : "addCard");
               setEditingCard(null);
               setActiveColumnId(null);
               setCardTitle("");
@@ -347,7 +344,7 @@ function App() {
               <button
                 type="button"
                 onClick={() => {
-                  setIsCardModalOpen(false);
+                  toggleModal(editingCard ? "editCard" : "addCard");
                   setEditingCard(null);
                   setActiveColumnId(null);
                 }}

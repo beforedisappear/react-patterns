@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_BASE_URL, Column } from "../App";
-// {}: {}
+
 export function useColumns() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [showUnassigned, setShowUnassigned] = useState(() => {

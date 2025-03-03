@@ -1,11 +1,11 @@
 export const AddColumn = ({
   setIsColumnModalOpen,
 }: {
-  setIsColumnModalOpen: (isOpen: boolean) => void;
+  setIsColumnModalOpen: () => void;
 }) => {
   return (
     <button
-      onClick={() => setIsColumnModalOpen(true)}
+      onClick={() => setIsColumnModalOpen()}
       className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
     >
       Add Column

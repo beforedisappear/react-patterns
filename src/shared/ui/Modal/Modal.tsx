@@ -1,12 +1,21 @@
+import { ModalId, useModalStore } from "./store";
+
 type ModalProps = {
+  modalId: ModalId;
   title?: string;
-  isOpen: boolean;
   handleClose?: () => void;
   children?: React.ReactNode;
 };
 
-export const Modal = ({ title, isOpen, handleClose, children }: ModalProps) => {
-  if (!isOpen) {
+export const Modal = ({
+  title,
+  handleClose,
+  children,
+  modalId,
+}: ModalProps) => {
+  const { toggleModal, modals } = useModalStore();
+
+  if (!modals[modalId]) {
     return null;
   }
 
@@ -16,7 +25,10 @@ export const Modal = ({ title, isOpen, handleClose, children }: ModalProps) => {
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold">{title}</h2>
           <button
-            onClick={handleClose}
+            onClick={() => {
+              toggleModal(modalId);
+              handleClose?.();
+            }}
             className="text-gray-500 hover:text-gray-700"
           >
             ✕

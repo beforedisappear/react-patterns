@@ -8,6 +8,7 @@ import {
 import { ColumnCard } from "./ColumnCard";
 import { sortByOrder } from "../utils/sordByOrder";
 import { DragAndDrop } from "./DragAndDrop";
+import { useModalStore } from "../shared/ui/Modal/store";
 
 type ColumnProps = {
   column: ColumnInterface;
@@ -20,7 +21,7 @@ type ColumnProps = {
   columns: ColumnInterface[];
   cards: Card[];
   setEditingColumn: (column: ColumnInterface) => void;
-  setIsColumnModalOpen: (isOpen: boolean) => void;
+  // setIsColumnModalOpen: () => void;
   draggedCard: Card | null;
   handleCardDragOver: (e: React.DragEvent, id?: string) => void;
   handleCardDrop: (
@@ -28,7 +29,7 @@ type ColumnProps = {
     targetColumnId: string,
     id?: string,
   ) => void;
-  setIsCardModalOpen: (isOpen: boolean) => void;
+  // setIsCardModalOpen: (modalId: string) => void;
   setActiveColumnId: React.Dispatch<React.SetStateAction<string | null>>;
   setEditingCard: (card: Card) => void;
   deleteCard: (id: string) => void;
@@ -46,11 +47,11 @@ export const BoardColumn = ({
   columns,
   cards,
   setEditingColumn,
-  setIsColumnModalOpen,
+  // setIsColumnModalOpen,
   draggedCard,
   handleCardDragOver,
   handleCardDrop,
-  setIsCardModalOpen,
+  // setIsCardModalOpen,
   setActiveColumnId,
   setEditingCard,
   deleteCard,
@@ -62,6 +63,7 @@ export const BoardColumn = ({
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
   >({});
+  const { toggleModal } = useModalStore();
 
   const deleteColumn = async (id: string) => {
     await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
@@ -101,7 +103,7 @@ export const BoardColumn = ({
           <button
             onClick={() => {
               setEditingColumn(column);
-              setIsColumnModalOpen(true);
+              toggleModal("editColumn");
             }}
             className="text-gray-600 hover:text-gray-800"
           >
@@ -150,7 +152,6 @@ export const BoardColumn = ({
           >
             <ColumnCard
               setEditingCard={setEditingCard}
-              setIsCardModalOpen={setIsCardModalOpen}
               deleteCard={deleteCard}
               card={card}
               className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
@@ -165,7 +166,7 @@ export const BoardColumn = ({
       <button
         onClick={() => {
           setActiveColumnId(column.id);
-          setIsCardModalOpen(true);
+          toggleModal("addCard");
         }}
         className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
       >
