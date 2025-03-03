@@ -18,7 +18,7 @@
     {
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
       "title": "Review",
-      "order": 2
+      "order": 4
     }
   ],
   "cards": [
@@ -26,43 +26,43 @@
       "id": "card-1",
       "title": "Implement Login Feature",
       "description": "Add user authentication with JWT tokens and social login options",
-      "columnId": "col1",
-      "order": 0
+      "columnId": "col2",
+      "order": 8
     },
     {
       "id": "card-2",
       "title": "Fix Navigation Bug",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "col1",
-      "order": 1
+      "order": 14
     },
     {
       "id": "card-3",
       "title": "Update Dependencies",
       "description": "Update all npm packages to latest versions and fix security issues",
       "columnId": "col1",
-      "order": 2
+      "order": 9
     },
     {
       "id": "card-4",
       "title": "Write API Documentation",
       "description": "Create comprehensive API documentation with examples",
       "columnId": "col1",
-      "order": 3
+      "order": 15
     },
     {
       "id": "card-5",
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
       "columnId": "col1",
-      "order": 4
+      "order": 16
     },
     {
       "id": "card-6",
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
       "columnId": "col1",
-      "order": 5
+      "order": 17
     },
     {
       "id": "card-7",
@@ -74,37 +74,37 @@
     {
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
-      "description": "Configure automated testing and deployment workflow",
-      "columnId": "col2",
-      "order": 1
+      "description": "Configure automated testing and deployment workflow\n\nreactions",
+      "columnId": "col1",
+      "order": 8
     },
     {
       "id": "card-9",
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
       "columnId": "col2",
-      "order": 2
+      "order": 9
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 3
+      "order": 10
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 4
+      "order": 11
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 5
+      "order": 12
     },
     {
       "id": "card-13",
@@ -168,6 +168,20 @@
       "title": "New card",
       "description": "as;dlfjasdf\n",
       "order": 0
+    },
+    {
+      "id": "ea487dfb-d270-4089-8453-aab398b6c6db",
+      "columnId": "col1",
+      "title": "4444",
+      "description": "444555",
+      "order": 6
+    },
+    {
+      "id": "e97de780-f16e-4342-9cf4-015c617a9a53",
+      "columnId": "col1",
+      "title": "333",
+      "description": "33",
+      "order": 11
     }
   ]
 }
