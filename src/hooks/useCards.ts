@@ -14,6 +14,10 @@ export function useCards({
   const [cardDescription, setCardDescription] = useState("");
   const [cardColumnId, setCardColumnId] = useState<string>("");
 
+  useEffect(() => {
+    console.log(editingCard);
+  }, [editingCard]);
+
   const fetchCards = async () => {
     const response = await fetch(`${API_BASE_URL}/cards`);
     const data = await response.json();
