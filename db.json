@@ -8,7 +8,7 @@
     {
       "id": "col2",
       "title": "In Progress",
-      "order": 2
+      "order": 1
     },
     {
       "id": "col3",
@@ -18,7 +18,7 @@
     {
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
       "title": "Review",
-      "order": 1
+      "order": 2
     }
   ],
   "cards": [
@@ -41,28 +41,28 @@
       "title": "Update Dependencies",
       "description": "Update all npm packages to latest versions and fix security issues",
       "columnId": "col1",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-4",
       "title": "Write API Documentation",
       "description": "Create comprehensive API documentation with examples",
       "columnId": "col1",
-      "order": 6
+      "order": 7
     },
     {
       "id": "card-5",
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
       "columnId": "col1",
-      "order": 7
+      "order": 8
     },
     {
       "id": "card-6",
       "title": "Optimize Performance",
       "description": "Improve page load times and reduce bundle size",
       "columnId": "col1",
-      "order": 8
+      "order": 9
     },
     {
       "id": "card-7",
@@ -75,7 +75,7 @@
       "id": "card-8",
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
-      "columnId": "a29fb997-42a2-44ac-9849-295cd64382fd",
+      "columnId": "card-8",
       "order": 0
     },
     {
@@ -83,28 +83,28 @@
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
       "columnId": "col2",
-      "order": 7
+      "order": 8
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 9
+      "order": 10
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 10
+      "order": 11
     },
     {
       "id": "card-13",
@@ -125,7 +125,7 @@
       "title": "Mobile Responsiveness",
       "description": "Ensure all pages work well on mobile devices",
       "columnId": "col2",
-      "order": 8
+      "order": 9
     },
     {
       "id": "card-16",
@@ -175,6 +175,13 @@
       "title": "999",
       "description": "jjj",
       "order": 8
+    },
+    {
+      "id": "0e84c106-e059-443d-a9d6-86d7eeca9573",
+      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
+      "title": "12",
+      "description": "32",
+      "order": 5
     }
   ],
   "users": [

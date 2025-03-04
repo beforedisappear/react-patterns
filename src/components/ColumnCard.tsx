@@ -1,5 +1,6 @@
-import { Card, DragHandle } from "../App";
+import { Card } from "../App";
 import { useModalStore } from "../shared/ui/Modal/store";
+import { DragHandle } from "./DragHandle";
 
 type ColumnCardProps = {
   card: Card;

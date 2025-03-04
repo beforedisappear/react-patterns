@@ -1,14 +1,10 @@
 import React, { useState } from "react";
-import {
-  API_BASE_URL,
-  Card,
-  Column as ColumnInterface,
-  DragHandle,
-} from "../App";
+import { API_BASE_URL, Card, Column as ColumnInterface } from "../App";
 import { ColumnCard } from "./ColumnCard";
 import { sortByOrder } from "../utils/sordByOrder";
 import { DragAndDrop } from "./DragAndDrop";
 import { useModalStore } from "../shared/ui/Modal/store";
+import { DragHandle } from "./DragHandle";
 
 type ColumnProps = {
   column: ColumnInterface;
@@ -21,7 +17,6 @@ type ColumnProps = {
   columns: ColumnInterface[];
   cards: Card[];
   setEditingColumn: (column: ColumnInterface) => void;
-  // setIsColumnModalOpen: () => void;
   draggedCard: Card | null;
   handleCardDragOver: (e: React.DragEvent, id?: string) => void;
   handleCardDrop: (
@@ -29,7 +24,6 @@ type ColumnProps = {
     targetColumnId: string,
     id?: string,
   ) => void;
-  // setIsCardModalOpen: (modalId: string) => void;
   setActiveColumnId: React.Dispatch<React.SetStateAction<string | null>>;
   setEditingCard: (card: Card) => void;
   deleteCard: (id: string) => void;
@@ -47,11 +41,9 @@ export const BoardColumn = ({
   columns,
   cards,
   setEditingColumn,
-  // setIsColumnModalOpen,
   draggedCard,
   handleCardDragOver,
   handleCardDrop,
-  // setIsCardModalOpen,
   setActiveColumnId,
   setEditingCard,
   deleteCard,

@@ -3,16 +3,17 @@ import { API_BASE_URL, Card } from "../App";
 
 export function useCards({
   activeColumnId,
-  searchQuery,
+  // searchQuery,
 }: {
   activeColumnId: string | null;
-  searchQuery: string;
+  // searchQuery: string;
 }) {
   const [cards, setCards] = useState<Card[]>([]);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [cardTitle, setCardTitle] = useState("");
   const [cardDescription, setCardDescription] = useState("");
   const [cardColumnId, setCardColumnId] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     console.log(editingCard);
@@ -104,5 +105,7 @@ export function useCards({
     setCardDescription,
     setCardColumnId,
     filteredCards,
+    setSearchQuery,
+    searchQuery,
   };
 }
