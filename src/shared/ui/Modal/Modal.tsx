@@ -3,16 +3,11 @@ import { ModalId, useModalStore } from "./store";
 type ModalProps = {
   modalId: ModalId;
   title?: string;
-  handleClose?: () => void;
+  onClose?: () => void;
   children?: React.ReactNode;
 };
 
-export const Modal = ({
-  title,
-  handleClose,
-  children,
-  modalId,
-}: ModalProps) => {
+export const Modal = ({ title, onClose, children, modalId }: ModalProps) => {
   const { toggleModal, modals } = useModalStore();
 
   if (!modals[modalId]) {
@@ -27,7 +22,7 @@ export const Modal = ({
           <button
             onClick={() => {
               toggleModal(modalId);
-              handleClose?.();
+              onClose?.();
             }}
             className="text-gray-500 hover:text-gray-700"
           >
