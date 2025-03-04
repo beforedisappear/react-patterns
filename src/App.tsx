@@ -11,10 +11,12 @@ import { useDrag } from "./hooks/useDrag";
 import { useModalStore } from "./shared/ui/Modal/store";
 import { Modal } from "./shared/ui";
 import { UnassignedColumn } from "./components/UnassignedColumn";
-import { ColumnForm } from "./components/ColumnForm";
-import { CardForm } from "./components/CardForm";
 import { PageLayout } from "./layouts/PageLayout";
 import { ColumnsLayout } from "./layouts/ColumnsLayout";
+import { CreateCardForm } from "./components/forms/card/CreateCardForm";
+import { EditCardForm } from "./components/forms/card/EditCardForm";
+import { CreateColumnForm } from "./components/forms/column/CreateColumnForm";
+import { EditColumnForm } from "./components/forms/column/EditColumnForm";
 
 export interface Card {
   id: string;
@@ -158,47 +160,60 @@ function App() {
         )}
       </ColumnsLayout>
 
-      <Modal
-        modalId={editingColumn ? "editColumn" : "addColumn"}
-        title={editingColumn ? "Edit Column" : "Add Column"}
-        onClose={() => {
-          setEditingColumn(null);
-        }}
-      >
-        <ColumnForm
-          editingColumn={editingColumn}
-          updateColumn={updateColumn}
-          columnTitle={columnTitle}
-          createColumn={createColumn}
-          setEditingColumn={setEditingColumn}
-          setColumnTitle={setColumnTitle}
-        />
-      </Modal>
+      {editingColumn ? (
+        <Modal
+          modalId="editColumn"
+          title="Edit Column"
+          onClose={() => {
+            setEditingColumn(null);
+          }}
+        >
+          <EditColumnForm
+            editingColumn={editingColumn}
+            updateColumn={updateColumn}
+            columnTitle={columnTitle}
+            setEditingColumn={setEditingColumn}
+            setColumnTitle={setColumnTitle}
+          />
+        </Modal>
+      ) : (
+        <Modal modalId="addColumn" title="Add Column">
+          <CreateColumnForm createColumn={createColumn} />
+        </Modal>
+      )}
 
-      <Modal
-        modalId={editingCard ? "editCard" : "addCard"}
-        title={editingCard ? "Edit Card" : "Add Card"}
-        onClose={() => {
-          setEditingCard(null);
-          setActiveColumnId(null);
-        }}
-      >
-        <CardForm
-          editingCard={editingCard}
-          updateCard={updateCard}
-          cardTitle={cardTitle}
-          cardDescription={cardDescription}
-          cardColumnId={cardColumnId}
-          createCard={createCard}
-          setEditingCard={setEditingCard}
-          setActiveColumnId={setActiveColumnId}
-          setCardTitle={setCardTitle}
-          setCardDescription={setCardDescription}
-          setCardColumnId={setCardColumnId}
-          columns={columns}
-          activeColumnId={activeColumnId}
-        />
-      </Modal>
+      {editingCard ? (
+        <Modal
+          modalId="editCard"
+          title="Edit Card"
+          onClose={() => {
+            setEditingCard(null);
+            setActiveColumnId(null);
+          }}
+        >
+          <EditCardForm
+            editingCard={editingCard}
+            updateCard={updateCard}
+            cardTitle={cardTitle}
+            cardDescription={cardDescription}
+            cardColumnId={cardColumnId}
+            setEditingCard={setEditingCard}
+            setActiveColumnId={setActiveColumnId}
+            setCardDescription={setCardDescription}
+            setCardTitle={setCardTitle}
+            setCardColumnId={setCardColumnId}
+            columns={columns}
+            activeColumnId={activeColumnId}
+          />
+        </Modal>
+      ) : (
+        <Modal modalId="addCard" title="Add Card">
+          <CreateCardForm
+            createCard={createCard}
+            activeColumnId={activeColumnId}
+          />
+        </Modal>
+      )}
     </PageLayout>
   );
 }
