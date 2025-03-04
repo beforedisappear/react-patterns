@@ -4,16 +4,20 @@ import { DragHandle } from './drag-handle';
 export const CardUnassign = ({
   card,
   actions,
-  onDragStart
+  onCardDragStart,
 }: {
   card: Card;
   actions: ReactNode;
-  onDragStart: (e: React.DragEvent, card: Card) => void;
+  onCardDragStart: VoidFunction;
 }) => {
   return (
     <div
       draggable
-      onDragStart={e => onDragStart(e, card)}
+      onDragStart={e => {
+        e.stopPropagation();
+        onCardDragStart();
+        e.dataTransfer.effectAllowed = 'move';
+      }}
       className="bg-gray-50 p-3 rounded border border-gray-200"
     >
       <div className="flex justify-between items-start">

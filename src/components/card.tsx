@@ -2,7 +2,6 @@ import { ReactNode } from 'react';
 import { DragHandle } from './drag-handle';
 
 export const Card = ({
-  columnId,
   card,
   actions,
   dragEvents: {
@@ -14,24 +13,38 @@ export const Card = ({
     onDragEnd,
   },
 }: {
-  columnId: string;
   card: Card;
   actions: ReactNode;
   dragEvents: {
     draggedCardId?: string;
     dragOverCardId?: string;
-    onCardDragStart: (e: React.DragEvent, card: Card) => void;
-    onCardDragOver: (e: React.DragEvent, cardId: string) => void;
-    onCardDrop: (e: React.DragEvent, columnId: string, cardId?: string) => void;
+    onCardDragStart: VoidFunction;
+    onCardDragOver: VoidFunction;
+    onCardDrop: VoidFunction;
     onDragEnd: (e: React.DragEvent) => void;
   };
 }) => {
   return (
     <div
       draggable
-      onDragStart={e => onCardDragStart(e, card)}
-      onDragOver={e => onCardDragOver(e, card.id)}
-      onDrop={e => onCardDrop(e, columnId, card.id)}
+      onDragStart={e => {
+        e.stopPropagation();
+        onCardDragStart();
+        e.dataTransfer.effectAllowed = 'move';
+      }}
+      onDragOver={e => {
+        e.preventDefault();
+        e.stopPropagation();
+        onCardDragOver();
+        if (draggedCardId) {
+          e.dataTransfer.dropEffect = 'move';
+        }
+      }}
+      onDrop={e => {
+        e.preventDefault();
+        e.stopPropagation();
+        onCardDrop();
+      }}
       onDragEnd={onDragEnd}
       className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
         draggedCardId === card.id ? 'opacity-50' : ''

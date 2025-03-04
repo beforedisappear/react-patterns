@@ -34,13 +34,13 @@ export const Column = ({
   renderCards: (card: Card) => ReactNode;
   dragEvents: {
     dragOverColumnId: string | null;
-    onColumnDragStart: (e: React.DragEvent, column: Column) => void;
-    onColumnDragOver: (e: React.DragEvent, columnId: string) => void;
-    onColumnDrop: (e: React.DragEvent, columnId: string) => void;
+    onColumnDragStart: VoidFunction;
+    onColumnDragOver: VoidFunction;
+    onColumnDrop: VoidFunction;
     onDragEnd: (e: React.DragEvent) => void;
     isDraggedCard: boolean;
-    onCardDragOver: (e: React.DragEvent) => void;
-    onCardDrop: (e: React.DragEvent) => void;
+    onCardDragOver: VoidFunction;
+    onCardDrop: VoidFunction;
   };
 }) => {
   const [columnSearchQueries, setColumnSearchQueries] = useState<Record<string, string>>({});
@@ -61,9 +61,27 @@ export const Column = ({
   return (
     <div
       draggable
-      onDragStart={e => onColumnDragStart(e, column)}
-      onDragOver={e => onColumnDragOver(e, column.id)}
-      onDrop={e => onColumnDrop(e, column.id)}
+      onDragStart={e => {
+        e.stopPropagation();
+        onColumnDragStart();
+        e.dataTransfer.effectAllowed = 'move';
+      }}
+      onDragOver={e => {
+        e.preventDefault();
+        e.stopPropagation();
+        onColumnDragOver();
+        if (isDraggedCard) {
+          e.dataTransfer.dropEffect = 'move';
+        }
+      }}
+      onDrop={e => {
+        e.preventDefault();
+        e.stopPropagation();
+        onColumnDrop();
+        if (isDraggedCard) {
+          e.dataTransfer.dropEffect = 'move';
+        }
+      }}
       onDragEnd={onDragEnd}
       className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
         dragOverColumnId === column.id ? 'border-2 border-blue-500' : ''
@@ -92,8 +110,19 @@ export const Column = ({
         className={`space-y-2 min-h-[50px] ${
           isDraggedCard ? 'border-2 border-dashed border-gray-300 rounded-lg p-2' : ''
         }`}
-        onDragOver={onCardDragOver}
-        onDrop={onCardDrop}
+        onDragOver={e => {
+          e.preventDefault();
+          e.stopPropagation();
+          onCardDragOver();
+          if (isDraggedCard) {
+            e.dataTransfer.dropEffect = 'move';
+          }
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onCardDrop();
+        }}
       >
         {getColumnCards(column.id).map(card => renderCards(card))}
         {addButton}
