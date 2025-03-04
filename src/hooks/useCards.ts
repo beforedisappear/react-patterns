@@ -3,10 +3,8 @@ import { API_BASE_URL, Card } from "../App";
 
 export function useCards({
   activeColumnId,
-  // searchQuery,
 }: {
   activeColumnId: string | null;
-  // searchQuery: string;
 }) {
   const [cards, setCards] = useState<Card[]>([]);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
