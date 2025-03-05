@@ -10,6 +10,9 @@ import { ColumnCard } from "./components/column-card";
 import { FormEditCard } from "./components/form-edit-card";
 import { FormAddColumn } from "./components/form-add-column";
 
+import { IColumn } from "./types/column";
+import { API_BASE_URL } from "./api/base-url";
+
 interface Card {
   id: string;
   columnId: string | null;
@@ -17,14 +20,6 @@ interface Card {
   description: string;
   order: number;
 }
-
-interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
-
-const API_BASE_URL = "http://localhost:3001";
 
 const DragHandle = () => (
   <svg
@@ -43,25 +38,24 @@ const DragHandle = () => (
 );
 
 function App() {
-  const [columns, setColumns] = useState<Column[]>([]);
+  const [columns, setColumns] = useState<IColumn[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
+
+  const [draggedCard, setDraggedCard] = useState<Card | null>(null);
+
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
+
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
-  const [editingColumn, setEditingColumn] = useState<Column | null>(null);
+  const [editingColumn, setEditingColumn] = useState<IColumn | null>(null);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
+
   const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
+
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
     return saved ? JSON.parse(saved) : false;
   });
-  const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
-  const [draggedCard, setDraggedCard] = useState<Card | null>(null);
-  const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
-  const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
   const [columnTitle, setColumnTitle] = useState("");
   const [cardTitle, setCardTitle] = useState("");
   const [cardDescription, setCardDescription] = useState("");
@@ -106,42 +100,6 @@ function App() {
     const response = await fetch(`${API_BASE_URL}/cards`);
     const data = await response.json();
     setCards(data);
-  };
-
-  const createColumn = async (title: string) => {
-    const newColumn = {
-      id: crypto.randomUUID(),
-      title,
-      order: columns.length,
-    };
-
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
-
-    setColumns([...columns, newColumn]);
-  };
-
-  const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
-    });
-    const updatedColumn = await response.json();
-    setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
-  };
-
-  const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
-    setColumns(columns.filter((col) => col.id !== id));
-    setCards(
-      cards.map((card) =>
-        card.columnId === id ? { ...card, columnId: null } : card,
-      ),
-    );
   };
 
   const createCard = async (
@@ -198,75 +156,6 @@ function App() {
   );
 
   const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
-    return sortByOrder(
-      filteredCards.filter(
-        (card) =>
-          card.columnId === columnId &&
-          (columnSearch === "" ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
-      ),
-    );
-  };
-
-  const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
-    e.stopPropagation();
-    setDraggedColumn(column);
-    e.dataTransfer.effectAllowed = "move";
-  };
-
-  const handleColumnDragOver = (e: React.DragEvent, columnId: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (draggedColumn && draggedColumn.id !== columnId) {
-      setDragOverColumnId(columnId);
-    }
-  };
-
-  const handleColumnDrop = async (
-    e: React.DragEvent,
-    targetColumnId: string,
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (!draggedColumn || draggedColumn.id === targetColumnId) {
-      setDraggedColumn(null);
-      setDragOverColumnId(null);
-      return;
-    }
-
-    const sourceIndex = columns.findIndex((col) => col.id === draggedColumn.id);
-    const targetIndex = columns.findIndex((col) => col.id === targetColumnId);
-
-    const newColumns = [...columns];
-    const [movedColumn] = newColumns.splice(sourceIndex, 1);
-    newColumns.splice(targetIndex, 0, movedColumn);
-
-    // Update orders
-    const updatedColumns = newColumns.map((col, index) => ({
-      ...col,
-      order: index,
-    }));
-
-    setColumns(updatedColumns);
-    setDraggedColumn(null);
-    setDragOverColumnId(null);
-
-    // Update all columns in the backend
-    await Promise.all(
-      updatedColumns.map((col) =>
-        fetch(`${API_BASE_URL}/columns/${col.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order: col.order }),
-        }),
-      ),
-    );
-  };
 
   const handleCardDragStart = (e: React.DragEvent, card: Card) => {
     e.stopPropagation();
@@ -274,124 +163,10 @@ function App() {
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleCardDragOver = (
-    e: React.DragEvent,
+  // column,
 
-    cardId?: string,
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (draggedCard) {
-      if (cardId && draggedCard.id !== cardId) {
-        setDragOverCardId(cardId);
-      }
-      e.dataTransfer.dropEffect = "move";
-    }
-  };
-
-  const handleCardDrop = async (
-    e: React.DragEvent,
-    targetColumnId: string,
-    targetCardId?: string,
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (!draggedCard) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    // If dropping on the same card, do nothing
-    if (targetCardId === draggedCard.id) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    // If dropping in the same column and position, do nothing
-    if (
-      targetColumnId === draggedCard.columnId &&
-      targetCardId === draggedCard.id
-    ) {
-      setDragOverCardId(null);
-      return;
-    }
-
-    const targetCards = cards.filter(
-      (card) => card.columnId === targetColumnId,
-    );
-    let newOrder: number;
-
-    if (targetCardId) {
-      const targetCard = cards.find((card) => card.id === targetCardId);
-      if (targetCard) {
-        newOrder = targetCard.order;
-        // Update orders of other cards in the column
-        await Promise.all(
-          cards
-            .filter(
-              (card) =>
-                card.columnId === targetColumnId &&
-                card.order >= newOrder &&
-                card.id !== draggedCard.id,
-            )
-            .map((card) =>
-              updateCard(
-                card.id,
-                card.title,
-                card.description,
-                card.columnId,
-                card.order + 1,
-              ),
-            ),
-        );
-      } else {
-        newOrder = targetCards.length;
-      }
-    } else {
-      // When dropping in an empty column or at the end of a column
-      newOrder = targetCards.length;
-    }
-
-    // Update the dragged card
-    await updateCard(
-      draggedCard.id,
-      draggedCard.title,
-      draggedCard.description,
-      targetColumnId,
-      newOrder,
-    );
-
-    // Update local state
-    setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
-          return { ...card, columnId: targetColumnId, order: newOrder };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCard.id
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
-      return updatedCards;
-    });
-
-    setDraggedCard(null);
-    setDragOverCardId(null);
-  };
-
-  const handleDragEnd = () => {
-    setDraggedColumn(null);
-    setDraggedCard(null);
-    setDragOverColumnId(null);
-    setDragOverCardId(null);
-  };
-
+  // renderColumnHeader,
+  // renderColumnCard,
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="mb-8">
@@ -408,7 +183,23 @@ function App() {
           {sortedColumns.map((column) => (
             <Column
               key={column.id}
-              renderColumnHeader={() => (
+              column={column}
+              draggedCard={draggedCard}
+              setDraggedCard={setDraggedCard}
+              setActiveColumnId={setActiveColumnId}
+              setIsCardModalOpen={setIsCardModalOpen}
+              columns={columns}
+              setColumns={setColumns}
+              sortByOrder={sortByOrder}
+              cards={cards}
+              setCards={setCards}
+              updateCard={updateCard}
+              filteredCards={filteredCards}
+              renderColumnHeader={(
+                columnSearchQueries,
+                setColumnSearchQueries,
+                deleteColumn,
+              ) => (
                 <ColumnHeader
                   column={column}
                   setEditingColumn={setEditingColumn}
@@ -419,7 +210,14 @@ function App() {
                   setColumnSearchQueries={setColumnSearchQueries}
                 />
               )}
-              renderColumnCard={() =>
+              renderColumnCard={(
+                handleCardDragOver,
+                handleCardDrop,
+                // draggedCard, todo: оставил state в app так как нужна и в другом компоненте вне Column
+                handleDragEnd,
+                dragOverCardId,
+                getColumnCards,
+              ) =>
                 getColumnCards(column.id).map((card) => (
                   <ColumnCard
                     key={card.id}
@@ -438,18 +236,6 @@ function App() {
                   />
                 ))
               }
-              column={column}
-              handleColumnDragStart={handleColumnDragStart}
-              handleColumnDragOver={handleColumnDragOver}
-              handleColumnDrop={handleColumnDrop}
-              handleDragEnd={handleDragEnd}
-              dragOverColumnId={dragOverColumnId}
-              getColumnCards={getColumnCards}
-              draggedCard={draggedCard}
-              handleCardDragOver={handleCardDragOver}
-              setActiveColumnId={setActiveColumnId}
-              setIsCardModalOpen={setIsCardModalOpen}
-              handleCardDrop={handleCardDrop}
             />
           ))}
 
@@ -459,7 +245,7 @@ function App() {
               sortByOrder={sortByOrder}
               filteredCards={filteredCards}
               handleCardDragStart={handleCardDragStart}
-              DragHandle={DragHandle}
+              DragHandle={<DragHandle />}
               setEditingCard={setEditingCard}
               setIsCardModalOpen={setIsCardModalOpen}
               deleteCard={deleteCard}
@@ -474,7 +260,9 @@ function App() {
             editingColumn={editingColumn}
             setIsColumnModalOpen={setIsColumnModalOpen}
             setEditingColumn={setEditingColumn}
-            renderFormAddColumn={() => (
+            setColumns={setColumns}
+            columns={columns}
+            renderFormAddColumn={(updateColumn, createColumn) => (
               <FormAddColumn
                 updateColumn={updateColumn}
                 createColumn={createColumn}
