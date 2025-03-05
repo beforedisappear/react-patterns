@@ -27,14 +27,14 @@
       "title": "Implement Login Feature",
       "description": "Add user authentication with JWT tokens and social login options",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-2",
       "title": "Fix Navigation Bug",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 4
+      "order": 5
     },
     {
       "id": "card-3",
@@ -111,7 +111,7 @@
       "title": "Database Optimization",
       "description": "Add indexes and optimize common queries",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 8
+      "order": 9
     },
     {
       "id": "card-14",
@@ -128,39 +128,32 @@
       "order": 9
     },
     {
-      "id": "card-16",
-      "title": "Security Audit",
-      "description": "Perform security audit and fix vulnerabilities",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 3
-    },
-    {
       "id": "card-17",
       "title": "Backup System",
       "description": "Implement automated backup and recovery system",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 7
+      "order": 8
     },
     {
       "id": "card-18",
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow",
       "columnId": "col3",
-      "order": 9
+      "order": 10
     },
     {
       "id": "card-19",
       "title": "Payment Integration",
       "description": "Add support for multiple payment providers",
       "columnId": "col3",
-      "order": 11
+      "order": 12
     },
     {
       "id": "card-20",
       "title": "Performance Monitoring",
       "description": "Setup monitoring and alerting for key metrics",
       "columnId": "col3",
-      "order": 10
+      "order": 11
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
@@ -170,17 +163,10 @@
       "order": 1
     },
     {
-      "id": "7aff080b-fd9c-4bd4-856f-76102930aa42",
-      "columnId": "col3",
-      "title": "999",
-      "description": "jjj",
-      "order": 8
-    },
-    {
-      "id": "0e84c106-e059-443d-a9d6-86d7eeca9573",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "title": "12",
-      "description": "32",
+      "id": "11e92e8e-02cc-4264-a753-65c3333ff6b8",
+      "columnId": null,
+      "title": "2",
+      "description": "1234",
       "order": 5
     }
   ]

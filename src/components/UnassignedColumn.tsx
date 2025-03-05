@@ -6,9 +6,9 @@ import { DragAndDrop } from "./DragAndDrop";
 export const UnassignedColumn = ({
   filteredCards,
   columns,
-  handleCardDragStart,
-  handleCardDragOver,
-  handleCardDrop,
+  onCardDragStart,
+  onCardDragOver,
+  onCardDrop,
   setEditingCard,
   dragOverCardId,
   deleteCard,
@@ -17,9 +17,9 @@ export const UnassignedColumn = ({
 }: {
   filteredCards: Card[];
   columns: Column[];
-  handleCardDragStart: (e: React.DragEvent, card: Card) => void;
-  handleCardDragOver: (e: React.DragEvent, cardId?: string) => void;
-  handleCardDrop: (
+  onCardDragStart: (e: React.DragEvent, card: Card) => void;
+  onCardDragOver: (e: React.DragEvent, cardId?: string) => void;
+  onCardDrop: (
     e: React.DragEvent,
     targetColumnId: string,
     cardId?: string,
@@ -44,10 +44,10 @@ export const UnassignedColumn = ({
           ),
         ).map((card) => (
           <DragAndDrop
-            onDragStart={(e) => handleCardDragStart(e, card)}
-            onDragOver={(e) => handleCardDragOver(e, card.id)}
+            onDragStart={(e) => onCardDragStart(e, card)}
+            onDragOver={(e) => onCardDragOver(e, card.id)}
             onDragEnd={handleDragEnd}
-            onDrop={(e) => handleCardDrop(e, card.id)}
+            onDrop={(e) => onCardDrop(e, card.id)}
             key={card.id}
           >
             <ColumnCard

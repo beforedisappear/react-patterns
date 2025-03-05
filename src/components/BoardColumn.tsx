@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { API_BASE_URL, Card, Column as ColumnInterface } from "../App";
-import { ColumnCard } from "./ColumnCard";
-import { sortByOrder } from "../utils/sordByOrder";
-import { DragAndDrop } from "./DragAndDrop";
+import { Card, Column as ColumnInterface } from "../App";
 import { useModalStore } from "../shared/ui/Modal/store";
+import { sortByOrder } from "../utils/sordByOrder";
+import { ColumnCard } from "./ColumnCard";
+import { DragAndDrop } from "./DragAndDrop";
 import { DragHandle } from "./DragHandle";
 
 type ColumnProps = {
@@ -12,60 +12,40 @@ type ColumnProps = {
   onDragOver?: (e: React.DragEvent) => void;
   onDragEnd?: () => void;
   className?: string;
-  setColumns: React.Dispatch<React.SetStateAction<ColumnInterface[]>>;
-  setCards: React.Dispatch<React.SetStateAction<Card[]>>;
-  columns: ColumnInterface[];
-  cards: Card[];
   setEditingColumn: (column: ColumnInterface) => void;
   draggedCard: Card | null;
-  handleCardDragOver: (e: React.DragEvent, id?: string) => void;
-  handleCardDrop: (
-    e: React.DragEvent,
-    targetColumnId: string,
-    id?: string,
-  ) => void;
+  onCardDragOver: (e: React.DragEvent, id?: string) => void;
+  onCardDrop: (e: React.DragEvent, targetColumnId: string, id?: string) => void;
   setActiveColumnId: React.Dispatch<React.SetStateAction<string | null>>;
   setEditingCard: (card: Card) => void;
   deleteCard: (id: string) => void;
-  handleCardDragStart: (e: React.DragEvent, card: Card) => void;
+  onCardDragStart: (e: React.DragEvent, card: Card) => void;
   dragOverCardId: string | null;
   filteredCards: Card[];
+  deleteColumn: (id: string) => void;
 };
 
 export const BoardColumn = ({
   column,
   onDragOver,
   onDragEnd,
-  setColumns,
-  setCards,
-  columns,
-  cards,
   setEditingColumn,
   draggedCard,
-  handleCardDragOver,
-  handleCardDrop,
+  onCardDragOver,
+  onCardDrop,
   setActiveColumnId,
   setEditingCard,
   deleteCard,
-  handleCardDragStart,
+  onCardDragStart,
   dragOverCardId,
   filteredCards,
+  deleteColumn,
   className,
 }: ColumnProps) => {
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
   >({});
   const { toggleModal } = useModalStore();
-
-  const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
-    setColumns(columns.filter((col) => col.id !== id));
-    setCards(
-      cards.map((card) =>
-        card.columnId === id ? { ...card, columnId: null } : card,
-      ),
-    );
-  };
 
   const getColumnCards = (columnId: string) => {
     const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
@@ -132,13 +112,13 @@ export const BoardColumn = ({
             : ""
         }`}
         onDragOver={onDragOver}
-        onDrop={(e) => handleCardDrop(e, column.id)}
+        onDrop={(e) => onCardDrop(e, column.id)}
       >
         {getColumnCards(column.id).map((card: Card) => (
           <DragAndDrop
-            onDragStart={(e) => handleCardDragStart(e, card)}
-            onDragOver={(e) => handleCardDragOver(e, card.id)}
-            onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+            onDragStart={(e) => onCardDragStart(e, card)}
+            onDragOver={(e) => onCardDragOver(e, card.id)}
+            onDrop={(e) => onCardDrop(e, column.id, card.id)}
             onDragEnd={onDragEnd}
             key={card.id}
           >
