@@ -38,21 +38,6 @@ function App() {
   const { toggleModal } = useModalStore();
 
   const {
-    columns,
-    setColumns,
-    showUnassigned,
-    setShowUnassigned,
-    editingColumn,
-    setEditingColumn,
-    columnTitle,
-    setColumnTitle,
-    activeColumnId,
-    setActiveColumnId,
-    createColumn,
-    updateColumn,
-  } = useColumns();
-
-  const {
     cards,
     setCards,
     createCard,
@@ -70,8 +55,24 @@ function App() {
     setSearchQuery,
     searchQuery,
   } = useCards({
-    activeColumnId,
+    activeColumnId: "",
   });
+
+  const {
+    columns,
+    setColumns,
+    showUnassigned,
+    setShowUnassigned,
+    editingColumn,
+    setEditingColumn,
+    columnTitle,
+    setColumnTitle,
+    activeColumnId,
+    setActiveColumnId,
+    createColumn,
+    updateColumn,
+    deleteColumn,
+  } = useColumns({ cards, setCards });
 
   const {
     handleColumnDragStart,
@@ -122,19 +123,16 @@ function App() {
             key={column.id}
           >
             <BoardColumn
-              handleCardDragStart={handleCardDragStart}
               setActiveColumnId={setActiveColumnId}
               setEditingColumn={setEditingColumn}
               setEditingCard={setEditingCard}
               draggedCard={draggedCard}
-              handleCardDragOver={handleCardDragOver}
-              handleCardDrop={handleCardDrop}
+              onCardDragStart={handleCardDragStart}
+              onCardDragOver={handleCardDragOver}
+              onCardDrop={handleCardDrop}
               onDragEnd={handleDragEnd}
               column={column}
-              setColumns={setColumns}
-              columns={columns}
-              setCards={setCards}
-              cards={cards}
+              deleteColumn={deleteColumn}
               deleteCard={deleteCard}
               dragOverCardId={dragOverCardId}
               filteredCards={filteredCards}
@@ -146,9 +144,9 @@ function App() {
         ))}
         {showUnassigned && (
           <UnassignedColumn
-            handleCardDragStart={handleCardDragStart}
-            handleCardDragOver={handleCardDragOver}
-            handleCardDrop={handleCardDrop}
+            onCardDragStart={handleCardDragStart}
+            onCardDragOver={handleCardDragOver}
+            onCardDrop={handleCardDrop}
             filteredCards={filteredCards}
             columns={columns}
             handleDragEnd={handleDragEnd}

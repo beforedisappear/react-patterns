@@ -7,7 +7,10 @@ export const ShowUnassigned = ({
 }) => {
   return (
     <button
-      onClick={() => setShowUnassigned(!showUnassigned)}
+      onClick={() => {
+        setShowUnassigned(!showUnassigned);
+        localStorage.setItem("showUnassigned", JSON.stringify(!showUnassigned));
+      }}
       className={`px-4 py-2 rounded border ${
         showUnassigned
           ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"

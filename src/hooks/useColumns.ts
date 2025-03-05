@@ -1,7 +1,15 @@
+import { Card } from "./../App";
 import { useEffect, useState } from "react";
-import { API_BASE_URL, Column } from "../App";
+import { Column } from "../App";
+import { useColumnsApi } from "../context/ColumnsApiContext";
 
-export function useColumns() {
+export function useColumns({
+  cards,
+  setCards,
+}: {
+  cards: Card[];
+  setCards: React.Dispatch<React.SetStateAction<Card[]>>;
+}) {
   const [columns, setColumns] = useState<Column[]>([]);
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
@@ -11,45 +19,48 @@ export function useColumns() {
   const [columnTitle, setColumnTitle] = useState("");
   const [activeColumnId, setActiveColumnId] = useState<string | null>(null);
 
-  const fetchColumns = async () => {
-    const response = await fetch(`${API_BASE_URL}/columns`);
-    const data = await response.json();
+  const api = useColumnsApi();
+
+  const handleFetchColumns = async () => {
+    const data = await api.fetchColumns();
     setColumns(data);
   };
 
-  const createColumn = async (title: string) => {
+  const handleCreateColumn = async (title: string) => {
     const newColumn = {
       id: crypto.randomUUID(),
       title,
       order: columns.length,
     };
 
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
+    await api.createColumn(newColumn);
 
     setColumns([...columns, newColumn]);
   };
 
-  const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
-    });
-    const updatedColumn = await response.json();
+  const handleDeleteColumn = async (id: string) => {
+    await api.deleteColumn(id);
+
+    setColumns(columns.filter((col) => col.id !== id));
+    setCards(
+      cards.map((card) =>
+        card.columnId === id ? { ...card, columnId: null } : card,
+      ),
+    );
+  };
+
+  const handleUpdateColumn = async (
+    id: string,
+    title: string,
+    order: number,
+  ) => {
+    const updatedColumn = await api.updateColumn(id, title, order);
     setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
   };
 
   useEffect(() => {
-    fetchColumns();
+    handleFetchColumns();
   }, []);
-
-  useEffect(() => {
-    localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
-  }, [showUnassigned]);
 
   useEffect(() => {
     if (editingColumn) {
@@ -64,13 +75,14 @@ export function useColumns() {
     setColumns,
     showUnassigned,
     setShowUnassigned,
-    createColumn,
-    updateColumn,
+    createColumn: handleCreateColumn,
+    updateColumn: handleUpdateColumn,
     setEditingColumn,
     editingColumn,
     columnTitle,
     setColumnTitle,
     activeColumnId,
     setActiveColumnId,
+    deleteColumn: handleDeleteColumn,
   };
 }
