@@ -15,13 +15,13 @@ export function useColumnModal() {
     setIsColumnModalOpen(true);
   };
 
-  const closeColumnModal = ({ clearTitle }: { clearTitle?: boolean }) => {
+  const closeColumnModal = () => {
     setIsColumnModalOpen(false);
     setEditingColumn(null);
-    if (clearTitle) {
-      setColumnTitle('');
-    }
+    setColumnTitle('');
   };
+
+  const isEdit = !!editingColumn;
 
   return {
     isColumnModalOpen,
@@ -29,6 +29,7 @@ export function useColumnModal() {
     closeColumnModal,
     editingColumn,
     columnTitle,
+    isEdit,
     setColumnTitle,
   };
 }

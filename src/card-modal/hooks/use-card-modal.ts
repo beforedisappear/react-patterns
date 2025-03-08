@@ -23,21 +23,22 @@ export function useCardModal() {
     setIsCardModalOpen(true);
   };
 
-  const closeCardModal = ({ clearAll }: { clearAll?: boolean }) => {
+  const closeCardModal = () => {
     setIsCardModalOpen(false);
     setEditingCard(null);
     setActiveColumnId(null);
-    if (clearAll) {
-      setCardTitle('');
-      setCardDescription('');
-      setCardColumnId('');
-    }
+    setCardTitle('');
+    setCardDescription('');
+    setCardColumnId('');
   };
+
+  const isEdit = !!editingCard;
 
   return {
     isCardModalOpen,
     openCardModal,
     closeCardModal,
+    isEdit,
     editingCard,
     cardTitle,
     setCardTitle,
