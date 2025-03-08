@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export function useEditCard() {
+export function useCardModal() {
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [cardTitle, setCardTitle] = useState('');
@@ -18,7 +18,6 @@ export function useEditCard() {
     if (columnId) {
       setCardTitle('');
       setCardDescription('');
-      console.log('columnId', columnId);
       setActiveColumnId(columnId || '');
     }
     setIsCardModalOpen(true);

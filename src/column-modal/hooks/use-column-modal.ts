@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export function useEditColumn() {
+export function useColumnModal() {
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
   const [columnTitle, setColumnTitle] = useState('');

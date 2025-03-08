@@ -12,7 +12,6 @@ export function useColumns() {
 
   useEffect(() => {
     fetchColumns();
-    // fetchCards();
   }, []);
 
   const createColumn = async (title: string) => {
@@ -31,7 +30,15 @@ export function useColumns() {
     setColumns([...columns, newColumn]);
   };
 
-  const updateColumn = async (id: string, title: string, order: number) => {
+  const updateColumn = async ({
+    id,
+    order,
+    title,
+  }: {
+    id: string;
+    title: string;
+    order: number;
+  }) => {
     const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -45,7 +52,6 @@ export function useColumns() {
     await fetch(`${API_BASE_URL}/columns/${id}`, { method: 'DELETE' });
     setColumns(columns.filter(col => col.id !== id));
     updateCards();
-    // setCards(cards.map(card => (card.columnId === id ? { ...card, columnId: null } : card)));
   };
 
   return {

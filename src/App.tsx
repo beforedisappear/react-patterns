@@ -7,46 +7,26 @@ import { HeaderActions } from './components/head-actions';
 import { Header } from './components/header';
 import { ColumnUnassign } from './components/column-unassign';
 import { CardUnassign } from './components/card-unassing';
-import { ColumnAddModal } from './components/column-modal';
-import { CardModal } from './components/card-modal';
+import { ColumnModal } from './column-modal/column-modal';
 import { sortByOrder } from './helpers/sortByOrder';
 import { useColumns } from './hooks/useColumns';
 import { useCards } from './hooks/useCards';
 import { useSearchGlobalCards } from './hooks/useSearchGlobalCards';
 import { useShowUnassignedColumn } from './hooks/useShowUnassignedColumn';
-import { useEditColumn } from './hooks/useEditColumn';
-import { useEditCard } from './hooks/useEditCard';
 import { useDragColumn } from './hooks/useDragColumn';
 import { useDragCard } from './hooks/useDragCard';
+import { CardModal, CardModalProvider, useCardModalOpen } from './card-modal';
+import { ColumnModalProvider, useColumnModalOpen } from './column-modal';
 
-function App() {
-  const { columns, createColumn, deleteColumn, updateColumn, setColumns } = useColumns();
+function AppContent() {
   const { cards, createCard, deleteCard, updateCard, unassignCards, setCards } = useCards();
+  const { columns, createColumn, deleteColumn, updateColumn, setColumns } = useColumns();
   const { filteredCards, searchQuery, setSearchQuery } = useSearchGlobalCards({ cards });
   const sortedColumns = sortByOrder(columns);
 
   const { onShowUnassigned, showUnassigned } = useShowUnassignedColumn();
-  const {
-    closeColumnModal,
-    openColumnModal,
-    setColumnTitle,
-    columnTitle,
-    editingColumn,
-    isColumnModalOpen,
-  } = useEditColumn();
-  const {
-    activeColumnId,
-    cardColumnId,
-    cardDescription,
-    cardTitle,
-    editingCard,
-    isCardModalOpen,
-    openCardModal,
-    closeCardModal,
-    setCardColumnId,
-    setCardDescription,
-    setCardTitle,
-  } = useEditCard();
+  const { openColumnModal } = useColumnModalOpen();
+  const { openCardModal } = useCardModalOpen();
 
   const {
     dragOverColumnId,
@@ -178,59 +158,19 @@ function App() {
         </div>
 
         {/* Modals */}
-        {isColumnModalOpen && (
-          <ColumnAddModal
-            mode={editingColumn ? 'edit' : 'add'}
-            onClose={() => closeColumnModal({})}
-            onSubmit={() => {
-              if (editingColumn) {
-                updateColumn(editingColumn.id, columnTitle, editingColumn.order);
-              } else {
-                createColumn(columnTitle);
-              }
-
-              closeColumnModal({ clearTitle: true });
-            }}
-            columnTitle={columnTitle}
-            onChangeTitle={setColumnTitle}
-          />
-        )}
-
-        {isCardModalOpen && (
-          <CardModal
-            mode={editingCard ? 'edit' : 'add'}
-            onClose={() => closeCardModal({})}
-            onSubmit={() => {
-              const columnId = editingCard ? cardColumnId : activeColumnId;
-              if (editingCard) {
-                updateCard(
-                  editingCard.id,
-                  cardTitle,
-                  cardDescription,
-                  columnId === '' ? null : columnId,
-                  editingCard.order,
-                );
-              } else {
-                if (!columnId) {
-                  return;
-                }
-                createCard(columnId, cardTitle, cardDescription);
-              }
-
-              closeCardModal({ clearAll: true });
-            }}
-            cardTitle={cardTitle}
-            onChangeTitle={setCardTitle}
-            cardDescription={cardDescription}
-            onChangeDescription={setCardDescription}
-            columns={columns}
-            cardColumnId={cardColumnId}
-            onChangeColumnId={setCardColumnId}
-          />
-        )}
+        <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
+        <CardModal columns={columns} createCard={createCard} updateCard={updateCard} />
       </div>
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ColumnModalProvider>
+      <CardModalProvider>
+        <AppContent />
+      </CardModalProvider>
+    </ColumnModalProvider>
+  );
+}
