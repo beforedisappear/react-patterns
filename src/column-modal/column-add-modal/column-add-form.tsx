@@ -1,12 +1,10 @@
-export const ColumnEditForm = ({
+export const ColumnAddForm = ({
   title,
-  isEdit,
   onSubmit,
   onClose,
   onChangeTitle,
 }: {
   title?: string;
-  isEdit: boolean;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onClose: VoidFunction;
   onChangeTitle: (title: string) => void;
@@ -36,7 +34,7 @@ export const ColumnEditForm = ({
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {isEdit ? 'Update' : 'Create'}
+          Create
         </button>
       </div>
     </form>

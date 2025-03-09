@@ -1,14 +1,13 @@
-import { CardEditForm } from './components/card-edit-form';
-import { CardModalView } from './components/card-modal-view';
-import { useCardForm } from './hooks/use-card-form';
-import { CardModelProps } from './models/type';
-import { useCardModalContext } from './providers/use-card-modal-context';
+import { CardEditForm } from './card-edit-form';
+import { CardModalView } from '../components/card-modal-view';
+import { useCardEditForm } from './use-card-edit-form';
+import { CardModelProps } from '../models/type';
+import { useCardModalContext } from '../providers/use-card-modal-context';
 
-export const CardModal = ({ updateCard, createCard, columns }: CardModelProps) => {
+export const CardEditModal = ({ updateCard, columns }: Omit<CardModelProps, 'createCard'>) => {
   const {
-    isCardModalOpen,
+    isOpenModalEdit,
     closeCardModal,
-    isEdit,
     cardTitle,
     setCardTitle: onChangeTitle,
     cardDescription,
@@ -16,18 +15,17 @@ export const CardModal = ({ updateCard, createCard, columns }: CardModelProps) =
     cardColumnId,
     setCardColumnId: onChangeColumnId,
   } = useCardModalContext();
-  const { onSubmit } = useCardForm({ createCard, updateCard });
+  const { onSubmit } = useCardEditForm({ updateCard });
 
-  if (!isCardModalOpen) {
+  if (!isOpenModalEdit) {
     return null;
   }
 
   return (
-    <CardModalView isEdit={isEdit} onClose={closeCardModal}>
+    <CardModalView title="Edit Card" onClose={closeCardModal}>
       <CardEditForm
         columnId={cardColumnId}
         columns={columns}
-        isEdit={isEdit}
         description={cardDescription}
         title={cardTitle}
         onClose={closeCardModal}

@@ -7,7 +7,6 @@ import { HeaderActions } from './components/head-actions';
 import { Header } from './components/header';
 import { ColumnUnassign } from './components/column-unassign';
 import { CardUnassign } from './components/card-unassing';
-import { ColumnModal } from './column-modal/column-modal';
 import { sortByOrder } from './helpers/sortByOrder';
 import { useColumns } from './hooks/useColumns';
 import { useCards } from './hooks/useCards';
@@ -15,8 +14,8 @@ import { useSearchGlobalCards } from './hooks/useSearchGlobalCards';
 import { useShowUnassignedColumn } from './hooks/useShowUnassignedColumn';
 import { useDragColumn } from './hooks/useDragColumn';
 import { useDragCard } from './hooks/useDragCard';
-import { CardModal, CardModalProvider, useCardModalOpen } from './card-modal';
-import { ColumnModalProvider, useColumnModalOpen } from './column-modal';
+import { CardAddModal, CardEditModal, CardModalProvider, useCardModalOpen } from './card-modal';
+import { ColumnAddModal, ColumnEditModal, ColumnModalProvider, useColumnModalOpen } from './column-modal';
 import { TablePageLayout } from './components/table-page-layout';
 
 function AppContent() {
@@ -159,8 +158,10 @@ function AppContent() {
         )}
       </TablePageLayout>
       {/* Modals */}
-      <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
-      <CardModal columns={columns} createCard={createCard} updateCard={updateCard} />
+      <ColumnAddModal createColumn={createColumn} />
+      <ColumnEditModal updateColumn={updateColumn} />
+      <CardAddModal createCard={createCard} />
+      <CardEditModal columns={columns} updateCard={updateCard} />
     </>
   );
 }

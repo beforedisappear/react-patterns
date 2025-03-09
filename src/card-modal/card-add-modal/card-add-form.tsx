@@ -1,25 +1,17 @@
-export const CardEditForm = ({
-  columns,
-  columnId,
-  isEdit,
+export const CardAddForm = ({
   description,
   title,
   onClose,
   onSubmit,
-  onChangeColumnId,
   onChangeDescription,
   onChangeTitle,
 }: {
-  columns: Column[];
-  columnId: string;
-  isEdit: boolean;
   title: string;
   description: string;
   onClose: VoidFunction;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onChangeTitle: (title: string) => void;
   onChangeDescription: (description: string) => void;
-  onChangeColumnId: (columnId: string) => void;
 }) => {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
@@ -44,23 +36,6 @@ export const CardEditForm = ({
           required
         />
       </div>
-      {isEdit && (
-        <div>
-          <label className="block text-sm font-medium text-gray-700">Column</label>
-          <select
-            value={columnId}
-            onChange={e => onChangeColumnId(e.target.value)}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-          >
-            <option value="">No Column</option>
-            {columns.map(column => (
-              <option key={column.id} value={column.id}>
-                {column.title}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
       <div className="flex justify-end gap-2">
         <button
           type="button"
@@ -73,7 +48,7 @@ export const CardEditForm = ({
           type="submit"
           className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
         >
-          {isEdit ? 'Update' : 'Create'}
+          Create
         </button>
       </div>
     </form>

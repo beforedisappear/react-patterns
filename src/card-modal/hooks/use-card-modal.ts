@@ -33,9 +33,12 @@ export function useCardModal() {
   };
 
   const isEdit = !!editingCard;
+  const isOpenModalAdd = !editingCard && isCardModalOpen;
+  const isOpenModalEdit = editingCard && isCardModalOpen;
 
   return {
-    isCardModalOpen,
+    isOpenModalAdd,
+    isOpenModalEdit,
     openCardModal,
     closeCardModal,
     isEdit,

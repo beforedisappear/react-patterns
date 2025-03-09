@@ -21,15 +21,16 @@ export function useColumnModal() {
     setColumnTitle('');
   };
 
-  const isEdit = !!editingColumn;
+  const isOpenModalEdit = editingColumn && isColumnModalOpen;
+  const isOpenModalAdd = editingColumn === null && isColumnModalOpen;
 
   return {
-    isColumnModalOpen,
+    isOpenModalAdd,
+    isOpenModalEdit,
     openColumnModal,
     closeColumnModal,
     editingColumn,
     columnTitle,
-    isEdit,
     setColumnTitle,
   };
 }
