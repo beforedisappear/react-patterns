@@ -1,33 +1,19 @@
 import { useEffect, useState } from 'react';
-import { API_BASE_URL } from '../config/api';
+import { useApiContext } from './use-api-context';
 
 export function useCards() {
+  const { cardApi } = useApiContext();
   const [cards, setCards] = useState<Card[]>([]);
-  const fetchCards = async () => {
-    const response = await fetch(`${API_BASE_URL}/cards`);
-    const data = await response.json();
-    setCards(data);
-  };
 
   useEffect(() => {
-    fetchCards();
-  }, []);
+    cardApi
+      .getCards()
+      .then(data => setCards(data))
+      .catch(() => setCards([]));
+  }, [cardApi]);
 
   const createCard = async (columnId: string, title: string, description: string) => {
-    const newCard = {
-      id: crypto.randomUUID(),
-      columnId,
-      title,
-      description,
-      order: cards.filter(card => card.columnId === columnId).length,
-    };
-
-    await fetch(`${API_BASE_URL}/cards`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newCard),
-    });
-
+    const newCard = await cardApi.createCard(columnId, title, description);
     setCards([...cards, newCard]);
   };
 
@@ -38,20 +24,14 @@ export function useCards() {
     columnId: string | null,
     order: number,
   ) => {
-    const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, description, columnId, order }),
-    });
-    const updatedCard = await response.json();
+    const updatedCard = await cardApi.updateCard(id, title, description, columnId, order);
     setCards(cards.map(card => (card.id === id ? updatedCard : card)));
   };
 
   const deleteCard = async (id: string) => {
-    await fetch(`${API_BASE_URL}/cards/${id}`, { method: 'DELETE' });
+    await cardApi.deleteCard(id);
     setCards(cards.filter(card => card.id !== id));
   };
-
 
   const unassignCards = (columnId: string) => {
     setCards(cards.map(card => (card.columnId === columnId ? { ...card, columnId: null } : card)));
@@ -63,6 +43,6 @@ export function useCards() {
     createCard,
     updateCard,
     deleteCard,
-    unassignCards
+    unassignCards,
   };
 }

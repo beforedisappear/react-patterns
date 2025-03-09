@@ -14,11 +14,11 @@ import { useSearchGlobalCards } from './hooks/useSearchGlobalCards';
 import { useShowUnassignedColumn } from './hooks/useShowUnassignedColumn';
 import { useDragColumn } from './hooks/useDragColumn';
 import { useDragCard } from './hooks/useDragCard';
-import { CardAddModal, CardEditModal, CardModalProvider, useCardModalOpen } from './card-modal';
-import { ColumnAddModal, ColumnEditModal, ColumnModalProvider, useColumnModalOpen } from './column-modal';
+import { CardAddModal, CardEditModal, useCardModalOpen } from './card-modal';
+import { ColumnAddModal, ColumnEditModal, useColumnModalOpen } from './column-modal';
 import { TablePageLayout } from './components/table-page-layout';
 
-function AppContent() {
+export default function App() {
   const { cards, createCard, deleteCard, updateCard, unassignCards, setCards } = useCards();
   const { columns, createColumn, deleteColumn, updateColumn, setColumns } = useColumns();
   const { filteredCards, searchQuery, setSearchQuery } = useSearchGlobalCards({ cards });
@@ -163,15 +163,5 @@ function AppContent() {
       <CardAddModal createCard={createCard} />
       <CardEditModal columns={columns} updateCard={updateCard} />
     </>
-  );
-}
-
-export default function App() {
-  return (
-    <ColumnModalProvider>
-      <CardModalProvider>
-        <AppContent />
-      </CardModalProvider>
-    </ColumnModalProvider>
   );
 }
