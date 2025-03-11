@@ -1,36 +1,25 @@
-import { BoardColumn } from "./components/BoardColumn";
 import { Header } from "./components/Header";
-import { sortByOrder } from "./utils/sordByOrder";
-import { DragAndDrop } from "./components/DragAndDrop";
-import { AddColumn } from "./components/AddColumn";
-import { ShowUnassigned } from "./components/ShowUnassigned";
-import { SearchCards } from "./components/SearchCards";
-import { useColumns } from "./hooks/useColumns";
-import { useCards } from "./hooks/useCards";
-import { useDrag } from "./hooks/useDrag";
+import { sortByOrder } from "./shared/utils/sordByOrder";
 import { useModalStore } from "./shared/ui/Modal/store";
 import { Modal } from "./shared/ui";
-import { UnassignedColumn } from "./components/UnassignedColumn";
 import { PageLayout } from "./layouts/PageLayout";
 import { ColumnsLayout } from "./layouts/ColumnsLayout";
-import { CreateCardForm } from "./components/forms/card/CreateCardForm";
-import { EditCardForm } from "./components/forms/card/EditCardForm";
-import { CreateColumnForm } from "./components/forms/column/CreateColumnForm";
-import { EditColumnForm } from "./components/forms/column/EditColumnForm";
-
-export interface Card {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
-
-export interface Column {
-  id: string;
-  title: string;
-  order: number;
-}
+import {
+  useCards,
+  SearchCards,
+  CreateCardForm,
+  EditCardForm,
+} from "@/modules/card";
+import { useDrag, DragAndDrop, DragHandle } from "@/modules/drag-and-drop";
+import {
+  useColumns,
+  AddColumn,
+  UnassignedColumn,
+  CreateColumnForm,
+  EditColumnForm,
+  ShowUnassigned,
+  BoardColumn,
+} from "@/modules/column";
 
 export const API_BASE_URL = "http://localhost:3001";
 
@@ -136,6 +125,8 @@ function App() {
               deleteCard={deleteCard}
               dragOverCardId={dragOverCardId}
               filteredCards={filteredCards}
+              DraggableContainer={DragAndDrop}
+              DragHandle={DragHandle}
               className={`bg-white rounded-lg shadow-md p-4 min-w-[300px] ${
                 dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
               }`}
@@ -154,6 +145,7 @@ function App() {
             setEditingCard={setEditingCard}
             dragOverCardId={dragOverCardId}
             deleteCard={deleteCard}
+            DraggableContainer={DragAndDrop}
           />
         )}
       </ColumnsLayout>

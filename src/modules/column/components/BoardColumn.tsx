@@ -1,16 +1,15 @@
+import { Column as ColumnInterface } from "@/interfaces/Column";
+import { Card } from "@/interfaces/Card";
 import React, { useState } from "react";
-import { Card, Column as ColumnInterface } from "../App";
-import { useModalStore } from "../shared/ui/Modal/store";
-import { sortByOrder } from "../utils/sordByOrder";
+import { useModalStore } from "../../../shared/ui/Modal/store";
+import { sortByOrder } from "../../../shared/utils/sordByOrder";
 import { ColumnCard } from "./ColumnCard";
-import { DragAndDrop } from "./DragAndDrop";
-import { DragHandle } from "./DragHandle";
 
 type ColumnProps = {
   column: ColumnInterface;
   onDragStart?: (e: React.DragEvent) => void;
   onDragOver?: (e: React.DragEvent) => void;
-  onDragEnd?: () => void;
+  onDragEnd: () => void;
   className?: string;
   setEditingColumn: (column: ColumnInterface) => void;
   draggedCard: Card | null;
@@ -23,6 +22,14 @@ type ColumnProps = {
   dragOverCardId: string | null;
   filteredCards: Card[];
   deleteColumn: (id: string) => void;
+  DraggableContainer: React.ComponentType<{
+    onDragStart: (e: React.DragEvent) => void;
+    onDragOver: (e: React.DragEvent) => void;
+    onDrop: (e: React.DragEvent) => void;
+    onDragEnd: () => void;
+    children: React.ReactNode;
+  }>;
+  DragHandle: React.ComponentType;
 };
 
 export const BoardColumn = ({
@@ -41,6 +48,8 @@ export const BoardColumn = ({
   filteredCards,
   deleteColumn,
   className,
+  DraggableContainer,
+  DragHandle,
 }: ColumnProps) => {
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
@@ -115,7 +124,7 @@ export const BoardColumn = ({
         onDrop={(e) => onCardDrop(e, column.id)}
       >
         {getColumnCards(column.id).map((card: Card) => (
-          <DragAndDrop
+          <DraggableContainer
             onDragStart={(e) => onCardDragStart(e, card)}
             onDragOver={(e) => onCardDragOver(e, card.id)}
             onDrop={(e) => onCardDrop(e, column.id, card.id)}
@@ -130,7 +139,7 @@ export const BoardColumn = ({
                 draggedCard?.id === card.id ? "opacity-50" : ""
               } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
             />
-          </DragAndDrop>
+          </DraggableContainer>
         ))}
       </div>
 

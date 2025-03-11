@@ -1,14 +1,14 @@
 import { createContext, ReactNode, useContext } from "react";
-import { Column } from "../App";
+import { Column } from "@/interfaces/Column";
 
-export interface ColumnsApi {
+export interface IColumnsApi {
   fetchColumns: () => Promise<Column[]>;
   createColumn: (newColumn: Column) => Promise<void>;
   updateColumn: (id: string, title: string, order: number) => Promise<Column>;
   deleteColumn: (id: string) => Promise<void>;
 }
 
-const ColumnsApiContext = createContext<ColumnsApi | null>(null);
+const ColumnsApiContext = createContext<IColumnsApi | null>(null);
 
 export function useColumnsApi() {
   const api = useContext(ColumnsApiContext);
@@ -25,7 +25,7 @@ export function ColumnsApiProvider({
   value,
 }: {
   children: ReactNode;
-  value: ColumnsApi;
+  value: IColumnsApi;
 }) {
   return (
     <ColumnsApiContext.Provider value={value}>

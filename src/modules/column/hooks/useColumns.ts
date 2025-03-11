@@ -1,7 +1,7 @@
-import { Card } from "./../App";
+import { Card } from "@/modules/card";
 import { useEffect, useState } from "react";
-import { Column } from "../App";
-import { useColumnsApi } from "../context/ColumnsApiContext";
+import { Column } from "@/interfaces/Column";
+import { useColumnsApi } from "../provider/ColumnsApiContext";
 
 export function useColumns({
   cards,

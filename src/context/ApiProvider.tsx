@@ -1,8 +1,6 @@
 import { ReactNode } from "react";
-import { ColumnsApi } from "../api/ColumnsApi";
-import { ColumnsApiProvider } from "./ColumnsApiContext";
-import { CardsApi } from "../api/CardApi";
-import { CardsApiProvider } from "./CardsApiContext";
+import { ColumnsApi, ColumnsApiProvider } from "@/modules/column";
+import { CardsApi, CardsApiProvider } from "@/modules/card";
 
 export const ApiProvider = ({ children }: { children: ReactNode }) => {
   return (

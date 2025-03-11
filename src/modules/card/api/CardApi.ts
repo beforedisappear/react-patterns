@@ -1,6 +1,6 @@
-import { API_BASE_URL } from "../App";
-import { CardsApi as CardsApiType } from "../context/CardsApiContext";
-import { Card } from "../App";
+import { API_BASE_URL } from "../../../App";
+import { CardsApi as CardsApiType } from "../provider/CardsApiContext";
+import { Card } from "@/interfaces/Card";
 
 export const CardsApi: CardsApiType = {
   fetchCards: async () => {

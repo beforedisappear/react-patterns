@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useModalStore } from "../../../shared/ui/Modal/store";
-import { InputLabel } from "../common/InputLabel";
-import { ActionsForm } from "../common/ActionsForm";
+import { InputLabel } from "../../../components/InputLabel";
+import { ActionsForm } from "../../../components/ActionsForm";
 
 export const CreateColumnForm = ({
   createColumn,

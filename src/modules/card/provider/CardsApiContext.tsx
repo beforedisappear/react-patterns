@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useContext } from "react";
-import { Card } from "../App";
+import { Card } from "../../../interfaces/Card";
 
 export interface CardsApi {
   fetchCards: () => Promise<Card[]>;

@@ -1,7 +1,7 @@
-import { API_BASE_URL } from "../App";
-import { ColumnsApi as ColumnsApiType } from "../context/ColumnsApiContext";
+import { API_BASE_URL } from "../../../App";
+import { IColumnsApi } from "../provider/ColumnsApiContext";
 
-export const ColumnsApi: ColumnsApiType = {
+export const ColumnsApi: IColumnsApi = {
   fetchColumns: async () => {
     const response = await fetch(`${API_BASE_URL}/columns`);
 

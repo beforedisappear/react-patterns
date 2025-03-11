@@ -1,5 +1,6 @@
-import { Card, Column } from "../App";
-import { useModalStore } from "../shared/ui/Modal/store";
+import { useModalStore } from "../../../shared/ui/Modal/store";
+import { Card } from "../../../interfaces/Card";
+import { Column } from "@/interfaces/Column";
 
 export const CardForm = ({
   editingCard,

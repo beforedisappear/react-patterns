@@ -1,6 +1,6 @@
-import { Column } from "../../../App";
+import { Column } from "@/interfaces/Column";
 import { useModalStore } from "../../../shared/ui/Modal/store";
-import { ActionsForm } from "../common/ActionsForm";
+import { ActionsForm } from "../../../components/ActionsForm";
 
 export const EditColumnForm = ({
   editingColumn,

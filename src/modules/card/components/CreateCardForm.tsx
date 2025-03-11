@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { ActionsForm } from "../../../components/ActionsForm";
+import { InputLabel } from "../../../components/InputLabel";
 import { useModalStore } from "../../../shared/ui/Modal/store";
-import { InputLabel } from "../common/InputLabel";
-import { ActionsForm } from "../common/ActionsForm";
 
 export const CreateCardForm = ({
   activeColumnId,

@@ -1,7 +1,7 @@
-import { Card, Column } from "../App";
-import { sortByOrder } from "../utils/sordByOrder";
+import { Card } from "@/interfaces/Card";
+import { Column } from "@/interfaces/Column";
+import { sortByOrder } from "../../../shared/utils/sordByOrder";
 import { ColumnCard } from "./ColumnCard";
-import { DragAndDrop } from "./DragAndDrop";
 
 export const UnassignedColumn = ({
   filteredCards,
@@ -14,6 +14,7 @@ export const UnassignedColumn = ({
   deleteCard,
   handleDragEnd,
   draggedCard,
+  DraggableContainer,
 }: {
   filteredCards: Card[];
   columns: Column[];
@@ -29,6 +30,13 @@ export const UnassignedColumn = ({
   deleteCard: (id: string) => void;
   handleDragEnd: () => void;
   draggedCard: Card | null;
+  DraggableContainer: React.ComponentType<{
+    onDragStart: (e: React.DragEvent) => void;
+    onDragOver: (e: React.DragEvent) => void;
+    onDrop: (e: React.DragEvent) => void;
+    onDragEnd: () => void;
+    children: React.ReactNode;
+  }>;
 }) => {
   return (
     <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">
@@ -43,7 +51,7 @@ export const UnassignedColumn = ({
               columns.every((col) => col.id !== card.columnId),
           ),
         ).map((card) => (
-          <DragAndDrop
+          <DraggableContainer
             onDragStart={(e) => onCardDragStart(e, card)}
             onDragOver={(e) => onCardDragOver(e, card.id)}
             onDragEnd={handleDragEnd}
@@ -58,7 +66,7 @@ export const UnassignedColumn = ({
                 draggedCard?.id === card.id ? "opacity-50" : ""
               } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
             />
-          </DragAndDrop>
+          </DraggableContainer>
         ))}
       </div>
     </div>

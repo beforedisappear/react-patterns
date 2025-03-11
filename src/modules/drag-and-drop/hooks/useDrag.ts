@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { API_BASE_URL, Card, Column } from "../App";
+import { API_BASE_URL } from "../../../App";
+import { Card } from "@/modules/card";
+import { Column } from "@/interfaces/Column";
 
 export function useDrag({
   columns,

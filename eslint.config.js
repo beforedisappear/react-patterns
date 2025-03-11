@@ -3,6 +3,7 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
+import boundaries from "eslint-plugin-boundaries";
 
 export default tseslint.config(
   { ignores: ["dist"] },
@@ -19,10 +20,83 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      "@typescript-eslint/no-unused-vars": "warn",
       "react-refresh/only-export-components": [
         "warn",
         { allowConstantExport: true },
+      ],
+      "react-hooks/exhaustive-deps": "off",
+    },
+  },
+  {
+    plugins: {
+      boundaries,
+    },
+    settings: {
+      "boundaries/elements": [
+        {
+          type: "router",
+          pattern: "router",
+        },
+        {
+          type: "modules",
+          pattern: "src/modules/*",
+          capture: ["module"],
+        },
+        {
+          type: "interfaces",
+          pattern: "interfaces/*",
+        },
+      ],
+      "import/resolver": {
+        typescript: {
+          alwaysTryTypes: true,
+        },
+      },
+    },
+    rules: {
+      "boundaries/entry-point": [
+        2,
+        {
+          default: "disallow",
+          rules: [
+            {
+              target: ["router", "modules"],
+              allow: "index.ts",
+            },
+            {
+              target: ["interfaces"],
+              allow: "*",
+            },
+          ],
+        },
+      ],
+      "boundaries/element-types": [
+        2,
+        {
+          default: "allow",
+          rules: [
+            {
+              from: ["interfaces"],
+              disallow: ["modules", "router"],
+            },
+            {
+              from: ["modules"],
+              disallow: ["router"],
+            },
+            {
+              from: ["modules", "src/modules", "@/modules"],
+              message: "Do not import module from other module",
+              disallow: [
+                [
+                  "modules",
+                  {
+                    module: "!${module}",
+                  },
+                ],
+              ],
+            },
+          ],
+        },
       ],
     },
   },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Card } from "../App";
-import { useCardsApi } from "../context/CardsApiContext";
+import { Card } from "../../../interfaces/Card";
+import { useCardsApi } from "../provider/CardsApiContext";
 
 export function useCards({
   activeColumnId,

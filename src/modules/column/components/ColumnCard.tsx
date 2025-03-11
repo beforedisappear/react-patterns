@@ -1,6 +1,6 @@
-import { Card } from "../App";
-import { useModalStore } from "../shared/ui/Modal/store";
-import { DragHandle } from "./DragHandle";
+import { Card } from "@/interfaces/Card";
+import { useModalStore } from "../../../shared/ui/Modal/store";
+import { DragHandle } from "@/modules/drag-and-drop";
 
 type ColumnCardProps = {
   card: Card;
