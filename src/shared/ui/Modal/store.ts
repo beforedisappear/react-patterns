@@ -1,7 +1,12 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
-export type ModalId = "addColumn" | "editColumn" | "addCard" | "editCard";
+export type ModalId =
+  | "addColumn"
+  | "editColumn"
+  | "addCard"
+  | "editCard"
+  | "user";
 
 type State = {
   isOpen: boolean;

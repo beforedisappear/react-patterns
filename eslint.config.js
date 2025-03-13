@@ -34,6 +34,24 @@ export default tseslint.config(
     settings: {
       "boundaries/elements": [
         {
+          type: "app",
+          pattern: "app/*",
+        },
+        {
+          type: "pages",
+          pattern: "pages/*",
+          capture: ["page"],
+        },
+        {
+          type: "widgets",
+          pattern: "widgets/*",
+          capture: ["widget"],
+        },
+        {
+          type: "entities",
+          pattern: "entities/*",
+        },
+        {
           type: "router",
           pattern: "router",
         },
@@ -60,7 +78,7 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["router", "modules"],
+              target: ["router", "modules", "pages"],
               allow: "index.ts",
             },
             {
@@ -77,11 +95,23 @@ export default tseslint.config(
           rules: [
             {
               from: ["interfaces"],
-              disallow: ["modules", "router"],
+              disallow: ["modules", "router", "app", "pages"],
+            },
+            {
+              from: ["pages"],
+              disallow: ["app"],
+            },
+            {
+              from: ["widgets"],
+              disallow: ["app", "pages"],
             },
             {
               from: ["modules"],
               disallow: ["router"],
+            },
+            {
+              from: ["shared"],
+              disallow: ["app", "pages", "interfaces"],
             },
             {
               from: ["modules", "src/modules", "@/modules"],
@@ -91,6 +121,30 @@ export default tseslint.config(
                   "modules",
                   {
                     module: "!${module}",
+                  },
+                ],
+              ],
+            },
+            {
+              from: ["pages", "src/pages", "@/pages"],
+              message: "Do not import module from other module",
+              disallow: [
+                [
+                  "pages",
+                  {
+                    module: "!${page}",
+                  },
+                ],
+              ],
+            },
+            {
+              from: ["widgets", "src/widgets", "@/widgets"],
+              message: "Do not import module from other module",
+              disallow: [
+                [
+                  "widgets",
+                  {
+                    module: "!${widget}",
                   },
                 ],
               ],
