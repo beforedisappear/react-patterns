@@ -1,22 +1,24 @@
-import { BlockActions } from './components/block-actions';
-import { CardAddButton } from './components/card-add-button';
-import { Card } from './components/card';
-import { Column } from './components/column';
-import { SearchInput } from './components/search-input';
-import { HeaderActions } from './components/head-actions';
-import { Header } from './components/header';
-import { ColumnUnassign } from './components/column-unassign';
-import { CardUnassign } from './components/card-unassing';
-import { sortByOrder } from './helpers/sortByOrder';
-import { useColumns } from './hooks/useColumns';
-import { useCards } from './hooks/useCards';
-import { useSearchGlobalCards } from './hooks/useSearchGlobalCards';
-import { useShowUnassignedColumn } from './hooks/useShowUnassignedColumn';
-import { useDragColumn } from './hooks/useDragColumn';
-import { useDragCard } from './hooks/useDragCard';
-import { CardAddModal, CardEditModal, useCardModalOpen } from './card-modal';
-import { ColumnAddModal, ColumnEditModal, useColumnModalOpen } from './column-modal';
-import { TablePageLayout } from './components/table-page-layout';
+import { BlockActions } from '@/shared/ui/block-actions';
+import { sortByOrder } from '@/shared/helpers';
+
+import { CardAddModal, CardEditModal, useCardModalOpen } from '@/card-modal';
+import { ColumnAddModal, ColumnEditModal, useColumnModalOpen } from '@/column-modal';
+import {
+  Column,
+  ColumnUnassign,
+  useColumns,
+  useDragColumn,
+  useShowUnassignedColumn,
+} from '@/column';
+import {
+  Card,
+  CardAddButton,
+  CardUnassign,
+  useCards,
+  useDragCard,
+  useSearchGlobalCards,
+} from '@/card';
+import { Header, HeaderActions, TablePageLayout } from '@/layout';
 
 export default function App() {
   const { cards, createCard, deleteCard, updateCard, unassignCards, setCards } = useCards();
@@ -72,14 +74,8 @@ export default function App() {
                 onUnassign={() => onShowUnassigned(!showUnassigned)}
               />
             }
-            search={
-              <SearchInput
-                value={searchQuery}
-                placeholder="Search cards..."
-                onChange={e => setSearchQuery(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            }
+            searchQuery={searchQuery}
+            onSearch={setSearchQuery}
           />
         }
       >
@@ -104,14 +100,6 @@ export default function App() {
                 onDelete={() => deleteColumn(column.id, () => unassignCards(column.id))}
               />
             }
-            renderSearchQuery={({ value, onChange }) => (
-              <SearchInput
-                value={value}
-                placeholder="Search in column..."
-                onChange={onChange}
-                className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
-              />
-            )}
             renderCards={card => (
               <Card
                 key={card.id}

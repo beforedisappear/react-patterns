@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
-import { ColumnApiType } from '../service/column-api';
-import { CardApiType } from '../service/card-api';
+import { ColumnApiType } from './column-api';
+import { CardApiType } from './card-api';
 
 type ApiContextType = {
   columnApi: ColumnApiType;

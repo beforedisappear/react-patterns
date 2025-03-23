@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useApiContext } from './use-api-context';
+import { useApiContext } from '../../shared/service/use-api-context';
 
 export function useCards() {
   const { cardApi } = useApiContext();

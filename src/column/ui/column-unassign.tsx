@@ -1,5 +1,5 @@
+import { sortByOrder } from '@/shared/helpers';
 import { ReactNode } from 'react';
-import { sortByOrder } from '../helpers/sortByOrder';
 
 export const ColumnUnassign = ({
   cards,

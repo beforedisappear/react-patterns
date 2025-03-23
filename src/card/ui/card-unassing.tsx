@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { DragHandle } from './drag-handle';
+import { DragHandle } from '@/shared/ui/drag-handle';
 
 export const CardUnassign = ({
   card,

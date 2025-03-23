@@ -1,12 +1,13 @@
 import { ReactNode, useState } from 'react';
-import { DragHandle } from './drag-handle';
-import { sortByOrder } from '../helpers/sortByOrder';
+
+import { DragHandle } from '@/shared/ui/drag-handle';
+import { sortByOrder } from '@/shared/helpers';
+import { SearchInput } from '@/shared/ui/search-input';
 
 export const Column = ({
   column,
   cards,
   renderCards,
-  renderSearchQuery,
   actions,
   addButton,
   dragEvents: {
@@ -22,13 +23,6 @@ export const Column = ({
 }: {
   cards: Card[];
   column: Column;
-  renderSearchQuery: ({
-    value,
-    onChange,
-  }: {
-    value: string;
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  }) => ReactNode;
   actions: ReactNode;
   addButton: ReactNode;
   renderCards: (card: Card) => ReactNode;
@@ -97,14 +91,17 @@ export const Column = ({
         <div className="flex gap-2">{actions}</div>
       </div>
       <div className="mb-4">
-        {renderSearchQuery({
-          value: columnSearchQueries[column.id] || '',
-          onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+        <SearchInput
+          value={columnSearchQueries[column.id] || ''}
+          placeholder="Search in column..."
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             setColumnSearchQueries({
               ...columnSearchQueries,
               [column.id]: e.target.value,
-            }),
-        })}
+            })
+          }
+          className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+        />
       </div>
       <div
         className={`space-y-2 min-h-[50px] ${
@@ -118,7 +115,7 @@ export const Column = ({
             e.dataTransfer.dropEffect = 'move';
           }
         }}
-        onDrop={(e) => {
+        onDrop={e => {
           e.preventDefault();
           e.stopPropagation();
           onCardDrop();
