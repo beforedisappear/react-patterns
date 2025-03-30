@@ -28,24 +28,17 @@ export default tseslint.config(
     settings: {
       'boundaries/elements': [
         {
-          type: 'card',
-          pattern: 'card',
+          type: 'app',
+          pattern: 'app',
         },
         {
-          type: 'card-modal',
-          pattern: 'card-modal',
+          type: 'modules',
+          pattern: 'modules/*',
+          capture: ['module'],
         },
         {
-          type: 'column',
-          pattern: 'column',
-        },
-        {
-          type: 'column-modal',
-          pattern: 'column-modal',
-        },
-        {
-          type: 'layout',
-          pattern: 'layout',
+          type: 'interfaces',
+          pattern: 'interfaces/*',
         },
       ],
       'import/resolver': {
@@ -61,8 +54,41 @@ export default tseslint.config(
           default: 'disallow',
           rules: [
             {
-              target: ['card', 'card-modal', 'column', 'column-modal', 'layout'],
+              target: ['modules'],
               allow: 'index.ts',
+            },
+            {
+              target: ['interfaces', 'app'],
+              allow: '*',
+            },
+          ],
+        },
+      ],
+      'boundaries/element-types': [
+        2,
+        {
+          // disallow importing any element by default
+          default: 'allow',
+          rules: [
+            {
+              from: ['interfaces'],
+              disallow: ['app', 'modules'],
+            },
+            {
+              from: ['modules'],
+              disallow: ['app'],
+            },
+            {
+              from: ['modules'],
+              message: 'Module must not import other module',
+              disallow: [
+                [
+                  'modules',
+                  {
+                    module: '!${module}',
+                  },
+                ],
+              ],
             },
           ],
         },

@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
+import { API_BASE_URL } from '@/shared/config/api';
 
 interface User {
   id: string;
@@ -7,8 +8,6 @@ interface User {
   role: string;
 }
 
-const API_BASE_URL = "http://localhost:3001";
-
 interface UsersListSelectProps {
   onSelect: (user: User) => void;
   selectedUserId?: string;
@@ -16,7 +15,7 @@ interface UsersListSelectProps {
 
 export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectProps) {
   const [users, setUsers] = useState<User[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   useEffect(() => {
@@ -29,27 +28,28 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
       const data = await response.json();
       setUsers(data);
     } catch (error) {
-      console.error("Error fetching users:", error);
+      console.error('Error fetching users:', error);
     }
   };
 
   const selectedUser = users.find(user => user.id === selectedUserId);
-  
-  const filteredUsers = users.filter(user =>
-    user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.role.toLowerCase().includes(searchQuery.toLowerCase())
+
+  const filteredUsers = users.filter(
+    user =>
+      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.role.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
     <div className="relative">
-      <div 
+      <div
         className="border rounded p-2 cursor-pointer flex justify-between items-center"
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
       >
-        <span>{selectedUser ? selectedUser.name : "Select user"}</span>
+        <span>{selectedUser ? selectedUser.name : 'Select user'}</span>
         <svg
-          className={`w-4 h-4 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
+          className={`w-4 h-4 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -65,15 +65,15 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
             placeholder="Search users..."
             className="w-full p-2 border-b"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onClick={(e) => e.stopPropagation()}
+            onChange={e => setSearchQuery(e.target.value)}
+            onClick={e => e.stopPropagation()}
           />
           <div className="max-h-48 overflow-y-auto">
-            {filteredUsers.map((user) => (
+            {filteredUsers.map(user => (
               <div
                 key={user.id}
                 className={`p-2 cursor-pointer hover:bg-gray-100 ${
-                  selectedUserId === user.id ? "bg-blue-50" : ""
+                  selectedUserId === user.id ? 'bg-blue-50' : ''
                 }`}
                 onClick={() => {
                   onSelect(user);
@@ -93,12 +93,12 @@ export function UsersListSelect({ onSelect, selectedUserId }: UsersListSelectPro
 
 function UsersList() {
   const [users, setUsers] = useState<User[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState("");
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [role, setRole] = useState('');
 
   useEffect(() => {
     fetchUsers();
@@ -110,9 +110,9 @@ function UsersList() {
       setEmail(editingUser.email);
       setRole(editingUser.role);
     } else {
-      setName("");
-      setEmail("");
-      setRole("");
+      setName('');
+      setEmail('');
+      setRole('');
     }
   }, [editingUser]);
 
@@ -122,15 +122,15 @@ function UsersList() {
       const data = await response.json();
       setUsers(data);
     } catch (error) {
-      console.error("Error fetching users:", error);
+      console.error('Error fetching users:', error);
     }
   };
 
   const createUser = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/users`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, role }),
       });
       const newUser = await response.json();
@@ -138,7 +138,7 @@ function UsersList() {
       setIsModalOpen(false);
       resetForm();
     } catch (error) {
-      console.error("Error creating user:", error);
+      console.error('Error creating user:', error);
     }
   };
 
@@ -146,39 +146,40 @@ function UsersList() {
     if (!editingUser) return;
     try {
       const response = await fetch(`${API_BASE_URL}/users/${editingUser.id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, role }),
       });
       const updatedUser = await response.json();
-      setUsers(users.map(user => user.id === editingUser.id ? updatedUser : user));
+      setUsers(users.map(user => (user.id === editingUser.id ? updatedUser : user)));
       setIsModalOpen(false);
       resetForm();
     } catch (error) {
-      console.error("Error updating user:", error);
+      console.error('Error updating user:', error);
     }
   };
 
   const deleteUser = async (id: string) => {
     try {
-      await fetch(`${API_BASE_URL}/users/${id}`, { method: "DELETE" });
+      await fetch(`${API_BASE_URL}/users/${id}`, { method: 'DELETE' });
       setUsers(users.filter(user => user.id !== id));
     } catch (error) {
-      console.error("Error deleting user:", error);
+      console.error('Error deleting user:', error);
     }
   };
 
   const resetForm = () => {
     setEditingUser(null);
-    setName("");
-    setEmail("");
-    setRole("");
+    setName('');
+    setEmail('');
+    setRole('');
   };
 
-  const filteredUsers = users.filter(user =>
-    user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.role.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredUsers = users.filter(
+    user =>
+      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.role.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
@@ -189,7 +190,7 @@ function UsersList() {
           placeholder="Search users..."
           className="p-2 border rounded"
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={e => setSearchQuery(e.target.value)}
         />
         <button
           className="bg-blue-500 text-white px-4 py-2 rounded"
@@ -210,7 +211,7 @@ function UsersList() {
             </tr>
           </thead>
           <tbody>
-            {filteredUsers.map((user) => (
+            {filteredUsers.map(user => (
               <tr key={user.id} className="border-t">
                 <td className="px-6 py-4">{user.name}</td>
                 <td className="px-6 py-4">{user.email}</td>
@@ -225,10 +226,7 @@ function UsersList() {
                   >
                     Edit
                   </button>
-                  <button
-                    className="text-red-500"
-                    onClick={() => deleteUser(user.id)}
-                  >
+                  <button className="text-red-500" onClick={() => deleteUser(user.id)}>
                     Delete
                   </button>
                 </td>
@@ -241,29 +239,27 @@ function UsersList() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
           <div className="bg-white p-6 rounded-lg w-96">
-            <h2 className="text-xl mb-4">
-              {editingUser ? "Edit User" : "Add User"}
-            </h2>
+            <h2 className="text-xl mb-4">{editingUser ? 'Edit User' : 'Add User'}</h2>
             <input
               type="text"
               placeholder="Name"
               className="w-full p-2 mb-2 border rounded"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={e => setName(e.target.value)}
             />
             <input
               type="email"
               placeholder="Email"
               className="w-full p-2 mb-2 border rounded"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={e => setEmail(e.target.value)}
             />
             <input
               type="text"
               placeholder="Role"
               className="w-full p-2 mb-4 border rounded"
               value={role}
-              onChange={(e) => setRole(e.target.value)}
+              onChange={e => setRole(e.target.value)}
             />
             <div className="flex justify-end gap-2">
               <button
@@ -279,7 +275,7 @@ function UsersList() {
                 className="bg-blue-500 text-white px-4 py-2 rounded"
                 onClick={editingUser ? updateUser : createUser}
               >
-                {editingUser ? "Update" : "Create"}
+                {editingUser ? 'Update' : 'Create'}
               </button>
             </div>
           </div>

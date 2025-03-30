@@ -17,8 +17,13 @@
     },
     {
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "title": "Review",
+      "title": "Review!",
       "order": 2
+    },
+    {
+      "id": "dddcb1d0-f317-4e06-a872-3eca83eb8f34",
+      "title": "A",
+      "order": 4
     }
   ],
   "cards": [
@@ -167,6 +172,13 @@
       "columnId": "",
       "title": "New card",
       "description": "as;dlfjasdf\n",
+      "order": 0
+    },
+    {
+      "id": "f3842dc7-49e7-4a60-8afb-94d836d7fe1c",
+      "columnId": "col1",
+      "title": "AA",
+      "description": "CC",
       "order": 0
     }
   ],
