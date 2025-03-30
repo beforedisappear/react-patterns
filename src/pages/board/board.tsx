@@ -7,7 +7,7 @@ import {
   useColumns,
   useDragColumn,
   useShowUnassignedColumn,
-} from '@/modules/board/column';
+} from '@/widgets/column';
 import {
   Card,
   CardAddButton,
@@ -15,7 +15,7 @@ import {
   useCards,
   useDragCard,
   useSearchGlobalCards,
-} from '@/modules/board/card';
+} from '@/widgets/card';
 
 import { TablePageLayout } from './ui/table-page-layout';
 import { Header } from './ui/header';

@@ -32,9 +32,14 @@ export default tseslint.config(
           pattern: 'app',
         },
         {
-          type: 'modules',
-          pattern: 'modules/*',
-          capture: ['module'],
+          type: 'pages',
+          pattern: 'pages/*',
+          capture: ['pages'],
+        },
+        {
+          type: 'widgets',
+          pattern: 'widgets/*',
+          capture: ['widgets'],
         },
         {
           type: 'interfaces',
@@ -43,7 +48,7 @@ export default tseslint.config(
         {
           type: 'shared',
           pattern: 'shared/*',
-        }
+        },
       ],
       'import/resolver': {
         typescript: {
@@ -58,7 +63,7 @@ export default tseslint.config(
           default: 'disallow',
           rules: [
             {
-              target: ['modules'],
+              target: ['pages', 'widgets'],
               allow: 'index.ts',
             },
             {
@@ -67,8 +72,8 @@ export default tseslint.config(
             },
             {
               target: ['shared'],
-              allow: "*",
-            }
+              allow: ['*', '*/index.ts'],
+            },
           ],
         },
       ],
@@ -79,29 +84,45 @@ export default tseslint.config(
           default: 'allow',
           rules: [
             {
-              from: ['interfaces'],
-              disallow: ['app', 'modules'],
-            },
-            {
-              from: ['modules'],
+              from: ['pages'],
               disallow: ['app'],
             },
             {
-              from: ['modules'],
-              message: 'Module must not import other module',
+              from: 'widgets',
+              disallow: ['app', 'pages'],
+            },
+            {
+              from: ['interfaces'],
+              disallow: ['app', 'pages', 'widgets'],
+            },
+            {
+              from: ['shared'],
+              disallow: ['app', 'pages', 'widgets', 'interfaces'],
+            },
+            {
+              from: ['pages'],
+              message: 'Page must not import other page',
               disallow: [
                 [
-                  'modules',
+                  'pages',
                   {
-                    module: '!${module}',
+                    module: '!${pages}',
                   },
                 ],
               ],
             },
             {
-              from: ['shared'],
-              disallow: ['app', 'modules', 'interfaces'],
-            }
+              from: ['widgets'],
+              message: 'Widget must not import other widget',
+              disallow: [
+                [
+                  'widgets',
+                  {
+                    module: '!${widgets}',
+                  },
+                ],
+              ],
+            },
           ],
         },
       ],

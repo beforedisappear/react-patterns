@@ -1,7 +1,7 @@
 import { createBrowserRouter, redirect } from 'react-router-dom';
 import { Layout } from './layout/layout';
 import { ApiProvider, cardApi, columnApi } from '@/shared/service';
-import { Board } from '@/modules/board';
+import { Board } from '@/pages/board';
 
 export const router = createBrowserRouter([
   {
