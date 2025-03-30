@@ -1,8 +1,8 @@
 import { ColumnEditForm } from './column-edit-form';
 import { ColumnModalView } from '../components/column-modal-view';
 import { ColumnModalProps } from '../models/types';
-import { useEvent } from '@/interfaces/event-emmiter';
 import { useColumnModal } from '../hooks/use-column-modal';
+import { globalModalEvents } from '@/interfaces/global-modal-events';
 
 export const ColumnEditModal = ({ updateColumn }: Omit<ColumnModalProps, 'createColumn'>) => {
   const {
@@ -13,7 +13,7 @@ export const ColumnEditModal = ({ updateColumn }: Omit<ColumnModalProps, 'create
     editingColumn,
     openEditColumnModal,
   } = useColumnModal();
-  useEvent('openEditColumnModal', openEditColumnModal);
+  globalModalEvents.useEvent('openEditColumnModal', openEditColumnModal);
 
   if (!isOpenModalEdit) {
     return null;

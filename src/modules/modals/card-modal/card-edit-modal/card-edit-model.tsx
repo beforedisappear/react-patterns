@@ -2,7 +2,7 @@ import { CardEditForm } from './card-edit-form';
 import { CardModalView } from '../components/card-modal-view';
 import { CardModelProps } from '../models/type';
 import { useCardModal } from '../hooks/use-card-modal';
-import { useEvent } from '@/interfaces/event-emmiter';
+import { globalModalEvents } from '@/interfaces/global-modal-events';
 
 export const CardEditModal = ({ updateCard, columns }: Omit<CardModelProps, 'createCard'>) => {
   const {
@@ -17,7 +17,7 @@ export const CardEditModal = ({ updateCard, columns }: Omit<CardModelProps, 'cre
     setCardColumnId: onChangeColumnId,
     editingCard,
   } = useCardModal();
-  useEvent('openEditCardModal', openEditCardModal);
+  globalModalEvents.useEvent('openEditCardModal', openEditCardModal);
 
   if (!isOpenModalEdit) {
     return null;

@@ -40,6 +40,10 @@ export default tseslint.config(
           type: 'interfaces',
           pattern: 'interfaces/*',
         },
+        {
+          type: 'shared',
+          pattern: 'shared/*',
+        }
       ],
       'import/resolver': {
         typescript: {
@@ -61,6 +65,10 @@ export default tseslint.config(
               target: ['interfaces', 'app'],
               allow: '*',
             },
+            {
+              target: ['shared'],
+              allow: "*",
+            }
           ],
         },
       ],
@@ -90,6 +98,10 @@ export default tseslint.config(
                 ],
               ],
             },
+            {
+              from: ['shared'],
+              disallow: ['app', 'modules', 'interfaces'],
+            }
           ],
         },
       ],

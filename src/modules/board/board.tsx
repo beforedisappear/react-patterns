@@ -7,7 +7,7 @@ import {
   useColumns,
   useDragColumn,
   useShowUnassignedColumn,
-} from '@/modules/column';
+} from '@/modules/board/column';
 import {
   Card,
   CardAddButton,
@@ -15,12 +15,12 @@ import {
   useCards,
   useDragCard,
   useSearchGlobalCards,
-} from '@/modules/card';
+} from '@/modules/board/card';
 
-import { globalEventEmitter } from '@/interfaces/event-emmiter';
 import { TablePageLayout } from './ui/table-page-layout';
 import { Header } from './ui/header';
 import { HeaderActions } from './ui/head-actions';
+import { globalModalEvents } from '@/interfaces/global-modal-events';
 
 export function Board() {
   const { cards, deleteCard, updateCard, unassignCards, setCards } = useCards();
@@ -30,13 +30,10 @@ export function Board() {
 
   const { onShowUnassigned, showUnassigned } = useShowUnassignedColumn();
 
-  const openAddCardModal = globalEventEmitter.emit.bind(globalEventEmitter, 'openAddCardModal');
-  const openEditCardModal = globalEventEmitter.emit.bind(globalEventEmitter, 'openEditCardModal');
-  const openAddColumnModal = globalEventEmitter.emit.bind(globalEventEmitter, 'openAddColumnModal');
-  const openEditColumnModal = globalEventEmitter.emit.bind(
-    globalEventEmitter,
-    'openEditColumnModal',
-  );
+  const openAddCardModal = globalModalEvents.bindEmit('openAddCardModal');
+  const openEditCardModal = globalModalEvents.bindEmit('openEditCardModal');
+  const openAddColumnModal = globalModalEvents.bindEmit('openAddColumnModal');
+  const openEditColumnModal = globalModalEvents.bindEmit('openEditColumnModal');
 
   const {
     dragOverColumnId,
@@ -76,7 +73,6 @@ export function Board() {
         header={
           <Header
             actions={
-              
               <HeaderActions
                 showUnassigned={showUnassigned}
                 onAddColumn={openAddColumnModal}

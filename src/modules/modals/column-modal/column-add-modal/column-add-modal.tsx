@@ -1,8 +1,8 @@
-import { useEvent } from '@/interfaces/event-emmiter';
 import { ColumnModalView } from '../components/column-modal-view';
 import { ColumnModalProps } from '../models/types';
 import { ColumnAddForm } from './column-add-form';
 import { useColumnModal } from '../hooks/use-column-modal';
+import { globalModalEvents } from '@/interfaces/global-modal-events';
 
 export const ColumnAddModal = ({ createColumn }: Omit<ColumnModalProps, 'updateColumn'>) => {
   const {
@@ -12,7 +12,7 @@ export const ColumnAddModal = ({ createColumn }: Omit<ColumnModalProps, 'updateC
     columnTitle,
     closeColumnModal,
   } = useColumnModal();
-  useEvent('openAddColumnModal', openAddColumnModal);
+  globalModalEvents.useEvent('openAddColumnModal', openAddColumnModal);
 
   if (!isOpenModalAdd) {
     return null;

@@ -1,1 +1,1 @@
-export { sortByOrder } from './sortByOrder';
+export * from './sortByOrder';

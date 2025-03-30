@@ -1,4 +1,4 @@
-import { useEvent } from '@/interfaces/event-emmiter';
+import { globalModalEvents } from '@/interfaces/global-modal-events';
 import { CardModalView } from '../components/card-modal-view';
 import { useCardModal } from '../hooks/use-card-modal';
 import { CardModelProps } from '../models/type';
@@ -13,9 +13,9 @@ export const CardAddModal = ({ createCard }: Omit<CardModelProps, 'updateCard' |
     setCardTitle: onChangeTitle,
     cardDescription,
     setCardDescription: onChangeDescription,
-    activeColumnId
+    activeColumnId,
   } = useCardModal();
-  useEvent('openAddCardModal', openAddCardModal);
+  globalModalEvents.useEvent('openAddCardModal', openAddCardModal);
 
   if (!isOpenModalAdd) {
     return null;
