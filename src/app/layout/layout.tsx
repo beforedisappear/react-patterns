@@ -1,6 +1,6 @@
-import { useCards } from '@/widgets/card';
-import { CardAddModal, CardEditModal, ColumnAddModal, ColumnEditModal } from '@/widgets/modals';
-import { useColumns } from '@/widgets/column';
+import { useCards } from '@/features/card';
+import { CardAddModal, CardEditModal, ColumnAddModal, ColumnEditModal } from '@/features/modals';
+import { useColumns } from '@/features/column';
 import { Outlet } from 'react-router-dom';
 
 export const Layout = () => {

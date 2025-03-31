@@ -34,12 +34,14 @@ export default tseslint.config(
         {
           type: 'pages',
           pattern: 'pages/*',
-          capture: ['pages'],
         },
         {
           type: 'widgets',
           pattern: 'widgets/*',
-          capture: ['widgets'],
+        },
+        {
+          type: 'features',
+          pattern: 'features/*',
         },
         {
           type: 'interfaces',
@@ -63,7 +65,7 @@ export default tseslint.config(
           default: 'disallow',
           rules: [
             {
-              target: ['pages', 'widgets'],
+              target: ['pages', 'widgets', 'features'],
               allow: 'index.ts',
             },
             {
@@ -85,43 +87,23 @@ export default tseslint.config(
           rules: [
             {
               from: ['pages'],
-              disallow: ['app'],
-            },
-            {
-              from: 'widgets',
               disallow: ['app', 'pages'],
             },
             {
-              from: ['interfaces'],
+              from: 'widgets',
               disallow: ['app', 'pages', 'widgets'],
             },
             {
+              from: 'features',
+              disallow: ['app', 'pages', 'widgets', 'features'],
+            },
+            {
+              from: ['interfaces'],
+              disallow: ['app', 'pages', 'widgets', 'features', 'interfaces'],
+            },
+            {
               from: ['shared'],
-              disallow: ['app', 'pages', 'widgets', 'interfaces'],
-            },
-            {
-              from: ['pages'],
-              message: 'Page must not import other page',
-              disallow: [
-                [
-                  'pages',
-                  {
-                    module: '!${pages}',
-                  },
-                ],
-              ],
-            },
-            {
-              from: ['widgets'],
-              message: 'Widget must not import other widget',
-              disallow: [
-                [
-                  'widgets',
-                  {
-                    module: '!${widgets}',
-                  },
-                ],
-              ],
+              disallow: ['app', 'pages', 'widgets', 'features', 'interfaces'],
             },
           ],
         },
