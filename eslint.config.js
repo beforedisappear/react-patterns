@@ -10,14 +10,8 @@ export default tseslint.config(
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
-    },
-    plugins: {
-      "react-hooks": reactHooks,
-      "react-refresh": reactRefresh,
-    },
+    languageOptions: { ecmaVersion: 2020, globals: globals.browser },
+    plugins: { "react-hooks": reactHooks, "react-refresh": reactRefresh },
     rules: {
       ...reactHooks.configs.recommended.rules,
       "react-refresh/only-export-components": [
@@ -30,28 +24,13 @@ export default tseslint.config(
     plugins: { boundaries },
     settings: {
       "boundaries/elements": [
-        {
-          type: "board",
-          pattern: "board",
-        },
-        {
-          type: "modals",
-          pattern: "modals",
-        },
-        {
-          type: "column",
-          pattern: "column",
-        },
-        {
-          type: "card",
-          pattern: "card",
-        },
+        { type: "board", pattern: "board" },
+        { type: "modals", pattern: "modals" },
+        { type: "column", pattern: "column" },
+        { type: "card", pattern: "card" },
+        { type: "router", pattern: "router" },
       ],
-      "import/resolver": {
-        typescript: {
-          alwaysTryTypes: true,
-        },
-      },
+      "import/resolver": { typescript: { alwaysTryTypes: true } },
     },
     rules: {
       "boundaries/entry-point": [
@@ -60,7 +39,7 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["board", "modals", "column", "card"],
+              target: ["board", "modals", "column", "card", "router"],
               allow: "index.ts",
             },
           ],

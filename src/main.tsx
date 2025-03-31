@@ -1,21 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { RouterProvider } from "react-router";
+import { router } from "@/router";
+
 import "./index.css";
-import { ModalsProvider, useModals } from "@/modals";
-import { Board } from "@/board";
-
-const Root = () => {
-  const modalsService = useModals();
-
-  return (
-    <ModalsProvider value={modalsService}>
-      <Board />
-    </ModalsProvider>
-  );
-};
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Root />
+    <RouterProvider router={router} />
   </StrictMode>,
 );
