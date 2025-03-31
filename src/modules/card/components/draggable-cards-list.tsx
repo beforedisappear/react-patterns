@@ -1,4 +1,4 @@
-import { Card } from "../../hooks/use-cards";
+import { Card } from "../hooks/use-cards";
 
 export function DraggableCardsList({
   isEmptyListWhileDragging,

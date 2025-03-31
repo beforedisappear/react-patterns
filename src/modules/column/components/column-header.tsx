@@ -1,4 +1,4 @@
-import { DragHandle } from "../../shared/ui/drag-handle";
+import { DragHandle } from "../../../shared/ui/drag-handle";
 
 export function ColumnHeader({
   columnTitle,

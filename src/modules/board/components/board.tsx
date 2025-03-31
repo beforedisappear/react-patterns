@@ -14,7 +14,7 @@ import {
   StaticCardsList,
   UnassignedCard,
   DraggableCardsList,
-} from "@/card";
+} from "@/modules/card";
 import {
   useColumnDrag,
   useColumns,
@@ -24,7 +24,7 @@ import {
   Columns,
   ColumnActions,
   ColumnHeader,
-} from "@/column";
+} from "@/modules/column";
 import {
   CreateCardModal,
   CreateColumnModal,
@@ -32,7 +32,7 @@ import {
   UpdateColumnModal,
   useCardModalOpen,
   useColumnModalOpen,
-} from "@/modals";
+} from "@/modules/modals";
 import { sortByOrder } from "@/shared/utils/sort-by-order";
 
 export function Board() {

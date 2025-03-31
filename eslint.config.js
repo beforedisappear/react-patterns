@@ -24,11 +24,23 @@ export default tseslint.config(
     plugins: { boundaries },
     settings: {
       "boundaries/elements": [
-        { type: "board", pattern: "board" },
-        { type: "modals", pattern: "modals" },
-        { type: "column", pattern: "column" },
-        { type: "card", pattern: "card" },
-        { type: "router", pattern: "router" },
+        {
+          type: "router",
+          pattern: "router",
+        },
+        {
+          type: "shared",
+          pattern: "shared/*",
+        },
+        {
+          type: "modules",
+          pattern: "modules/*",
+          capture: ["module"],
+        },
+        {
+          type: "interfaces",
+          pattern: "interfaces/*",
+        },
       ],
       "import/resolver": { typescript: { alwaysTryTypes: true } },
     },
@@ -39,8 +51,40 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["board", "modals", "column", "card", "router"],
+              target: ["modules", "router"],
               allow: "index.ts",
+            },
+            {
+              target: ["interfaces", "shared"],
+              allow: "*",
+            },
+          ],
+        },
+      ],
+      "boundaries/element-types": [
+        2,
+        {
+          default: "allow",
+          rules: [
+            {
+              from: ["interfaces"],
+              disallow: ["router", "modules"],
+            },
+            {
+              from: ["modules"],
+              disallow: ["router"],
+            },
+            {
+              from: ["modules"],
+              disallow: [
+                [
+                  "modules",
+                  {
+                    module: "!${module}",
+                  },
+                ],
+              ],
+              message: "Module must not import other module",
             },
           ],
         },

@@ -1,6 +1,6 @@
-import { Board } from "@/board";
-import { ModalsProvider, useModals } from "@/modals";
-import UsersList from "@/users/users-list";
+import { Board } from "@/modules/board";
+import { ModalsProvider, useModals } from "@/modules/modals";
+import UsersList from "@/modules/users/users-list";
 import { createBrowserRouter, redirect } from "react-router";
 import { Layout } from "./components/layout";
 
