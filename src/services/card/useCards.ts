@@ -1,21 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import { useApiContext } from '../../../shared/service/use-api-context';
+import { createGlobalStore } from '@/shared/store/createGlobalStore';
+import { useApiContext } from '@/shared/service';
 
-const cardStore = {
-  value: [] as Card[],
-  listeners: [] as (() => void)[],
-  setCards: (cards: Card[]) => {
-    cardStore.value = cards;
-    cardStore.listeners.forEach(listener => listener());
-  },
-  subscribe: (listener: () => void) => {
-    cardStore.listeners.push(listener);
-    return () => {
-      cardStore.listeners = cardStore.listeners.filter(l => l !== listener);
-    };
-  },
-  getSnapshot: () => cardStore.value,
-};
+const cardStore = createGlobalStore<Card[]>([]);
 
 export function useCards({ shouldFetch = true } = {}) {
   const { cardApi } = useApiContext();
@@ -25,14 +12,14 @@ export function useCards({ shouldFetch = true } = {}) {
     if (shouldFetch) {
       cardApi
         .getCards()
-        .then(data => cardStore.setCards(data))
-        .catch(() => cardStore.setCards([]));
+        .then(data => cardStore.set(data))
+        .catch(() => cardStore.set([]));
     }
   }, [cardApi, shouldFetch]);
 
   const createCard = async (columnId: string, title: string, description: string) => {
     const newCard = await cardApi.createCard(columnId, title, description);
-    cardStore.setCards([...cards, newCard]);
+    cardStore.set([...cards, newCard]);
   };
 
   const updateCard = async (
@@ -43,23 +30,23 @@ export function useCards({ shouldFetch = true } = {}) {
     order: number,
   ) => {
     const updatedCard = await cardApi.updateCard(id, title, description, columnId, order);
-    cardStore.setCards(cards.map(card => (card.id === id ? updatedCard : card)));
+    cardStore.set(cards.map(card => (card.id === id ? updatedCard : card)));
   };
 
   const deleteCard = async (id: string) => {
     await cardApi.deleteCard(id);
-    cardStore.setCards(cards.filter(card => card.id !== id));
+    cardStore.set(cards.filter(card => card.id !== id));
   };
 
   const unassignCards = (columnId: string) => {
-    cardStore.setCards(
+    cardStore.set(
       cards.map(card => (card.columnId === columnId ? { ...card, columnId: null } : card)),
     );
   };
 
   return {
     cards,
-    setCards: cardStore.setCards,
+    setCards: cardStore.set,
     createCard,
     updateCard,
     deleteCard,

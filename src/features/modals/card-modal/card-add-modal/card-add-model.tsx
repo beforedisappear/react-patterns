@@ -1,10 +1,10 @@
 import { globalModalEvents } from '@/interfaces/global-modal-events';
 import { CardModalView } from '../components/card-modal-view';
 import { useCardModal } from '../hooks/use-card-modal';
-import { CardModelProps } from '../models/type';
 import { CardAddForm } from './card-add-form';
+import { useCards } from '@/services/card';
 
-export const CardAddModal = ({ createCard }: Omit<CardModelProps, 'updateCard' | 'columns'>) => {
+export const CardAddModal = () => {
   const {
     openAddCardModal,
     isOpenModalAdd,
@@ -16,6 +16,7 @@ export const CardAddModal = ({ createCard }: Omit<CardModelProps, 'updateCard' |
     activeColumnId,
   } = useCardModal();
   globalModalEvents.useEvent('openAddCardModal', openAddCardModal);
+  const cards = useCards({ shouldFetch: false });
 
   if (!isOpenModalAdd) {
     return null;
@@ -26,7 +27,7 @@ export const CardAddModal = ({ createCard }: Omit<CardModelProps, 'updateCard' |
     if (!activeColumnId) {
       return;
     }
-    await createCard(activeColumnId, cardTitle, cardDescription);
+    await cards.createCard(activeColumnId, cardTitle, cardDescription);
 
     closeCardModal();
   };

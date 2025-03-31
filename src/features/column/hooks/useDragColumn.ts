@@ -1,13 +1,10 @@
 import { useState } from 'react';
 import { API_BASE_URL } from '../../../shared/config/api';
+import { useColumns } from '@/services/column';
 
-export function useDragColumn({
-  columns,
-  setColumns,
-}: {
-  columns: Column[];
-  setColumns: (columns: Column[]) => void;
-}) {
+export function useDragColumn() {
+  const { columns, setColumns } = useColumns({ shouldFetch: false });
+
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
 

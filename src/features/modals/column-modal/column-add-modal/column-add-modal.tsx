@@ -1,10 +1,10 @@
 import { ColumnModalView } from '../components/column-modal-view';
-import { ColumnModalProps } from '../models/types';
 import { ColumnAddForm } from './column-add-form';
 import { useColumnModal } from '../hooks/use-column-modal';
 import { globalModalEvents } from '@/interfaces/global-modal-events';
+import { useColumns } from '@/services/column';
 
-export const ColumnAddModal = ({ createColumn }: Omit<ColumnModalProps, 'updateColumn'>) => {
+export const ColumnAddModal = () => {
   const {
     openAddColumnModal,
     setColumnTitle: onChangeTitle,
@@ -13,6 +13,7 @@ export const ColumnAddModal = ({ createColumn }: Omit<ColumnModalProps, 'updateC
     closeColumnModal,
   } = useColumnModal();
   globalModalEvents.useEvent('openAddColumnModal', openAddColumnModal);
+  const columns = useColumns({ shouldFetch: false });
 
   if (!isOpenModalAdd) {
     return null;
@@ -21,7 +22,7 @@ export const ColumnAddModal = ({ createColumn }: Omit<ColumnModalProps, 'updateC
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     console.log(columnTitle);
     e.preventDefault();
-    createColumn(columnTitle);
+    columns.createColumn(columnTitle);
     closeColumnModal();
   };
 

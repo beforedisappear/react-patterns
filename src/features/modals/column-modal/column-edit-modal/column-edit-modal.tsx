@@ -1,10 +1,10 @@
 import { ColumnEditForm } from './column-edit-form';
 import { ColumnModalView } from '../components/column-modal-view';
-import { ColumnModalProps } from '../models/types';
 import { useColumnModal } from '../hooks/use-column-modal';
 import { globalModalEvents } from '@/interfaces/global-modal-events';
+import { useColumns } from '@/services/column';
 
-export const ColumnEditModal = ({ updateColumn }: Omit<ColumnModalProps, 'createColumn'>) => {
+export const ColumnEditModal = () => {
   const {
     isOpenModalEdit,
     closeColumnModal,
@@ -14,6 +14,7 @@ export const ColumnEditModal = ({ updateColumn }: Omit<ColumnModalProps, 'create
     openEditColumnModal,
   } = useColumnModal();
   globalModalEvents.useEvent('openEditColumnModal', openEditColumnModal);
+  const columns = useColumns({ shouldFetch: false });
 
   if (!isOpenModalEdit) {
     return null;
@@ -22,7 +23,7 @@ export const ColumnEditModal = ({ updateColumn }: Omit<ColumnModalProps, 'create
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (editingColumn) {
-      updateColumn({ id: editingColumn.id, title: columnTitle, order: editingColumn.order });
+      columns.updateColumn({ id: editingColumn.id, title: columnTitle, order: editingColumn.order });
     }
     closeColumnModal();
   };

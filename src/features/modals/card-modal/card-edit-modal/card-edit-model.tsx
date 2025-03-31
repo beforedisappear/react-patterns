@@ -1,10 +1,11 @@
 import { CardEditForm } from './card-edit-form';
 import { CardModalView } from '../components/card-modal-view';
-import { CardModelProps } from '../models/type';
 import { useCardModal } from '../hooks/use-card-modal';
 import { globalModalEvents } from '@/interfaces/global-modal-events';
+import { useCards } from '@/services/card';
+import { useColumns } from '@/services/column';
 
-export const CardEditModal = ({ updateCard, columns }: Omit<CardModelProps, 'createCard'>) => {
+export const CardEditModal = () => {
   const {
     openEditCardModal,
     isOpenModalEdit,
@@ -18,6 +19,8 @@ export const CardEditModal = ({ updateCard, columns }: Omit<CardModelProps, 'cre
     editingCard,
   } = useCardModal();
   globalModalEvents.useEvent('openEditCardModal', openEditCardModal);
+  const { columns } = useColumns({ shouldFetch: false });
+  const cards = useCards({ shouldFetch: false });
 
   if (!isOpenModalEdit) {
     return null;
@@ -26,7 +29,7 @@ export const CardEditModal = ({ updateCard, columns }: Omit<CardModelProps, 'cre
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (editingCard) {
-      await updateCard(
+      await cards.updateCard(
         editingCard.id,
         cardTitle,
         cardDescription,

@@ -44,6 +44,11 @@ export default tseslint.config(
           pattern: 'features/*',
         },
         {
+          type: 'services',
+          pattern: 'services/*',
+          capture: ['service'],
+        },
+        {
           type: 'interfaces',
           pattern: 'interfaces/*',
         },
@@ -65,7 +70,7 @@ export default tseslint.config(
           default: 'disallow',
           rules: [
             {
-              target: ['pages', 'widgets', 'features'],
+              target: ['pages', 'widgets', 'features', 'services'],
               allow: 'index.ts',
             },
             {
@@ -98,12 +103,16 @@ export default tseslint.config(
               disallow: ['app', 'pages', 'widgets', 'features'],
             },
             {
+              from: ['services'],
+              disallow: ['app', 'pages', 'widgets', 'features'],
+            },
+            {
               from: ['interfaces'],
-              disallow: ['app', 'pages', 'widgets', 'features', 'interfaces'],
+              disallow: ['app', 'pages', 'widgets', 'features', 'services'],
             },
             {
               from: ['shared'],
-              disallow: ['app', 'pages', 'widgets', 'features', 'interfaces'],
+              disallow: ['app', 'pages', 'widgets', 'features', 'interfaces', 'services'],
             },
           ],
         },

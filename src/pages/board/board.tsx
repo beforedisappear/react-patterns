@@ -1,18 +1,11 @@
 import { BlockActions } from '@/shared/ui/block-actions';
 import { sortByOrder } from '@/shared/helpers';
 
-import {
-  Column,
-  ColumnUnassign,
-  useColumns,
-  useDragColumn,
-  useShowUnassignedColumn,
-} from '@/features/column';
+import { Column, ColumnUnassign, useDragColumn, useShowUnassignedColumn } from '@/features/column';
 import {
   Card,
   CardAddButton,
   CardUnassign,
-  useCards,
   useDragCard,
   useSearchGlobalCards,
 } from '@/features/card';
@@ -21,11 +14,13 @@ import { TablePageLayout } from './ui/table-page-layout';
 import { Header } from './ui/header';
 import { HeaderActions } from './ui/head-actions';
 import { globalModalEvents } from '@/interfaces/global-modal-events';
+import { useCards } from '@/services/card';
+import { useColumns } from '@/services/column';
 
 export function Board() {
-  const { cards, deleteCard, updateCard, unassignCards, setCards } = useCards();
-  const { columns, deleteColumn, setColumns } = useColumns();
-  const { filteredCards, searchQuery, setSearchQuery } = useSearchGlobalCards({ cards });
+  const { deleteCard, unassignCards } = useCards();
+  const { columns, deleteColumn } = useColumns();
+  const { filteredCards, searchQuery, setSearchQuery } = useSearchGlobalCards();
   const sortedColumns = sortByOrder(columns);
 
   const { onShowUnassigned, showUnassigned } = useShowUnassignedColumn();
@@ -42,10 +37,7 @@ export function Board() {
     onColumnDragOver,
     onColumnDragStart,
     onColumnDrop,
-  } = useDragColumn({
-    columns,
-    setColumns,
-  });
+  } = useDragColumn();
   const {
     dragOverCardId,
     setDragOverCardId,
@@ -54,11 +46,7 @@ export function Board() {
     onCardDragOver,
     onCardDragStart,
     onCardDrop,
-  } = useDragCard({
-    cards,
-    setCards,
-    updateCard,
-  });
+  } = useDragCard();
 
   const handleDragEnd = () => {
     setDraggedColumn(null);

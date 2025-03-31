@@ -1,20 +1,8 @@
+import { useCards } from '@/services/card';
 import { useState } from 'react';
 
-export function useDragCard({
-  cards,
-  setCards,
-  updateCard,
-}: {
-  cards: Card[];
-  setCards: (cards: Card[]) => void;
-  updateCard: (
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-  ) => void;
-}) {
+export function useDragCard() {
+  const { cards, updateCard, setCards } = useCards({ shouldFetch: false });
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
 
