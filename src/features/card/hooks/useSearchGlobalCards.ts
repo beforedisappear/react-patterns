@@ -1,4 +1,4 @@
-import { useCards } from '@/services/card';
+import { useCards } from '@/services/useCards';
 import { useState } from 'react';
 
 export function useSearchGlobalCards() {

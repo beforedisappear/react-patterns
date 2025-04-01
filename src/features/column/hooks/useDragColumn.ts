@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { API_BASE_URL } from '../../../shared/config/api';
-import { useColumns } from '@/services/column';
+import { useColumns } from '@/services/useColumns';
 
 export function useDragColumn() {
   const { columns, setColumns } = useColumns({ shouldFetch: false });

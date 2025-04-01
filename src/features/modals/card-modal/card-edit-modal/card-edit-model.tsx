@@ -2,8 +2,8 @@ import { CardEditForm } from './card-edit-form';
 import { CardModalView } from '../components/card-modal-view';
 import { useCardModal } from '../hooks/use-card-modal';
 import { globalModalEvents } from '@/kernel/global-modal-events';
-import { useCards } from '@/services/card';
-import { useColumns } from '@/services/column';
+import { useCards } from '@/services/useCards';
+import { useColumns } from '@/services/useColumns';
 
 export const CardEditModal = () => {
   const {

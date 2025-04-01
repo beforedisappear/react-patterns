@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import { useApiContext } from '../../shared/service/use-api-context';
+import { useApiContext } from '../shared/service/use-api-context';
 import { createGlobalStore } from '@/shared/store/createGlobalStore';
 
 const columnsStore = createGlobalStore<Column[]>([]);;
