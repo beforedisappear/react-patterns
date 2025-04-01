@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { createGlobalStore } from '@/shared/store/createGlobalStore';
-import { useApiContext } from '@/shared/service';
+import { useApiContext } from '@/shared/api';
 
 const cardStore = createGlobalStore<Card[]>([]);
 

@@ -1,4 +1,4 @@
-import { EventEmitter } from '@/shared/service';
+import { EventEmitter } from '@/shared/api';
 
 export type GLobalModalEvents = {
   openAddColumnModal: void;

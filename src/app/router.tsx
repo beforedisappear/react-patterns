@@ -1,7 +1,7 @@
 import { createBrowserRouter, redirect } from 'react-router-dom';
 import { Layout } from './layout/layout';
 import { CardAddModal, CardEditModal, ColumnAddModal, ColumnEditModal } from '@/features/modals';
-import { ApiProvider, cardApi, columnApi } from '@/shared/service';
+import { ApiProvider, cardApi, columnApi } from '@/shared/api';
 import { Board } from '@/pages/board';
 import { routes } from '@/kernel/routes';
 
