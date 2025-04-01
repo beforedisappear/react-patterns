@@ -1,5 +1,5 @@
 import { CardEditForm } from './card-edit-form';
-import { CardModalView } from '../components/card-modal-view';
+import { CardModalView } from '../ui/card-modal-view';
 import { useCardModal } from '../hooks/use-card-modal';
 import { globalModalEvents } from '@/kernel/global-modal-events';
 import { useCards } from '@/services/useCards';
