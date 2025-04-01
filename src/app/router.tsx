@@ -3,6 +3,7 @@ import { Layout } from './layout/layout';
 import { CardAddModal, CardEditModal, ColumnAddModal, ColumnEditModal } from '@/features/modals';
 import { ApiProvider, cardApi, columnApi } from '@/shared/service';
 import { Board } from '@/pages/board';
+import { routes } from '@/kernel/routes';
 
 export const router = createBrowserRouter([
   {
@@ -19,10 +20,10 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: () => redirect('/board'),
+        loader: () => redirect(routes.board),
       },
       {
-        path: '/board',
+        path: routes.board,
         element: <Board />,
       },
     ],

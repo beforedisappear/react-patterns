@@ -1,7 +1,7 @@
 import { ColumnEditForm } from './column-edit-form';
 import { ColumnModalView } from '../components/column-modal-view';
 import { useColumnModal } from '../hooks/use-column-modal';
-import { globalModalEvents } from '@/interfaces/global-modal-events';
+import { globalModalEvents } from '@/kernel/global-modal-events';
 import { useColumns } from '@/services/column';
 
 export const ColumnEditModal = () => {

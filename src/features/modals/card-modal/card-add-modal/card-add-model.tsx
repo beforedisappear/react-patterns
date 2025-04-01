@@ -1,4 +1,4 @@
-import { globalModalEvents } from '@/interfaces/global-modal-events';
+import { globalModalEvents } from '@/kernel/global-modal-events';
 import { CardModalView } from '../components/card-modal-view';
 import { useCardModal } from '../hooks/use-card-modal';
 import { CardAddForm } from './card-add-form';

@@ -13,7 +13,7 @@ import {
 import { TablePageLayout } from './ui/table-page-layout';
 import { Header } from './ui/header';
 import { HeaderActions } from './ui/head-actions';
-import { globalModalEvents } from '@/interfaces/global-modal-events';
+import { globalModalEvents } from '@/kernel/global-modal-events';
 import { useCards } from '@/services/card';
 import { useColumns } from '@/services/column';
 
