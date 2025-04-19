@@ -1,4 +1,4 @@
-import { Column } from "@/column";
+import { Column } from "../../shared/types";
 import { useState } from "react";
 
 export function useColumnModal() {

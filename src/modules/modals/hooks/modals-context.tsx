@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
-import { Card } from "@/card";
-import { Column } from "@/column";
+import { Card } from "../../../modules/card";
+import { Column } from "@/modules/column";
 
 export interface ModalsService {
   activeColumnId: string | null;

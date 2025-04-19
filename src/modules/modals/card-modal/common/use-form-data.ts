@@ -1,4 +1,4 @@
-import { Card } from "@/card";
+import { Card } from "../../shared/types";
 import { useState } from "react";
 
 export type FormElement =

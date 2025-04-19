@@ -6,22 +6,35 @@ import tseslint from "typescript-eslint";
 import boundaries from "eslint-plugin-boundaries";
 
 export default tseslint.config(
-  { ignores: ["dist"] },
+  {
+    ignores: ["dist"],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
-    languageOptions: { ecmaVersion: 2020, globals: globals.browser },
-    plugins: { "react-hooks": reactHooks, "react-refresh": reactRefresh },
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+    },
+    plugins: {
+      "react-hooks": reactHooks,
+      "react-refresh": reactRefresh,
+    },
     rules: {
       ...reactHooks.configs.recommended.rules,
       "react-refresh/only-export-components": [
         "warn",
-        { allowConstantExport: true },
+        {
+          allowConstantExport: true,
+        },
       ],
     },
   },
+
   {
-    plugins: { boundaries },
+    plugins: {
+      boundaries,
+    },
     settings: {
       "boundaries/elements": [
         {
@@ -42,7 +55,11 @@ export default tseslint.config(
           pattern: "interfaces/*",
         },
       ],
-      "import/resolver": { typescript: { alwaysTryTypes: true } },
+      "import/resolver": {
+        typescript: {
+          alwaysTryTypes: true,
+        },
+      },
     },
     rules: {
       "boundaries/entry-point": [

@@ -1,4 +1,4 @@
-import { Column } from "@/column";
+import { Column } from "../../shared/types";
 import { ModalForm } from "../../components/form/form";
 import { ModalFormActions } from "../../components/form/form-actions";
 import { TextField } from "../../components/form/text-field";

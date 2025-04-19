@@ -4,8 +4,8 @@ import { TextField } from "../../components/form/text-field";
 import { TextAreaField } from "../../components/form/text-area-field";
 import { FormElement } from "./use-update-card-form";
 import { SelectField } from "../../components/form/select-field";
-import { Card } from "@/card";
-import { Column } from "@/column";
+import { Card } from "../../shared/types";
+import { Column } from "../../shared/types";
 
 export function UpdateCardForm({
   submitText,

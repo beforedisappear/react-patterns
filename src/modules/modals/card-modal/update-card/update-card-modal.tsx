@@ -1,4 +1,4 @@
-import { Column } from "@/column";
+import { Column } from "../../shared/types";
 import { UpdateCardForm } from "./update-card-form";
 import { CardModalView } from "../common/card-modal-view";
 import { useUpdateCardForm } from "./use-update-card-form";
