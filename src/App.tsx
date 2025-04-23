@@ -27,9 +27,7 @@ function App() {
   const [columns, setColumns] = useState<Column[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
+
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<Column | null>(null);
@@ -179,15 +177,15 @@ function App() {
   );
 
   const sortedColumns = sortByOrder(columns);
-  const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
+
+  const getColumnCards = (searchQuery: string) => {
+    const columnSearch = searchQuery?.toLowerCase() || "";
     return sortByOrder(
       filteredCards.filter(
         (card) =>
-          card.columnId === columnId &&
-          (columnSearch === "" ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
+          columnSearch === "" ||
+          card.title.toLowerCase().includes(columnSearch) ||
+          card.description.toLowerCase().includes(columnSearch),
       ),
     );
   };
@@ -403,6 +401,39 @@ function App() {
                   setIsColumnModalOpen={setIsColumnModalOpen}
                 />
               }
+              renderSearch={(searchQuery, setSearchQuery) => {
+                return (
+                  <input
+                    type="text"
+                    placeholder="Search in column..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.currentTarget.value)}
+                    className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                );
+              }}
+              renderCards={(searchQuery) => {
+                return (
+                  <>
+                    {getColumnCards(searchQuery).map((card) => (
+                      <TaskCard
+                        key={card.id}
+                        card={card}
+                        column={column}
+                        deleteCard={deleteCard}
+                        dragOverCardId={dragOverCardId}
+                        draggedCard={draggedCard}
+                        handleCardDragOver={handleCardDragOver}
+                        handleCardDragStart={handleCardDragStart}
+                        handleCardDrop={handleCardDrop}
+                        handleDragEnd={handleDragEnd}
+                        setEditingCard={setEditingCard}
+                        setIsCardModalOpen={setIsCardModalOpen}
+                      />
+                    ))}
+                  </>
+                );
+              }}
               footer={
                 <Button
                   variant="text"
@@ -424,28 +455,7 @@ function App() {
               handleColumnDragOver={handleColumnDragOver}
               handleColumnDragStart={handleColumnDragStart}
               handleColumnDrop={handleColumnDrop}
-              columnSearchQueries={columnSearchQueries}
-              setColumnSearchQueries={setColumnSearchQueries}
-            >
-              <>
-                {getColumnCards(column.id).map((card) => (
-                  <TaskCard
-                    key={card.id}
-                    card={card}
-                    column={column}
-                    deleteCard={deleteCard}
-                    dragOverCardId={dragOverCardId}
-                    draggedCard={draggedCard}
-                    handleCardDragOver={handleCardDragOver}
-                    handleCardDragStart={handleCardDragStart}
-                    handleCardDrop={handleCardDrop}
-                    handleDragEnd={handleDragEnd}
-                    setEditingCard={setEditingCard}
-                    setIsCardModalOpen={setIsCardModalOpen}
-                  />
-                ))}
-              </>
-            </TasksColumn>
+            />
           ))}
 
           {showUnassigned && (

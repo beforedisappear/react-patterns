@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import React, { ReactNode, useState } from "react";
 import { Card, Column } from "../App";
 
 export function TasksColumn({
@@ -12,9 +12,8 @@ export function TasksColumn({
   getColumnCards,
   handleCardDragOver,
   handleCardDrop,
-  children,
-  columnSearchQueries,
-  setColumnSearchQueries,
+  renderCards,
+  renderSearch,
   header,
   footer,
 }: {
@@ -35,14 +34,16 @@ export function TasksColumn({
     targetColumnId: string,
     targetCardId?: string,
   ) => Promise<void>;
-  children: ReactNode;
-  columnSearchQueries: Record<string, string>;
-  setColumnSearchQueries: React.Dispatch<
-    React.SetStateAction<Record<string, string>>
-  >;
+  renderSearch: (
+    searchQuery: string,
+    setSearchQuery: React.Dispatch<string>,
+  ) => ReactNode;
+  renderCards: (searchQuery: string) => ReactNode;
   header: React.ReactNode;
   footer?: React.ReactNode;
 }) {
+  const [searchQuery, setSearchQuery] = useState("");
+
   return (
     <div
       draggable
@@ -55,21 +56,7 @@ export function TasksColumn({
       }`}
     >
       {header}
-      <div className="mb-4">
-        <input
-          type="text"
-          placeholder="Search in column..."
-          value={columnSearchQueries[column.id] || ""}
-          onChange={(e) =>
-            setColumnSearchQueries((prev) => ({
-              ...prev,
-              [column.id]: e.target.value,
-            }))
-          }
-          className="w-full px-3 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
-        />
-      </div>
-
+      <div className="mb-4">{renderSearch(searchQuery, setSearchQuery)}</div>
       <div
         className={`space-y-2 min-h-[50px] ${
           draggedCard && getColumnCards(column.id).length === 0
@@ -79,7 +66,7 @@ export function TasksColumn({
         onDragOver={(e) => handleCardDragOver(e, column.id)}
         onDrop={(e) => handleCardDrop(e, column.id)}
       >
-        {children}
+        {renderCards(searchQuery)}
         {footer}
       </div>
     </div>
