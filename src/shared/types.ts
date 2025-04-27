@@ -6,6 +6,7 @@ export interface Card {
   title: string;
   description: string;
   order: number;
+  assign: string | null;
 }
 
 export interface Column {
@@ -27,6 +28,7 @@ export type CardModalProps = {
     description: string,
     columnId: string | null,
     order: number,
+    assign: string | null,
   ) => Promise<void>;
   activeColumnId: string | null;
   setActiveColumnId: Dispatch<SetStateAction<string | null>>;
@@ -38,3 +40,15 @@ export type ColumnModalProps = {
 };
 
 export type CreateColumnModalProps = (title: string) => Promise<void>;
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+}
+
+export type UserModalProps = {
+  createUser: (newUser: Omit<User, "id">) => Promise<void>;
+  updateUser: (user: User) => Promise<void>;
+};

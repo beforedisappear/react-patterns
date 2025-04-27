@@ -13,6 +13,7 @@ export function useAddCardForm({
     setCardDescription,
     setEditingCard,
     setCardColumnId,
+    setCardAssign,
   },
 }: {
   activeColumnId: null | string;
@@ -50,10 +51,16 @@ export function useAddCardForm({
   const changeCardColumnId = (e: ChangeEvent<HTMLSelectElement>) =>
     setCardColumnId(e.target.value);
 
+  const changeCardAssign = (e: ChangeEvent<HTMLSelectElement>) => {
+    console.log("🎸 ~ useAddCardForm changeCardAssign e:", e);
+    setCardAssign(e);
+  };
+
   return {
     onSubmitCard,
     changeCardTitle,
     changeCardDescription,
     changeCardColumnId,
+    changeCardAssign,
   };
 }

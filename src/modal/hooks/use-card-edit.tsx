@@ -6,16 +6,20 @@ export function useCardEdit(activeColumnId: null | string) {
   const [cardTitle, setCardTitle] = useState("");
   const [cardDescription, setCardDescription] = useState("");
   const [cardColumnId, setCardColumnId] = useState<string>("");
+  const [cardAssign, setCardAssign] = useState<string | null>(null);
+  console.log("🎸 ~ useCardEdit ~ cardAssign:", cardAssign);
 
   useEffect(() => {
     if (editingCard) {
       setCardTitle(editingCard.title);
       setCardDescription(editingCard.description);
       setCardColumnId(editingCard.columnId ?? "");
+      setCardAssign(editingCard.assign ?? null);
     } else {
       setCardTitle("");
       setCardDescription("");
       setCardColumnId(activeColumnId || "");
+      setCardAssign(null);
     }
   }, [editingCard, activeColumnId]);
 
@@ -28,5 +32,7 @@ export function useCardEdit(activeColumnId: null | string) {
     setCardDescription,
     cardColumnId,
     setCardColumnId,
+    cardAssign,
+    setCardAssign,
   };
 }

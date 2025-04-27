@@ -24,6 +24,20 @@ export const Modal: FC<ModalProps> = ({
   );
 };
 
+export const UserModal: FC<
+  Pick<ModalProps, "header" | "body" | "actionButtons">
+> = ({ header, body, actionButtons }) => {
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+      <div className="bg-white p-6 rounded-lg w-96">
+        <h2 className="text-xl mb-4">{header}</h2>
+        {body}
+        <div className="flex justify-end gap-2">{actionButtons}</div>
+      </div>
+    </div>
+  );
+};
+
 type ModalProps = {
   header: ReactNode;
   onClose: () => void;

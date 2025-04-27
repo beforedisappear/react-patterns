@@ -21,6 +21,8 @@ export function useCardModal({
     setCardTitle,
     setCardDescription,
     setCardColumnId,
+    cardAssign,
+    setCardAssign,
   } = useCardEdit(activeColumnId);
 
   const editCard = (card: Card) => {
@@ -52,6 +54,8 @@ export function useCardModal({
       setCardDescription,
       cardColumnId,
       setCardColumnId,
+      cardAssign,
+      setCardAssign,
     },
     setIsCreateCardModalOpen,
     setIsEditCardModalOpen,

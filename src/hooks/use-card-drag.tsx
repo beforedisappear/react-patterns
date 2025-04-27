@@ -14,6 +14,7 @@ export function useCardDrag({
     description: string,
     columnId: string | null,
     order: number,
+    assign: string | null,
   ) => Promise<void>;
 }) {
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
@@ -94,6 +95,7 @@ export function useCardDrag({
                 card.description,
                 card.columnId,
                 card.order + 1,
+                card.assign,
               ),
             ),
         );
@@ -112,6 +114,7 @@ export function useCardDrag({
       draggedCard.description,
       targetColumnId,
       newOrder,
+      draggedCard.assign,
     );
 
     // Update local state

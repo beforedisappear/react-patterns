@@ -9,3 +9,7 @@ export const AppLayot: FC<PropsWithChildren> = ({ children }) => (
 export const ColumnsWrapper: FC<PropsWithChildren> = ({ children }) => (
   <div className="flex gap-4 overflow-x-auto">{children}</div>
 );
+
+export const UsersLayout: FC<PropsWithChildren> = ({ children }) => (
+  <div className="container mx-auto p-4">{children}</div>
+);

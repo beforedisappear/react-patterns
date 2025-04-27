@@ -5,6 +5,7 @@ import type { CardModalProps } from "../../../shared/types";
 
 import { ButtonBlue, ButtonGray } from "../../../components/button";
 import { useEditCardForm } from "./use-edit-card-form";
+import { UsersListSelect } from "../../../components/dropdown";
 
 export function EditCardModal({
   columns,
@@ -17,12 +18,13 @@ export function EditCardModal({
     setIsEditCardModalOpen,
     cardEdit,
   } = useCardModalContext();
-  const { cardTitle, cardDescription, cardColumnId } = cardEdit;
+  const { cardTitle, cardDescription, cardColumnId, cardAssign } = cardEdit;
   const {
     onSubmitCard,
     changeCardTitle,
     changeCardDescription,
     changeCardColumnId,
+    changeCardAssign,
   } = useEditCardForm({
     setActiveColumnId,
     setIsEditCardModalOpen,
@@ -66,7 +68,10 @@ export function EditCardModal({
               required
             />
           </div>
-
+          <UsersListSelect
+            onSelect={changeCardAssign}
+            selectedUserId={cardAssign ?? ""}
+          />
           <div>
             <label className="block text-sm font-medium text-gray-700">
               Column

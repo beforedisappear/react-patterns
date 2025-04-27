@@ -1,11 +1,11 @@
 import React from "react";
 
 import { createStrictContext, useStrictContext } from "../shared/react";
-import {  Card } from "../shared/types";
+import { Card } from "../shared/types";
 
 export interface CardsApi {
   fetchCards: () => Promise<Card[]>;
-  createCard: (newCard:Card ) => Promise<Response>;
+  createCard: (newCard: Card) => Promise<Response>;
   updateCard: (card: Card) => Promise<Card>;
   deleteCard: (cardId: Card["id"]) => void;
 }

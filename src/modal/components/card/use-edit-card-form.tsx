@@ -14,6 +14,8 @@ export function useEditCardForm({
     setCardDescription,
     cardColumnId,
     setCardColumnId,
+    cardAssign,
+    setCardAssign,
   },
 }: {
   setActiveColumnId: Dispatch<SetStateAction<string | null>>;
@@ -27,6 +29,7 @@ export function useEditCardForm({
       description: string,
       columnId: string | null,
       order: number,
+      assign: string | null,
     ) => Promise<void>,
   ) => {
     if (editingCard) {
@@ -36,6 +39,7 @@ export function useEditCardForm({
         cardDescription,
         cardColumnId === "" ? null : cardColumnId,
         editingCard.order,
+        cardAssign,
       );
     }
 
@@ -45,6 +49,7 @@ export function useEditCardForm({
     setCardTitle("");
     setCardDescription("");
     setCardColumnId("");
+    setCardAssign(null);
   };
 
   const changeCardTitle = (e: ChangeEvent<HTMLInputElement>) =>
@@ -56,10 +61,15 @@ export function useEditCardForm({
   const changeCardColumnId = (e: ChangeEvent<HTMLSelectElement>) =>
     setCardColumnId(e.target.value);
 
+  const changeCardAssign = (userId: string) => {
+    setCardAssign(userId);
+  };
+
   return {
     onSubmitCard,
     changeCardTitle,
     changeCardDescription,
     changeCardColumnId,
+    changeCardAssign,
   };
 }
