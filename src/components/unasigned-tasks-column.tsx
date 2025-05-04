@@ -1,4 +1,4 @@
-import { Card, Column } from "../App";
+import { Card, Column } from "../hooks/types";
 import { DragHandle } from "./drag-handle";
 
 export function UnassignedTasksColumn({
@@ -6,8 +6,7 @@ export function UnassignedTasksColumn({
   filteredCards,
   columns,
   handleCardDragStart,
-  setEditingCard,
-  setIsCardModalOpen,
+  onOpenEditCardModal,
   deleteCard,
 }: {
   sortByOrder: <
@@ -20,8 +19,7 @@ export function UnassignedTasksColumn({
   filteredCards: Card[];
   columns: Column[];
   handleCardDragStart: (e: React.DragEvent, card: Card) => void;
-  setEditingCard: (value: React.SetStateAction<Card | null>) => void;
-  setIsCardModalOpen: (value: React.SetStateAction<boolean>) => void;
+  onOpenEditCardModal: (card: Card) => void;
   deleteCard: (id: string) => Promise<void>;
 }) {
   return (
@@ -55,10 +53,7 @@ export function UnassignedTasksColumn({
               </div>
               <div className="flex gap-2">
                 <button
-                  onClick={() => {
-                    setEditingCard(card);
-                    setIsCardModalOpen(true);
-                  }}
+                  onClick={() => onOpenEditCardModal(card)}
                   className="text-gray-600 hover:text-gray-800 text-sm"
                 >
                   Edit

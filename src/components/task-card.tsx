@@ -1,4 +1,4 @@
-import { Card, Column } from "../App";
+import { Card, Column } from "../hooks/types";
 
 const DragHandle = () => (
   <svg
@@ -25,9 +25,8 @@ export function TaskCard({
   column,
   draggedCard,
   dragOverCardId,
-  setEditingCard,
-  setIsCardModalOpen,
   deleteCard,
+  onOpenEditCardModal,
 }: {
   handleCardDragStart: (e: React.DragEvent, card: Card) => void;
   handleCardDragOver: (e: React.DragEvent, cardId: string) => void;
@@ -37,13 +36,12 @@ export function TaskCard({
     targetCardId?: string,
   ) => Promise<void>;
   handleDragEnd: () => void;
-  setEditingCard: (value: React.SetStateAction<Card | null>) => void;
   card: Card;
   column: Column;
   draggedCard: Card | null;
   dragOverCardId: string | null;
-  setIsCardModalOpen: (value: React.SetStateAction<boolean>) => void;
   deleteCard: (id: string) => Promise<void>;
+  onOpenEditCardModal: () => void;
 }) {
   return (
     <div
@@ -68,10 +66,7 @@ export function TaskCard({
         </div>
         <div className="flex gap-2">
           <button
-            onClick={() => {
-              setEditingCard(card);
-              setIsCardModalOpen(true);
-            }}
+            onClick={onOpenEditCardModal}
             className="text-gray-600 hover:text-gray-800 text-sm"
           >
             Edit

@@ -1,16 +1,14 @@
-import { Column } from "../App";
+import { Column } from "../hooks/types";
 import { DragHandle } from "./drag-handle";
 
 export function ColumnHeader({
   column,
-  setEditingColumn,
-  deleteColumn,
-  setIsColumnModalOpen,
+  onDeleteColumn,
+  openEditColumnModal,
 }: {
+  openEditColumnModal: () => void;
   column: Column;
-  setEditingColumn: React.Dispatch<React.SetStateAction<Column | null>>;
-  deleteColumn: (id: string) => Promise<void>;
-  setIsColumnModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  onDeleteColumn: () => void;
 }) {
   return (
     <div className="flex justify-between items-center mb-4">
@@ -22,16 +20,13 @@ export function ColumnHeader({
       </div>
       <div className="flex gap-2">
         <button
-          onClick={() => {
-            setEditingColumn(column);
-            setIsColumnModalOpen(true);
-          }}
+          onClick={openEditColumnModal}
           className="text-gray-600 hover:text-gray-800"
         >
           Edit
         </button>
         <button
-          onClick={() => deleteColumn(column.id)}
+          onClick={onDeleteColumn}
           className="text-red-600 hover:text-red-800"
         >
           Delete

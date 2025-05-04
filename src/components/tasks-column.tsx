@@ -1,5 +1,5 @@
 import React, { ReactNode, useState } from "react";
-import { Card, Column } from "../App";
+import { Card, Column } from "../hooks/types";
 
 export function TasksColumn({
   handleColumnDragStart,
@@ -8,12 +8,11 @@ export function TasksColumn({
   handleDragEnd,
   column,
   dragOverColumnId,
-  draggedCard,
-  getColumnCards,
   handleCardDragOver,
   handleCardDrop,
-  renderCards,
+  children,
   renderSearch,
+  isDraggedCard,
   header,
   footer,
 }: {
@@ -27,7 +26,7 @@ export function TasksColumn({
   handleDragEnd: () => void;
   dragOverColumnId: string | null;
   draggedCard: Card | null;
-  getColumnCards: (columnId: string) => Card[];
+  isDraggedCard: boolean;
   handleCardDragOver: (e: React.DragEvent, cardId?: string) => void;
   handleCardDrop: (
     e: React.DragEvent,
@@ -38,7 +37,7 @@ export function TasksColumn({
     searchQuery: string,
     setSearchQuery: React.Dispatch<string>,
   ) => ReactNode;
-  renderCards: (searchQuery: string) => ReactNode;
+  children: (searchQuery: string) => ReactNode;
   header: React.ReactNode;
   footer?: React.ReactNode;
 }) {
@@ -59,14 +58,14 @@ export function TasksColumn({
       <div className="mb-4">{renderSearch(searchQuery, setSearchQuery)}</div>
       <div
         className={`space-y-2 min-h-[50px] ${
-          draggedCard && getColumnCards(column.id).length === 0
+          isDraggedCard
             ? "border-2 border-dashed border-gray-300 rounded-lg p-2"
             : ""
         }`}
         onDragOver={(e) => handleCardDragOver(e, column.id)}
         onDrop={(e) => handleCardDrop(e, column.id)}
       >
-        {renderCards(searchQuery)}
+        {children(searchQuery)}
         {footer}
       </div>
     </div>

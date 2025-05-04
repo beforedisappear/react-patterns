@@ -15,14 +15,21 @@ export function Button({
   children,
   variant = "text",
   type = "button",
+  form,
 }: {
   onClick?: () => void;
   variant: ButtonVariants;
   type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
+  form?: ButtonHTMLAttributes<HTMLButtonElement>["form"];
   children: ReactNode;
 }) {
   return (
-    <button onClick={onClick} className={buttonVariants[variant]} type={type}>
+    <button
+      form={form}
+      onClick={onClick}
+      className={buttonVariants[variant]}
+      type={type}
+    >
       {children}
     </button>
   );
