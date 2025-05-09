@@ -1,6 +1,17 @@
-import { DragHandle, ICard } from "../App.tsx";
+import { ICard } from "../App.tsx";
+import DragHandle from "./DragHandle.tsx";
 
-export default function Card ({ card, onEditCard, onDeleteCard }: { card: ICard, onEditCard: (column: ICard) => void, onDeleteCard: (columnId: string) => void }) {
+export default function Card (
+  {
+    card,
+    onEditCard,
+    onDeleteCard
+  }:
+  {
+    card: ICard,
+    onEditCard: (column: ICard) => void,
+    onDeleteCard: (columnId: string) => void
+  }) {
   return (
     <div className="flex justify-between items-start">
       <div className="flex gap-2">

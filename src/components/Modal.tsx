@@ -16,7 +16,7 @@ export default function Modal(
   columns?: IColumn[] | []
   onSubmitCard: (e: React.FormEvent<HTMLFormElement>) => void;
   cardColumnIdState?:  [string, React.Dispatch<React.SetStateAction<string>>];
-  type: 'Card' | 'Column';
+  type: 'Card' | 'ColumnHeader';
   editing?: ICard | IColumn | null,
   onModalClose: () => void
   onCancel: () => void
