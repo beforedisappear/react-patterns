@@ -4,11 +4,13 @@ export default function Search(
     onSearch,
     placeHolder,
     className,
+    columnSearchQueries
   }:
   {
     id: string;
-    onSearch: (e:  React.ChangeEvent<HTMLInputElement>, id: string) => void
+    onSearch: (e:  React.ChangeEvent<HTMLInputElement>) => void;
     placeHolder: string;
+    columnSearchQueries?: Record<string, string>;
     className: string;
   }) {
   return (
@@ -16,8 +18,8 @@ export default function Search(
       <input
         type="text"
         placeholder={placeHolder}
-        value={id}
-        onChange={(e) => onSearch(e, id)}
+        value={columnSearchQueries?.[id]}
+        onChange={onSearch}
         className={className}
       />
     </div>
