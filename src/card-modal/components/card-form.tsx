@@ -1,5 +1,5 @@
 import { ChangeEventHandler } from "react";
-import { Column } from "../hooks/types";
+import { Column } from "../../hooks/types";
 
 type TaskFormProps = {
   onSubmit: () => void;
@@ -18,7 +18,7 @@ type TaskFormProps = {
   formId: string;
 };
 
-export function TaskForm({
+export function CardForm({
   onSubmit,
   formData,
   formHandlers,

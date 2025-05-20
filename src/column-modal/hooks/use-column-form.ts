@@ -1,15 +1,13 @@
 import { ChangeEventHandler, useEffect, useState } from "react";
-import { Column } from "./types";
+import { Column } from "../../hooks/types";
 
 export function useColumnForm({
   addColumn,
-  deleteColumn,
   updateColumn,
   selectedColumn,
 }: {
   selectedColumn: Column | null;
   addColumn: (column: Column) => Promise<void>;
-  deleteColumn: (deletedColumnId: string) => Promise<void>;
   updateColumn: (updateColumn: Column) => Promise<void>;
 }) {
   const [columnFormData, setColumnFormData] = useState<Column | null>(null);
@@ -34,14 +32,6 @@ export function useColumnForm({
     }
   };
 
-  const handleDeleteColumn = async (id: string) => {
-    try {
-      await deleteColumn(id);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   const handleUpdateColumn = async () => {
     if (!columnFormData) {
       return;
@@ -58,7 +48,6 @@ export function useColumnForm({
     columnFormData,
     handleChangeColumnTitle,
     handleAddColumn,
-    handleDeleteColumn,
     handleUpdateColumn,
   };
 }

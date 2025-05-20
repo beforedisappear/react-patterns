@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Card } from "./types";
+import { Card } from "../../hooks/types";
 
-export function useCardModal({ cards }: { cards: Card[] }) {
+export function useCardModal() {
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
   const [isCardModalEdit, setICardModalEdit] = useState(false);
 
-  const clickAddCard = (columnId: string) => {
+  const clickAddCard = (columnId: string, cards: Card[]) => {
     setSelectedCard({
       title: "",
       description: "",

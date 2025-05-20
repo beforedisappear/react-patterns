@@ -1,5 +1,5 @@
 import { ChangeEventHandler, useEffect, useState } from "react";
-import { Card } from "./types";
+import { Card } from "../../hooks/types";
 
 export function useCardForm({
   createCard,
@@ -54,10 +54,6 @@ export function useCardForm({
     closeCardModal();
   };
 
-  const clearCardFormData = () => {
-    setCardFormData(null);
-  };
-
   return {
     handleChangeCardTitle,
     handleChangeCardDescription,
@@ -65,6 +61,5 @@ export function useCardForm({
     handleCreateCard,
     handleUpdateCard,
     cardFormData,
-    clearCardFormData,
   };
 }

@@ -1,18 +1,18 @@
 import { ChangeEventHandler } from "react";
 
-type CardFormProps = {
+type ColumnFormProps = {
   onSubmit: () => void;
   onChangeColumnTitle: ChangeEventHandler<HTMLInputElement>;
   columnTitle: string;
   formId: string;
 };
 
-export default function CardForm({
+export default function ColumnForm({
   onSubmit,
   columnTitle,
   onChangeColumnTitle,
   formId,
-}: CardFormProps) {
+}: ColumnFormProps) {
   return (
     <form
       onSubmit={(e) => {

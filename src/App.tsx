@@ -3,10 +3,8 @@ import { TasksColumn } from "./components/tasks-column";
 import { ColumnHeader } from "./components/column-header";
 import { ColumnManager } from "./components/column-manager";
 import { UnassignedTasksColumn } from "./components/unasigned-tasks-column";
-import { Modal } from "./components/modal";
 import { Button } from "./components/button";
 import { useColumns } from "./hooks/use-columns";
-import { useColumnForm } from "./hooks/use-column-form";
 import { useFilters } from "./hooks/use-filters";
 import { useUnasignhedColumn } from "./hooks/use-unasignhed-column";
 import { useDragColumn } from "./hooks/use-drag-column";
@@ -14,55 +12,25 @@ import { useDragCard } from "./hooks/use-drag-card";
 import { TodoLayout } from "./components/todo-layout";
 import { Input } from "./components/input";
 import { InputVariant } from "./hooks/types";
-import CardForm from "./components/card-form";
-import { TaskForm } from "./components/task-form";
-import { useCardModal } from "./hooks/use-card-modal";
 import { useCards } from "./hooks/use-cards";
-import { useCardForm } from "./hooks/use-card-form";
-import useColumnModal from "./hooks/use-column-modal";
+import { CardModalProvider } from "./card-modal/components/card-modal-provider";
+import { useCardModalOpen } from "./card-modal/hooks/use-card-modal-open";
+import { CardModal } from "./card-modal/card-modal";
+import { ColumnModal } from "./column-modal/column-modal";
+import { ColumnModalProvider } from "./column-modal/column-modal-provider";
+import { useColumnModalOpen } from "./column-modal/hooks/use-column-modal-open";
 
-function App() {
+const AppContent = () => {
   const { columns, addColumn, deleteColumn, updateColumn, moveColumn } =
     useColumns();
 
-  const {
-    clickAddColumn,
-    clickEditColumn,
-    closeColumnModal,
-    isEditingColumn,
-    selectedColumn,
-  } = useColumnModal({ columns });
-
-  const {
-    handleChangeColumnTitle,
-    handleAddColumn,
-    handleDeleteColumn,
-    handleUpdateColumn,
-    columnFormData,
-  } = useColumnForm({ selectedColumn, addColumn, deleteColumn, updateColumn });
+  const { clickAddColumn, clickEditColumn } = useColumnModalOpen();
+  const { clickAddCard, clickEditCard } = useCardModalOpen();
 
   const { isShowUnassignedColumn, toggleIsShowUnassignedColumn } =
     useUnasignhedColumn();
 
   const { cards, createCard, deleteCard, updateCard, moveCard } = useCards();
-
-  const {
-    isCardModalOpen,
-    clickAddCard,
-    clickEditCard,
-    closeCardModal,
-    isCardModalEdit,
-    selectedCard,
-  } = useCardModal({ cards });
-
-  const {
-    handleChangeCardTitle,
-    handleChangeCardDescription,
-    handleChangeCardColumn,
-    handleCreateCard,
-    handleUpdateCard,
-    cardFormData,
-  } = useCardForm({ selectedCard, createCard, updateCard, closeCardModal });
 
   const {
     sortedColumns,
@@ -98,7 +66,7 @@ function App() {
       <TodoLayout
         columnManager={
           <ColumnManager
-            onAddColumn={clickAddColumn}
+            onAddColumn={() => clickAddColumn(columns)}
             toggleShowUnassignedColumn={toggleIsShowUnassignedColumn}
             showUnassignedColumn={isShowUnassignedColumn}
             searchInput={
@@ -118,7 +86,7 @@ function App() {
             header={
               <ColumnHeader
                 column={column}
-                onDeleteColumn={() => handleDeleteColumn(column.id)}
+                onDeleteColumn={() => deleteColumn(column.id)}
                 openEditColumnModal={() => clickEditColumn(column)}
               />
             }
@@ -137,7 +105,7 @@ function App() {
               <Button
                 variant="text"
                 onClick={() => {
-                  clickAddCard(column.id);
+                  clickAddCard(column.id, cards);
                 }}
               >
                 + Add Card
@@ -190,78 +158,23 @@ function App() {
         )}
       </TodoLayout>
 
-      <Modal
-        isOpen={!!selectedColumn}
-        title={isEditingColumn ? "Edit  column" : "Add column"}
-        onClose={closeColumnModal}
-        footer={
-          <>
-            <Button variant="gray-outlined" onClick={closeColumnModal}>
-              Cancel
-            </Button>
-            <Button form="columnForm" type="submit" variant="blue-outlined">
-              {isEditingColumn ? "Update" : "Create"}
-            </Button>
-          </>
-        }
-      >
-        <CardForm
-          columnTitle={columnFormData?.title || ""}
-          onChangeColumnTitle={handleChangeColumnTitle}
-          formId="columnForm"
-          onSubmit={() => {
-            if (isEditingColumn) {
-              handleUpdateColumn();
-            } else {
-              handleAddColumn();
-            }
+      <ColumnModal addColumn={addColumn} updateColumn={updateColumn} />
 
-            closeColumnModal();
-          }}
-        />
-      </Modal>
-
-      <Modal
-        isOpen={isCardModalOpen}
-        title={isCardModalEdit ? "Edit Card" : "Add Card"}
-        onClose={closeCardModal}
-        footer={
-          <>
-            <Button variant="gray-outlined" onClick={closeCardModal}>
-              Cancel
-            </Button>
-            <Button variant="blue-outlined" type="submit" form="card">
-              {isCardModalEdit ? "Update" : "Create"}
-            </Button>
-          </>
-        }
-      >
-        <TaskForm
-          columns={columns}
-          formData={{
-            title: cardFormData?.title || "",
-            description: cardFormData?.description || "",
-            columnId: cardFormData?.columnId || "",
-          }}
-          formId="card"
-          onSubmit={() => {
-            if (isCardModalEdit) {
-              handleUpdateCard();
-            } else {
-              handleCreateCard();
-            }
-            closeCardModal();
-          }}
-          formHandlers={{
-            onChangeCardColumn: handleChangeCardColumn,
-            onChangeCardDescription: handleChangeCardDescription,
-            onChangeCardTitle: handleChangeCardTitle,
-          }}
-          isCardModalEdit={isCardModalEdit}
-        />
-      </Modal>
+      <CardModal
+        columns={columns}
+        createCard={createCard}
+        updateCard={updateCard}
+      />
     </>
   );
-}
+};
 
-export default App;
+export default function App() {
+  return (
+    <ColumnModalProvider>
+      <CardModalProvider>
+        <AppContent />
+      </CardModalProvider>
+    </ColumnModalProvider>
+  );
+}

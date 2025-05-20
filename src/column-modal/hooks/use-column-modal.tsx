@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Column } from "./types";
+import { Column } from "../../hooks/types";
 
-export default function useColumnModal({ columns }: { columns: Column[] }) {
+export function useColumnModal() {
   const [selectedColumn, setSelectedColumn] = useState<Column | null>(null);
   const [isEditingColumn, setIsEditingColumn] = useState(false);
 
-  const clickAddColumn = () => {
+  const clickAddColumn = (columns: Column[]) => {
     const newColumn = {
       id: crypto.randomUUID(),
       title: "",
