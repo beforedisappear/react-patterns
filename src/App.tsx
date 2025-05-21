@@ -34,6 +34,8 @@ export interface IColumn {
 export const API_BASE_URL = "http://localhost:3001";
 
 function App() {
+  const [draggedCard, setDraggedCard] = useState<ICard | null>(null);
+  const [draggedColumn, setDraggedColumn] = useState<IColumn | null>(null);
   const { cards, setCards, deleteCard, updateCard, createCard } = useCards();
 
   const { columns, setColumns, sortedColumns, deleteColumn, updateColumn, createColumn } = useColumns({deleteCard})
@@ -44,7 +46,8 @@ function App() {
     cardColumnIdState, editingCard, cardTitleState, cardDescriptionState, onColumnModalOpen, onCreatingCardModalOpen,
   } = useModals({ createColumn, updateColumn, updateCard, createCard })
 
-  const { handleCardDragStart } = useDragAndDrop({ columns, cards, setColumns, setCards, updateCard })
+  const { handleCardDragStart } = useDragAndDrop({
+    columns, cards, setColumns, setCards, updateCard, draggedCard, setDraggedCard, draggedColumn, setDraggedColumn })
 
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -91,6 +94,10 @@ function App() {
               updateCard={updateCard}
               onColumnModalOpen={onColumnModalOpen}
               onCreatingCardModalOpen={onCreatingCardModalOpen}
+              draggedCard={draggedCard}
+              setDraggedCard={setDraggedCard}
+              draggedColumn={draggedColumn}
+              setDraggedColumn={setDraggedColumn}
             />
           );
         })}
