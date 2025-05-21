@@ -9,12 +9,3 @@ export const getFilteredCards = (cards: ICard[], searchQuery: string) =>
       card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       card.description.toLowerCase().includes(searchQuery.toLowerCase()),
   );
-export const handleCardDragStart = (
-  e: React.DragEvent,
-  card: ICard,
-  dragCardSetter: React.Dispatch<React.SetStateAction<ICard | null>>,
-) => {
-  e.stopPropagation();
-  dragCardSetter(card);
-  e.dataTransfer.effectAllowed = "move";
-};

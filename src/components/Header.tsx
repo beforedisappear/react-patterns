@@ -1,12 +1,12 @@
 export default function Header(
   {
-    setIsColumnModalOpen,
+    onAddColumn,
     setShowUnassigned,
     showUnassigned,
     search,
   }:
   {
-    setIsColumnModalOpen:  (value: React.SetStateAction<boolean>) => void;
+    onAddColumn: () => void
     setShowUnassigned:  (value: React.SetStateAction<boolean>) => void;
     showUnassigned: boolean;
     search: React.ReactNode;
@@ -15,7 +15,7 @@ export default function Header(
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">
         <button
-          onClick={() => setIsColumnModalOpen(true)}
+          onClick={onAddColumn}
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Add Column
@@ -33,13 +33,6 @@ export default function Header(
       </div>
       <div className="w-64">
         {search}
-        {/*<input*/}
-        {/*  type="text"*/}
-        {/*  placeholder="Search cards..."*/}
-        {/*  value={searchQuery}*/}
-        {/*  onChange={(e) => setSearchQuery(e.target.value)}*/}
-        {/*  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"*/}
-        {/*/>*/}
       </div>
     </div>
   )

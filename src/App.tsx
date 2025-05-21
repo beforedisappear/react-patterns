@@ -10,9 +10,12 @@ import MainWrapper from "./components/MainWrapper.tsx";
 import Column from "./components/Column.tsx";
 import {
   getFilteredCards,
-  handleCardDragStart,
   sortByOrder,
 } from "./helper.ts";
+import { useColumns } from "./hooks/useColumns.ts";
+import { useCards } from "./hooks/useCards.ts";
+import useModals from "./hooks/useModals.ts";
+import useDragAndDrop from "./hooks/useDragAndDrop.ts";
 
 export interface ICard {
   id: string;
@@ -28,210 +31,31 @@ export interface IColumn {
   order: number;
 }
 
-const API_BASE_URL = "http://localhost:3001";
+export const API_BASE_URL = "http://localhost:3001";
 
 function App() {
-  const [columns, setColumns] = useState<IColumn[]>([]);
-  const [cards, setCards] = useState<ICard[]>([]);
+  const { cards, setCards, deleteCard, updateCard, createCard } = useCards();
+
+  const { columns, setColumns, sortedColumns, deleteColumn, updateColumn, createColumn } = useColumns({deleteCard})
+
+  const {
+    isColumnModalOpen, submitColumn, columnModalClose, columnModalCancel, columnTitleState, editingColumn,
+    isCardModalOpen, cardModalClose, cardModalCancel, onCardModalOpen, submitCard, onAddColumnModalOpen,
+    cardColumnIdState, editingCard, cardTitleState, cardDescriptionState, onColumnModalOpen, onCreatingCardModalOpen,
+  } = useModals({ createColumn, updateColumn, updateCard, createCard })
+
+  const { handleCardDragStart } = useDragAndDrop({ columns, cards, setColumns, setCards, updateCard })
+
   const [searchQuery, setSearchQuery] = useState("");
-  const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
-  const [isCardModalOpen, setIsCardModalOpen] = useState(false);
-  const [editingColumn, setEditingColumn] = useState<IColumn | null>(null);
-  const [editingCard, setEditingCard] = useState<ICard | null>(null);
-  const activeColumnIdState = useState<string | null>(null);
-  const [activeColumnId, setActiveColumnId] = activeColumnIdState;
+
   const [showUnassigned, setShowUnassigned] = useState(() => {
     const saved = localStorage.getItem("showUnassigned");
     return saved ? JSON.parse(saved) : false;
   });
-  const [draggedCard, setDraggedCard] = useState<ICard | null>(null);
-  const columnTitleState = useState("");
-  const [columnTitle, setColumnTitle] = columnTitleState;
-  const cardTitleState = useState("");
-  const [cardTitle, setCardTitle] = cardTitleState;
-  const cardDescriptionState = useState("");
-  const [cardDescription, setCardDescription] = cardDescriptionState;
-  const cardColumnIdState = useState<string>("");
-  const [cardColumnId, setCardColumnId] = cardColumnIdState;
 
   useEffect(() => {
     localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
   }, [showUnassigned]);
-
-  useEffect(() => {
-    fetchColumns();
-    fetchCards();
-  }, []);
-
-  useEffect(() => {
-    if (editingColumn) {
-      setColumnTitle(editingColumn.title);
-    } else {
-      setColumnTitle("");
-    }
-  }, [editingColumn]);
-
-  useEffect(() => {
-    if (editingCard) {
-      setCardTitle(editingCard.title);
-      setCardDescription(editingCard.description);
-      setCardColumnId(editingCard.columnId ?? "");
-    } else {
-      setCardTitle("");
-      setCardDescription("");
-      setCardColumnId(activeColumnId || "");
-    }
-  }, [editingCard, activeColumnId]);
-
-  const fetchColumns = async () => {
-    const response = await fetch(`${API_BASE_URL}/columns`);
-    const data = await response.json();
-    setColumns(data);
-  };
-
-  const fetchCards = async () => {
-    const response = await fetch(`${API_BASE_URL}/cards`);
-    const data = await response.json();
-    setCards(data);
-  };
-
-  const createColumn = async (title: string) => {
-    const newColumn = {
-      id: crypto.randomUUID(),
-      title,
-      order: columns.length,
-    };
-
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
-
-    setColumns([...columns, newColumn]);
-  };
-
-  const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
-    });
-    const updatedColumn = await response.json();
-    setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
-  };
-
-  const createCard = async (
-    columnId: string,
-    title: string,
-    description: string,
-  ) => {
-    const newCard = {
-      id: crypto.randomUUID(),
-      columnId,
-      title,
-      description,
-      order: cards.filter((card) => card.columnId === columnId).length,
-    };
-
-    await fetch(`${API_BASE_URL}/cards`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newCard),
-    });
-
-    setCards([...cards, newCard]);
-  };
-
-  const updateCard = async (
-    id: string,
-    title: string,
-    description: string,
-    columnId: string | null,
-    order: number,
-  ) => {
-    const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, description, columnId, order }),
-    });
-    const updatedCard = await response.json();
-    setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
-  };
-
-  const handleDeleteCard = async (id: string) => {
-    await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
-    setCards(cards.filter((card) => card.id !== id));
-  };
-
-  const sortedColumns = sortByOrder(columns);
-
-  const handleEditCard = (card: ICard) => {
-    setEditingCard(card);
-    setIsCardModalOpen(true);
-  };
-
-  const handleCardModalClose = () => {
-    setIsCardModalOpen(false);
-    setEditingCard(null);
-    setActiveColumnId(null);
-  };
-
-  const handleColumnModalClose = () => {
-    setIsColumnModalOpen(false);
-    setEditingColumn(null);
-  };
-
-  const handleSubmitCard = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const columnId = editingCard ? cardColumnId : activeColumnId;
-
-    if (editingCard) {
-      updateCard(
-        editingCard.id,
-        cardTitle,
-        cardDescription,
-        columnId === "" ? null : columnId,
-        editingCard.order,
-      );
-    } else {
-      if (!columnId) {
-        return;
-      }
-      createCard(columnId, cardTitle, cardDescription);
-    }
-
-    setIsCardModalOpen(false);
-    setEditingCard(null);
-    setActiveColumnId(null);
-    setCardTitle("");
-    setCardDescription("");
-    setCardColumnId("");
-  };
-
-  const handleSubmitColumn = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (editingColumn) {
-      updateColumn(editingColumn.id, columnTitle, editingColumn.order);
-    } else {
-      createColumn(columnTitle);
-    }
-
-    setIsColumnModalOpen(false);
-    setEditingColumn(null);
-    setColumnTitle("");
-  };
-
-  const handleCardModalCancel = () => {
-    setIsCardModalOpen(false);
-    setEditingCard(null);
-    setActiveColumnId(null);
-  };
-
-  const handleColumnModalCancel = () => {
-    setIsColumnModalOpen(false);
-    setEditingColumn(null);
-  };
 
   const cardSearchClasses =
     "w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500";
@@ -239,7 +63,7 @@ function App() {
   return (
     <MainWrapper>
       <Header
-        setIsColumnModalOpen={setIsColumnModalOpen}
+        onAddColumn={onAddColumnModalOpen}
         setShowUnassigned={setShowUnassigned}
         showUnassigned={showUnassigned}
         search={
@@ -257,18 +81,16 @@ function App() {
             <Column
               column={column}
               columns={columns}
+              deleteColumn={deleteColumn}
               setColumns={setColumns}
               cards={cards}
               setCards={setCards}
-              setEditingColumn={setEditingColumn}
-              setIsColumnModalOpen={setIsColumnModalOpen}
               searchQuery={searchQuery}
-              draggedCard={draggedCard}
-              setDraggedCard={setDraggedCard}
-              onEditCard={handleEditCard}
-              onDeleteCard={handleDeleteCard}
-              setActiveColumnId={setActiveColumnId}
-              setIsCardModalOpen={setIsCardModalOpen}
+              onEditCard={onCardModalOpen}
+              onDeleteCard={deleteCard}
+              updateCard={updateCard}
+              onColumnModalOpen={onColumnModalOpen}
+              onCreatingCardModalOpen={onCreatingCardModalOpen}
             />
           );
         })}
@@ -286,13 +108,13 @@ function App() {
                   key={card.id}
                   className="bg-gray-50 p-3 rounded border border-gray-200"
                   onDragStart={(e) =>
-                    handleCardDragStart(e, card, setDraggedCard)
+                    handleCardDragStart(e, card)
                   }
                 >
                   <Card
                     card={card}
-                    onDeleteCard={handleDeleteCard}
-                    onEditCard={handleEditCard}
+                    onDeleteCard={deleteCard}
+                    onEditCard={onCardModalOpen}
                   />
                 </DragNDropWrapper>
               ))}
@@ -304,10 +126,10 @@ function App() {
       {/* Modals */}
       {isColumnModalOpen && (
         <Modal
-          onModalClose={handleColumnModalClose}
+          onModalClose={columnModalClose}
           type={"ColumnHeader"}
-          onCancel={handleColumnModalCancel}
-          onSubmitCard={handleSubmitColumn}
+          onCancel={columnModalCancel}
+          onSubmitCard={submitColumn}
           editing={editingColumn}
           titleState={columnTitleState}
         />
@@ -317,10 +139,10 @@ function App() {
         <Modal
           cardColumnIdState={cardColumnIdState}
           columns={columns}
-          onModalClose={handleCardModalClose}
+          onModalClose={cardModalClose}
           type={"Card"}
-          onCancel={handleCardModalCancel}
-          onSubmitCard={handleSubmitCard}
+          onCancel={cardModalCancel}
+          onSubmitCard={submitCard}
           editing={editingCard}
           titleState={cardTitleState}
           cardDescriptionState={cardDescriptionState}
