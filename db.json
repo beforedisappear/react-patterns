@@ -27,21 +27,21 @@
       "title": "Implement Login Feature",
       "description": "Add user authentication with JWT tokens and social login options",
       "columnId": "98ae0748-fd05-4c22-a1b0-c23871252738",
-      "order": 4
+      "order": 5
     },
     {
       "id": "card-2",
       "title": "Fix Navigation Bug",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "98ae0748-fd05-4c22-a1b0-c23871252738",
-      "order": 3
+      "order": 6
     },
     {
       "id": "card-3",
       "title": "Update Dependencies",
       "description": "Update all npm packages to latest versions and fix security issues",
       "columnId": "98ae0748-fd05-4c22-a1b0-c23871252738",
-      "order": 5
+      "order": 3
     },
     {
       "id": "card-4",
@@ -55,7 +55,7 @@
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
       "columnId": "98ae0748-fd05-4c22-a1b0-c23871252738",
-      "order": 1
+      "order": 4
     },
     {
       "id": "card-6",
@@ -97,14 +97,14 @@
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 4
+      "order": 5
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-13",
