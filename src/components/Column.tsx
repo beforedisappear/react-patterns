@@ -21,6 +21,10 @@ export default function Column(
     updateCard,
     onColumnModalOpen,
     onCreatingCardModalOpen,
+    draggedCard,
+    setDraggedCard,
+    draggedColumn,
+    setDraggedColumn,
   }: {
     column: IColumn,
     columns: IColumn[],
@@ -34,11 +38,15 @@ export default function Column(
     updateCard: (id: string, title: string, description: string, columnId: string | null, order: number) => Promise<void>
     onColumnModalOpen: (column: IColumn,) => void
     onCreatingCardModalOpen: (columnId: string) => void
+    draggedCard: ICard | null
+    setDraggedCard:  React.Dispatch<React.SetStateAction<ICard | null>>
+    draggedColumn: IColumn | null
+    setDraggedColumn:  React.Dispatch<React.SetStateAction<IColumn | null>>
   }) {
   const { dragOverColumnId, handleColumnDragOver, handleCardDragOver,
-    handleCardDrop, draggedCard, dragOverCardId, handleColumnDragStart, handleDragEnd,
+    handleCardDrop, dragOverCardId, handleColumnDragStart, handleDragEnd,
     handleColumnDrop, handleCardDragStart,
-  } = useDragAndDrop({ columns, cards, setColumns, setCards, updateCard })
+  } = useDragAndDrop({ columns, cards, setColumns, setCards, updateCard, draggedCard, setDraggedCard, draggedColumn, setDraggedColumn })
 
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
