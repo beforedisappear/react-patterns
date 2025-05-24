@@ -12,10 +12,8 @@ import {
   getFilteredCards,
   sortByOrder,
 } from "./helper.ts";
-import { useColumns } from "./hooks/useColumns.ts";
-import { useCards } from "./hooks/useCards.ts";
 import useModals from "./hooks/useModals.ts";
-import useDragAndDrop from "./hooks/useDragAndDrop.ts";
+import { useAppContext } from "./store/AppContext.ts";
 
 export interface ICard {
   id: string;
@@ -34,20 +32,16 @@ export interface IColumn {
 export const API_BASE_URL = "http://localhost:3001";
 
 function App() {
-  const [draggedCard, setDraggedCard] = useState<ICard | null>(null);
-  const [draggedColumn, setDraggedColumn] = useState<IColumn | null>(null);
-  const { cards, setCards, deleteCard, updateCard, createCard } = useCards();
 
-  const { columns, setColumns, sortedColumns, deleteColumn, updateColumn, createColumn } = useColumns({deleteCard})
+  const { dndStore, columnsCardsStore } = useAppContext()
+  const { handleCardDragStart } = dndStore();
+  const { createColumn, updateColumn, updateCard, createCard, columns, cards, deleteColumn, sortedColumns, deleteCard } = columnsCardsStore()
 
   const {
     isColumnModalOpen, submitColumn, columnModalClose, columnModalCancel, columnTitleState, editingColumn,
     isCardModalOpen, cardModalClose, cardModalCancel, onCardModalOpen, submitCard, onAddColumnModalOpen,
     cardColumnIdState, editingCard, cardTitleState, cardDescriptionState, onColumnModalOpen, onCreatingCardModalOpen,
   } = useModals({ createColumn, updateColumn, updateCard, createCard })
-
-  const { handleCardDragStart } = useDragAndDrop({
-    columns, cards, setColumns, setCards, updateCard, draggedCard, setDraggedCard, draggedColumn, setDraggedColumn })
 
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -82,22 +76,15 @@ function App() {
         columns={sortedColumns.map((column) => {
           return (
             <Column
+              key={column.id}
               column={column}
-              columns={columns}
               deleteColumn={deleteColumn}
-              setColumns={setColumns}
               cards={cards}
-              setCards={setCards}
               searchQuery={searchQuery}
               onEditCard={onCardModalOpen}
               onDeleteCard={deleteCard}
-              updateCard={updateCard}
               onColumnModalOpen={onColumnModalOpen}
               onCreatingCardModalOpen={onCreatingCardModalOpen}
-              draggedCard={draggedCard}
-              setDraggedCard={setDraggedCard}
-              draggedColumn={draggedColumn}
-              setDraggedColumn={setDraggedColumn}
             />
           );
         })}

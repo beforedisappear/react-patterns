@@ -5,48 +5,33 @@ import Card from "./Card.tsx";
 import { ICard, IColumn } from "../App.tsx";
 import { useState } from "react";
 import { getFilteredCards, sortByOrder } from "../helper.ts";
-import useDragAndDrop from "../hooks/useDragAndDrop.ts";
+import { useAppContext } from "../store/AppContext.ts";
 
 export default function Column(
   {
     column,
-    columns,
     cards,
-    setColumns,
-    setCards,
     searchQuery,
     onDeleteCard,
     onEditCard,
     deleteColumn,
-    updateCard,
     onColumnModalOpen,
     onCreatingCardModalOpen,
-    draggedCard,
-    setDraggedCard,
-    draggedColumn,
-    setDraggedColumn,
   }: {
     column: IColumn,
-    columns: IColumn[],
     deleteColumn: (id: string) => void,
     cards: ICard[],
-    setColumns: React.Dispatch<React.SetStateAction<IColumn[]>>
-    setCards: React.Dispatch<React.SetStateAction<ICard[]>>
     searchQuery: string
     onEditCard:  (card: ICard) => void
     onDeleteCard: (id: string) => void
-    updateCard: (id: string, title: string, description: string, columnId: string | null, order: number) => Promise<void>
     onColumnModalOpen: (column: IColumn,) => void
     onCreatingCardModalOpen: (columnId: string) => void
-    draggedCard: ICard | null
-    setDraggedCard:  React.Dispatch<React.SetStateAction<ICard | null>>
-    draggedColumn: IColumn | null
-    setDraggedColumn:  React.Dispatch<React.SetStateAction<IColumn | null>>
   }) {
-  const { dragOverColumnId, handleColumnDragOver, handleCardDragOver,
-    handleCardDrop, dragOverCardId, handleColumnDragStart, handleDragEnd,
-    handleColumnDrop, handleCardDragStart,
-  } = useDragAndDrop({ columns, cards, setColumns, setCards, updateCard, draggedCard, setDraggedCard, draggedColumn, setDraggedColumn })
+  const { dndStore } = useAppContext()
+
+  const {
+    handleCardDragStart, handleDragEnd, handleCardDragOver, handleColumnDragOver,
+    handleColumnDrop, dragOverCardId, handleCardDrop, dragOverColumnId, handleColumnDragStart, draggedCard } = dndStore();
 
   const [columnSearchQueries, setColumnSearchQueries] = useState<
     Record<string, string>
