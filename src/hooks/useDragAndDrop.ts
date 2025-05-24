@@ -8,10 +8,6 @@ const useDragAndDrop = (
     updateCard,
     setCards,
     setColumns,
-    draggedCard,
-    setDraggedCard,
-    draggedColumn,
-    setDraggedColumn,
   }:
   {
     columns: IColumn[],
@@ -19,11 +15,9 @@ const useDragAndDrop = (
     updateCard: (id: string, title: string, description: string, columnId: string | null, order: number) => Promise<void>
     setCards: React.Dispatch<React.SetStateAction<ICard[]>>
     setColumns: React.Dispatch<React.SetStateAction<IColumn[]>>
-    draggedCard: ICard | null
-    setDraggedCard:  React.Dispatch<React.SetStateAction<ICard | null>>
-    draggedColumn: IColumn | null
-    setDraggedColumn:  React.Dispatch<React.SetStateAction<IColumn | null>>
   }) => {
+  const [draggedCard, setDraggedCard] = useState<ICard | null>(null);
+  const [draggedColumn, setDraggedColumn] = useState<IColumn | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
 

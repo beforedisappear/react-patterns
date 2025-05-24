@@ -8,7 +8,7 @@
     {
       "id": "col3",
       "title": "Done",
-      "order": 0
+      "order": 3
     },
     {
       "id": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
@@ -18,7 +18,7 @@
     {
       "id": "98ae0748-fd05-4c22-a1b0-c23871252738",
       "title": "Todo",
-      "order": 3
+      "order": 0
     }
   ],
   "cards": [
@@ -76,35 +76,35 @@
       "title": "Setup CI/CD Pipeline1",
       "description": "Configure automated testing and deployment workflow",
       "columnId": "col2",
-      "order": 3
+      "order": 4
     },
     {
       "id": "card-9",
       "title": "Refactor CSS",
       "description": "Convert existing styles to Tailwind and improve responsiveness",
       "columnId": "col2",
-      "order": 4
+      "order": 5
     },
     {
       "id": "card-10",
       "title": "Add Error Handling",
       "description": "Implement global error boundary and error reporting",
       "columnId": "col2",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-11",
       "title": "User Settings Page",
       "description": "Create user profile and settings management interface",
       "columnId": "col2",
-      "order": 7
+      "order": 8
     },
     {
       "id": "card-12",
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 8
+      "order": 9
     },
     {
       "id": "card-13",
@@ -118,7 +118,7 @@
       "title": "Analytics Dashboard",
       "description": "Create analytics dashboard with key metrics",
       "columnId": "col3",
-      "order": 5
+      "order": 8
     },
     {
       "id": "card-15",
@@ -146,21 +146,21 @@
       "title": "User Onboarding",
       "description": "Create interactive user onboarding flow",
       "columnId": "col3",
-      "order": 6
+      "order": 7
     },
     {
       "id": "card-19",
       "title": "Payment Integration",
       "description": "Add support for multiple payment providers",
       "columnId": "col3",
-      "order": 8
+      "order": 10
     },
     {
       "id": "card-20",
       "title": "Performance Monitoring",
       "description": "Setup monitoring and alerting for key metrics",
       "columnId": "col3",
-      "order": 7
+      "order": 9
     },
     {
       "id": "7f0d2282-adf5-43ad-b5d8-ca78139a40e7",
