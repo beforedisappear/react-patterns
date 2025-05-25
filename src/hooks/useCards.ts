@@ -3,6 +3,7 @@ import { API_BASE_URL, ICard } from "../App.tsx";
 
 export const useCards = () => {
   const [cards, setCards] = useState<ICard[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     fetchCards();
@@ -58,6 +59,6 @@ export const useCards = () => {
   };
 
   return { cards, setCards,
-    deleteCard, createCard, updateCard
+    deleteCard, createCard, updateCard, searchQuery, setSearchQuery,
   };
 }

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import Search from "./components/Search.tsx";
 import Card from "./components/Card.tsx";
 import Modal from "./components/Modal.tsx";
@@ -14,6 +13,7 @@ import {
 } from "./helper.ts";
 import useModals from "./hooks/useModals.ts";
 import { useAppContext } from "./store/AppContext.ts";
+import useUnassigned from "./hooks/useUnassigned.ts";
 
 export interface ICard {
   id: string;
@@ -35,7 +35,8 @@ function App() {
 
   const { dndStore, columnsCardsStore } = useAppContext()
   const { handleCardDragStart } = dndStore();
-  const { createColumn, updateColumn, updateCard, createCard, columns, cards, deleteColumn, sortedColumns, deleteCard } = columnsCardsStore()
+  const { createColumn, updateColumn, updateCard, createCard,
+    columns, cards, deleteColumn, sortedColumns, deleteCard, searchQuery, setSearchQuery } = columnsCardsStore()
 
   const {
     isColumnModalOpen, submitColumn, columnModalClose, columnModalCancel, columnTitleState, editingColumn,
@@ -43,19 +44,7 @@ function App() {
     cardColumnIdState, editingCard, cardTitleState, cardDescriptionState, onColumnModalOpen, onCreatingCardModalOpen,
   } = useModals({ createColumn, updateColumn, updateCard, createCard })
 
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const [showUnassigned, setShowUnassigned] = useState(() => {
-    const saved = localStorage.getItem("showUnassigned");
-    return saved ? JSON.parse(saved) : false;
-  });
-
-  useEffect(() => {
-    localStorage.setItem("showUnassigned", JSON.stringify(showUnassigned));
-  }, [showUnassigned]);
-
-  const cardSearchClasses =
-    "w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500";
+  const {showUnassigned, setShowUnassigned} = useUnassigned()
 
   return (
     <MainWrapper>
@@ -68,7 +57,7 @@ function App() {
             onSearch={(e) => setSearchQuery(e.target.value)}
             id=""
             placeHolder="Search cards..."
-            className={cardSearchClasses}
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         }
       />
