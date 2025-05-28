@@ -1,4 +1,4 @@
-import { useColumnModalContext } from "../column-modal-context";
+import { useColumnModalContext } from "./column-modal-context";
 
 export const useColumnModalOpen = () => {
   const {
@@ -7,6 +7,7 @@ export const useColumnModalOpen = () => {
     selectedColumn,
     isEditingColumn,
     closeColumnModal,
+    idOpenedColumnModal,
   } = useColumnModalContext();
 
   return {
@@ -15,5 +16,6 @@ export const useColumnModalOpen = () => {
     selectedColumn,
     isEditingColumn,
     closeColumnModal,
+    idOpenedColumnModal,
   };
 };

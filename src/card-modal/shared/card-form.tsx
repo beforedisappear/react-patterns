@@ -9,7 +9,7 @@ type TaskFormProps = {
     columnId?: string;
   };
   columns: Column[];
-  isCardModalEdit: boolean;
+  isCardModalEdit?: boolean;
   formHandlers: {
     onChangeCardTitle: ChangeEventHandler<HTMLInputElement>;
     onChangeCardDescription: ChangeEventHandler<HTMLTextAreaElement>;

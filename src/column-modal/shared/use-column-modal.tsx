@@ -4,6 +4,9 @@ import { Column } from "../../hooks/types";
 export function useColumnModal() {
   const [selectedColumn, setSelectedColumn] = useState<Column | null>(null);
   const [isEditingColumn, setIsEditingColumn] = useState(false);
+  const [idOpenedColumnModal, setIdOpenedColumnModal] = useState<
+    "" | "add-column" | "update-column"
+  >("");
 
   const clickAddColumn = (columns: Column[]) => {
     const newColumn = {
@@ -13,16 +16,19 @@ export function useColumnModal() {
     };
 
     setSelectedColumn(newColumn);
+    setIdOpenedColumnModal("add-column");
   };
 
   const clickEditColumn = (column: Column) => {
     setSelectedColumn(column);
     setIsEditingColumn(true);
+    setIdOpenedColumnModal("update-column");
   };
 
   const closeColumnModal = () => {
     setSelectedColumn(null);
     setIsEditingColumn(false);
+    setIdOpenedColumnModal("");
   };
 
   return {
@@ -31,5 +37,6 @@ export function useColumnModal() {
     clickEditColumn,
     clickAddColumn,
     closeColumnModal,
+    idOpenedColumnModal,
   };
 }

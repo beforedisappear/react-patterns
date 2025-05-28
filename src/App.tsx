@@ -13,12 +13,18 @@ import { TodoLayout } from "./components/todo-layout";
 import { Input } from "./components/input";
 import { InputVariant } from "./hooks/types";
 import { useCards } from "./hooks/use-cards";
-import { CardModalProvider } from "./card-modal/components/card-modal-provider";
-import { useCardModalOpen } from "./card-modal/hooks/use-card-modal-open";
-import { CardModal } from "./card-modal/card-modal";
-import { ColumnModal } from "./column-modal/column-modal";
-import { ColumnModalProvider } from "./column-modal/column-modal-provider";
-import { useColumnModalOpen } from "./column-modal/hooks/use-column-modal-open";
+import {
+  AddCardModal,
+  UpdateCardModal,
+  useCardModalOpen,
+  CardModalProvider,
+} from "./card-modal";
+import {
+  AddColumnModal,
+  UpdateColumnModal,
+  ColumnModalProvider,
+  useColumnModalOpen,
+} from "./column-modal";
 
 const AppContent = () => {
   const { columns, addColumn, deleteColumn, updateColumn, moveColumn } =
@@ -158,13 +164,11 @@ const AppContent = () => {
         )}
       </TodoLayout>
 
-      <ColumnModal addColumn={addColumn} updateColumn={updateColumn} />
+      <AddColumnModal addColumn={addColumn} />
+      <UpdateColumnModal updateColumn={updateColumn} />
 
-      <CardModal
-        columns={columns}
-        createCard={createCard}
-        updateCard={updateCard}
-      />
+      <AddCardModal createCard={createCard} columns={columns} />
+      <UpdateCardModal updateCard={updateCard} columns={columns} />
     </>
   );
 };
