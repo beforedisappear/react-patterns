@@ -1,29 +1,25 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Card } from "./types";
-import { API_BASE_URL } from "../constants";
+import { useCardspiContext } from "./cards-api-context";
 
 export function useCards() {
   const [cards, setCards] = useState<Card[]>([]);
+  const api = useCardspiContext();
 
-  const fetchCards = async () => {
-    const response = await fetch(`${API_BASE_URL}/cards`);
-    const data = await response.json();
+  const fetchCards = useCallback(async () => {
+    const data = await api.fetchCards();
     setCards(data);
-  };
+  }, [api]);
 
   useEffect(() => {
     fetchCards();
-  }, []);
+  }, [fetchCards]);
 
   const createCard = async (card: Omit<Card, "id">) => {
     const newCard = { ...card, id: crypto.randomUUID() };
 
     try {
-      await fetch(`${API_BASE_URL}/cards`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newCard),
-      });
+      await api.createCard(newCard);
       setCards([...cards, newCard]);
     } catch (error) {
       console.error(error);
@@ -31,17 +27,12 @@ export function useCards() {
   };
 
   const deleteCard = async (cardId: string) => {
-    await fetch(`${API_BASE_URL}/cards/${cardId}`, { method: "DELETE" });
+    await api.deleteCard(cardId);
     setCards(cards.filter((card) => card.id !== cardId));
   };
 
   const updateCard = async (card: Card) => {
-    const response = await fetch(`${API_BASE_URL}/cards/${card.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(card),
-    });
-    const updatedCard = await response.json();
+    const updatedCard = await api.updateCard(card);
 
     setCards(
       cards.map((card) => (card.id === updatedCard.id ? updatedCard : card)),
@@ -76,7 +67,7 @@ export function useCards() {
                 card.id !== draggedCard.id,
             )
             .map((card) =>
-              updateCard({
+              api.updateCard({
                 columnId: card.columnId,
                 description: card.description,
                 id: card.id,

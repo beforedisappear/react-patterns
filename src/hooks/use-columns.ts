@@ -1,28 +1,23 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Column } from "./types";
-
-const API_BASE_URL = "http://localhost:3001";
+import { useColumnApiContext } from "./columns-api-context";
 
 export function useColumns() {
   const [columns, setColumns] = useState<Column[]>([]);
+  const api = useColumnApiContext();
 
-  const fetchColumns = async () => {
-    const response = await fetch(`${API_BASE_URL}/columns`);
-    const data = await response.json();
+  const fetchColumns = useCallback(async () => {
+    const data = await api.fetchColumns();
     setColumns(data);
-  };
+  }, [api]);
 
   useEffect(() => {
     fetchColumns();
-  }, []);
+  }, [fetchColumns]);
 
   const addColumn = async (column: Column) => {
     try {
-      await fetch(`${API_BASE_URL}/columns`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(column),
-      });
+      await api.addColumn(column);
       setColumns([...columns, column]);
     } catch (error) {
       console.error(error);
@@ -31,7 +26,8 @@ export function useColumns() {
 
   const deleteColumn = async (columnId: string) => {
     try {
-      await fetch(`${API_BASE_URL}/columns/${columnId}`, { method: "DELETE" });
+      await api.deleteColumn(columnId);
+
       setColumns((prev) => [
         ...prev.filter((column) => column.id !== columnId),
       ]);
@@ -41,13 +37,7 @@ export function useColumns() {
   };
 
   const updateColumn = async (column: Column) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${column.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: column.title, order: column.order }),
-    });
-
-    const updatedColumn: Column = await response.json();
+    const updatedColumn: Column = await api.updateColumn(column);
 
     setColumns(
       columns.map((col) => (col.id === updatedColumn.id ? updatedColumn : col)),
@@ -74,15 +64,7 @@ export function useColumns() {
     setColumns(updatedColumns);
 
     // Update all columns in the backend
-    await Promise.all(
-      updatedColumns.map((col) =>
-        fetch(`${API_BASE_URL}/columns/${col.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order: col.order }),
-        }),
-      ),
-    );
+    await Promise.all(updatedColumns.map((col) => api.updateColumn(col)));
   };
 
   return {
