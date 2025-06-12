@@ -99,7 +99,7 @@ export function UsersListSelect({
   );
 }
 
-function UsersList() {
+export function Layout() {
   const [users, setUsers] = useState<User[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -299,5 +299,3 @@ function UsersList() {
     </div>
   );
 }
-
-export default UsersList;

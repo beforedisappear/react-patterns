@@ -1,5 +1,5 @@
 import { Board } from "@/modules/board";
-import UsersList from "@/modules/users/users-list";
+import { Users } from "@/modules/users";
 import { createBrowserRouter, redirect } from "react-router";
 import { Layout } from "./components/layout";
 
@@ -18,7 +18,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/users",
-        element: <UsersList />,
+        element: <Users />,
       },
     ],
   },
