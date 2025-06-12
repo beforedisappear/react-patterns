@@ -33,7 +33,6 @@ export function useGlobalEventEmmiter<K extends keyof GlobalEvents>(
   callback: (data: GlobalEvents[K]) => void,
 ) {
   useEffect(() => {
-    // console.log("useGlobalEventEmmiter", event, callback);
     globalEventEmmiter.on(event, callback);
     return () => {
       globalEventEmmiter.off(event, callback);

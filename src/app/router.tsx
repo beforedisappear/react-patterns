@@ -3,14 +3,10 @@ import UsersList from "@/modules/users/users-list";
 import { createBrowserRouter, redirect } from "react-router";
 import { Layout } from "./components/layout";
 
-const Root = () => {
-  return <Layout />;
-};
-
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Root />,
+    element: <Layout />,
     children: [
       {
         index: true,
