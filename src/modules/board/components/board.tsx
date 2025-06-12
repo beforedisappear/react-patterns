@@ -14,7 +14,7 @@ import {
   StaticCardsList,
   UnassignedCard,
   DraggableCardsList,
-} from "@/modules/card";
+} from "@/entities/card";
 import {
   useColumnDrag,
   useColumns,
@@ -24,13 +24,13 @@ import {
   Columns,
   ColumnActions,
   ColumnHeader,
-} from "@/modules/column";
+} from "@/entities/column";
 import {
   CreateCardModal,
   CreateColumnModal,
   UpdateCardModal,
   UpdateColumnModal,
-} from "@/modules/modals";
+} from "@/features/modals";
 import { sortByOrder } from "@/shared/utils/sort-by-order";
 import { globalEventEmmiter } from "@/interfaces/event-emmiter";
 
