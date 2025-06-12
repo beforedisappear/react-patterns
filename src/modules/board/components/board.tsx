@@ -30,10 +30,9 @@ import {
   CreateColumnModal,
   UpdateCardModal,
   UpdateColumnModal,
-  useCardModalOpen,
-  useColumnModalOpen,
 } from "@/modules/modals";
 import { sortByOrder } from "@/shared/utils/sort-by-order";
+import { globalEventEmmiter } from "@/interfaces/event-emmiter";
 
 export function Board() {
   const { columns, createColumn, updateColumn, deleteColumn, reorderColumns } =
@@ -56,13 +55,30 @@ export function Board() {
 
   const { showUnassigned, toggleUnassignedColumn } = useShowUnassigned();
 
-  const { openCardModal, editCard } = useCardModalOpen();
-  const { openColumnModal, editColumn } = useColumnModalOpen();
-
   const handleDragEnd = () => {
     columnDrag.dragEnd();
     cardDrag.dragEnd();
   };
+
+  const handleCreateCardModalOpen = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "createCardModal",
+  );
+
+  const handleEditCardModalOpen = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "editCardModal",
+  );
+
+  const handleCreateColumnModalOpen = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "createColumnModal",
+  );
+
+  const handleEditColumnModalOpen = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "editColumnModal",
+  );
 
   return (
     <Root>
@@ -70,7 +86,7 @@ export function Board() {
         headerActions={
           <HeaderActions
             showUnassigned={showUnassigned}
-            onCreateColumn={openColumnModal}
+            onCreateColumn={handleCreateColumnModalOpen}
             toggleUnassignedColumn={toggleUnassignedColumn}
           />
         }
@@ -98,7 +114,7 @@ export function Board() {
                       deleteColumn(column.id);
                       resetCardsColumn(column.id);
                     }}
-                    onEditColumn={() => editColumn(column)}
+                    onEditColumn={() => handleEditColumnModalOpen(column)}
                   />
                 }
               />
@@ -127,7 +143,7 @@ export function Board() {
                     }
                     cardActions={
                       <CardActions
-                        onEditCard={() => editCard(card)}
+                        onEditCard={() => handleEditCardModalOpen(card)}
                         onDeleteCard={() => deleteCard(card.id)}
                       />
                     }
@@ -146,7 +162,9 @@ export function Board() {
               />
             )}
             addCardButton={
-              <AddCardButton onCreateCard={() => openCardModal(column.id)} />
+              <AddCardButton
+                onCreateCard={() => handleCreateCardModalOpen(column.id)}
+              />
             }
             dragHandlers={{
               onDragStart: columnDrag.dragStart,
@@ -183,7 +201,7 @@ export function Board() {
                       }
                       cardActions={
                         <CardActions
-                          onEditCard={() => editCard(card)}
+                          onEditCard={() => handleEditCardModalOpen(card)}
                           onDeleteCard={() => deleteCard(card.id)}
                         />
                       }

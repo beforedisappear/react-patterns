@@ -1,7 +1,8 @@
-import { useModalsContext } from "../../hooks/modals-context";
 import { CardModalView } from "../common/card-modal-view";
+import { useCardModal } from "../common/use-card-modal";
 import { CreateCardForm } from "./create-card-form";
 import { useCreateCardForm } from "./use-create-card-form";
+import { useGlobalEventEmmiter } from "@/interfaces/event-emmiter";
 
 export function CreateCardModal({
   createCard,
@@ -12,25 +13,31 @@ export function CreateCardModal({
     description: string,
   ) => Promise<void>;
 }) {
-  const { activeColumnId, isCreateCardModalOpen, closeCreateCardModal } =
-    useModalsContext();
+  const {
+    activeColumnId,
+    isCreateModalOpen,
+    openCreateModal,
+    closeCreateModal,
+  } = useCardModal();
+
+  useGlobalEventEmmiter("createCardModal", openCreateModal);
 
   const { formData, handleChange, cardFormSubmit } = useCreateCardForm({
     activeColumnId: activeColumnId!,
     createCard,
-    onSubmit: closeCreateCardModal,
+    onSubmit: closeCreateModal,
   });
 
-  if (!isCreateCardModalOpen) return null;
+  if (!isCreateModalOpen) return null;
 
   return (
-    <CardModalView title={"Create Card"} closeCardModal={closeCreateCardModal}>
+    <CardModalView title={"Create Card"} closeCardModal={closeCreateModal}>
       <CreateCardForm
         submitText={"Create"}
         formData={formData}
         formSubmit={cardFormSubmit}
         handleChange={handleChange}
-        onCancel={closeCreateCardModal}
+        onCancel={closeCreateModal}
       />
     </CardModalView>
   );

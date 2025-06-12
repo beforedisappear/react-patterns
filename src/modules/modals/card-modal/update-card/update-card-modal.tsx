@@ -2,7 +2,8 @@ import { Column } from "../../shared/types";
 import { UpdateCardForm } from "./update-card-form";
 import { CardModalView } from "../common/card-modal-view";
 import { useUpdateCardForm } from "./use-update-card-form";
-import { useModalsContext } from "../../hooks/modals-context";
+import { useCardModal } from "../common/use-card-modal";
+import { useGlobalEventEmmiter } from "@/interfaces/event-emmiter";
 
 export function UpdateCardModal({
   columns,
@@ -17,26 +18,28 @@ export function UpdateCardModal({
     order: number,
   ) => Promise<void>;
 }) {
-  const { editingCard, isEditCardModalOpen, closeEditCardModal } =
-    useModalsContext();
+  const { editingCard, isEditModalOpen, openEditModal, closeEditModal } =
+    useCardModal();
+
+  useGlobalEventEmmiter("editCardModal", openEditModal);
 
   const { formData, handleChange, cardFormSubmit } = useUpdateCardForm({
     editingCard: editingCard!,
     updateCard,
-    onSubmit: closeEditCardModal,
+    onSubmit: closeEditModal,
   });
 
-  if (!isEditCardModalOpen) return null;
+  if (!isEditModalOpen) return null;
 
   return (
-    <CardModalView title={"Update Card"} closeCardModal={closeEditCardModal}>
+    <CardModalView title={"Update Card"} closeCardModal={closeEditModal}>
       <UpdateCardForm
         submitText="Update"
         formData={formData}
         columns={columns}
         formSubmit={cardFormSubmit}
         handleChange={handleChange}
-        onCancel={closeEditCardModal}
+        onCancel={closeEditModal}
       />
     </CardModalView>
   );
