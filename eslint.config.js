@@ -3,6 +3,7 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
+import boundaries from "eslint-plugin-boundaries";
 
 export default tseslint.config(
   { ignores: ["dist"] },
@@ -22,6 +23,81 @@ export default tseslint.config(
       "react-refresh/only-export-components": [
         "warn",
         { allowConstantExport: true },
+      ],
+    },
+  },
+  {
+    plugins: { boundaries },
+    settings: {
+      "boundaries/elements": [
+        {
+          type: "router",
+          pattern: "router",
+        },
+        {
+          type: "modules",
+          pattern: "modules/*",
+          capture: ["module"],
+        },
+        {
+          type: "interfaces",
+          pattern: "interfaces/*",
+        },
+        {
+          type: "shared",
+          pattern: "shared",
+        },
+      ],
+      "import/resolver": {
+        typescript: {
+          alwaysTryTypes: true,
+        },
+      },
+    },
+    rules: {
+      "boundaries/entry-point": [
+        2,
+        {
+          default: "disallow",
+          rules: [
+            {
+              target: ["router", "modules"],
+              allow: "index.ts",
+            },
+            {
+              target: ["shared", "interfaces"],
+              allow: "*",
+            },
+          ],
+        },
+      ],
+      "boundaries/element-types": [
+        2,
+        {
+          default: "allow",
+          rules: [
+            {
+              from: "router",
+              disallow: ["interfaces", "shared"],
+            },
+            {
+              from: "modules",
+              disallow: ["router"],
+            },
+            {
+              from: ["modules"],
+              message: "Module must not import other module",
+              disallow: [
+                [
+                  "modules",
+                  {
+                    module: "!${module}",
+                  },
+                ],
+              ],
+            },
+          ],
+        },
       ],
     },
   },
