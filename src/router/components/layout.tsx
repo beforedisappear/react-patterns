@@ -6,8 +6,7 @@ import {
   CreateCardModal,
   UpdateCardModal,
 } from "@/modules/modals";
-import { useColumns } from "@/modules/column";
-import { useCards } from "@/modules/card";
+import { useColumns, useCards } from "@/modules/board";
 
 export const Layout = () => {
   const { columns, createColumn, updateColumn } = useColumns({

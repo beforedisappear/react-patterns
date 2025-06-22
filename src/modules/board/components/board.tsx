@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Header } from "./header";
+import { Root } from "@/shared/ui/root";
+import { HeaderLayout } from "@/shared/ui/header-layout";
 import { HeaderActions } from "./header-actions";
 import { HeaderSearch } from "./header-search";
-import { Root } from "./root";
 import {
   useCardDrag,
   useCards,
@@ -14,7 +14,7 @@ import {
   StaticCardsList,
   UnassignedCard,
   DraggableCardsList,
-} from "@/modules/card";
+} from "../card";
 import {
   useColumnDrag,
   useColumns,
@@ -24,18 +24,18 @@ import {
   Columns,
   ColumnActions,
   ColumnHeader,
-} from "@/modules/column";
+} from "../column";
 import { sortByOrder } from "@/shared/utils/sort-by-order";
 import { globalEventEmmiter } from "@/interfaces/event-emmiter";
 
 export function Board() {
-  const { columns, deleteColumn, reorderColumns } = useColumns();
+  const [searchQuery, setSearchQuery] = useState("");
+  const handleCardSearch = (query: string) => setSearchQuery(query);
+
   const { cards, updateCard, deleteCard, updateCardsColumn, resetCardsColumn } =
     useCards();
-
-  const [searchQuery, setSearchQuery] = useState("");
-
   const { filteredCards, getColumnCards } = useCardsFilter(cards, searchQuery);
+  const { columns, deleteColumn, reorderColumns } = useColumns();
 
   const columnDrag = useColumnDrag(reorderColumns);
   const cardDrag = useCardDrag(updateCard, updateCardsColumn);
@@ -69,7 +69,7 @@ export function Board() {
 
   return (
     <Root>
-      <Header
+      <HeaderLayout
         headerActions={
           <HeaderActions
             showUnassigned={showUnassigned}
@@ -78,10 +78,7 @@ export function Board() {
           />
         }
         headerSearch={
-          <HeaderSearch
-            searchQuery={searchQuery}
-            setSearchQuery={setSearchQuery}
-          />
+          <HeaderSearch searchQuery={searchQuery} onSearch={handleCardSearch} />
         }
       />
 

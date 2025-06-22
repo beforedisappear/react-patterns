@@ -42,10 +42,6 @@ export default tseslint.config(
           pattern: "router",
         },
         {
-          type: "shared",
-          pattern: "shared/*",
-        },
-        {
           type: "modules",
           pattern: "modules/*",
           capture: ["module"],
@@ -53,6 +49,10 @@ export default tseslint.config(
         {
           type: "interfaces",
           pattern: "interfaces/*",
+        },
+        {
+          type: "shared",
+          pattern: "shared/*",
         },
       ],
       "import/resolver": {
@@ -72,7 +72,7 @@ export default tseslint.config(
               allow: "index.ts",
             },
             {
-              target: ["interfaces", "shared", "app"],
+              target: ["interfaces", "shared"],
               allow: "*",
             },
           ],
@@ -85,11 +85,11 @@ export default tseslint.config(
           rules: [
             {
               from: ["interfaces"],
-              disallow: ["app", "modules"],
+              disallow: ["router", "modules"],
             },
             {
               from: ["modules"],
-              disallow: ["app"],
+              disallow: ["router"],
             },
             {
               from: ["modules"],
