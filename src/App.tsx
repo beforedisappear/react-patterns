@@ -1,6 +1,5 @@
 import Search from "./components/Search.tsx";
 import Card from "./components/Card.tsx";
-import Modal from "./components/Modal.tsx";
 import Header from "./components/Header.tsx";
 import ColumnsWrapper from "./components/ColumnsWrapper.tsx";
 import DragNDropWrapper from "./components/DragNDropWrapper.tsx";
@@ -11,9 +10,14 @@ import {
   getFilteredCards,
   sortByOrder,
 } from "./helper.ts";
-import useModals from "./hooks/useModals.ts";
 import { useAppContext } from "./store/AppContext.ts";
 import useUnassigned from "./hooks/useUnassigned.ts";
+import useModalOpen from "./hooks/useModalOpen.ts";
+import ModalAddCard from "./components/modal/modalAddCard/ModalAddCard.tsx";
+import ModalUpdateCard from "./components/modal/modalUpdateCard/ModalUpdateCard.tsx";
+import ModalAddColumn from "./components/modal/modalAddColumn/ModalAddColumn.tsx";
+import ModalUpdateColumn from "./components/modal/modalUpdateColumn/ModalUpdateColumn.tsx";
+import { ModalType } from "./components/modal/consts.ts";
 
 export interface ICard {
   id: string;
@@ -39,17 +43,17 @@ function App() {
     columns, cards, deleteColumn, sortedColumns, deleteCard, searchQuery, setSearchQuery } = columnsCardsStore()
 
   const {
-    isColumnModalOpen, submitColumn, columnModalClose, columnModalCancel, columnTitleState, editingColumn,
-    isCardModalOpen, cardModalClose, cardModalCancel, onCardModalOpen, submitCard, onAddColumnModalOpen,
-    cardColumnIdState, editingCard, cardTitleState, cardDescriptionState, onColumnModalOpen, onCreatingCardModalOpen,
-  } = useModals({ createColumn, updateColumn, updateCard, createCard })
+    isModalOpen, modalType,
+    editingCard, cardColumnId, editingColumn,
+    activeColumnId, onModalClose, onModalOpen,
+  } = useModalOpen()
 
   const {showUnassigned, setShowUnassigned} = useUnassigned()
 
   return (
     <MainWrapper>
       <Header
-        onAddColumn={onAddColumnModalOpen}
+        onAddColumn={onModalOpen}
         setShowUnassigned={setShowUnassigned}
         showUnassigned={showUnassigned}
         search={
@@ -70,10 +74,10 @@ function App() {
               deleteColumn={deleteColumn}
               cards={cards}
               searchQuery={searchQuery}
-              onEditCard={onCardModalOpen}
+              onEditCard={onModalOpen}
               onDeleteCard={deleteCard}
-              onColumnModalOpen={onColumnModalOpen}
-              onCreatingCardModalOpen={onCreatingCardModalOpen}
+              onEditColumn={onModalOpen}
+              onCreatingCardModalOpen={onModalOpen}
             />
           );
         })}
@@ -97,7 +101,7 @@ function App() {
                   <Card
                     card={card}
                     onDeleteCard={deleteCard}
-                    onEditCard={onCardModalOpen}
+                    onEditCard={onModalOpen}
                   />
                 </DragNDropWrapper>
               ))}
@@ -107,28 +111,35 @@ function App() {
       />
 
       {/* Modals */}
-      {isColumnModalOpen && (
-        <Modal
-          onModalClose={columnModalClose}
-          type={"ColumnHeader"}
-          onCancel={columnModalCancel}
-          onSubmitCard={submitColumn}
-          editing={editingColumn}
-          titleState={columnTitleState}
+      {isModalOpen && modalType === ModalType.MODAL_EDIT_COLUMN && (
+        <ModalUpdateColumn
+          editingColumn={editingColumn}
+          updateColumn={updateColumn}
+          onModalClose={onModalClose}
         />
       )}
 
-      {isCardModalOpen && (
-        <Modal
-          cardColumnIdState={cardColumnIdState}
-          columns={columns}
-          onModalClose={cardModalClose}
-          type={"Card"}
-          onCancel={cardModalCancel}
-          onSubmitCard={submitCard}
-          editing={editingCard}
-          titleState={cardTitleState}
-          cardDescriptionState={cardDescriptionState}
+      {isModalOpen && modalType === ModalType.MODAL_ADD_COLUMN && (
+        <ModalAddColumn
+          createColumn={createColumn}
+          onModalClose={onModalClose}
+        />
+      )}
+
+      {isModalOpen && modalType === ModalType.MODAL_ADD_CARD && (
+        <ModalAddCard
+          createCard={createCard}
+          activeColumnId={activeColumnId}
+          onModalClose={onModalClose}
+        />
+      )}
+      {isModalOpen && modalType === ModalType.MODAL_EDIT_CARD && (
+        <ModalUpdateCard
+          activeColumnId={activeColumnId}
+          onModalClose={onModalClose}
+          updateCard={updateCard}
+          editingCard={editingCard}
+          cardColumnId={cardColumnId}
         />
       )}
     </MainWrapper>

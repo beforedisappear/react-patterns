@@ -1,4 +1,4 @@
-import { ICard, IColumn } from "../App.tsx";
+import { ICard, IColumn } from "../../App.tsx";
 
 export default function Modal(
 {
@@ -16,7 +16,7 @@ export default function Modal(
   columns?: IColumn[] | []
   onSubmitCard: (e: React.FormEvent<HTMLFormElement>) => void;
   cardColumnIdState?:  [string, React.Dispatch<React.SetStateAction<string>>];
-  type: 'Card' | 'ColumnHeader';
+  type: 'Card' | 'Column';
   editing?: ICard | IColumn | null,
   onModalClose: () => void
   onCancel: () => void

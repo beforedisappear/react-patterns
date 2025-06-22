@@ -27,14 +27,14 @@
       "title": "Implement Login Feature",
       "description": "Add user authentication with JWT tokens and social login options",
       "columnId": "98ae0748-fd05-4c22-a1b0-c23871252738",
-      "order": 6
+      "order": 5
     },
     {
       "id": "card-2",
       "title": "Fix Navigation Bug",
       "description": "Menu items not highlighting correctly in mobile view",
       "columnId": "98ae0748-fd05-4c22-a1b0-c23871252738",
-      "order": 7
+      "order": 11
     },
     {
       "id": "card-3",
@@ -55,7 +55,7 @@
       "title": "Implement Dark Mode",
       "description": "Add system-wide dark theme support with user preference",
       "columnId": "98ae0748-fd05-4c22-a1b0-c23871252738",
-      "order": 5
+      "order": 6
     },
     {
       "id": "card-6",
@@ -104,7 +104,7 @@
       "title": "Email Integration",
       "description": "Setup email notifications for important events",
       "columnId": "col2",
-      "order": 9
+      "order": 10
     },
     {
       "id": "card-13",
@@ -168,6 +168,13 @@
       "title": "",
       "description": "",
       "order": 0
+    },
+    {
+      "id": "16670822-4cb5-4b75-9db5-e3668bda449c",
+      "columnId": "98ae0748-fd05-4c22-a1b0-c23871252738",
+      "title": "New modal added",
+      "description": "added ModalAddCard component",
+      "order": 10
     }
   ],
   "users": [

@@ -1,3 +1,6 @@
+import { ICard, IColumn } from "../App.tsx";
+import { ModalType } from "./modal/consts.ts";
+
 export default function Header(
   {
     onAddColumn,
@@ -6,7 +9,12 @@ export default function Header(
     search,
   }:
   {
-    onAddColumn: () => void
+    onAddColumn:  ({ card, column, columnId }: {
+      card?: ICard
+      column?: IColumn
+      columnId?: string
+      modalType: string
+    }) => void
     setShowUnassigned:  (value: React.SetStateAction<boolean>) => void;
     showUnassigned: boolean;
     search: React.ReactNode;
@@ -15,7 +23,7 @@ export default function Header(
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">
         <button
-          onClick={onAddColumn}
+          onClick={() => onAddColumn({modalType: ModalType.MODAL_ADD_COLUMN})}
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Add Column
