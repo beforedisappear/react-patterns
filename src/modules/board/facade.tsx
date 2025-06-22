@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Root } from "@/shared/ui/root";
 import { HeaderLayout } from "@/shared/ui/header-layout";
-import { HeaderActions } from "./header-actions";
-import { HeaderSearch } from "./header-search";
+import { HeaderActions } from "./components/header-actions";
+import { HeaderSearch } from "./components/header-search";
 import {
   useCardDrag,
   useCards,
@@ -14,7 +14,7 @@ import {
   StaticCardsList,
   UnassignedCard,
   DraggableCardsList,
-} from "../card";
+} from "./card";
 import {
   useColumnDrag,
   useColumns,
@@ -24,11 +24,11 @@ import {
   Columns,
   ColumnActions,
   ColumnHeader,
-} from "../column";
+} from "./column";
 import { sortByOrder } from "@/shared/utils/sort-by-order";
 import { globalEventEmmiter } from "@/interfaces/event-emmiter";
 
-export function Board() {
+export function Facade() {
   const [searchQuery, setSearchQuery] = useState("");
   const handleCardSearch = (query: string) => setSearchQuery(query);
 

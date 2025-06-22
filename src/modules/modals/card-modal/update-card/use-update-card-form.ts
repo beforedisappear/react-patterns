@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Card } from "../../shared/types";
+import { type Card } from "../../shared/types";
 import { useFormData } from "../common/use-form-data";
 
 export type FormElement =

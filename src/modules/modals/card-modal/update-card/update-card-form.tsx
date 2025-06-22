@@ -32,6 +32,7 @@ export function UpdateCardForm({
             name="title"
             value={formData.title}
             onChange={handleChange}
+            isAutoFocus
           />
 
           <TextAreaField

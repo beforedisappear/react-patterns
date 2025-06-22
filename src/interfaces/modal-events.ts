@@ -12,9 +12,18 @@ type Column = {
   order: number;
 };
 
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+};
+
 export type ModalEvents = {
   createCardModal: string;
   editCardModal: Card;
   createColumnModal: void;
   editColumnModal: Column;
+  createUserModal: void;
+  editUserModal: User;
 };

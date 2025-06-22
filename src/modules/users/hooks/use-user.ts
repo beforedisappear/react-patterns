@@ -1,5 +1,5 @@
+import { useEffect, useSyncExternalStore } from "react";
 import { API_BASE_URL } from "@/shared/utils/constants";
-import { useEffect, useState } from "react";
 
 export type User = {
   id: string;
@@ -8,47 +8,56 @@ export type User = {
   role: string;
 };
 
-export function useUser({ searchQuery }: { searchQuery: string }) {
-  const [users, setUsers] = useState<User[]>([]);
-  const [editingUser, setEditingUser] = useState<User | null>(null);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState("");
+const userStore = {
+  values: [] as User[],
+  getSnapshot() {
+    return userStore.values;
+  },
+
+  listeners: [] as (() => void)[],
+  subscribe(callback: () => void): () => void {
+    userStore.listeners.push(callback);
+    return () => {
+      userStore.listeners = userStore.listeners.filter(
+        (listener) => listener !== callback,
+      );
+    };
+  },
+
+  setUsers(users: User[]) {
+    userStore.values = users;
+    userStore.listeners.forEach((listener) => listener());
+  },
+};
+
+export function useUser({
+  searchQuery,
+  shouldFetch = true,
+}: {
+  searchQuery: string;
+  shouldFetch?: boolean;
+}) {
+  const users = useSyncExternalStore(
+    userStore.subscribe,
+    userStore.getSnapshot,
+  );
 
   useEffect(() => {
-    if (editingUser) {
-      setName(editingUser.name);
-      setEmail(editingUser.email);
-      setRole(editingUser.role);
-    } else {
-      setName("");
-      setEmail("");
-      setRole("");
-    }
-  }, [editingUser]);
-
-  useEffect(() => {
+    if (!shouldFetch || users.length > 0) return;
     fetchUsers();
-  }, []);
-
-  const resetForm = () => {
-    setEditingUser(null);
-    setName("");
-    setEmail("");
-    setRole("");
-  };
+  }, [shouldFetch, users.length]);
 
   const fetchUsers = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/users`);
       const data = await response.json();
-      setUsers(data);
+      userStore.setUsers(data);
     } catch (error) {
       console.error("Error fetching users:", error);
     }
   };
 
-  const handleCreateUser = async () => {
+  const createUser = async (name: string, email: string, role: string) => {
     try {
       const response = await fetch(`${API_BASE_URL}/users`, {
         method: "POST",
@@ -56,37 +65,37 @@ export function useUser({ searchQuery }: { searchQuery: string }) {
         body: JSON.stringify({ name, email, role }),
       });
       const newUser = await response.json();
-      setUsers([...users, newUser]);
-      setIsModalOpen(false);
-      resetForm();
+      userStore.setUsers([...users, newUser]);
     } catch (error) {
       console.error("Error creating user:", error);
     }
   };
 
-  const handleUpdateUser = async () => {
-    if (!editingUser) return;
+  const updateUser = async (
+    id: string,
+    name: string,
+    email: string,
+    role: string,
+  ) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/users/${editingUser.id}`, {
+      const response = await fetch(`${API_BASE_URL}/users/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, role }),
       });
       const updatedUser = await response.json();
-      setUsers(
-        users.map((user) => (user.id === editingUser.id ? updatedUser : user)),
+      userStore.setUsers(
+        users.map((user) => (user.id === id ? updatedUser : user)),
       );
-      setIsModalOpen(false);
-      resetForm();
     } catch (error) {
       console.error("Error updating user:", error);
     }
   };
 
-  const handleDeleteUser = async (id: string) => {
+  const deleteUser = async (id: string) => {
     try {
       await fetch(`${API_BASE_URL}/users/${id}`, { method: "DELETE" });
-      setUsers(users.filter((user) => user.id !== id));
+      userStore.setUsers(users.filter((user) => user.id !== id));
     } catch (error) {
       console.error("Error deleting user:", error);
     }
@@ -101,8 +110,8 @@ export function useUser({ searchQuery }: { searchQuery: string }) {
 
   return {
     filteredUsers,
-    handleCreateUser,
-    handleUpdateUser,
-    handleDeleteUser,
+    createUser,
+    updateUser,
+    deleteUser,
   };
 }

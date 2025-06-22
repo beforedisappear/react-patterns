@@ -1,1 +1,2 @@
-export { Layout as Users } from "./layout";
+export { Facade as Users } from "./facade";
+export { useUser } from "./hooks/use-user";

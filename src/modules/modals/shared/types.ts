@@ -11,3 +11,10 @@ export type Column = {
   title: string;
   order: number;
 };
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+};

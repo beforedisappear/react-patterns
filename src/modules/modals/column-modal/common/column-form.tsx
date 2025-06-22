@@ -25,6 +25,7 @@ export function ColumnForm({
           name="title"
           value={formData.title}
           onChange={handleChange}
+          isAutoFocus
         />
       }
       formActions={

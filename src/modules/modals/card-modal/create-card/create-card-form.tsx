@@ -28,6 +28,7 @@ export function CreateCardForm({
             name="title"
             value={formData.title}
             onChange={handleChange}
+            isAutoFocus
           />
           <TextAreaField
             label="Description"
