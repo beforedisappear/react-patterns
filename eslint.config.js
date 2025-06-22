@@ -38,8 +38,8 @@ export default tseslint.config(
     settings: {
       "boundaries/elements": [
         {
-          type: "app",
-          pattern: "app",
+          type: "router",
+          pattern: "router",
         },
         {
           type: "shared",

@@ -14,7 +14,7 @@ import {
   StaticCardsList,
   UnassignedCard,
   DraggableCardsList,
-} from "@/entities/card";
+} from "@/modules/card";
 import {
   useColumnDrag,
   useColumns,
@@ -24,27 +24,14 @@ import {
   Columns,
   ColumnActions,
   ColumnHeader,
-} from "@/entities/column";
-import {
-  CreateCardModal,
-  CreateColumnModal,
-  UpdateCardModal,
-  UpdateColumnModal,
-} from "@/features/modals";
+} from "@/modules/column";
 import { sortByOrder } from "@/shared/utils/sort-by-order";
 import { globalEventEmmiter } from "@/interfaces/event-emmiter";
 
 export function Board() {
-  const { columns, createColumn, updateColumn, deleteColumn, reorderColumns } =
-    useColumns();
-  const {
-    cards,
-    createCard,
-    updateCard,
-    deleteCard,
-    updateCardsColumn,
-    resetCardsColumn,
-  } = useCards();
+  const { columns, deleteColumn, reorderColumns } = useColumns();
+  const { cards, updateCard, deleteCard, updateCardsColumn, resetCardsColumn } =
+    useCards();
 
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -213,11 +200,6 @@ export function Board() {
           )
         }
       />
-
-      <CreateColumnModal createColumn={createColumn} />
-      <UpdateColumnModal updateColumn={updateColumn} />
-      <CreateCardModal createCard={createCard} />
-      <UpdateCardModal columns={columns} updateCard={updateCard} />
     </Root>
   );
 }

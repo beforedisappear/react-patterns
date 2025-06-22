@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { API_BASE_URL } from "@/shared/utils/constants";
 
 export interface Column {
@@ -7,18 +7,44 @@ export interface Column {
   order: number;
 }
 
-export function useColumns() {
-  const [columns, setColumns] = useState<Column[]>([]);
+const columnsStore = {
+  values: [] as Column[],
+  getSnapshot() {
+    return columnsStore.values;
+  },
+
+  listeners: [] as (() => void)[],
+  subscribe(callback: () => void): () => void {
+    columnsStore.listeners.push(callback);
+    return () => {
+      columnsStore.listeners = columnsStore.listeners.filter(
+        (listener) => listener !== callback,
+      );
+    };
+  },
+
+  setColumns(columns: Column[]) {
+    columnsStore.values = columns;
+    columnsStore.listeners.forEach((listener) => listener());
+  },
+};
+
+export function useColumns({ shouldFetch = true } = {}) {
+  const columns = useSyncExternalStore(
+    columnsStore.subscribe,
+    columnsStore.getSnapshot,
+  );
 
   useEffect(() => {
+    if (!shouldFetch) return;
     fetchColumns();
-  }, []);
+  }, [shouldFetch]);
 
   const fetchColumns = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/columns`);
       const data = await response.json();
-      setColumns(data);
+      columnsStore.setColumns(data);
     } catch (error) {
       console.error("Error fetching columns:", error);
     }
@@ -37,7 +63,7 @@ export function useColumns() {
       body: JSON.stringify(newColumn),
     });
 
-    setColumns([...columns, newColumn]);
+    columnsStore.setColumns([...columns, newColumn]);
   };
 
   const updateColumn = async (id: string, title: string, order: number) => {
@@ -47,12 +73,14 @@ export function useColumns() {
       body: JSON.stringify({ title, order }),
     });
     const updatedColumn = await response.json();
-    setColumns(columns.map((col) => (col.id === id ? updatedColumn : col)));
+    columnsStore.setColumns(
+      columns.map((col) => (col.id === id ? updatedColumn : col)),
+    );
   };
 
   const deleteColumn = async (id: string) => {
     await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
-    setColumns(columns.filter((col) => col.id !== id));
+    columnsStore.setColumns(columns.filter((col) => col.id !== id));
   };
 
   const reorderColumns = async (
@@ -81,7 +109,7 @@ export function useColumns() {
       ),
     );
 
-    setColumns(updatedColumns);
+    columnsStore.setColumns(updatedColumns);
   };
 
   return {

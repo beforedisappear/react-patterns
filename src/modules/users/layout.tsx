@@ -1,5 +1,5 @@
-import { API_BASE_URL } from "@/shared/utils/constants";
 import { useState, useEffect } from "react";
+import { API_BASE_URL } from "@/shared/utils/constants";
 
 interface User {
   id: string;

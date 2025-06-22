@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { API_BASE_URL } from "@/shared/utils/constants";
 
 export interface Card {
@@ -9,18 +9,44 @@ export interface Card {
   order: number;
 }
 
-export function useCards() {
-  const [cards, setCards] = useState<Card[]>([]);
+const cardsStore = {
+  values: [] as Card[],
+  getSnapshot() {
+    return cardsStore.values;
+  },
+
+  listeners: [] as (() => void)[],
+  subscribe(callback: () => void): () => void {
+    cardsStore.listeners.push(callback);
+    return () => {
+      cardsStore.listeners = cardsStore.listeners.filter(
+        (listener) => listener !== callback,
+      );
+    };
+  },
+
+  setCards(cards: Card[]) {
+    cardsStore.values = cards;
+    cardsStore.listeners.forEach((listener) => listener());
+  },
+};
+
+export function useCards({ shouldFetch = true } = {}) {
+  const cards = useSyncExternalStore<Card[]>(
+    cardsStore.subscribe,
+    cardsStore.getSnapshot,
+  );
 
   useEffect(() => {
+    if (!shouldFetch) return;
     fetchCards();
-  }, []);
+  }, [shouldFetch]);
 
   const fetchCards = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/cards`);
       const data = await response.json();
-      setCards(data);
+      cardsStore.setCards(data);
     } catch (error) {
       console.error("Error fetching cards:", error);
     }
@@ -45,7 +71,7 @@ export function useCards() {
       body: JSON.stringify(newCard),
     });
 
-    setCards([...cards, newCard]);
+    cardsStore.setCards([...cards, newCard]);
   };
 
   const updateCard = async (
@@ -61,12 +87,14 @@ export function useCards() {
       body: JSON.stringify({ title, description, columnId, order }),
     });
     const updatedCard = await response.json();
-    setCards(cards.map((card) => (card.id === id ? updatedCard : card)));
+    cardsStore.setCards(
+      cards.map((card) => (card.id === id ? updatedCard : card)),
+    );
   };
 
   const deleteCard = async (id: string) => {
     await fetch(`${API_BASE_URL}/cards/${id}`, { method: "DELETE" });
-    setCards(cards.filter((card) => card.id !== id));
+    cardsStore.setCards(cards.filter((card) => card.id !== id));
   };
 
   const updateCardsColumn = (
@@ -74,26 +102,25 @@ export function useCards() {
     targetColumnId: string,
     newOrder: number,
   ) => {
-    setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCardId) {
-          return { ...card, columnId: targetColumnId, order: newOrder };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCardId
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
-      return updatedCards;
+    const updatedCards = cardsStore.getSnapshot().map((card) => {
+      if (card.id === draggedCardId) {
+        return { ...card, columnId: targetColumnId, order: newOrder };
+      }
+      if (
+        card.columnId === targetColumnId &&
+        card.order >= newOrder &&
+        card.id !== draggedCardId
+      ) {
+        return { ...card, order: card.order + 1 };
+      }
+      return card;
     });
+
+    cardsStore.setCards(updatedCards);
   };
 
   const resetCardsColumn = (id: string) => {
-    setCards(
+    cardsStore.setCards(
       cards.map((card) =>
         card.columnId === id ? { ...card, columnId: null } : card,
       ),

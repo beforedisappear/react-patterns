@@ -1,5 +1,5 @@
-import { ModalEvents } from "./modal-events";
 import { useEffect } from "react";
+import { ModalEvents } from "./modal-events";
 
 export class EventEmmiter<T extends Record<string, unknown>> {
   private events: Partial<Record<keyof T, ((data: unknown) => void)[]>> = {};
