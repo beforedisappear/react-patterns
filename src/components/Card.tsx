@@ -1,5 +1,7 @@
-import { ICard } from "../App.tsx";
+import { ICard, IColumn } from "../App.tsx";
 import DragHandle from "./DragHandle.tsx";
+import { ModalTypes } from "./modal/types.ts";
+import { ModalType } from "./modal/consts.ts";
 
 export default function Card (
   {
@@ -9,7 +11,12 @@ export default function Card (
   }:
   {
     card: ICard,
-    onEditCard: (column: ICard) => void,
+    onEditCard: ({ card, column, columnId, modalType }: {
+      card?: ICard
+      column?: IColumn
+      columnId?: string
+      modalType: ModalTypes
+    }) => void,
     onDeleteCard: (columnId: string) => void
   }) {
   return (
@@ -20,14 +27,12 @@ export default function Card (
         </div>
         <div>
           <h3 className="font-medium">{card.title}</h3>
-          <p className="text-sm text-gray-600">
-            {card.description}
-          </p>
+          <p className="text-sm text-gray-600">{card.description}</p>
         </div>
       </div>
       <div className="flex gap-2">
         <button
-          onClick={() => onEditCard(card)}
+          onClick={() => onEditCard({ card, modalType: ModalType.MODAL_EDIT_CARD })}
           className="text-gray-600 hover:text-gray-800 text-sm"
         >
           Edit
@@ -40,5 +45,5 @@ export default function Card (
         </button>
       </div>
     </div>
-  )
+  );
 }

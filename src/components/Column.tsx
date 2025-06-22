@@ -6,6 +6,8 @@ import { ICard, IColumn } from "../App.tsx";
 import { useState } from "react";
 import { getFilteredCards, sortByOrder } from "../helper.ts";
 import { useAppContext } from "../store/AppContext.ts";
+import { ModalTypes } from "./modal/types.ts";
+import { ModalType } from "./modal/consts.ts";
 
 export default function Column(
   {
@@ -15,17 +17,27 @@ export default function Column(
     onDeleteCard,
     onEditCard,
     deleteColumn,
-    onColumnModalOpen,
+    onEditColumn,
     onCreatingCardModalOpen,
   }: {
     column: IColumn,
     deleteColumn: (id: string) => void,
     cards: ICard[],
     searchQuery: string
-    onEditCard:  (card: ICard) => void
+    onEditCard:  ({ card, column, columnId, modalType }: {
+      card?: ICard
+      column?: IColumn
+      columnId?: string
+      modalType: ModalTypes
+    }) => void
     onDeleteCard: (id: string) => void
-    onColumnModalOpen: (column: IColumn,) => void
-    onCreatingCardModalOpen: (columnId: string) => void
+    onEditColumn: ({ card, column, columnId, modalType }: {
+      card?: ICard
+      column?: IColumn
+      columnId?: string
+      modalType: ModalTypes
+    }) => void
+    onCreatingCardModalOpen: ({ columnId, modalType }: { columnId: string, modalType: ModalTypes }) => void
   }) {
   const { dndStore } = useAppContext()
 
@@ -69,7 +81,7 @@ export default function Column(
         dragOverColumnId === column.id ? "border-2 border-blue-500" : ""
       }`}
     >
-      <ColumnHeader column={column} onDeleteColumn={deleteColumn} onEditColumn={onColumnModalOpen} />
+      <ColumnHeader column={column} onDeleteColumn={deleteColumn} onEditColumn={onEditColumn} />
       <Search
         id={column.id || ""}
         onSearch={handleColumnSearchQueries}
@@ -101,7 +113,7 @@ export default function Column(
           </DragNDropWrapper>
         ))}
         <button
-          onClick={() => onCreatingCardModalOpen(column.id)}
+          onClick={() => onCreatingCardModalOpen({ columnId: column.id, modalType: ModalType.MODAL_ADD_CARD })}
           className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
         >
           + Add Card

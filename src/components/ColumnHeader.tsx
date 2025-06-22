@@ -1,5 +1,7 @@
-import { IColumn } from "../App.tsx";
+import { ICard, IColumn } from "../App.tsx";
 import DragHandle from "./DragHandle.tsx";
+import { ModalTypes } from "./modal/types.ts";
+import { ModalType } from "./modal/consts.ts";
 
 export default function ColumnHeader(
   {
@@ -9,7 +11,12 @@ export default function ColumnHeader(
   }:
   {
     column: IColumn,
-    onEditColumn: (column: IColumn) => void,
+    onEditColumn: ({ card, column, columnId, modalType }: {
+      card?: ICard
+      column?: IColumn
+      columnId?: string
+      modalType: ModalTypes
+    }) => void,
     onDeleteColumn: (columnId: string) => void
   }) {
   return (
@@ -22,7 +29,7 @@ export default function ColumnHeader(
       </div>
       <div className="flex gap-2">
         <button
-          onClick={() => onEditColumn(column)}
+          onClick={() => onEditColumn({ column, modalType: ModalType.MODAL_EDIT_COLUMN })}
           className="text-gray-600 hover:text-gray-800"
         >
           Edit
@@ -35,5 +42,5 @@ export default function ColumnHeader(
         </button>
       </div>
     </div>
-  )
+  );
 }
