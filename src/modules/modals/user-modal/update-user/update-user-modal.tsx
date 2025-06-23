@@ -1,4 +1,4 @@
-import { useGlobalEventEmmiter } from "@/interfaces/event-emmiter";
+import { globalEventEmmiter } from "@/interfaces/events";
 import { useUserModal } from "../common/use-user-modal";
 import { UserModalView } from "../common/user-modal-view";
 import { UserForm } from "../common/user-form";
@@ -17,7 +17,7 @@ export function UpdateUserModal({
   const { editingUser, isEditModalOpen, openEditModal, closeEditModal } =
     useUserModal();
 
-  useGlobalEventEmmiter("editUserModal", openEditModal);
+  globalEventEmmiter.useEventEmmiter("editUserModal", openEditModal);
 
   const { formData, handleChange, cardFormSubmit } = useUpdateUserForm({
     updateUser,

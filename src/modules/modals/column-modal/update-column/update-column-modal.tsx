@@ -2,7 +2,7 @@ import { ColumnForm } from "../common/column-form";
 import { ColumnModalView } from "../common/column-modal-view";
 import { useUpdateColumnForm } from "./use-update-column-form";
 import { useColumnModal } from "../common/use-column-modal";
-import { useGlobalEventEmmiter } from "@/interfaces/event-emmiter";
+import { globalEventEmmiter } from "@/interfaces/events";
 
 export function UpdateColumnModal({
   updateColumn,
@@ -12,7 +12,7 @@ export function UpdateColumnModal({
   const { editingColumn, isEditModalOpen, openEditModal, closeEditModal } =
     useColumnModal();
 
-  useGlobalEventEmmiter("editColumnModal", openEditModal);
+  globalEventEmmiter.useEventEmmiter("editColumnModal", openEditModal);
 
   const { formData, handleChange, formSubmit } = useUpdateColumnForm({
     editingColumn: editingColumn!,

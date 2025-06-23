@@ -1,8 +1,8 @@
+import { globalEventEmmiter } from "@/interfaces/events";
 import { CardModalView } from "../common/card-modal-view";
 import { useCardModal } from "../common/use-card-modal";
 import { CreateCardForm } from "./create-card-form";
 import { useCreateCardForm } from "./use-create-card-form";
-import { useGlobalEventEmmiter } from "@/interfaces/event-emmiter";
 
 export function CreateCardModal({
   createCard,
@@ -20,7 +20,7 @@ export function CreateCardModal({
     closeCreateModal,
   } = useCardModal();
 
-  useGlobalEventEmmiter("createCardModal", openCreateModal);
+  globalEventEmmiter.useEventEmmiter("createCardModal", openCreateModal);
 
   const { formData, handleChange, cardFormSubmit } = useCreateCardForm({
     activeColumnId: activeColumnId!,

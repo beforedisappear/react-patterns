@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { DropdownArrow } from "@/shared/icons/dropdown-arrow";
 import { useUser, type User } from "../../hooks/use-user";
 import { SelectButton } from "./components/select-button";
 import { SelectDropdown } from "./components/select-dropdown";
@@ -36,27 +35,26 @@ export function Facade({
         <SelectButton
           onClick={toggleDropdown}
           selectedValue={selectedUser?.name || "Select user"}
-          icon={<DropdownArrow isOpen={isDropdownOpen} />}
+          isOpen={isDropdownOpen}
         />
       }
       selectDropdown={
-        isDropdownOpen && (
-          <SelectDropdown
-            dropdownSearch={
-              <DropdownSearch
-                searchQuery={searchQuery}
-                onSearch={handleSearchUser}
-              />
-            }
-            dropdownList={
-              <DropdownList
-                users={filteredUsers}
-                onSelect={handleSelectUser}
-                selectedUserId={selectedUserId}
-              />
-            }
-          />
-        )
+        <SelectDropdown
+          isOpen={isDropdownOpen}
+          dropdownSearch={
+            <DropdownSearch
+              searchQuery={searchQuery}
+              onSearch={handleSearchUser}
+            />
+          }
+          dropdownList={
+            <DropdownList
+              users={filteredUsers}
+              onSelect={handleSelectUser}
+              selectedUserId={selectedUserId}
+            />
+          }
+        />
       }
     />
   );

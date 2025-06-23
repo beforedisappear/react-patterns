@@ -72,9 +72,10 @@ export default tseslint.config(
               allow: "index.ts",
             },
             {
-              target: ["interfaces", "app", "shared"],
+              target: ["interfaces", "app"],
               allow: "*",
             },
+            { target: ["shared"], allow: "**" },
           ],
         },
       ],
@@ -84,12 +85,16 @@ export default tseslint.config(
           default: "allow",
           rules: [
             {
-              from: ["interfaces"],
-              disallow: ["app", "modules", "shared"],
-            },
-            {
               from: ["modules"],
               disallow: ["app"],
+            },
+            {
+              from: ["interfaces"],
+              disallow: ["app", "modules"],
+            },
+            {
+              from: ["shared"],
+              disallow: ["modules", "interfaces", "app"],
             },
             {
               from: ["modules"],

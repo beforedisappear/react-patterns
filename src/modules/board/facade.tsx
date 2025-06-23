@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Root } from "@/shared/ui/root";
-import { HeaderLayout } from "@/shared/ui/header-layout";
+import { Root } from "@/shared/ui-kit/root";
+import { HeaderLayout } from "@/shared/ui-kit/header-layout";
 import { HeaderActions } from "./components/header-actions";
 import { HeaderSearch } from "./components/header-search";
 import {
@@ -26,7 +26,7 @@ import {
   ColumnHeader,
 } from "./column";
 import { sortByOrder } from "@/shared/utils/sort-by-order";
-import { globalEventEmmiter } from "@/interfaces/event-emmiter";
+import { globalEventEmmiter } from "@/interfaces/events";
 
 export function Facade() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -47,25 +47,13 @@ export function Facade() {
     cardDrag.dragEnd();
   };
 
-  const handleCreateCardModalOpen = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "createCardModal",
-  );
-
-  const handleEditCardModalOpen = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "editCardModal",
-  );
-
-  const handleCreateColumnModalOpen = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "createColumnModal",
-  );
-
-  const handleEditColumnModalOpen = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "editColumnModal",
-  );
+  const handleCreateCardModalOpen =
+    globalEventEmmiter.bindEmit("createCardModal");
+  const handleEditCardModalOpen = globalEventEmmiter.bindEmit("editCardModal");
+  const handleCreateColumnModalOpen =
+    globalEventEmmiter.bindEmit("createColumnModal");
+  const handleEditColumnModalOpen =
+    globalEventEmmiter.bindEmit("editColumnModal");
 
   return (
     <Root>

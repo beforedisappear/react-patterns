@@ -3,7 +3,7 @@ import { UpdateCardForm } from "./update-card-form";
 import { CardModalView } from "../common/card-modal-view";
 import { useUpdateCardForm } from "./use-update-card-form";
 import { useCardModal } from "../common/use-card-modal";
-import { useGlobalEventEmmiter } from "@/interfaces/event-emmiter";
+import { globalEventEmmiter } from "@/interfaces/events";
 
 export function UpdateCardModal({
   columns,
@@ -21,7 +21,7 @@ export function UpdateCardModal({
   const { editingCard, isEditModalOpen, openEditModal, closeEditModal } =
     useCardModal();
 
-  useGlobalEventEmmiter("editCardModal", openEditModal);
+  globalEventEmmiter.useEventEmmiter("editCardModal", openEditModal);
 
   const { formData, handleChange, cardFormSubmit } = useUpdateCardForm({
     editingCard: editingCard!,

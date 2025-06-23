@@ -1,4 +1,4 @@
-import { useGlobalEventEmmiter } from "@/interfaces/event-emmiter";
+import { globalEventEmmiter } from "@/interfaces/events";
 import { useUserModal } from "../common/use-user-modal";
 import { UserModalView } from "../common/user-modal-view";
 import { UserForm } from "../common/user-form";
@@ -12,7 +12,7 @@ export function CreateUserModal({
   const { isCreateModalOpen, openCreateModal, closeCreateModal } =
     useUserModal();
 
-  useGlobalEventEmmiter("createUserModal", openCreateModal);
+  globalEventEmmiter.useEventEmmiter("createUserModal", openCreateModal);
 
   const { formData, handleChange, cardFormSubmit } = useCreateUserForm({
     createUser,

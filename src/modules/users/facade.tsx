@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { globalEventEmmiter } from "@/interfaces/event-emmiter";
-import { Root } from "@/shared/ui/root";
-import { HeaderLayout } from "@/shared/ui/header-layout";
+import { globalEventEmmiter } from "@/interfaces/events";
+import { Root } from "@/shared/ui-kit/root";
+import { HeaderLayout } from "@/shared/ui-kit/header-layout";
 import { HeaderActions } from "./components/header-actions";
 import { HeaderSearch } from "./components/header-search";
 import { UserTable } from "./components/user-table";
@@ -23,14 +23,9 @@ export function Facade() {
     searchQuery,
   });
 
-  const handleCreateUserModalOpen = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "createUserModal",
-  );
-  const handleEditUserModalOpen = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "editUserModal",
-  );
+  const handleCreateUserModalOpen =
+    globalEventEmmiter.bindEmit("createUserModal");
+  const handleEditUserModalOpen = globalEventEmmiter.bindEmit("editUserModal");
 
   return (
     <Root>
