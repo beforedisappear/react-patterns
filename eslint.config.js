@@ -39,7 +39,7 @@ export default tseslint.config(
       "boundaries/elements": [
         {
           type: "app",
-          pattern: "app",
+          pattern: "app/*",
         },
         {
           type: "modules",
