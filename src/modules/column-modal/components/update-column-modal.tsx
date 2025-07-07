@@ -1,19 +1,27 @@
 import { Modal } from "@/shared/modal";
 import ColumnForm from "../components/column-form";
-import { useColumnModalOpen } from "../components/use-column-modal-open";
 import { useUpdateColumnModal } from "../hooks/use-update-column-modal";
 import { Button } from "@/shared/button";
 import { Column } from "@/interfaces/todolist";
+import { useEvent } from "@/interfaces/event-emitter";
+import { useColumnModal } from "./use-column-modal";
 
 export const UpdateColumnModal = ({
   updateColumn,
 }: {
   updateColumn: (column: Column) => Promise<void>;
 }) => {
-  const { idOpenedColumnModal, closeColumnModal, selectedColumn } =
-    useColumnModalOpen();
+  const {
+    selectedColumn,
+    clickEditColumn,
+    idOpenedColumnModal,
+    closeColumnModal,
+  } = useColumnModal();
+
   const { columnFormData, handleChangeColumnTitle, handleUpdateColumn } =
     useUpdateColumnModal({ updateColumn, selectedColumn });
+
+  useEvent("clickEditColumn", clickEditColumn);
 
   return (
     <Modal

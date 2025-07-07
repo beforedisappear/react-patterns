@@ -1,19 +1,22 @@
 import ColumnForm from "./column-form";
-import { useColumnModalOpen } from "./use-column-modal-open";
 import { useAddColumnModal } from "../hooks/use-add-column-modal";
 import { Modal } from "@/shared/modal";
 import { Button } from "@/shared/button";
 import { Column } from "@/interfaces/todolist";
+import { useColumnModal } from "./use-column-modal";
+import { useEvent } from "@/interfaces/event-emitter";
 
 export const AddColumnModal = ({
   addColumn,
 }: {
   addColumn: (column: Column) => Promise<void>;
 }) => {
-  const { idOpenedColumnModal, closeColumnModal } = useColumnModalOpen();
+  const { idOpenedColumnModal, closeColumnModal, clickAddColumn } =
+    useColumnModal();
 
   const { columnFormData, handleAddColumn, handleChangeColumnTitle } =
     useAddColumnModal({ addColumn });
+  useEvent("clickAddColumn", clickAddColumn);
 
   return (
     <Modal

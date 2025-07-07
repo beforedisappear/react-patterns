@@ -1,26 +1,53 @@
-import { useCallback, useEffect, useState } from "react";
-import { Card } from "../../hooks/types";
-import { useCardspiContext } from "../../hooks/cards-api-context";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { Card } from "@/interfaces/todolist";
+import { useCardspiContext } from "@/hooks/cards-api-context";
 
-export function useCards() {
-  const [cards, setCards] = useState<Card[]>([]);
+const cardsStore = {
+  value: [] as Card[],
+  listeners: [] as (() => void)[],
+  subscribe: (callback: () => void): (() => void) => {
+    cardsStore.listeners.push(callback);
+
+    return () => {
+      cardsStore.listeners = cardsStore.listeners.filter(
+        (listener) => listener !== callback,
+      );
+    };
+  },
+  getSnapshot: () => {
+    return cardsStore.value;
+  },
+  setCards: (cards: Card[]) => {
+    cardsStore.value = cards;
+    cardsStore.listeners.forEach((listener) => listener());
+  },
+};
+
+export function useCards({ shouldFetch = false }) {
+  const cards = useSyncExternalStore(
+    cardsStore.subscribe,
+    cardsStore.getSnapshot,
+  );
   const api = useCardspiContext();
 
   const fetchCards = useCallback(async () => {
     const data = await api.fetchCards();
-    setCards(data);
+    cardsStore.setCards(data);
   }, [api]);
 
   useEffect(() => {
+    if (!shouldFetch) {
+      return;
+    }
     fetchCards();
-  }, [fetchCards]);
+  }, [shouldFetch, fetchCards]);
 
   const createCard = async (card: Omit<Card, "id">) => {
     const newCard = { ...card, id: crypto.randomUUID() };
 
     try {
       await api.createCard(newCard);
-      setCards([...cards, newCard]);
+      cardsStore.setCards([...cards, newCard]);
     } catch (error) {
       console.error(error);
     }
@@ -28,13 +55,13 @@ export function useCards() {
 
   const deleteCard = async (cardId: string) => {
     await api.deleteCard(cardId);
-    setCards(cards.filter((card) => card.id !== cardId));
+    cardsStore.setCards(cards.filter((card) => card.id !== cardId));
   };
 
   const updateCard = async (card: Card) => {
     const updatedCard = await api.updateCard(card);
 
-    setCards(
+    cardsStore.setCards(
       cards.map((card) => (card.id === updatedCard.id ? updatedCard : card)),
     );
   };
@@ -101,8 +128,8 @@ export function useCards() {
     );
 
     // Update local state
-    setCards((prevCards) => {
-      const updatedCards = prevCards.map((card) => {
+    cardsStore.setCards((prevCards) => {
+      const updatedCards: Card[] = prevCards.map((card: Card) => {
         if (card.id === draggedCard.id) {
           return { ...card, columnId: targetColumnId, order: newOrder };
         }

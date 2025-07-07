@@ -1,10 +1,12 @@
 // columns проверить нужно ли
 
-import { Button, Modal } from "@/shared";
-import { Card, Column } from "../../hooks/types";
-import { useCardModalContext } from "./card-modal-context";
 import { CardForm } from "./card-form";
 import { useUpdateCardModal } from "../hooks/use-update-card-modal";
+import { Modal } from "@/shared/modal";
+import { Button } from "@/shared/button";
+import { Card, Column } from "@/interfaces/todolist";
+import { useCardModal } from "./use-card-modal";
+import { useEvent } from "@/interfaces/event-emitter";
 
 export const UpdateCardModal = ({
   columns,
@@ -13,7 +15,8 @@ export const UpdateCardModal = ({
   columns: Column[];
   updateCard: (card: Card) => Promise<void>;
 }) => {
-  const { closeCardModal, selectedCard, idOpenedModal } = useCardModalContext();
+  const { closeCardModal, selectedCard, idOpenedModal, clickEditCard } =
+    useCardModal();
 
   const {
     cardFormData,
@@ -23,6 +26,7 @@ export const UpdateCardModal = ({
     handleUpdateCard,
   } = useUpdateCardModal({ closeCardModal, selectedCard, updateCard });
 
+  useEvent("clickEditCard", clickEditCard);
   return (
     <Modal
       isOpen={idOpenedModal === "update-card"}

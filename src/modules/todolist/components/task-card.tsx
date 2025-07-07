@@ -1,3 +1,4 @@
+import { globalEventEmmiter } from "@/interfaces/event-emitter";
 import { Card, Column } from "../../hooks/types";
 
 const DragHandle = () => (
@@ -26,7 +27,6 @@ export function TaskCard({
   draggedCard,
   dragOverCardId,
   deleteCard,
-  onOpenEditCardModal,
 }: {
   handleCardDragStart: (e: React.DragEvent, card: Card) => void;
   handleCardDragOver: (e: React.DragEvent, cardId: string) => void;
@@ -41,8 +41,11 @@ export function TaskCard({
   draggedCard: Card | null;
   dragOverCardId: string | null;
   deleteCard: (id: string) => Promise<void>;
-  onOpenEditCardModal: () => void;
 }) {
+  const clickEditCard = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "clickEditCard",
+  );
   return (
     <div
       draggable
@@ -66,7 +69,7 @@ export function TaskCard({
         </div>
         <div className="flex gap-2">
           <button
-            onClick={onOpenEditCardModal}
+            onClick={() => clickEditCard(card)}
             className="text-gray-600 hover:text-gray-800 text-sm"
           >
             Edit

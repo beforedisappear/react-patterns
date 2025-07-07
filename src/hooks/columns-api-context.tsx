@@ -1,5 +1,5 @@
+import { Column } from "@/interfaces/todolist";
 import { createContext, ReactNode, useContext } from "react";
-import { Column } from "./types";
 
 export type ColumnsApiContextData = {
   fetchColumns: () => Promise<Column[]>;

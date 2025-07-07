@@ -1,8 +1,10 @@
-import { Button, Modal } from "../../shared";
-import { Card, Column } from "../../hooks/types";
-import { useCardModalContext } from "./card-modal-context";
 import { CardForm } from "./card-form";
 import { useAddCardModal } from "../hooks/use-add-card-modal";
+import { Card, Column } from "@/interfaces/todolist";
+import { Modal } from "@/shared/modal";
+import { Button } from "@/shared/button";
+import { useEvent } from "@/interfaces/event-emitter";
+import { useCardModal } from "./use-card-modal";
 
 // columns проверить нужно ли
 
@@ -13,7 +15,8 @@ export const AddCardModal = ({
   columns: Column[];
   createCard: (card: Card) => Promise<void>;
 }) => {
-  const { closeCardModal, selectedCard, idOpenedModal } = useCardModalContext();
+  const { closeCardModal, selectedCard, idOpenedModal, clickAddCard } =
+    useCardModal();
 
   const {
     cardFormData,
@@ -22,6 +25,8 @@ export const AddCardModal = ({
     handleChangeCardTitle,
     handleCreateCard,
   } = useAddCardModal({ createCard, closeCardModal, selectedCard });
+
+  useEvent("clickAddCard", clickAddCard);
 
   return (
     <Modal

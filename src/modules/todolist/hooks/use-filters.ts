@@ -1,5 +1,5 @@
+import { Card, Column } from "@/interfaces/todolist";
 import { useState } from "react";
-import { Card, Column } from "../../hooks/types";
 
 type useFiltersOutput = {
   sortedColumns: Column[];

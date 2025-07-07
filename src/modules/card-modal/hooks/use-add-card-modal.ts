@@ -9,7 +9,7 @@ export const useAddCardModal = ({
 }: {
   createCard: (card: Card) => Promise<void>;
   closeCardModal: () => void;
-  selectedCard: Card | null;
+  selectedCard: Omit<Card, "order"> | null;
 }) => {
   const {
     cardFormData,

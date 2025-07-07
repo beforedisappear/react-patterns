@@ -1,6 +1,6 @@
-import { API_BASE_URL } from "../../constants";
-import { CardsApiContextData } from "../../hooks/cards-api-context";
-import { Card } from "../../hooks/types";
+import { API_BASE_URL } from "@/constants";
+import { CardsApiContextData } from "@/hooks/cards-api-context";
+import { Card } from "@/interfaces/todolist";
 
 export const cardsApi: CardsApiContextData = {
   fetchCards: async () => {

@@ -1,20 +1,22 @@
+import { Card } from "@/interfaces/todolist";
 import { useState } from "react";
-import { Card } from "../../hooks/types";
 
 export function useCardModal() {
-  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
+  const [selectedCard, setSelectedCard] = useState<Omit<Card, "order"> | null>(
+    null,
+  );
   const [isCardModalEdit, setICardModalEdit] = useState(false);
   const [idOpenedModal, setIdOpenedModal] = useState<
     "add-card" | "update-card" | ""
   >("");
 
-  const clickAddCard = (columnId: string, cards: Card[]) => {
+  const clickAddCard = (columnId: string) => {
     setSelectedCard({
       title: "",
       description: "",
       columnId,
       id: crypto.randomUUID(),
-      order: cards.filter((card) => card.columnId === columnId).length,
+      // order: cards.filter((card) => card.columnId === columnId).length,
     });
 
     setIdOpenedModal("add-card");

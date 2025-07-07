@@ -1,5 +1,5 @@
+import { Card } from "@/interfaces/todolist";
 import { createContext, ReactNode, useContext } from "react";
-import { Card } from "./types";
 
 export type CardsApiContextData = {
   fetchCards: () => Promise<Card[]>;

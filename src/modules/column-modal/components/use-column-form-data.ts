@@ -1,5 +1,5 @@
+import { Column } from "@/interfaces/todolist";
 import { ChangeEventHandler, useCallback, useState } from "react";
-import { Column } from "../../hooks/types";
 
 export function useColumnFormData() {
   const [columnFormData, setColumnFormData] = useState<Column | null>(null);

@@ -1,6 +1,6 @@
-import { API_BASE_URL } from "../../constants";
-import { ColumnsApiContextData } from "../../hooks/columns-api-context";
-import { Column } from "../../hooks/types";
+import { API_BASE_URL } from "@/constants";
+import { ColumnsApiContextData } from "@/hooks/columns-api-context";
+import { Column } from "@/interfaces/todolist";
 
 export const columnsApi: ColumnsApiContextData = {
   fetchColumns: async () => {

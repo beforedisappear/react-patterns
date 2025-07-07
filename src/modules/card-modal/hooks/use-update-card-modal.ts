@@ -8,7 +8,7 @@ export const useUpdateCardModal = ({
   updateCard,
 }: {
   closeCardModal: () => void;
-  selectedCard: Card | null;
+  selectedCard: Omit<Card, "order"> | null;
   updateCard: (card: Card) => Promise<void>;
 }) => {
   const {

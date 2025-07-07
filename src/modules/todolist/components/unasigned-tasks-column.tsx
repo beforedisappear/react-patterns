@@ -1,12 +1,12 @@
-import { Card, Column } from "../../hooks/types";
-import { DragHandle } from "../../shared/drag-handle";
+import { globalEventEmmiter } from "@/interfaces/event-emitter";
+import { Card, Column } from "@/interfaces/todolist";
+import { DragHandle } from "@/shared/drag-handle";
 
 export function UnassignedTasksColumn({
   sortByOrder,
   filteredCards,
   columns,
   handleCardDragStart,
-  onOpenEditCardModal,
   deleteCard,
 }: {
   sortByOrder: <
@@ -19,9 +19,13 @@ export function UnassignedTasksColumn({
   filteredCards: Card[];
   columns: Column[];
   handleCardDragStart: (e: React.DragEvent, card: Card) => void;
-  onOpenEditCardModal: (card: Card) => void;
   deleteCard: (id: string) => Promise<void>;
 }) {
+  const clickEditCard = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "clickEditCard",
+  );
+
   return (
     <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">
       <div className="flex justify-between items-center mb-4">
@@ -53,7 +57,7 @@ export function UnassignedTasksColumn({
               </div>
               <div className="flex gap-2">
                 <button
-                  onClick={() => onOpenEditCardModal(card)}
+                  onClick={() => clickEditCard(card)}
                   className="text-gray-600 hover:text-gray-800 text-sm"
                 >
                   Edit

@@ -1,24 +1,51 @@
-import { useCallback, useEffect, useState } from "react";
-import { Column } from "../../hooks/types";
-import { useColumnApiContext } from "../../hooks/columns-api-context";
+import { useColumnApiContext } from "@/hooks/columns-api-context";
+import { Column } from "@/interfaces/todolist";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
-export function useColumns() {
-  const [columns, setColumns] = useState<Column[]>([]);
+const columnsStore = {
+  value: [] as Column[],
+  listeners: [] as (() => void)[],
+  subscribe: (callback: () => void): (() => void) => {
+    columnsStore.listeners.push(callback);
+
+    return () => {
+      columnsStore.listeners = columnsStore.listeners.filter(
+        (listener) => listener !== callback,
+      );
+    };
+  },
+  getSnapshot: () => {
+    return columnsStore.value;
+  },
+  setColumns: (columns: Column[]) => {
+    columnsStore.value = columns;
+    columnsStore.listeners.forEach((listener) => listener());
+  },
+};
+
+export function useColumns({ shouldFetch }: { shouldFetch: boolean }) {
+  const columns = useSyncExternalStore(
+    columnsStore.subscribe,
+    columnsStore.getSnapshot,
+  );
   const api = useColumnApiContext();
 
   const fetchColumns = useCallback(async () => {
     const data = await api.fetchColumns();
-    setColumns(data);
+    columnsStore.setColumns(data);
   }, [api]);
 
   useEffect(() => {
+    if (!shouldFetch) {
+      return;
+    }
     fetchColumns();
-  }, [fetchColumns]);
+  }, [fetchColumns, shouldFetch]);
 
   const addColumn = async (column: Column) => {
     try {
       await api.addColumn(column);
-      setColumns([...columns, column]);
+      columnsStore.setColumns([...columns, column]);
     } catch (error) {
       console.error(error);
     }
@@ -28,7 +55,7 @@ export function useColumns() {
     try {
       await api.deleteColumn(columnId);
 
-      setColumns((prev) => [
+      columnsStore.setColumns((prev) => [
         ...prev.filter((column) => column.id !== columnId),
       ]);
     } catch (error) {
@@ -39,7 +66,7 @@ export function useColumns() {
   const updateColumn = async (column: Column) => {
     const updatedColumn: Column = await api.updateColumn(column);
 
-    setColumns(
+    columnsStore.setColumns(
       columns.map((col) => (col.id === updatedColumn.id ? updatedColumn : col)),
     );
   };

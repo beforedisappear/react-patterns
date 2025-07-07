@@ -1,5 +1,5 @@
+import { Column } from "@/interfaces/todolist";
 import { useState } from "react";
-import { Column } from "../../hooks/types";
 
 export function useColumnModal() {
   const [selectedColumn, setSelectedColumn] = useState<Column | null>(null);

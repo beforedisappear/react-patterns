@@ -11,3 +11,10 @@ export interface Column {
   title: string;
   order: number;
 }
+
+export type ColumnsModalEvents = {
+  clickAddColumn: Column[];
+  clickEditColumn: Column;
+  clickAddCard: string;
+  clickEditCard: Card;
+};

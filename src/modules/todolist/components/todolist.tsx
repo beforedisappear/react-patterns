@@ -11,32 +11,34 @@ import { useFilters } from "../hooks/use-filters";
 import { useDragColumn } from "../hooks/use-drag-column";
 import { useDragCard } from "../hooks/use-drag-card";
 import { TasksColumn } from "./tasks-column";
-import {
-  AddCardModal,
-  CardModalProvider,
-  UpdateCardModal,
-  useCardModalOpen,
-} from "@/modules/card-modal";
-import {
-  AddColumnModal,
-  ColumnModalProvider,
-  UpdateColumnModal,
-  useColumnModalOpen,
-} from "@/modules/column-modal";
 import { Input } from "@/shared/input";
 import { Button } from "@/shared/button";
+import { globalEventEmmiter } from "@/interfaces/event-emitter";
 
-const TodolistContent = () => {
-  const { columns, addColumn, deleteColumn, updateColumn, moveColumn } =
-    useColumns();
+export const Todolist = () => {
+  const { columns, deleteColumn, moveColumn } = useColumns({
+    shouldFetch: true,
+  });
 
-  const { clickAddColumn, clickEditColumn } = useColumnModalOpen();
-  const { clickAddCard, clickEditCard } = useCardModalOpen();
+  const clickAddColumn = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "clickAddColumn",
+  );
+
+  const clickEditColumn = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "clickEditColumn",
+  );
+
+  const clickAddCard = globalEventEmmiter.emit.bind(
+    globalEventEmmiter,
+    "clickAddCard",
+  );
 
   const { isShowUnassignedColumn, toggleIsShowUnassignedColumn } =
     useUnasignhedColumn();
 
-  const { cards, createCard, deleteCard, updateCard, moveCard } = useCards();
+  const { cards, deleteCard, moveCard } = useCards({ shouldFetch: true });
 
   const {
     sortedColumns,
@@ -85,8 +87,7 @@ const TodolistContent = () => {
             }
           />
         }
-      >
-        {sortedColumns.map((column) => (
+        columns={sortedColumns.map((column) => (
           <TasksColumn
             key={column.id}
             header={
@@ -111,7 +112,7 @@ const TodolistContent = () => {
               <Button
                 variant="text"
                 onClick={() => {
-                  clickAddCard(column.id, cards);
+                  clickAddCard(column.id);
                 }}
               >
                 + Add Card
@@ -143,7 +144,6 @@ const TodolistContent = () => {
                       handleCardDragStart={handleCardDragStart}
                       handleCardDrop={handleCardDrop}
                       handleDragEnd={handleDragCardEnd}
-                      onOpenEditCardModal={() => clickEditCard(card)}
                     />
                   ))}
                 </>
@@ -151,34 +151,18 @@ const TodolistContent = () => {
             }}
           </TasksColumn>
         ))}
-
-        {isShowUnassignedColumn && (
-          <UnassignedTasksColumn
-            columns={columns}
-            deleteCard={deleteCard}
-            filteredCards={filteredCards}
-            handleCardDragStart={handleCardDragStart}
-            onOpenEditCardModal={clickEditCard}
-            sortByOrder={sortByOrder}
-          />
-        )}
-      </TodoLayout>
-
-      <AddColumnModal addColumn={addColumn} />
-      <UpdateColumnModal updateColumn={updateColumn} />
-
-      <AddCardModal createCard={createCard} columns={columns} />
-      <UpdateCardModal updateCard={updateCard} columns={columns} />
+        unasignedColumn={
+          isShowUnassignedColumn ? (
+            <UnassignedTasksColumn
+              columns={columns}
+              deleteCard={deleteCard}
+              filteredCards={filteredCards}
+              handleCardDragStart={handleCardDragStart}
+              sortByOrder={sortByOrder}
+            />
+          ) : null
+        }
+      />
     </>
   );
 };
-
-export function Todolist() {
-  return (
-    <ColumnModalProvider>
-      <CardModalProvider>
-        <TodolistContent />
-      </CardModalProvider>
-    </ColumnModalProvider>
-  );
-}
