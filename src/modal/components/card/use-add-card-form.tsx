@@ -14,6 +14,7 @@ export function useAddCardForm({
     setEditingCard,
     setCardColumnId,
     setCardAssign,
+    cardAssign,
   },
 }: {
   activeColumnId: null | string;
@@ -26,13 +27,19 @@ export function useAddCardForm({
       columnId: string,
       title: string,
       description: string,
+      assign?: string,
     ) => Promise<void>,
   ) => {
     if (!activeColumnId) {
       return;
     }
 
-    createCard(activeColumnId, cardTitle, cardDescription);
+    createCard(
+      activeColumnId,
+      cardTitle,
+      cardDescription,
+      cardAssign || undefined,
+    );
 
     setIsCreateCardModalOpen(false);
     setEditingCard(null);
@@ -40,6 +47,7 @@ export function useAddCardForm({
     setCardTitle("");
     setCardDescription("");
     setCardColumnId("");
+    setCardAssign(null);
   };
 
   const changeCardTitle = (e: ChangeEvent<HTMLInputElement>) =>
@@ -51,9 +59,8 @@ export function useAddCardForm({
   const changeCardColumnId = (e: ChangeEvent<HTMLSelectElement>) =>
     setCardColumnId(e.target.value);
 
-  const changeCardAssign = (e: ChangeEvent<HTMLSelectElement>) => {
-    console.log("🎸 ~ useAddCardForm changeCardAssign e:", e);
-    setCardAssign(e);
+  const changeCardAssign = (userId: string) => {
+    setCardAssign(userId || null);
   };
 
   return {

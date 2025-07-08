@@ -2,6 +2,7 @@ import { useCardModalContext } from "../modal-context";
 import { Modal } from "../modal";
 import { ButtonBlue, ButtonGray } from "../button";
 import { useAddCardForm } from "./use-add-card-form";
+import { UsersListSelect } from "@/users";
 
 import type { CardModalProps } from "@/modal";
 
@@ -17,8 +18,8 @@ export function AddCardModal({
     setIsCreateCardModalOpen,
     cardEdit,
   } = useCardModalContext();
-  const { cardTitle, cardDescription } = cardEdit;
-  const { onSubmitCard, changeCardTitle, changeCardDescription } =
+  const { cardTitle, cardDescription, cardAssign } = cardEdit;
+  const { onSubmitCard, changeCardTitle, changeCardDescription, changeCardAssign } =
     useAddCardForm({
       activeColumnId,
       setActiveColumnId,
@@ -62,6 +63,17 @@ export function AddCardModal({
               rows={3}
               required
             />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Assignee
+            </label>
+            <div className="mt-1">
+              <UsersListSelect
+                onSelect={changeCardAssign}
+                selectedUserId={cardAssign ?? ""}
+              />
+            </div>
           </div>
         </>
       }

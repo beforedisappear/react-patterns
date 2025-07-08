@@ -189,6 +189,14 @@
       "description": "as;dlfjasdf\n",
       "order": 0,
       "assign": "8f41"
+    },
+    {
+      "id": "48732f97-0cc9-4e58-b612-8f872c83c850",
+      "columnId": "col2",
+      "title": "Тест пользователя",
+      "description": "Клод сам добавил функционал добавления пользователя при создании карточки",
+      "order": 4,
+      "assign": "8f41"
     }
   ],
   "users": [
