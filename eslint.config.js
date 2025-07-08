@@ -37,20 +37,13 @@ export default tseslint.config(
           pattern: "router",
         },
         {
-          type: "cards",
-          pattern: "cards",
+          type: "modules",
+          pattern: "modules/*",
+          capture: ["module"],
         },
         {
-          type: "columns",
-          pattern: "columns",
-        },
-        {
-          type: "users",
-          pattern: "users",
-        },
-        {
-          type: "modal",
-          pattern: "modal",
+          type: "interfaces",
+          pattern: "interfaces/*",
         },
         {
           type: "shared",
@@ -70,15 +63,44 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: [
-                "cards",
-                "columns",
-                "modal",
-                "users",
-                "shared",
-                "router",
-              ],
+              target: ["modules", "router"],
               allow: "index.ts",
+            },
+            {
+              target: ["interfaces"],
+              allow: "*",
+            },
+            {
+              target: ["shared"],
+              allow: "index.ts",
+            },
+          ],
+        },
+      ],
+      "boundaries/element-types": [
+        2,
+        {
+          default: "allow",
+          rules: [
+            {
+              from: ["interfaces"],
+              disallow: ["router", "modules", "shared"],
+            },
+            {
+              from: ["modules"],
+              disallow: ["router"],
+            },
+            {
+              from: ["modules"],
+              message: "Module must not import other module",
+              disallow: [
+                [
+                  "modules",
+                  {
+                    module: "!${module}",
+                  },
+                ],
+              ],
             },
           ],
         },

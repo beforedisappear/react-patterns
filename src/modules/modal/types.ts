@@ -1,9 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { Column } from "../columns";
-import type { User } from "../users";
+import type { GenericEntity } from "@/interfaces/api";
 
 export type CardModalProps = {
-  columns: Column[];
+  columns: GenericEntity[];
   createCard: (
     columnId: string,
     title: string,
@@ -29,6 +28,6 @@ export type ColumnModalProps = {
 export type CreateColumnModalProps = (title: string) => Promise<void>;
 
 export type UserModalProps = {
-  createUser: (newUser: Omit<User, "id">) => Promise<void>;
-  updateUser: (user: User) => Promise<void>;
+  createUser: (newUser: Omit<GenericEntity, "id">) => Promise<void>;
+  updateUser: (user: GenericEntity) => Promise<void>;
 };

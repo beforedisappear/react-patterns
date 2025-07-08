@@ -7,7 +7,7 @@ import {
   EditUserModal,
   useUserModalOpen,
 } from "@/modal";
-import { UsersLayout, UsersHeader } from "@/router";
+import { UsersLayout, UsersHeader } from "@/shared";
 
 function UsersListComponent() {
   const [searchQuery, setSearchQuery] = useState("");
