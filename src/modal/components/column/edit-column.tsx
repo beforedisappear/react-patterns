@@ -1,8 +1,9 @@
 import { useEditColumnForm } from "./use-edit-column-form";
 import { useColumnModalContext } from "../modal-context";
 import { Modal } from "../modal";
-import { ButtonBlue, ButtonGray } from "../../../components/button";
-import { ColumnModalProps } from "../../../shared/types";
+import { ButtonBlue, ButtonGray } from "../button";
+
+import type { ColumnModalProps } from "@/modal";
 
 export function EditColumnModal({
   updateColumn,

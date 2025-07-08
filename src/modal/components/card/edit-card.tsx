@@ -1,11 +1,11 @@
 import { useCardModalContext } from "../modal-context";
+
+import type { CardModalProps } from "@/modal";
+import { UsersListSelect } from "@/users";
+
 import { Modal } from "../modal";
-
-import type { CardModalProps } from "../../../shared/types";
-
-import { ButtonBlue, ButtonGray } from "../../../components/button";
+import { ButtonBlue, ButtonGray } from "../button";
 import { useEditCardForm } from "./use-edit-card-form";
-import { UsersListSelect } from "../../../components/dropdown";
 
 export function EditCardModal({
   columns,

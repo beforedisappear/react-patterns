@@ -1,26 +1,31 @@
+import type { FC, PropsWithChildren } from "react";
+
 import { Header } from "./header";
 import { Outlet } from "react-router-dom";
 
 import styles from "./layout.module.css";
-// import {
-//   AddTrackModal,
-//   AddTrackToCellModal,
-//   UpdateTrackModal,
-// } from "@/modules/tracks-modal";
 
-// import { useTracks } from "@/modules/tracks-table";
 export const Layout = () => {
-  // const tracks = useTracks({ shouldFetch: false });
   return (
     <div>
       <Header />
       <main className={styles.mainContent}>
         <Outlet />
       </main>
-
-      {/* <AddTrackModal trackCreate={tracks.trackCreate} />
-      <UpdateTrackModal trackUpdate={tracks.trackUpdate} />
-      <AddTrackToCellModal trackCreate={tracks.trackCreate} /> */}
     </div>
   );
 };
+
+export const AppLayot: FC<PropsWithChildren> = ({ children }) => (
+  <div className="min-h-screen bg-gray-100 p-8">
+    <div className="mb-8">{children}</div>
+  </div>
+);
+
+export const ColumnsWrapper: FC<PropsWithChildren> = ({ children }) => (
+  <div className="flex gap-4 overflow-x-auto">{children}</div>
+);
+
+export const UsersLayout: FC<PropsWithChildren> = ({ children }) => (
+  <div className="container mx-auto p-4">{children}</div>
+);

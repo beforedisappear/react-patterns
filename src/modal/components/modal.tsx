@@ -1,5 +1,6 @@
 import type { FC, ReactNode, FormEvent } from "react";
-import { ButtonX } from "../../components/button";
+
+import { ButtonX } from "../components/button";
 
 export const Modal: FC<ModalProps> = ({
   header,

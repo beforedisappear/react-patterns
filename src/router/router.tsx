@@ -1,11 +1,11 @@
 import { createBrowserRouter, redirect } from "react-router-dom";
 
+import { ColumnsApiProvider, columnsApi } from "@/columns";
+import { CardsApiProvider, cardsApi } from "@/cards";
+
 import { Layout } from "./components/layout";
-import { ColumnsApiProvider } from "../hooks/columns-api-context";
-import { cardsApi, columnsApi } from "../services";
-import { CardsApiProvider } from "../hooks/cards-api-context";
-import App from "../App";
-import UsersList from "../UsersList";
+import { TasksDesk } from "./routes";
+import { UsersList } from "./routes";
 
 export const router = createBrowserRouter([
   {
@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/board",
-        element: <App />,
+        element: <TasksDesk />,
       },
       {
         path: "/users",

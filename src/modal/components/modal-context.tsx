@@ -1,4 +1,5 @@
-import { createStrictContext, useStrictContext } from "../../shared/react";
+import { createStrictContext, useStrictContext } from "@/shared";
+
 import { useColumnModal, useCardModal, useUserModal } from "../hooks";
 
 type ModalCardContext = ReturnType<typeof useCardModal>;

@@ -1,7 +1,8 @@
 import type { Dispatch, SetStateAction, ChangeEvent } from "react";
 
 import { useColumnEdit } from "../../hooks/use-column-edit";
-import { ColumnModalProps } from "../../../shared/types";
+
+import type { ColumnModalProps } from "@/modal";
 
 export function useAddColumnForm({
   setIsCreateColumnModalOpen,

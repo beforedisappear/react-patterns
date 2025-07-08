@@ -1,10 +1,9 @@
 import { useCardModalContext } from "../modal-context";
 import { Modal } from "../modal";
-
-import type { CardModalProps } from "../../../shared/types";
-
-import { ButtonBlue, ButtonGray } from "../../../components/button";
+import { ButtonBlue, ButtonGray } from "../button";
 import { useAddCardForm } from "./use-add-card-form";
+
+import type { CardModalProps } from "@/modal";
 
 export function AddCardModal({
   createCard,

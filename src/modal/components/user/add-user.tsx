@@ -1,13 +1,9 @@
 import { useUserModalContext } from "../modal-context";
 import { UserModal } from "../modal";
-
-import type { UserModalProps } from "../../../shared/types";
-
-import {
-  ButtonBlueSecondary,
-  ButtonGraySecondary,
-} from "../../../components/button";
+import { ButtonBlueSecondary, ButtonGraySecondary } from "../button";
 import { useAddUserForm } from "./use-add-user-form";
+
+import type { UserModalProps } from "@/modal";
 
 export function AddUserModal({
   createUser,

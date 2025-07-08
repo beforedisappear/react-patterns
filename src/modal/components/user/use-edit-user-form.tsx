@@ -1,7 +1,8 @@
 import { type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 
 import { useUserEdit } from "../../hooks/use-user-edit";
-import { User } from "../../../shared/types";
+
+import type { User } from "@/users";
 
 export function useEditUserForm({
   setIsEditUserModalOpen,

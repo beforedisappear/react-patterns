@@ -1,12 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import { ColumnsApiProvider } from "./hooks/columns-api-context.tsx";
-import { CardsApiProvider } from "./hooks/cards-api-context.tsx";
 import { RouterProvider } from "react-router-dom";
-import { columnsApi, cardsApi, usersApi } from "./services";
+
+import { ColumnsApiProvider, columnsApi } from "@/columns";
+import { CardsApiProvider, cardsApi } from "@/cards";
+import { UsersApiProvider, usersApi } from "@/users";
+
 import { router } from "./router/router.tsx";
-import { UsersApiProvider } from "./hooks/users-api-context.tsx";
+
+import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
