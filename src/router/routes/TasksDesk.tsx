@@ -5,18 +5,19 @@ import {
   useColumns,
   useUnassigned,
   useColumnDrag,
-} from "@/columns";
-import { useCards, useCardDrag, cardsFilters, CardTile } from "@/cards";
+} from "@/modules/columns";
+import { useCards, useCardDrag, cardsFilters, CardTile } from "@/modules/cards";
 import {
   AddCardModal,
   EditCardModal,
   AddColumnModal,
   EditColumnModal,
   ModalProvider,
-  useCardModalOpen,
-  useColumnModalOpen,
-} from "@/modal";
+} from "@/modules/modal";
+import { UsersListSelect } from "@/modules/users";
 import { sortByOrder, DragHandle } from "@/shared";
+import { cardEventEmmiter } from "@/interfaces/card-modal-events";
+import { columnEventEmitter } from "@/interfaces/column-modal-events";
 
 import { EditActions } from "../components/editActions";
 import { AppLayot, ColumnsWrapper } from "../components/layout";
@@ -29,10 +30,6 @@ import {
 
 function TasksDeskComponent() {
   const [searchQuery, setSearchQuery] = useState("");
-
-  const { addCard, editCard } = useCardModalOpen();
-  const { addColumn, editColumn, activeColumnId, setActiveColumnId } =
-    useColumnModalOpen();
 
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
   const {
@@ -79,7 +76,10 @@ function TasksDeskComponent() {
       <AppHeader
         actions={
           <>
-            <ButtonBlue onClick={addColumn} size="large">
+            <ButtonBlue
+              onClick={() => columnEventEmitter.emit("addColumn", undefined)}
+              size="large"
+            >
               Add Column
             </ButtonBlue>
             <ButtonUnassigned
@@ -110,7 +110,7 @@ function TasksDeskComponent() {
                 actions={
                   <EditActions
                     onDelete={() => deleteColumn(column.id)}
-                    onEdit={() => editColumn(column)}
+                    onEdit={() => columnEventEmitter.emit("editColumn", column)}
                   />
                 }
               />
@@ -143,7 +143,7 @@ function TasksDeskComponent() {
                   card={card}
                   actions={
                     <EditActions
-                      onEdit={() => editCard(card)}
+                      onEdit={() => cardEventEmmiter.emit("editCard", card)}
                       onDelete={() => deleteCard(card.id)}
                       className={"text-sm"}
                     />
@@ -162,7 +162,11 @@ function TasksDeskComponent() {
                 />
               ))
             }
-            actionButton={<ButtonAddCard onClick={() => addCard(column.id)} />}
+            actionButton={
+              <ButtonAddCard
+                onClick={() => cardEventEmmiter.emit("addCard", column.id)}
+              />
+            }
           />
         ))}
 
@@ -183,7 +187,7 @@ function TasksDeskComponent() {
                   card={card}
                   actions={
                     <EditActions
-                      onEdit={() => editCard(card)}
+                      onEdit={() => cardEventEmmiter.emit("editCard", card)}
                       onDelete={() => deleteCard(card.id)}
                       className={"text-sm"}
                     />
@@ -205,13 +209,22 @@ function TasksDeskComponent() {
 
       <AddCardModal
         createCard={createCard}
-        activeColumnId={activeColumnId}
-        setActiveColumnId={setActiveColumnId}
+        usersListSelect={({ cardAssign, changeCardAssign }) => (
+          <UsersListSelect
+            onSelect={changeCardAssign}
+            selectedUserId={cardAssign ?? ""}
+          />
+        )}
       />
       <EditCardModal
         columns={columns}
         updateCard={updateCard}
-        setActiveColumnId={setActiveColumnId}
+        usersListSelect={({ cardAssign, changeCardAssign }) => (
+          <UsersListSelect
+            onSelect={changeCardAssign}
+            selectedUserId={cardAssign ?? ""}
+          />
+        )}
       />
     </AppLayot>
   );

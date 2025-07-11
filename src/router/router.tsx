@@ -1,7 +1,7 @@
 import { createBrowserRouter, redirect } from "react-router-dom";
 
-import { ColumnsApiProvider, columnsApi } from "@/columns";
-import { CardsApiProvider, cardsApi } from "@/cards";
+import { ColumnsApiProvider, columnsApi } from "@/modules/columns";
+import { CardsApiProvider, cardsApi } from "@/modules/cards";
 
 import { Layout } from "./components/layout";
 import { TasksDesk } from "./routes";

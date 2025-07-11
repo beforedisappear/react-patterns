@@ -1,26 +1,25 @@
 import { useState } from "react";
 
-import { UsersTable, UserRow, usersFilters, useUsers } from "@/users";
+import { UsersTable, UserRow, usersFilters, useUsers } from "@/modules/users";
 import {
   ModalUserProvider,
   AddUserModal,
   EditUserModal,
-  useUserModalOpen,
-} from "@/modal";
+} from "@/modules/modal";
 import { UsersLayout, UsersHeader } from "@/router";
+import { userEventEmitter } from "@/interfaces/user-modal-events";
 
 function UsersListComponent() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const { users, createUser, deleteUser, updateUser } = useUsers();
-  const { addUser, editUser } = useUserModalOpen();
 
   const { filteredUsers } = usersFilters(users, searchQuery);
 
   return (
     <UsersLayout>
       <UsersHeader
-        addUser={addUser}
+        addUser={() => userEventEmitter.emit("addUser", undefined)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
@@ -30,7 +29,7 @@ function UsersListComponent() {
           <UserRow
             user={user}
             deleteUser={deleteUser}
-            editUser={editUser}
+            editUser={(user) => userEventEmitter.emit("editUser", user)}
             key={user.id}
           />
         ))}

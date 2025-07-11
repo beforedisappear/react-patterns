@@ -37,24 +37,17 @@ export default tseslint.config(
           pattern: "router",
         },
         {
-          type: "cards",
-          pattern: "cards",
-        },
-        {
-          type: "columns",
-          pattern: "columns",
-        },
-        {
-          type: "users",
-          pattern: "users",
-        },
-        {
-          type: "modal",
-          pattern: "modal",
-        },
-        {
           type: "shared",
           pattern: "shared",
+        },
+        {
+          type: "modules",
+          pattern: "modules/*",
+          capture: ["module"],
+        },
+        {
+          type: "interfaces",
+          pattern: "interfaces/*",
         },
       ],
       "import/resolver": {
@@ -70,15 +63,45 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: [
-                "cards",
-                "columns",
-                "modal",
-                "users",
-                "shared",
-                "router",
-              ],
+              target: ["modules", "router", "shared"],
               allow: "index.ts",
+            },
+            {
+              target: ["interfaces"],
+              allow: "*",
+            },
+          ],
+        },
+      ],
+      "boundaries/element-types": [
+        2,
+        {
+          // disallow importing any element by default
+          default: "allow",
+          rules: [
+            {
+              from: ["interfaces"],
+              disallow: ["router", "modules"],
+            },
+            {
+              from: ["modules"],
+              disallow: ["router"],
+            },
+            {
+              from: ["modules"],
+              message: "Module must not import other module",
+              disallow: [
+                [
+                  "modules",
+                  {
+                    module: "!${module}",
+                  },
+                ],
+              ],
+            },
+            {
+              from: ["shared"],
+              disallow: ["router", "modules", "interfaces"],
             },
           ],
         },
