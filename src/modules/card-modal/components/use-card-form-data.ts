@@ -1,5 +1,5 @@
+import { Card } from "@/interfaces/todolist";
 import { ChangeEventHandler, useCallback, useState } from "react";
-import { Card } from "../../hooks/types";
 
 export const useCardFormData = () => {
   const [cardFormData, setCardFormData] = useState<Card | null>();

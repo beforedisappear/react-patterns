@@ -49,7 +49,7 @@ export default tseslint.config(
         },
       ],
       "import/resolver": {
-        typescript: {
+        typescript: { 
           alwaysTryTypes: true,
         },
       },
@@ -68,6 +68,10 @@ export default tseslint.config(
               target: ["shared", "interfaces", "app"],
               allow: "*",
             },
+            {
+              target: ["shared"],
+              allow: ["*", "*/*/index.ts"],
+            },
           ],
         },
       ],
@@ -83,6 +87,10 @@ export default tseslint.config(
             {
               from: "modules",
               disallow: ["app"],
+            },
+             {
+              from: "shared",
+              disallow: ["app", "modules"],
             },
             {
               from: ["modules"],

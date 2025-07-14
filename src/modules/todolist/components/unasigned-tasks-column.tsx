@@ -1,6 +1,5 @@
-import { globalEventEmmiter } from "@/interfaces/event-emitter";
-import { Card, Column } from "@/interfaces/todolist";
-import { DragHandle } from "@/shared/drag-handle";
+import { Card, Column, globalEventEmmiter } from "@/interfaces/todolist";
+import { DragHandle } from "@/shared/ui/DragHandle";
 
 export function UnassignedTasksColumn({
   sortByOrder,
@@ -21,10 +20,7 @@ export function UnassignedTasksColumn({
   handleCardDragStart: (e: React.DragEvent, card: Card) => void;
   deleteCard: (id: string) => Promise<void>;
 }) {
-  const clickEditCard = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "clickEditCard",
-  );
+  const clickEditCard = globalEventEmmiter.bindEmit("clickEditCard");
 
   return (
     <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">

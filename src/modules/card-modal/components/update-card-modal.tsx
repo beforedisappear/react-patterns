@@ -2,11 +2,10 @@
 
 import { CardForm } from "./card-form";
 import { useUpdateCardModal } from "../hooks/use-update-card-modal";
-import { Modal } from "@/shared/modal";
-import { Button } from "@/shared/button";
-import { Card, Column } from "@/interfaces/todolist";
+import { Button } from "@/shared/ui/Button";
+import { Card, Column, globalEventEmmiter } from "@/interfaces/todolist";
 import { useCardModal } from "./use-card-modal";
-import { useEvent } from "@/interfaces/event-emitter";
+import { Modal } from "@/shared/ui/Modal";
 
 export const UpdateCardModal = ({
   columns,
@@ -26,7 +25,7 @@ export const UpdateCardModal = ({
     handleUpdateCard,
   } = useUpdateCardModal({ closeCardModal, selectedCard, updateCard });
 
-  useEvent("clickEditCard", clickEditCard);
+  globalEventEmmiter.useEvent("clickEditCard", clickEditCard);
   return (
     <Modal
       isOpen={idOpenedModal === "update-card"}

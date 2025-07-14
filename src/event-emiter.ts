@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect } from "react";
-import { ColumnsModalEvents } from "./todolist";
 
 export class EventEmmiter<T extends Record<string, unknown>> {
   private events: Partial<Record<keyof T, ((data: unknown) => void)[]>> = {};
@@ -10,6 +9,12 @@ export class EventEmmiter<T extends Record<string, unknown>> {
       this.events[event] = [];
     }
     this.events[event].push(callback as (data: unknown) => void);
+  }
+
+  bindEmit<K extends keyof T>(event: K) {
+    return (data: T[K]) => {
+      this.emit(event, data);
+    };
   }
 
   emit<K extends keyof T>(event: K, data: T[K]) {
@@ -25,20 +30,13 @@ export class EventEmmiter<T extends Record<string, unknown>> {
       ) as unknown as any;
     }
   }
+
+   useEvent = <K extends keyof T>(event: K, callback: (data: T[K]) => void) => {
+    useEffect(() => {
+      this.on(event, callback);
+      return () => {
+        this.off(event, callback);
+      };
+    }, [event, callback]);
 }
-
-type GlobalEvents = ColumnsModalEvents;
-
-export const globalEventEmmiter = new EventEmmiter<GlobalEvents>();
-
-export function useEvent<K extends keyof GlobalEvents>(
-  event: K,
-  callback: (data: GlobalEvents[K]) => void,
-) {
-  useEffect(() => {
-    globalEventEmmiter.on(event, callback);
-    return () => {
-      globalEventEmmiter.off(event, callback);
-    };
-  }, [event, callback]);
 }

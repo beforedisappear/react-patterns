@@ -1,5 +1,5 @@
-import { globalEventEmmiter } from "@/interfaces/event-emitter";
-import { Card, Column } from "../../hooks/types";
+import { Card, Column, globalEventEmmiter } from "@/interfaces/todolist";
+
 
 const DragHandle = () => (
   <svg
@@ -42,10 +42,8 @@ export function TaskCard({
   dragOverCardId: string | null;
   deleteCard: (id: string) => Promise<void>;
 }) {
-  const clickEditCard = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "clickEditCard",
-  );
+  const clickEditCard = globalEventEmmiter.bindEmit("clickEditCard");
+  
   return (
     <div
       draggable

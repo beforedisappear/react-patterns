@@ -1,5 +1,5 @@
 import { Column } from "@/interfaces/todolist";
-import { DragHandle } from "@/shared/drag-handle";
+import { DragHandle } from "@/shared/ui/DragHandle";
 
 export function ColumnHeader({
   column,

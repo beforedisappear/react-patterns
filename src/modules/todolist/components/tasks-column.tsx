@@ -1,5 +1,6 @@
+import { Card, Column } from "@/interfaces/todolist";
 import React, { ReactNode, useState } from "react";
-import { Card, Column } from "../../hooks/types";
+
 
 export function TasksColumn({
   handleColumnDragStart,

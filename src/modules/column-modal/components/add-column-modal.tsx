@@ -1,10 +1,9 @@
 import ColumnForm from "./column-form";
 import { useAddColumnModal } from "../hooks/use-add-column-modal";
-import { Modal } from "@/shared/modal";
-import { Button } from "@/shared/button";
-import { Column } from "@/interfaces/todolist";
+import { Button } from "@/shared/ui/Button";
+import { Column, globalEventEmmiter } from "@/interfaces/todolist";
 import { useColumnModal } from "./use-column-modal";
-import { useEvent } from "@/interfaces/event-emitter";
+import { Modal } from "@/shared/ui/Modal";
 
 export const AddColumnModal = ({
   addColumn,
@@ -16,7 +15,7 @@ export const AddColumnModal = ({
 
   const { columnFormData, handleAddColumn, handleChangeColumnTitle } =
     useAddColumnModal({ addColumn });
-  useEvent("clickAddColumn", clickAddColumn);
+  globalEventEmmiter.useEvent("clickAddColumn", clickAddColumn);
 
   return (
     <Modal

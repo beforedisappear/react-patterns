@@ -11,29 +11,20 @@ import { useFilters } from "../hooks/use-filters";
 import { useDragColumn } from "../hooks/use-drag-column";
 import { useDragCard } from "../hooks/use-drag-card";
 import { TasksColumn } from "./tasks-column";
-import { Input } from "@/shared/input";
-import { Button } from "@/shared/button";
-import { globalEventEmmiter } from "@/interfaces/event-emitter";
+import { Button } from "@/shared/ui/Button";
+import { Input } from "@/shared/ui/Input";
+import { globalEventEmmiter } from "@/interfaces/todolist";
 
 export const Todolist = () => {
   const { columns, deleteColumn, moveColumn } = useColumns({
     shouldFetch: true,
   });
 
-  const clickAddColumn = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "clickAddColumn",
-  );
+  const clickAddColumn = globalEventEmmiter.bindEmit("clickAddColumn");
 
-  const clickEditColumn = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "clickEditColumn",
-  );
+  const clickEditColumn = globalEventEmmiter.bindEmit("clickEditColumn");
 
-  const clickAddCard = globalEventEmmiter.emit.bind(
-    globalEventEmmiter,
-    "clickAddCard",
-  );
+  const clickAddCard = globalEventEmmiter.bindEmit("clickAddCard");
 
   const { isShowUnassignedColumn, toggleIsShowUnassignedColumn } =
     useUnasignhedColumn();
