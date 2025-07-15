@@ -1,6 +1,6 @@
-import { AddCardModal, UpdateCardModal } from "@/modules/card-modal";
-import { AddColumnModal, UpdateColumnModal } from "@/modules/column-modal";
-import { useCards, useColumns } from "@/modules/todolist";
+import { useCards, useColumns } from "@/pages/todolist";
+import { AddCardModal, UpdateCardModal } from "@/widgets/card-modal";
+import { AddColumnModal, UpdateColumnModal } from "@/widgets/column-modal";
 import { Outlet } from "react-router-dom";
 
 export const Layout = () => {

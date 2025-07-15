@@ -35,9 +35,14 @@ export default tseslint.config(
           pattern: "app/*",
         },
         {
-          type: "modules",
-          pattern: "modules/*",
-          capture: ["module"],
+          type: "pages",
+          pattern: "pages/*",
+          capture: ["page"],
+        },
+         {
+          type: "widgets",
+          pattern: "widget/*",
+          capture: ["widget"],
         },
         {
           type: "interfaces",
@@ -61,7 +66,11 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["modules"],
+              target: ["pages"],
+              allow: "index.ts",
+            },
+            {
+              target: ["widgets"],
               allow: "index.ts",
             },
             {
@@ -82,24 +91,28 @@ export default tseslint.config(
           rules: [
             {
               from: "interfaces",
-              disallow: ["app", "shared", "modules"],
+              disallow: ["app", "shared", "modules, widgets"],
             },
             {
-              from: "modules",
+              from: "pages",
               disallow: ["app"],
+            },
+            {
+              from: "widgets",
+              disallow: ["pages", "app"],
             },
              {
               from: "shared",
-              disallow: ["app", "modules"],
+              disallow: ["app", "modules", "widgets"],
             },
             {
-              from: ["modules"],
+              from: ["pages"],
               message: "Module must not import other module",
               disallow: [
                 [
-                  "modules",
+                  "page",
                   {
-                    module: "!${module}",
+                    module: "!${page}",
                   },
                 ],
               ],
