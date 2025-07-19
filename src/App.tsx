@@ -18,6 +18,7 @@ import ModalUpdateCard from "./components/modal/modalUpdateCard/ModalUpdateCard.
 import ModalAddColumn from "./components/modal/modalAddColumn/ModalAddColumn.tsx";
 import ModalUpdateColumn from "./components/modal/modalUpdateColumn/ModalUpdateColumn.tsx";
 import { ModalType } from "./components/modal/consts.ts";
+import { AppModalProvider, useModalContext } from "./hooks/AppModalContext.tsx";
 
 export interface ICard {
   id: string;
@@ -35,7 +36,7 @@ export interface IColumn {
 
 export const API_BASE_URL = "http://localhost:3001";
 
-function App() {
+function AppContent() {
 
   const { dndStore, columnsCardsStore } = useAppContext()
   const { handleCardDragStart } = dndStore();
@@ -46,7 +47,7 @@ function App() {
     isModalOpen, modalType,
     editingCard, cardColumnId, editingColumn,
     activeColumnId, onModalClose, onModalOpen,
-  } = useModalOpen()
+  } = useModalContext()
 
   const {showUnassigned, setShowUnassigned} = useUnassigned()
 
@@ -144,6 +145,16 @@ function App() {
       )}
     </MainWrapper>
   );
+}
+
+const App = () => {
+  const modalApi = useModalOpen()
+
+  return (
+    <AppModalProvider value={modalApi}>
+      <AppContent />
+    </AppModalProvider>
+  )
 }
 
 export default App;
