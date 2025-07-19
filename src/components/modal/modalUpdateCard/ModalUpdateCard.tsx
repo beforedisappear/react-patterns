@@ -1,5 +1,5 @@
 import useModalUpdateCard from "./useModalUpdateCard.ts";
-import { ICard } from "../../../App.tsx";
+import { ICard } from "../../types.ts";
 
 export default function ModalUpdateCard(
 {

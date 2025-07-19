@@ -1,7 +1,6 @@
-import { ICard, IColumn } from "../App.tsx";
-import DragHandle from "./DragHandle.tsx";
-import { ModalTypes } from "./modal/types.ts";
-import { ModalType } from "./modal/consts.ts";
+import { DragHandle } from "../dnd";
+import { ModalType } from "../../consts.ts";
+import { ICard, IColumn, ModalTypes } from "../types.ts";
 
 export default function Card (
   {

@@ -1,38 +1,21 @@
-import Search from "./components/Search.tsx";
-import Card from "./components/Card.tsx";
-import Header from "./components/Header.tsx";
-import ColumnsWrapper from "./components/ColumnsWrapper.tsx";
-import DragNDropWrapper from "./components/DragNDropWrapper.tsx";
-import UnassignedColumnsList from "./components/UnassignedColumnsList.tsx";
-import MainWrapper from "./components/MainWrapper.tsx";
-import Column from "./components/Column.tsx";
+import Search from "../components/Search.tsx";
+import { Card } from "../components/card";
+import Header from "./Header.tsx";
+import { ColumnsWrapper } from "../components/column";
+import { DragNDropWrapper } from "../components/dnd";
+import UnassignedColumnsList from "../components/UnassignedColumnsList.tsx";
+import MainWrapper from "./MainWrapper.tsx";
+import { Column } from "../components/column";
 import {
   getFilteredCards,
   sortByOrder,
-} from "./helper.ts";
-import { useAppContext } from "./store/AppContext.ts";
-import useUnassigned from "./hooks/useUnassigned.ts";
-import useModalOpen from "./hooks/useModalOpen.ts";
-import ModalAddCard from "./components/modal/modalAddCard/ModalAddCard.tsx";
-import ModalUpdateCard from "./components/modal/modalUpdateCard/ModalUpdateCard.tsx";
-import ModalAddColumn from "./components/modal/modalAddColumn/ModalAddColumn.tsx";
-import ModalUpdateColumn from "./components/modal/modalUpdateColumn/ModalUpdateColumn.tsx";
-import { ModalType } from "./components/modal/consts.ts";
-import { AppModalProvider, useModalContext } from "./hooks/AppModalContext.tsx";
-
-export interface ICard {
-  id: string;
-  columnId: string | null;
-  title: string;
-  description: string;
-  order: number;
-}
-
-export interface IColumn {
-  id: string;
-  title: string;
-  order: number;
-}
+} from "../components/helper.ts";
+import { useAppContext } from "../store/AppContext.ts";
+import useUnassigned from "../hooks/useUnassigned.ts";
+import useModalOpen from "../hooks/useModalOpen.ts";
+import { ModalAddCard, ModalUpdateCard, ModalAddColumn, ModalUpdateColumn } from "../components/modal";
+import { ModalType } from "../consts.ts";
+import { AppModalProvider, useModalContext } from "../hooks/AppModalContext.tsx";
 
 export const API_BASE_URL = "http://localhost:3001";
 

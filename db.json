@@ -176,13 +176,5 @@
       "description": "added ModalAddCard component",
       "order": 10
     }
-  ],
-  "users": [
-    {
-      "id": "8f41",
-      "name": "New user",
-      "email": "evgeny.paromov@gmail.com",
-      "role": "admin"
-    }
   ]
 }

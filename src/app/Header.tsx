@@ -1,5 +1,5 @@
-import { ICard, IColumn } from "../App.tsx";
-import { ModalType } from "./modal/consts.ts";
+import { ICard, IColumn } from "./App.tsx";
+import { ModalType } from "../consts.ts";
 
 export default function Header(
   {

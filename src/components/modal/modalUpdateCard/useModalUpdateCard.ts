@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ICard } from "../../../App.tsx";
+import { ICard } from "../../types.ts";
 
 const useModalsUpdateCard = (
   {

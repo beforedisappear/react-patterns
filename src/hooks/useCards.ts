@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_BASE_URL, ICard } from "../App.tsx";
+import { API_BASE_URL, ICard } from "../app/App.tsx";
 
 export const useCards = () => {
   const [cards, setCards] = useState<ICard[]>([]);

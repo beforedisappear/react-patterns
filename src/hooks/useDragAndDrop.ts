@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { API_BASE_URL, ICard, IColumn } from "../App.tsx";
+import { API_BASE_URL} from "../app/App.tsx";
+import { ICard, IColumn } from "../components/types.ts";
 
 const useDragAndDrop = (
   {

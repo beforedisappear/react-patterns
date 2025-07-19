@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { sortByOrder } from "../helper.ts";
-import { API_BASE_URL, IColumn } from "../App.tsx";
+import { sortByOrder } from "../components/helper.ts";
+import { API_BASE_URL, IColumn } from "../app/App.tsx";
 
 export const useColumns = (
   {

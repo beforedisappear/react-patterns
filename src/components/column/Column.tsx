@@ -1,13 +1,12 @@
 import ColumnHeader from "./ColumnHeader.tsx";
-import Search from "./Search.tsx";
-import DragNDropWrapper from "./DragNDropWrapper.tsx";
-import Card from "./Card.tsx";
-import { ICard, IColumn } from "../App.tsx";
+import Search from "../Search.tsx";
+import { DragNDropWrapper } from "../dnd";
+import { Card } from "../card";
 import { useState } from "react";
 import { getFilteredCards, sortByOrder } from "../helper.ts";
-import { useAppContext } from "../store/AppContext.ts";
-import { ModalTypes } from "./modal/types.ts";
-import { ModalType } from "./modal/consts.ts";
+import { useAppContext } from "../../store/AppContext.ts";
+import { ModalType } from "../../consts.ts";
+import { ICard, IColumn, ModalTypes } from "../types.ts";
 
 export default function Column(
   {

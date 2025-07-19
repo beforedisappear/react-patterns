@@ -1,5 +1,5 @@
 import useModalUpdateColumn from "./useModalUpdateColumn.ts";
-import { IColumn } from "../../../App.tsx";
+import { IColumn } from "../../types.ts";
 
 export default function ModalUpdateColumn(
 {

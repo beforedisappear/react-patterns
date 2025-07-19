@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { ICard, IColumn } from "../App.tsx";
-import { ModalTypes } from "../components/modal/types.ts";
+import { ICard, IColumn, ModalTypes } from "../components/types.ts";
 
 const useModalOpen = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)

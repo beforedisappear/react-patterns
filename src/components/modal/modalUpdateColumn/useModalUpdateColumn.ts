@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { IColumn } from "../../../App.tsx";
+import { IColumn } from "../../types.ts";
 
 const useModalsUpdateColumn
   = (
