@@ -35,14 +35,48 @@ export default tseslint.config(
           "default": "disallow",
           "rules": [
             {
-              // when importing components or modules
-              "target": ["card", "column", "dnd", "app", "modal"],
-              // only allow index.js
-              "allow": "index.ts",
-            }
+              target: ["modules", "app"],
+              allow: "index.ts",
+            },
+            {
+              target: ["interfaces"],
+              allow: "*",
+            },
           ]
         }
-      ]
+      ],
+      "boundaries/element-types": [
+        2,
+        {
+          // disallow importing any element by default
+          default: "allow",
+          rules: [
+            {
+              from: ["shared"],
+              disallow: ["app", "modules", "interfaces"],
+            },{
+              from: ["interfaces"],
+              disallow: ["app", "modules"],
+            },
+            {
+              from: ["modules"],
+              disallow: ["app"],
+            },
+            {
+              from: ["modules"],
+              message: "Module must not import other module",
+              disallow: [
+                [
+                  "modules",
+                  {
+                    module: "!${module}",
+                  },
+                ],
+              ],
+            },
+          ],
+        },
+      ],
     },
     settings: {
       "import/resolver": {
@@ -52,25 +86,18 @@ export default tseslint.config(
       },
       "boundaries/elements": [
         {
-          type: "card",
-          pattern: "card"
-        },
-        {
-          type: "column",
-          pattern: "column"
-        },
-        {
-          type: "modal",
-          pattern: "modal"
-        },
-        {
           type: "app",
           pattern: "app"
         },
         {
-          type: "dnd",
-          pattern: "dnd"
-        }
+          type: "modules",
+          pattern: "modules/*",
+          capture: ["module"],
+        },
+        {
+          type: "interfaces",
+          pattern: "interfaces/*",
+        },
       ]
     },
   },

@@ -1,9 +1,9 @@
 import { create } from 'zustand'
 import useDragAndDrop from "./hooks/useDragAndDrop.ts";
-import { ICard, IColumn } from "./app/App.tsx";
 import { useMemo } from "react";
 import { useCards } from "./hooks/useCards.ts";
 import { useColumns } from "./hooks/useColumns.ts";
+import { ICard, IColumn } from "./modules/types.ts";
 
 type DragAndDropState = ReturnType<typeof useDragAndDrop>
 type CardsState = ReturnType<typeof useCards>

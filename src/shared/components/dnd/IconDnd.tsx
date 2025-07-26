@@ -1,4 +1,4 @@
-const DragHandle = () => (
+const IconDnd = () => (
   <svg
     className="w-4 h-4 text-gray-400 cursor-move"
     fill="none"
@@ -14,4 +14,4 @@ const DragHandle = () => (
   </svg>
 );
 
-export default DragHandle;
+export default IconDnd;

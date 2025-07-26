@@ -1,7 +1,7 @@
 
-import { DragHandle } from "../dnd";
-import { ModalType } from "../../consts.ts";
+import { ModalType } from "@/consts.ts";
 import { ICard, IColumn, ModalTypes } from "../types.ts";
+import IconDnd from "@/shared/components/dnd/IconDnd";
 
 export default function ColumnHeader(
   {
@@ -23,7 +23,7 @@ export default function ColumnHeader(
     <div className="flex justify-between items-center mb-4">
       <div className="flex items-center gap-2">
         <div className="cursor-grab active:cursor-grabbing">
-          <DragHandle />
+          <IconDnd />
         </div>
         <h2 className="text-lg font-semibold">{column.title}</h2>
       </div>

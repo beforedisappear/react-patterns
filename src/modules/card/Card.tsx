@@ -1,6 +1,6 @@
-import { DragHandle } from "../dnd";
-import { ModalType } from "../../consts.ts";
+import { ModalType } from "@/consts.ts";
 import { ICard, IColumn, ModalTypes } from "../types.ts";
+import IconDnd from "@/shared/components/dnd/IconDnd";
 
 export default function Card (
   {
@@ -22,7 +22,7 @@ export default function Card (
     <div className="flex justify-between items-start">
       <div className="flex gap-2">
         <div className="cursor-grab active:cursor-grabbing mt-1">
-          <DragHandle />
+          <IconDnd />
         </div>
         <div>
           <h3 className="font-medium">{card.title}</h3>

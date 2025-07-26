@@ -1,21 +1,21 @@
-import Search from "../components/Search.tsx";
-import { Card } from "../components/card";
+import Search from "@/modules/Search";
+import { Card } from "@/modules/card";
 import Header from "./Header.tsx";
-import { ColumnsWrapper } from "../components/column";
-import { DragNDropWrapper } from "../components/dnd";
-import UnassignedColumnsList from "../components/UnassignedColumnsList.tsx";
+import { ColumnsWrapper } from "@/modules/column";
+import DragNDropWrapper from "@/shared/components/dnd/DragNDropWrapper"
+import UnassignedColumnsList from "@/modules/UnassignedColumnsList";
 import MainWrapper from "./MainWrapper.tsx";
-import { Column } from "../components/column";
+import { Column } from "@/modules/column";
 import {
   getFilteredCards,
   sortByOrder,
-} from "../components/helper.ts";
-import { useAppContext } from "../store/AppContext.ts";
-import useUnassigned from "../hooks/useUnassigned.ts";
-import useModalOpen from "../hooks/useModalOpen.ts";
-import { ModalAddCard, ModalUpdateCard, ModalAddColumn, ModalUpdateColumn } from "../components/modal";
+} from "../modules/helper.ts";
+import { useAppContext } from "@/store/AppContext.ts";
+import useUnassigned from "@/hooks/useUnassigned.ts";
+import useModalOpen from "@/hooks/useModalOpen.ts";
+import { ModalAddCard, ModalUpdateCard, ModalAddColumn, ModalUpdateColumn } from "../modules/modal";
 import { ModalType } from "../consts.ts";
-import { AppModalProvider, useModalContext } from "../hooks/AppModalContext.tsx";
+import { AppModalProvider, useModalContext } from "@/hooks/AppModalContext";
 
 export const API_BASE_URL = "http://localhost:3001";
 
@@ -55,6 +55,7 @@ function AppContent() {
             <Column
               key={column.id}
               column={column}
+              cardElement={(card) => <Card card={card} onDeleteCard={deleteCard} onEditCard={onModalOpen} />}
               deleteColumn={deleteColumn}
               cards={cards}
               searchQuery={searchQuery}

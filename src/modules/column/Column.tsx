@@ -1,25 +1,24 @@
 import ColumnHeader from "./ColumnHeader.tsx";
 import Search from "../Search.tsx";
-import { DragNDropWrapper } from "../dnd";
-import { Card } from "../card";
-import { useState } from "react";
+import DragNDropWrapper from "@/shared/components/dnd/DragNDropWrapper"
+import { ReactNode, useState } from "react";
 import { getFilteredCards, sortByOrder } from "../helper.ts";
-import { useAppContext } from "../../store/AppContext.ts";
-import { ModalType } from "../../consts.ts";
+import { useAppContext } from "@/store/AppContext.ts";
+import { ModalType } from "@/consts.ts";
 import { ICard, IColumn, ModalTypes } from "../types.ts";
 
 export default function Column(
   {
     column,
+    cardElement,
     cards,
     searchQuery,
-    onDeleteCard,
-    onEditCard,
     deleteColumn,
     onEditColumn,
     onCreatingCardModalOpen,
   }: {
     column: IColumn,
+    cardElement: (card: ICard) => ReactNode
     deleteColumn: (id: string) => void,
     cards: ICard[],
     searchQuery: string
@@ -108,7 +107,7 @@ export default function Column(
               draggedCard?.id === card.id ? "opacity-50" : ""
             } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
           >
-            <Card card={card} onDeleteCard={onDeleteCard} onEditCard={onEditCard} />
+            {cardElement(card)}
           </DragNDropWrapper>
         ))}
         <button

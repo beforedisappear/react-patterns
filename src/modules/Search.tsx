@@ -8,7 +8,7 @@ export default function Search(
   }:
   {
     id: string;
-    onSearch: (e:  React.ChangeEvent<HTMLInputElement>) => void;
+    onSearch: (e: React.ChangeEvent<HTMLInputElement>) => void;
     placeHolder: string;
     columnSearchQueries?: Record<string, string>;
     className: string;
