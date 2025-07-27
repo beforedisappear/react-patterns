@@ -15,7 +15,7 @@ export const AddColumnModal = ({
 
   const { columnFormData, handleAddColumn, handleChangeColumnTitle } =
     useAddColumnModal({ addColumn });
-  globalEventEmmiter.useEvent("clickAddColumn", clickAddColumn);
+  globalEventEmmiter.useEvent("addColumn", clickAddColumn);
 
   return (
     <Modal

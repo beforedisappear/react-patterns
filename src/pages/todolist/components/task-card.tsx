@@ -42,7 +42,7 @@ export function TaskCard({
   dragOverCardId: string | null;
   deleteCard: (id: string) => Promise<void>;
 }) {
-  const clickEditCard = globalEventEmmiter.bindEmit("clickEditCard");
+  const clickEditCard = globalEventEmmiter.bindEmit("editCard");
   
   return (
     <div

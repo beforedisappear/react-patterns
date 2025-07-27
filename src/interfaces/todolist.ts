@@ -1,4 +1,4 @@
-import { EventEmmiter } from "@/event-emiter";
+import { EventEmmiter } from "@/interfaces/event-emiter";
 
 export interface Card {
   id: string;
@@ -15,10 +15,10 @@ export interface Column {
 }
 
 export type ColumnsModalEvents = {
-  clickAddColumn: Column[];
-  clickEditColumn: Column;
-  clickAddCard: string;
-  clickEditCard: Card;
+  addColumn: Column[];
+  editColumn: Column;
+  addCard: string;
+  editCard: Card;
 };
 
 type GlobalEvents = ColumnsModalEvents;

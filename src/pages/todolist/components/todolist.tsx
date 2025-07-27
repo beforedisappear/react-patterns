@@ -15,16 +15,17 @@ import { Button } from "@/shared/ui/Button";
 import { Input } from "@/shared/ui/Input";
 import { globalEventEmmiter } from "@/interfaces/todolist";
 
+
 export const Todolist = () => {
   const { columns, deleteColumn, moveColumn } = useColumns({
     shouldFetch: true,
   });
 
-  const clickAddColumn = globalEventEmmiter.bindEmit("clickAddColumn");
+  const clickAddColumn = globalEventEmmiter.bindEmit("addColumn");
 
-  const clickEditColumn = globalEventEmmiter.bindEmit("clickEditColumn");
+  const clickEditColumn = globalEventEmmiter.bindEmit("editColumn");
 
-  const clickAddCard = globalEventEmmiter.bindEmit("clickAddCard");
+  const clickAddCard = globalEventEmmiter.bindEmit("addCard");
 
   const { isShowUnassignedColumn, toggleIsShowUnassignedColumn } =
     useUnasignhedColumn();
@@ -78,7 +79,7 @@ export const Todolist = () => {
             }
           />
         }
-        columns={sortedColumns.map((column) => (
+        columnsItems={sortedColumns.map((column) => (
           <TasksColumn
             key={column.id}
             header={
@@ -154,6 +155,7 @@ export const Todolist = () => {
           ) : null
         }
       />
+     
     </>
   );
 };

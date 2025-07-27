@@ -1,20 +1,20 @@
+// columns проверить нужно ли
+
 import { CardForm } from "./card-form";
-import { useAddCardModal } from "../hooks/use-add-card-modal";
-import { Card, Column, globalEventEmmiter } from "@/interfaces/todolist";
+import { useUpdateCardModal } from "../hooks/use-update-card-modal";
 import { Button } from "@/shared/ui/Button";
+import { Card, Column, globalEventEmmiter } from "@/interfaces/todolist";
 import { useCardModal } from "./use-card-modal";
 import { Modal } from "@/shared/ui/Modal";
 
-// columns проверить нужно ли
-
-export const AddCardModal = ({
-  createCard,
+export const UpdateCardModal = ({
   columns,
+  updateCard,
 }: {
   columns: Column[];
-  createCard: (card: Card) => Promise<void>;
+  updateCard: (card: Card) => Promise<void>;
 }) => {
-  const { closeCardModal, selectedCard, idOpenedModal, clickAddCard } =
+  const { closeCardModal, selectedCard, idOpenedModal, clickEditCard } =
     useCardModal();
 
   const {
@@ -22,15 +22,14 @@ export const AddCardModal = ({
     handleChangeCardColumn,
     handleChangeCardDescription,
     handleChangeCardTitle,
-    handleCreateCard,
-  } = useAddCardModal({ createCard, closeCardModal, selectedCard });
+    handleUpdateCard,
+  } = useUpdateCardModal({ closeCardModal, selectedCard, updateCard });
 
-  globalEventEmmiter.useEvent("clickAddCard", clickAddCard);
-
+  globalEventEmmiter.useEvent("editCard", clickEditCard);
   return (
     <Modal
-      isOpen={idOpenedModal === "add-card"}
-      title={"Add Card"}
+      isOpen={idOpenedModal === "update-card"}
+      title={"Update Card"}
       onClose={closeCardModal}
       footer={
         <>
@@ -51,7 +50,7 @@ export const AddCardModal = ({
           columnId: cardFormData?.columnId || "",
         }}
         formId="card"
-        onSubmit={handleCreateCard}
+        onSubmit={handleUpdateCard}
         formHandlers={{
           onChangeCardColumn: handleChangeCardColumn,
           onChangeCardDescription: handleChangeCardDescription,

@@ -1,4 +1,4 @@
-import ColumnForm from "../components/column-form";
+import ColumnForm from "./column-form";
 import { useUpdateColumnModal } from "../hooks/use-update-column-modal";
 import { Button } from "@/shared/ui/Button";
 import { Column, globalEventEmmiter } from "@/interfaces/todolist";
@@ -20,7 +20,7 @@ export const UpdateColumnModal = ({
   const { columnFormData, handleChangeColumnTitle, handleUpdateColumn } =
     useUpdateColumnModal({ updateColumn, selectedColumn });
 
- globalEventEmmiter.useEvent("clickEditColumn", clickEditColumn);
+ globalEventEmmiter.useEvent("editColumn", clickEditColumn);
 
   return (
     <Modal
