@@ -1,4 +1,5 @@
-import { Column as ColumnType } from "../types";
+import { Card, Column as ColumnType } from "../types";
+import { useState } from "react";
 
 interface Props {
   onDragStart: (e: React.DragEvent) => void;
@@ -7,14 +8,18 @@ interface Props {
   onDragEnd: () => void;
   dragOverColumnId: string | null;
   dragHandle: React.ReactNode;
-  cards: React.ReactNode;
+  cards: Card[];
   onAdd: () => void;
   length: number;
   actionButtons: React.ReactNode;
   onDragCardOver: (e: React.DragEvent) => void;
   onDragCardDrop: (e: React.DragEvent) => void;
-  search: React.ReactNode;
   column: ColumnType;
+  renderCard: (card: Card) => React.ReactNode;
+  renderSearch: (
+    value: string,
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
+  ) => React.ReactNode;
 }
 
 export const Column = ({
@@ -26,13 +31,18 @@ export const Column = ({
   onDragCardDrop,
   dragOverColumnId,
   dragHandle,
+  renderCard,
   cards,
-  search,
+  renderSearch,
   onAdd,
   actionButtons,
   length,
   column,
 }: Props) => {
+  const [columnSearchQueries, setColumnSearchQueries] = useState<
+    Record<string, string>
+  >({});
+
   return (
     <div
       draggable
@@ -52,7 +62,14 @@ export const Column = ({
         {actionButtons}
       </div>
 
-      <div className="mb-4">{search}</div>
+      <div className="mb-4">
+        {renderSearch(columnSearchQueries[column.id] || "", (e) =>
+          setColumnSearchQueries((prev) => ({
+            ...prev,
+            [column.id]: e.target.value,
+          })),
+        )}
+      </div>
 
       <div
         className={`space-y-2 min-h-[50px] ${
@@ -63,7 +80,13 @@ export const Column = ({
         onDragOver={onDragCardOver}
         onDrop={onDragCardDrop}
       >
-        {cards}
+        {cards
+          .filter((card) =>
+            card.title
+              .toLowerCase()
+              .includes(columnSearchQueries[column.id] || ""),
+          )
+          .map((card) => renderCard(card))}
         <button
           onClick={onAdd}
           className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"

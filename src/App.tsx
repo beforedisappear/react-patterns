@@ -28,9 +28,6 @@ function App() {
   const [columns, setColumns] = useState<ColumnType[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [columnSearchQueries, setColumnSearchQueries] = useState<
-    Record<string, string>
-  >({});
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [editingColumn, setEditingColumn] = useState<ColumnType | null>(null);
@@ -181,15 +178,8 @@ function App() {
 
   const sortedColumns = sortByOrder(columns);
   const getColumnCards = (columnId: string) => {
-    const columnSearch = columnSearchQueries[columnId]?.toLowerCase() || "";
     return sortByOrder(
-      filteredCards.filter(
-        (card) =>
-          card.columnId === columnId &&
-          (columnSearch === "" ||
-            card.title.toLowerCase().includes(columnSearch) ||
-            card.description.toLowerCase().includes(columnSearch)),
-      ),
+      filteredCards.filter((card) => card.columnId === columnId),
     );
   };
 
@@ -420,7 +410,8 @@ function App() {
               onDragCardDrop={(e) => handleCardDrop(e, column.id)}
               dragOverColumnId={dragOverColumnId}
               dragHandle={<DragHandle />}
-              cards={getColumnCards(column.id).map((card) => (
+              cards={getColumnCards(column.id)}
+              renderCard={(card) => (
                 <ColumnCard
                   key={card.id}
                   card={card}
@@ -441,18 +432,10 @@ function App() {
                   dragHandle={<DragHandle />}
                   onDragEnd={handleDragEnd}
                 />
-              ))}
-              search={
-                <Search
-                  value={columnSearchQueries[column.id] || ""}
-                  onChange={(e) =>
-                    setColumnSearchQueries((prev) => ({
-                      ...prev,
-                      [column.id]: e.target.value,
-                    }))
-                  }
-                />
-              }
+              )}
+              renderSearch={(value, onChange) => (
+                <Search value={value} onChange={onChange} />
+              )}
               length={getColumnCards(column.id).length}
               onAdd={() => {
                 setIsCardModalOpen(true);
