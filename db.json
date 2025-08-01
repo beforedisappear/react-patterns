@@ -12,7 +12,7 @@
     },
     {
       "id": "2eb66bbd-7038-4a21-8e6c-f8938bc116fc",
-      "title": "213",
+      "title": "213444",
       "order": 2
     }
   ],
@@ -170,6 +170,13 @@
       "title": "r24",
       "description": "234324",
       "order": 1
+    },
+    {
+      "id": "7140b215-bac9-4141-8264-86e1001a6f7c",
+      "columnId": "2eb66bbd-7038-4a21-8e6c-f8938bc116fc",
+      "title": "2",
+      "description": "2",
+      "order": 2
     }
   ],
   "users": [
