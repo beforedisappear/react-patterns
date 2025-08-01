@@ -15,6 +15,8 @@ import { ColumnCard } from "./components/ColumnCard";
 import { DragHandle } from "./components/DragHandle";
 
 import { Search } from "./ui/Search";
+import { Layout } from "./ui/Layout";
+import { Button } from "./ui/Button";
 
 import { useColumns } from "./hooks/useColumns";
 import { useCards } from "./hooks/useCards";
@@ -22,8 +24,6 @@ import { useDragColumn } from "./hooks/useDragColumn";
 import { useDragCard } from "./hooks/useDragCard";
 import { useUnassigned } from "./hooks/useUnassigned";
 import { useFilter } from "./hooks/useFilter";
-
-import { sortByOrder } from "./lib/sortByOrder";
 
 function AppContent() {
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
@@ -72,149 +72,135 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex gap-4 items-center">
-            <button
-              onClick={() => setIsColumnModalOpen(true)}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-            >
-              Add Column
-            </button>
-            <button
-              onClick={() => setShowUnassigned(!showUnassigned)}
-              className={`px-4 py-2 rounded border ${
-                showUnassigned
-                  ? "bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300"
-                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-              }`}
-            >
-              {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
-            </button>
-          </div>
+    <Layout>
+      <div className="flex justify-between items-center mb-4">
+        <div className="flex gap-4 items-center">
+          <Button onClick={() => setIsColumnModalOpen(true)}>Add Column</Button>
 
-          <div className="w-64">
-            <Search
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search cards..."
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
+          <Button
+            onClick={() => setShowUnassigned(!showUnassigned)}
+            variant={showUnassigned ? "tertiary" : "secondary"}
+          >
+            {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
+          </Button>
         </div>
 
-        <div className="flex gap-4 overflow-x-auto">
-          {sortedColumns.map((column) => (
-            <Column
-              key={column.id}
-              column={column}
-              onDragStart={(e) => handleColumnDragStart(e, column)}
-              onDragOver={(e) => handleColumnDragOver(e, column.id)}
-              onDrop={(e) => handleColumnDrop(e, column.id)}
-              onDragEnd={handleDragEnd}
-              onDragCardOver={(e) => handleCardDragOver(e, column.id)}
-              onDragCardDrop={(e) => handleCardDrop(e, column.id)}
-              dragOverColumnId={dragOverColumnId}
-              dragHandle={<DragHandle />}
-              cards={getColumnCards(column.id)}
-              renderCard={(card) => (
-                <ColumnCard
-                  key={card.id}
-                  card={card}
-                  onDragStart={(e) => handleCardDragStart(e, card)}
-                  onDragOver={(e) => handleCardDragOver(e, card.id)}
-                  onDrop={(e) => handleCardDrop(e, column.id, card.id)}
-                  draggedCard={draggedCard}
-                  dragOverCardId={dragOverCardId}
-                  actionButtons={
-                    <ActionButtons
-                      onEdit={() => {
-                        setEditingCard(card);
-                        setIsCardModalOpen(true);
-                      }}
-                      onDelete={() => deleteCard(card.id)}
-                    />
-                  }
-                  dragHandle={<DragHandle />}
-                  onDragEnd={handleDragEnd}
-                />
-              )}
-              renderSearch={(value, onChange) => (
-                <Search
-                  value={value}
-                  onChange={onChange}
-                  placeholder="Search in column..."
-                />
-              )}
-              length={getColumnCards(column.id).length}
-              onAdd={() => {
-                setIsCardModalOpen(true);
-                setActiveColumnId(column.id);
-              }}
-              actionButtons={
-                <ActionButtons
-                  onEdit={() => {
-                    setEditingColumn(column);
-                    setIsColumnModalOpen(true);
-                  }}
-                  onDelete={() => deleteColumn(column.id)}
-                />
-              }
-            />
-          ))}
-
-          {/* Unassigned Cards */}
-          {showUnassigned && (
-            <div className="bg-white rounded-lg shadow-md p-4 min-w-[300px]">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">Unassigned Cards</h2>
-              </div>
-              <div className="space-y-2">
-                {sortByOrder(
-                  allFilteredCards.filter(
-                    (card) =>
-                      card.columnId === null ||
-                      columns.every((col) => col.id !== card.columnId),
-                  ),
-                ).map((card) => (
-                  <ColumnCard
-                    key={card.id}
-                    card={card}
-                    onDragStart={(e) => handleCardDragStart(e, card)}
-                    onDragOver={(e) => handleCardDragOver(e, card.id)}
-                    onDrop={(e) => handleCardDrop(e, card.id)}
-                    draggedCard={draggedCard}
-                    dragOverCardId={dragOverCardId}
-                    actionButtons={
-                      <ActionButtons
-                        onEdit={() => {
-                          setEditingCard(card);
-                          setIsCardModalOpen(true);
-                        }}
-                        onDelete={() => deleteCard(card.id)}
-                      />
-                    }
-                    dragHandle={<DragHandle />}
-                    onDragEnd={handleDragEnd}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
+        <div className="w-64">
+          <Search
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search cards..."
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
         </div>
-
-        {/* Modals */}
-
-        <CardModal
-          columns={columns}
-          createCard={createCard}
-          updateCard={updateCard}
-        />
-
-        <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
       </div>
-    </div>
+
+      <div className="flex gap-4 overflow-x-auto">
+        {sortedColumns.map((column) => (
+          <Column
+            key={column.id}
+            column={column}
+            onDragStart={(e) => handleColumnDragStart(e, column)}
+            onDragOver={(e) => handleColumnDragOver(e, column.id)}
+            onDrop={(e) => handleColumnDrop(e, column.id)}
+            onDragEnd={handleDragEnd}
+            onDragCardOver={(e) => handleCardDragOver(e, column.id)}
+            onDragCardDrop={(e) => handleCardDrop(e, column.id)}
+            onAdd={() => {
+              setIsCardModalOpen(true);
+              setActiveColumnId(column.id);
+            }}
+            dragOverColumnId={dragOverColumnId}
+            dragHandle={<DragHandle />}
+            cards={getColumnCards(column.id)}
+            length={getColumnCards(column.id).length}
+            renderCard={(card) => (
+              <ColumnCard
+                key={card.id}
+                card={card}
+                onDragStart={(e) => handleCardDragStart(e, card)}
+                onDragOver={(e) => handleCardDragOver(e, card.id)}
+                onDrop={(e) => handleCardDrop(e, column.id, card.id)}
+                draggedCard={draggedCard}
+                dragOverCardId={dragOverCardId}
+                dragHandle={<DragHandle />}
+                onDragEnd={handleDragEnd}
+                actionButtons={
+                  <ActionButtons
+                    onDelete={() => deleteCard(card.id)}
+                    onEdit={() => {
+                      setEditingCard(card);
+                      setIsCardModalOpen(true);
+                    }}
+                  />
+                }
+              />
+            )}
+            renderSearch={(value, onChange) => (
+              <Search
+                value={value}
+                onChange={onChange}
+                placeholder="Search in column..."
+              />
+            )}
+            actionButtons={
+              <ActionButtons
+                onDelete={() => deleteColumn(column.id)}
+                onEdit={() => {
+                  setEditingColumn(column);
+                  setIsColumnModalOpen(true);
+                }}
+              />
+            }
+          />
+        ))}
+
+        {/* Unassigned Cards */}
+        {showUnassigned && (
+          <Column
+            cards={allFilteredCards.filter(
+              (card) =>
+                card.columnId === null ||
+                columns.every((col) => col.id !== card.columnId),
+            )}
+            length={allFilteredCards.length}
+            column={{ id: "unassigned", title: "Unassigned Cards", order: 0 }}
+            renderCard={(card) => (
+              <ColumnCard
+                key={card.id}
+                card={card}
+                onDragStart={(e) => handleCardDragStart(e, card)}
+                onDragOver={(e) => handleCardDragOver(e, card.id)}
+                onDrop={(e) => handleCardDrop(e, card.id)}
+                draggedCard={draggedCard}
+                dragOverCardId={dragOverCardId}
+                dragHandle={<DragHandle />}
+                onDragEnd={handleDragEnd}
+                actionButtons={
+                  <ActionButtons
+                    onEdit={() => {
+                      setEditingCard(card);
+                      setIsCardModalOpen(true);
+                    }}
+                    onDelete={() => deleteCard(card.id)}
+                  />
+                }
+              />
+            )}
+          />
+        )}
+      </div>
+
+      {/* Modals */}
+
+      <CardModal
+        columns={columns}
+        createCard={createCard}
+        updateCard={updateCard}
+      />
+
+      <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
+    </Layout>
   );
 }
 

@@ -1,3 +1,5 @@
+import { Button } from "./Button";
+
 interface Props {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onCancel: () => void;
@@ -32,19 +34,12 @@ export const Form = ({
       {children}
 
       <div className="flex justify-end gap-2">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-        >
+        <Button type="button" onClick={onCancel} variant="quaternary">
           Cancel
-        </button>
-        <button
-          type="submit"
-          className="px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-        >
+        </Button>
+        <Button type="submit" variant="primary">
           {title}
-        </button>
+        </Button>
       </div>
     </form>
   );
