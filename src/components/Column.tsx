@@ -2,21 +2,21 @@ import { Card, Column as ColumnType } from "../types";
 import { useState } from "react";
 
 interface Props {
-  onDragStart: (e: React.DragEvent) => void;
-  onDragOver: (e: React.DragEvent) => void;
-  onDrop: (e: React.DragEvent) => void;
-  onDragEnd: () => void;
-  dragOverColumnId: string | null;
-  dragHandle: React.ReactNode;
+  onDragStart?: (e: React.DragEvent) => void;
+  onDragOver?: (e: React.DragEvent) => void;
+  onDrop?: (e: React.DragEvent) => void;
+  onDragEnd?: () => void;
+  dragOverColumnId?: string | null;
+  dragHandle?: React.ReactNode;
   cards: Card[];
-  onAdd: () => void;
+  onAdd?: () => void;
   length: number;
-  actionButtons: React.ReactNode;
-  onDragCardOver: (e: React.DragEvent) => void;
-  onDragCardDrop: (e: React.DragEvent) => void;
+  actionButtons?: React.ReactNode;
+  onDragCardOver?: (e: React.DragEvent) => void;
+  onDragCardDrop?: (e: React.DragEvent) => void;
   column: ColumnType;
   renderCard: (card: Card) => React.ReactNode;
-  renderSearch: (
+  renderSearch?: (
     value: string,
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
   ) => React.ReactNode;
@@ -63,12 +63,13 @@ export const Column = ({
       </div>
 
       <div className="mb-4">
-        {renderSearch(columnSearchQueries[column.id] || "", (e) =>
-          setColumnSearchQueries((prev) => ({
-            ...prev,
-            [column.id]: e.target.value,
-          })),
-        )}
+        {renderSearch &&
+          renderSearch(columnSearchQueries[column.id] || "", (e) =>
+            setColumnSearchQueries((prev) => ({
+              ...prev,
+              [column.id]: e.target.value,
+            })),
+          )}
       </div>
 
       <div
@@ -87,12 +88,15 @@ export const Column = ({
               .includes(columnSearchQueries[column.id] || ""),
           )
           .map((card) => renderCard(card))}
-        <button
-          onClick={onAdd}
-          className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
-        >
-          + Add Card
-        </button>
+
+        {onAdd && (
+          <button
+            onClick={onAdd}
+            className="w-full text-left text-gray-600 hover:text-gray-800 text-sm mt-2"
+          >
+            + Add Card
+          </button>
+        )}
       </div>
     </div>
   );

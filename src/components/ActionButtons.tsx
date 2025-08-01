@@ -13,6 +13,7 @@ export const ActionButtons = ({
       >
         Edit
       </button>
+
       <button
         onClick={onDelete}
         className="text-red-600 hover:text-red-800 text-sm"
