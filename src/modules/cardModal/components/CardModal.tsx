@@ -1,6 +1,6 @@
 import { useCardModalContext } from "../hooks/useCardModalContext";
-import { Modal } from "../../../components/Modal";
-import { Form } from "../../../components/Form";
+import { Modal } from "../../../ui/Modal";
+import { Form } from "../../../ui/Form";
 import { Card, Column } from "../../../types";
 import { useCardForm } from "../hooks/useCardForm";
 
