@@ -2,20 +2,28 @@ import { ActionButtons } from "./components/ActionButtons";
 import { Search } from "./components/Search";
 import { Column } from "./components/Column";
 import { ColumnCard } from "./components/ColumnCard";
-import { Modal } from "./components/Modal";
-import { Form } from "./components/Form";
-import { sortByOrder } from "./lib/sortByOrder";
 import { DragHandle } from "./components/DragHandle";
+
 import { useColumns } from "./hooks/useColumns";
 import { useCards } from "./hooks/useCards";
 import { useDragColumn } from "./hooks/useDragColumn";
 import { useDragCard } from "./hooks/useDragCard";
 import { useUnassigned } from "./hooks/useUnassigned";
 import { useFilter } from "./hooks/useFilter";
-import { useCardModal } from "./hooks/useCardModal";
-import { useColumnModal } from "./hooks/useColumnModal";
 
-function App() {
+import { sortByOrder } from "./lib/sortByOrder";
+import {
+  CardModal,
+  CardModalProvider,
+  useCardModalContext,
+} from "./modules/cardModal";
+import {
+  ColumnModal,
+  ColumnModalProvider,
+  useColumnModalContext,
+} from "./modules/columnModal";
+
+function AppContent() {
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
 
   const { columns, setColumns, createColumn, updateColumn, deleteColumn } =
@@ -41,6 +49,9 @@ function App() {
     handleDragCardEnd,
   } = useDragCard({ cards, setCards, updateCard });
 
+  const { setIsCardModalOpen, setEditingCard, setActiveColumnId } =
+    useCardModalContext();
+
   const { showUnassigned, setShowUnassigned } = useUnassigned();
 
   const {
@@ -51,29 +62,7 @@ function App() {
     getColumnCards,
   } = useFilter({ cards, columns });
 
-  const {
-    cardTitle,
-    setCardTitle,
-    cardDescription,
-    setCardDescription,
-    cardColumnId,
-    setCardColumnId,
-    isCardModalOpen,
-    setIsCardModalOpen,
-    editingCard,
-    setEditingCard,
-    activeColumnId,
-    setActiveColumnId,
-  } = useCardModal();
-
-  const {
-    isColumnModalOpen,
-    setIsColumnModalOpen,
-    editingColumn,
-    setEditingColumn,
-    columnTitle,
-    setColumnTitle,
-  } = useColumnModal();
+  const { setIsColumnModalOpen, setEditingColumn } = useColumnModalContext();
 
   const handleDragEnd = () => {
     handleDragCardEnd();
@@ -211,121 +200,24 @@ function App() {
 
         {/* Modals */}
 
-        <Modal
-          isOpen={isColumnModalOpen}
-          title={editingColumn ? "Edit Column" : "Add Column"}
-          onClose={() => {
-            setIsColumnModalOpen(false);
-            setEditingColumn(null);
-          }}
-        >
-          <Form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (editingColumn) {
-                updateColumn(
-                  editingColumn.id,
-                  columnTitle,
-                  editingColumn.order,
-                );
-              } else {
-                createColumn(columnTitle);
-              }
-              setIsColumnModalOpen(false);
-              setEditingColumn(null);
-              setColumnTitle("");
-            }}
-            onCancel={() => {
-              setIsColumnModalOpen(false);
-              setEditingColumn(null);
-            }}
-            title={editingColumn ? "Edit Column" : "Add Column"}
-            value={columnTitle}
-            onChange={(e) => setColumnTitle(e.target.value)}
-          />
-        </Modal>
+        <CardModal
+          columns={columns}
+          createCard={createCard}
+          updateCard={updateCard}
+        />
 
-        <Modal
-          isOpen={isCardModalOpen}
-          title={editingCard ? "Edit Card" : "Add Card"}
-          onClose={() => {
-            setIsCardModalOpen(false);
-            setEditingCard(null);
-            setActiveColumnId(null);
-          }}
-        >
-          <Form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const columnId = editingCard ? cardColumnId : activeColumnId;
-
-              if (editingCard) {
-                updateCard({
-                  ...editingCard,
-                  title: cardTitle,
-                  description: cardDescription,
-                  columnId: columnId === "" ? null : columnId,
-                });
-              } else {
-                if (!columnId) {
-                  return;
-                }
-                createCard(columnId, cardTitle, cardDescription);
-              }
-
-              setIsCardModalOpen(false);
-              setEditingCard(null);
-              setActiveColumnId(null);
-              setCardTitle("");
-              setCardDescription("");
-              setCardColumnId("");
-            }}
-            onCancel={() => {
-              setIsCardModalOpen(false);
-              setEditingCard(null);
-              setActiveColumnId(null);
-            }}
-            title={editingCard ? "Edit Card" : "Add Card"}
-            value={cardTitle}
-            onChange={(e) => setCardTitle(e.target.value)}
-          >
-            <div>
-              <label className="block text-sm font-medium text-gray-700">
-                Description
-              </label>
-              <textarea
-                value={cardDescription}
-                onChange={(e) => setCardDescription(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                rows={3}
-                required
-              />
-            </div>
-
-            {editingCard && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700">
-                  Column
-                </label>
-                <select
-                  value={cardColumnId}
-                  onChange={(e) => setCardColumnId(e.target.value)}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-                >
-                  <option value="">No Column</option>
-                  {columns.map((column) => (
-                    <option key={column.id} value={column.id}>
-                      {column.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-          </Form>
-        </Modal>
+        <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
       </div>
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <CardModalProvider>
+      <ColumnModalProvider>
+        <AppContent />
+      </ColumnModalProvider>
+    </CardModalProvider>
+  );
+}
