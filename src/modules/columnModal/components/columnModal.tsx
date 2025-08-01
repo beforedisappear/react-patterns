@@ -1,5 +1,5 @@
-import { Modal } from "../../../components/Modal";
-import { Form } from "../../../components/Form";
+import { Modal } from "../../../ui/Modal";
+import { Form } from "../../../ui/Form";
 import { useColumnModalContext } from "../hooks/useColumnModalContext";
 import { useColumnForm } from "../hooks/useColumnForm";
 
