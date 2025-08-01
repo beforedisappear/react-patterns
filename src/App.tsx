@@ -93,12 +93,12 @@ function AppContent() {
               {showUnassigned ? "Hide Unassigned" : "Show Unassigned"}
             </button>
           </div>
+
           <div className="w-64">
-            <input
-              type="text"
-              placeholder="Search cards..."
+            <Search
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search cards..."
               className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
@@ -141,7 +141,11 @@ function AppContent() {
                 />
               )}
               renderSearch={(value, onChange) => (
-                <Search value={value} onChange={onChange} />
+                <Search
+                  value={value}
+                  onChange={onChange}
+                  placeholder="Search in column..."
+                />
               )}
               length={getColumnCards(column.id).length}
               onAdd={() => {
