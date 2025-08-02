@@ -1,10 +1,12 @@
 import {
-  CardModal,
+  AddCardModal,
+  EditCardModal,
   CardModalProvider,
   useCardModalContext,
 } from "./modules/cardModal";
 import {
-  ColumnModal,
+  AddColumnModal,
+  EditColumnModal,
   ColumnModalProvider,
   useColumnModalContext,
 } from "./modules/columnModal";
@@ -51,8 +53,7 @@ function AppContent() {
     handleDragCardEnd,
   } = useDragCard({ cards, setCards, updateCard });
 
-  const { setIsCardModalOpen, setEditingCard, setActiveColumnId } =
-    useCardModalContext();
+  const { onOpenAddCardModal, onOpenEditCardModal } = useCardModalContext();
 
   const { showUnassigned, setShowUnassigned } = useUnassigned();
 
@@ -64,7 +65,8 @@ function AppContent() {
     getColumnCards,
   } = useFilter({ cards, columns });
 
-  const { setIsColumnModalOpen, setEditingColumn } = useColumnModalContext();
+  const { onOpenAddColumnModal, onOpenEditColumnModal } =
+    useColumnModalContext();
 
   const handleDragEnd = () => {
     handleDragCardEnd();
@@ -75,7 +77,7 @@ function AppContent() {
     <Layout>
       <div className="flex justify-between items-center mb-4">
         <div className="flex gap-4 items-center">
-          <Button onClick={() => setIsColumnModalOpen(true)}>Add Column</Button>
+          <Button onClick={onOpenAddColumnModal}>Add Column</Button>
 
           <Button
             onClick={() => setShowUnassigned(!showUnassigned)}
@@ -106,10 +108,7 @@ function AppContent() {
             onDragEnd={handleDragEnd}
             onDragCardOver={(e) => handleCardDragOver(e, column.id)}
             onDragCardDrop={(e) => handleCardDrop(e, column.id)}
-            onAdd={() => {
-              setIsCardModalOpen(true);
-              setActiveColumnId(column.id);
-            }}
+            onAdd={() => onOpenAddCardModal(column.id)}
             dragOverColumnId={dragOverColumnId}
             dragHandle={<DragHandle />}
             cards={getColumnCards(column.id)}
@@ -128,10 +127,7 @@ function AppContent() {
                 actionButtons={
                   <ActionButtons
                     onDelete={() => deleteCard(card.id)}
-                    onEdit={() => {
-                      setEditingCard(card);
-                      setIsCardModalOpen(true);
-                    }}
+                    onEdit={() => onOpenEditCardModal(card)}
                   />
                 }
               />
@@ -146,10 +142,7 @@ function AppContent() {
             actionButtons={
               <ActionButtons
                 onDelete={() => deleteColumn(column.id)}
-                onEdit={() => {
-                  setEditingColumn(column);
-                  setIsColumnModalOpen(true);
-                }}
+                onEdit={() => onOpenEditColumnModal(column)}
               />
             }
           />
@@ -178,10 +171,7 @@ function AppContent() {
                 onDragEnd={handleDragEnd}
                 actionButtons={
                   <ActionButtons
-                    onEdit={() => {
-                      setEditingCard(card);
-                      setIsCardModalOpen(true);
-                    }}
+                    onEdit={() => onOpenEditCardModal(card)}
                     onDelete={() => deleteCard(card.id)}
                   />
                 }
@@ -193,13 +183,10 @@ function AppContent() {
 
       {/* Modals */}
 
-      <CardModal
-        columns={columns}
-        createCard={createCard}
-        updateCard={updateCard}
-      />
-
-      <ColumnModal createColumn={createColumn} updateColumn={updateColumn} />
+      <AddCardModal createCard={createCard} />
+      <EditCardModal columns={columns} updateCard={updateCard} />
+      <AddColumnModal createColumn={createColumn} />
+      <EditColumnModal updateColumn={updateColumn} />
     </Layout>
   );
 }

@@ -1,3 +1,4 @@
 export { CardModalProvider } from "./model/cardModalProvider";
 export { useCardModalContext } from "./hooks/useCardModalContext";
-export { CardModal } from "./components/CardModal";
+export { AddCardModal } from "./components/AddCardModal";
+export { EditCardModal } from "./components/EditCardModal";

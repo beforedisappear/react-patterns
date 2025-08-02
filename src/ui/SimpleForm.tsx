@@ -9,7 +9,7 @@ interface Props {
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-export const Form = ({
+export const SimpleForm = ({
   onSubmit,
   onCancel,
   title,
