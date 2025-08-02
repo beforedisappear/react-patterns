@@ -5,6 +5,9 @@ interface UseColumnFormProps {
   editingColumn: Column | null;
 }
 
+/**
+ * @deprecated
+ */
 export const useColumnForm = ({ editingColumn }: UseColumnFormProps) => {
   const [columnTitle, setColumnTitle] = useState("");
 

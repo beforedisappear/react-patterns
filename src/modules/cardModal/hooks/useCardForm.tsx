@@ -6,6 +6,9 @@ interface UseCardFormProps {
   activeColumnId: string | null;
 }
 
+/**
+ * @deprecated
+ */
 export const useCardForm = ({
   editingCard,
   activeColumnId,

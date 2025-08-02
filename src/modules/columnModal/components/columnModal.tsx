@@ -1,5 +1,5 @@
 import { Modal } from "../../../ui/Modal";
-import { Form } from "../../../ui/Form";
+import { SimpleForm } from "../../../ui/SimpleForm";
 import { useColumnModalContext } from "../hooks/useColumnModalContext";
 import { useColumnForm } from "../hooks/useColumnForm";
 
@@ -8,6 +8,9 @@ interface ColumnModalProps {
   updateColumn: (id: string, title: string, order: number) => void;
 }
 
+/**
+ * @deprecated
+ */
 export const ColumnModal = ({
   createColumn,
   updateColumn,
@@ -32,7 +35,7 @@ export const ColumnModal = ({
         setEditingColumn(null);
       }}
     >
-      <Form
+      <SimpleForm
         onSubmit={(e) => {
           e.preventDefault();
           if (editingColumn) {

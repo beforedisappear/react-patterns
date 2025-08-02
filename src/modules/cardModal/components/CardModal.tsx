@@ -1,6 +1,6 @@
 import { useCardModalContext } from "../hooks/useCardModalContext";
 import { Modal } from "../../../ui/Modal";
-import { Form } from "../../../ui/Form";
+import { SimpleForm } from "../../../ui/SimpleForm";
 import { Card, Column } from "../../../types";
 import { useCardForm } from "../hooks/useCardForm";
 
@@ -10,6 +10,9 @@ interface CardModalProps {
   updateCard: (card: Card) => void;
 }
 
+/**
+ * @deprecated
+ */
 export const CardModal = ({
   columns,
   createCard,
@@ -46,7 +49,7 @@ export const CardModal = ({
         setActiveColumnId(null);
       }}
     >
-      <Form
+      <SimpleForm
         onSubmit={(e) => {
           e.preventDefault();
           const columnId = editingCard ? cardColumnId : activeColumnId;
@@ -113,7 +116,7 @@ export const CardModal = ({
             </select>
           </div>
         )}
-      </Form>
+      </SimpleForm>
     </Modal>
   );
 };
