@@ -27,6 +27,9 @@ import { useDragCard } from "./hooks/useDragCard";
 import { useUnassigned } from "./hooks/useUnassigned";
 import { useFilter } from "./hooks/useFilter";
 
+import { BoardApiContext } from "./hooks/useBoardApi";
+import { boardApi } from "./services/boardApi";
+
 function AppContent() {
   const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
 
@@ -195,7 +198,9 @@ export default function App() {
   return (
     <CardModalProvider>
       <ColumnModalProvider>
-        <AppContent />
+        <BoardApiContext.Provider value={boardApi}>
+          <AppContent />
+        </BoardApiContext.Provider>
       </ColumnModalProvider>
     </CardModalProvider>
   );
