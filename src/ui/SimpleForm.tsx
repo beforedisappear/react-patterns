@@ -1,12 +1,13 @@
 import { Button } from "./Button";
+import { Input } from "./Input";
 
 interface Props {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onCancel: () => void;
-  title: string;
-  value: string;
+  title?: string;
+  value?: string;
   children?: React.ReactNode;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export const SimpleForm = ({
@@ -19,17 +20,15 @@ export const SimpleForm = ({
 }: Props) => {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium text-gray-700">Title</label>
-        <input
+      {title && value && onChange && (
+        <Input
           type="text"
+          placeholder={title}
+          label={title}
           value={value}
           onChange={onChange}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500"
-          required
-          autoFocus
         />
-      </div>
+      )}
 
       {children}
 
@@ -38,7 +37,7 @@ export const SimpleForm = ({
           Cancel
         </Button>
         <Button type="submit" variant="primary">
-          {title}
+          Submit
         </Button>
       </div>
     </form>

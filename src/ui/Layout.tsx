@@ -1,7 +1,16 @@
-export function Layout({ children }: { children: React.ReactNode }) {
+import { Outlet } from "react-router";
+
+interface LayoutProps {
+  header: React.ReactNode;
+}
+
+export function Layout({ header }: LayoutProps) {
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <div className="mb-8">{children}</div>
+    <div className="min-h-screen bg-gray-100">
+      {header}
+      <div className="p-8">
+        <Outlet />
+      </div>
     </div>
   );
 }

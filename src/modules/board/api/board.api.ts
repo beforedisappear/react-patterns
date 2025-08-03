@@ -1,7 +1,7 @@
 import { API_BASE_URL } from "../../../constants";
-import { BoardApiContextType } from "../hooks/useBoardApi";
+import { Card } from "../model/types";
 
-export const boardApi: BoardApiContextType = {
+export const boardApi = {
   getColumns: async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/columns`);
@@ -33,7 +33,7 @@ export const boardApi: BoardApiContextType = {
     }
   },
 
-  createCard: async (card) => {
+  createCard: async (card: Card) => {
     try {
       const response = await fetch(`${API_BASE_URL}/cards`, {
         method: "POST",
@@ -53,7 +53,7 @@ export const boardApi: BoardApiContextType = {
       throw error;
     }
   },
-  updateCard: async (card) => {
+  updateCard: async (card: Card) => {
     try {
       const response = await fetch(`${API_BASE_URL}/cards/${card.id}`, {
         method: "PUT",
@@ -73,7 +73,7 @@ export const boardApi: BoardApiContextType = {
       throw error;
     }
   },
-  deleteCard: async (id) => {
+  deleteCard: async (id: string) => {
     try {
       const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
         method: "DELETE",

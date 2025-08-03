@@ -1,4 +1,4 @@
-import { ColumnModalContext } from "./columnModalContext";
+import { ColumnModalContext } from "./ColumnModalContext";
 import { useColumnModal } from "../hooks/useColumnModal";
 
 export const ColumnModalProvider = ({

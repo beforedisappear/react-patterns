@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ColumnModalContext } from "../model/columnModalContext";
+import { ColumnModalContext } from "../model/ColumnModalContext";
 
 export const useColumnModalContext = () => {
   const context = useContext(ColumnModalContext);
