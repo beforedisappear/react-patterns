@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Column } from "../../../types";
+import type { Column } from "../../board";
 
 export const useColumnModal = () => {
   const [isColumnModalOpen, setIsColumnModalOpen] = useState(false);

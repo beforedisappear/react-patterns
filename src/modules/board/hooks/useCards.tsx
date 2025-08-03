@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Card } from "../types";
+import { Card } from "../model/types";
 import { useBoardApi } from "./useBoardApi";
 
 export const useCards = () => {

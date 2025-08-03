@@ -1,6 +1,6 @@
-import { Card } from "../types";
+import { Card } from "../model/types";
 
-export const ColumnCard = ({
+export const BoardColumnCard = ({
   onDragStart,
   onDragOver,
   onDrop,

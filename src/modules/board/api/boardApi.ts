@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../constants";
+import { API_BASE_URL } from "../../../constants";
 import { BoardApiContextType } from "../hooks/useBoardApi";
 
 export const boardApi: BoardApiContextType = {

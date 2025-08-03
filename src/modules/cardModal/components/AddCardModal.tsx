@@ -1,10 +1,10 @@
-import { Modal } from "../../../ui/Modal";
-import { SimpleForm } from "../../../ui/SimpleForm";
+import { Modal } from "@/ui/Modal";
+import { SimpleForm } from "@/ui/SimpleForm";
 
 import { useCardModalContext } from "../hooks/useCardModalContext";
 import { useAddCardForm } from "../hooks/useAddCardForm";
 
-import { TextAreaField } from "../../../ui/TextAreaField";
+import { TextAreaField } from "@/ui/TextAreaField";
 
 interface AddCardModalProps {
   createCard: (columnId: string, title: string, description: string) => void;

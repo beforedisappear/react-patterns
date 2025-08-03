@@ -1,4 +1,4 @@
-import { Card, Column as ColumnType } from "../types";
+import { Card, Column } from "../model/types";
 import { useState } from "react";
 
 interface Props {
@@ -14,7 +14,7 @@ interface Props {
   actionButtons?: React.ReactNode;
   onDragCardOver?: (e: React.DragEvent) => void;
   onDragCardDrop?: (e: React.DragEvent) => void;
-  column: ColumnType;
+  column: Column;
   renderCard: (card: Card) => React.ReactNode;
   renderSearch?: (
     value: string,
@@ -22,7 +22,7 @@ interface Props {
   ) => React.ReactNode;
 }
 
-export const Column = ({
+export const BoardColumn = ({
   onDragStart,
   onDragOver,
   onDrop,

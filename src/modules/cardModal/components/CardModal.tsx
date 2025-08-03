@@ -1,7 +1,7 @@
 import { useCardModalContext } from "../hooks/useCardModalContext";
 import { Modal } from "../../../ui/Modal";
 import { SimpleForm } from "../../../ui/SimpleForm";
-import { Card, Column } from "../../../types";
+import type { Card, Column } from "../../board";
 import { useCardForm } from "../hooks/useCardForm";
 
 interface CardModalProps {

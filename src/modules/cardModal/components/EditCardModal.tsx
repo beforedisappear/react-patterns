@@ -1,13 +1,13 @@
-import { Modal } from "../../../ui/Modal";
-import { SimpleForm } from "../../../ui/SimpleForm";
+import { Modal } from "@/ui/Modal";
+import { SimpleForm } from "@/ui/SimpleForm";
 
 import { useCardModalContext } from "../hooks/useCardModalContext";
 import { useEditCardForm } from "../hooks/useEditCardForm";
 
-import { TextAreaField } from "../../../ui/TextAreaField";
-import { SelectField } from "../../../ui/SelectField";
+import { TextAreaField } from "@/ui/TextAreaField";
+import { SelectField } from "@/ui/SelectField";
 
-import type { Card, Column } from "../../../types";
+import type { Card, Column } from "@/modules/board";
 
 interface EditCardModalProps {
   columns: Column[];

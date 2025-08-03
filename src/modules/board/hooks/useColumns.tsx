@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Card, Column as ColumnType } from "../types";
-import { API_BASE_URL } from "../constants";
+import { Card, Column as ColumnType } from "../model/types";
+import { API_BASE_URL } from "../../../constants";
 
 interface Props {
   setCards: (cards: Card[]) => void;

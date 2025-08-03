@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Card, Column } from "../types";
-import { sortByOrder } from "../lib/sortByOrder";
+import { sortByOrder } from "../../../lib/sortByOrder";
+import { Card, Column } from "../model/types";
 
 interface Props {
   cards: Card[];
