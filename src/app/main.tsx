@@ -6,7 +6,7 @@ import { ColumnsApiProvider, columnsApi } from "@/modules/columns";
 import { CardsApiProvider, cardsApi } from "@/modules/cards";
 import { UsersApiProvider, usersApi } from "@/modules/users";
 
-import { router } from "./router/router.tsx";
+import { router } from "./router.tsx";
 
 import "./index.css";
 

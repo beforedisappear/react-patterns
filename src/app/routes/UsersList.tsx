@@ -6,7 +6,8 @@ import {
   AddUserModal,
   EditUserModal,
 } from "@/modules/modal";
-import { UsersLayout, UsersHeader } from "@/router";
+import { UsersLayout } from "../components/layout";
+import { UsersHeader } from "../components/header";
 import { userEventEmitter } from "@/interfaces/user-modal-events";
 
 function UsersListComponent() {
