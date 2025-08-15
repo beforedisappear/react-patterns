@@ -33,12 +33,12 @@ export default tseslint.config(
       "boundaries/elements": [
         {
           type: "modules",
-          pattern: "modules/*",
+          pattern: "modules/**",
           capture: ["module"],
         },
         {
           type: "ui",
-          pattern: "ui/*",
+          pattern: "ui/**",
           capture: ["ui"],
         },
       ],
