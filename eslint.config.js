@@ -3,7 +3,7 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
-import eslintPluginBoundaries from "eslint-plugin-boundaries";
+import boundaries from "eslint-plugin-boundaries";
 
 export default tseslint.config(
   { ignores: ["dist"] },
@@ -26,30 +26,33 @@ export default tseslint.config(
       ],
     },
   },
+
   {
-    plugins: {
-      boundaries: eslintPluginBoundaries,
-    },
+    plugins: { boundaries },
     settings: {
-      "import/resolver": {
-        typescript: {
-          alwaysTryTypes: true,
-        },
-      },
-      "boundaries/alias": {
-        "@": "src",
-      },
       "boundaries/elements": [
         {
           type: "modules",
           pattern: "modules/*",
-          capture: ["modules"],
+          capture: ["module"],
+        },
+        {
+          type: "ui",
+          pattern: "ui/*",
+          capture: ["ui"],
         },
       ],
+      "import/resolver": {
+        typescript: {
+          project: "./tsconfig.json",
+          alwaysTryTypes: true,
+        },
+      },
     },
     rules: {
+      // disallow all entry-points by default
       "boundaries/entry-point": [
-        2,
+        "error",
         {
           // disallow all entry-points by default
           default: "disallow",
@@ -57,6 +60,26 @@ export default tseslint.config(
             {
               target: ["modules"],
               allow: "index.ts",
+            },
+          ],
+        },
+      ],
+      // allow ui to import modules
+      "boundaries/element-types": [
+        "error",
+        {
+          default: "allow",
+          rules: [
+            {
+              from: ["ui"],
+              disallow: ["modules"],
+
+              message: "Module can't import from ui",
+            },
+            {
+              from: ["modules"],
+              disallow: [["modules", { module: "!${module}" }]],
+              message: "Module can't import other module",
             },
           ],
         },

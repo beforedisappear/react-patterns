@@ -1,6 +1,6 @@
 import { Button } from "@/ui/Button";
 import { Search } from "@/ui/Search";
-import { useColumnModalContext } from "../../columnModal";
+import { useColumnModalContext } from "@/modules/columnModal";
 
 interface BoardHeaderProps {
   searchQuery: string;

@@ -8,17 +8,17 @@ import { BoardColumn } from "./BoardColumn";
 import { DragHandle } from "./DragHandle";
 import { ActionButtons } from "./ActionButtons";
 import { BoardColumnCard } from "./BoardColumnCard";
-import { Search } from "../../../ui/Search";
+import { Search } from "@/ui/Search";
 import {
   AddCardModal,
   EditCardModal,
   useCardModalContext,
-} from "../../cardModal";
+} from "@/modules/cardModal";
 import {
   AddColumnModal,
   EditColumnModal,
   useColumnModalContext,
-} from "../../columnModal";
+} from "@/modules/columnModal";
 import { BoardHeader } from "./BoardHeader";
 
 export function BoardView() {
