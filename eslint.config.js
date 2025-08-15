@@ -61,6 +61,10 @@ export default tseslint.config(
               target: ["modules"],
               allow: "index.ts",
             },
+            {
+              target: ["ui"],
+              allow: "**/*",
+            },
           ],
         },
       ],
