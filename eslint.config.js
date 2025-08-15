@@ -33,7 +33,7 @@ export default tseslint.config(
       "boundaries/elements": [
         {
           type: "modules",
-          pattern: "modules/**",
+          pattern: "modules/*",
           capture: ["module"],
         },
         {
