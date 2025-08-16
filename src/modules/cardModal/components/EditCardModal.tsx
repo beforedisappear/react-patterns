@@ -1,13 +1,14 @@
 import { Modal } from "@/ui/Modal";
 import { SimpleForm } from "@/ui/SimpleForm";
 
-import { useCardModalContext } from "../hooks/useCardModalContext";
 import { useEditCardForm } from "../hooks/useEditCardForm";
+import { useEvent } from "@/interfaces/eventEmitter";
+import { useCardModal } from "../hooks/useCardModal";
 
 import { TextAreaField } from "@/ui/TextAreaField";
 import { SelectField } from "@/ui/SelectField";
 
-import type { Card, Column } from "@/modules/board";
+import type { Card, Column } from "@/interfaces/board";
 
 interface EditCardModalProps {
   columns: Column[];
@@ -15,8 +16,14 @@ interface EditCardModalProps {
 }
 
 export const EditCardModal = ({ columns, updateCard }: EditCardModalProps) => {
-  const { isCardModalOpen, editingCard, onCloseEditCardModal } =
-    useCardModalContext();
+  const {
+    isCardModalOpen,
+    editingCard,
+    onCloseEditCardModal,
+    onOpenEditCardModal,
+  } = useCardModal();
+
+  useEvent("openEditCardModal", onOpenEditCardModal);
 
   const {
     cardTitle,

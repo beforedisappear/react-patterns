@@ -3,7 +3,7 @@ import { SimpleForm } from "@/ui/SimpleForm";
 import { Input } from "@/ui/Input";
 import { useAddUserForm } from "../hooks/useAddUserForm";
 import { useUserModalContext } from "../hooks/useUserModalContext";
-import { User } from "@/modules/userList";
+import { User } from "@/interfaces/user";
 
 interface Props {
   createUser: (user: User) => void;

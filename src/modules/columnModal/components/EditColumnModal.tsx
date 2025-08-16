@@ -1,5 +1,6 @@
-import { useColumnModalContext } from "../hooks/useColumnModalContext";
 import { useColumnEditForm } from "../hooks/useColumnEditForm";
+import { useEvent } from "@/interfaces/eventEmitter";
+import { useColumnModal } from "../hooks/useColumnModal";
 
 import { Modal } from "../../../ui/Modal";
 import { SimpleForm } from "../../../ui/SimpleForm";
@@ -9,8 +10,14 @@ interface EditColumnModalProps {
 }
 
 export const EditColumnModal = ({ updateColumn }: EditColumnModalProps) => {
-  const { isColumnModalOpen, editingColumn, onCloseEditColumnModal } =
-    useColumnModalContext();
+  const {
+    isColumnModalOpen,
+    editingColumn,
+    onCloseEditColumnModal,
+    onOpenEditColumnModal,
+  } = useColumnModal();
+
+  useEvent("openEditColumnModal", onOpenEditColumnModal);
 
   const { columnTitle, handleColumnTitleChange, resetForm } = useColumnEditForm(
     { editingColumn },

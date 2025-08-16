@@ -1,6 +1,6 @@
+import { globalEventEmmiter } from "@/interfaces/eventEmitter";
 import { Button } from "@/ui/Button";
 import { Search } from "@/ui/Search";
-import { useColumnModalContext } from "@/modules/columnModal";
 
 interface BoardHeaderProps {
   searchQuery: string;
@@ -15,12 +15,12 @@ export function BoardHeader({
   showUnassigned,
   setShowUnassigned,
 }: BoardHeaderProps) {
-  const { onOpenAddColumnModal } = useColumnModalContext();
-
   return (
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">
-        <Button onClick={onOpenAddColumnModal}>Add Column</Button>
+        <Button onClick={() => globalEventEmmiter.emit("openAddColumnModal")}>
+          Add Column
+        </Button>
 
         <Button
           onClick={() => setShowUnassigned(!showUnassigned)}

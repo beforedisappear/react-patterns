@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import { User } from "./types";
+import type { User } from "@/interfaces/user";
 
 export interface UserListContextApiType {
   getUsers: () => Promise<User[]>;
@@ -8,6 +8,6 @@ export interface UserListContextApiType {
   deleteUser: (id: string) => Promise<void>;
 }
 
-export const UserListContextApi = createContext<UserListContextApiType | null>(
+export const UserListApiContext = createContext<UserListContextApiType | null>(
   null,
 );

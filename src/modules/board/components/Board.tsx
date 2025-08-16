@@ -1,10 +1,10 @@
-import { BoardLayout } from "./BoardLayout";
+import { BoardWrapper } from "./BoardWrapper";
 import { BoardView } from "./BoardView";
 
 export function Board() {
   return (
-    <BoardLayout>
+    <BoardWrapper>
       <BoardView />
-    </BoardLayout>
+    </BoardWrapper>
   );
 }

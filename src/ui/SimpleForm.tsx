@@ -20,7 +20,7 @@ export const SimpleForm = ({
 }: Props) => {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      {title && value && onChange && (
+      {title && onChange && (
         <Input
           type="text"
           placeholder={title}

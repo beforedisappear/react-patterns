@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import { Card, Column } from "./types";
+import type { Card, Column } from "@/interfaces/board";
 
 export interface BoardApiContextType {
   getColumns: () => Promise<Column[]>;

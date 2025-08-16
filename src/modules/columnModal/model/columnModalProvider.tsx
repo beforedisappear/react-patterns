@@ -1,6 +1,9 @@
 import { ColumnModalContext } from "./ColumnModalContext";
 import { useColumnModal } from "../hooks/useColumnModal";
 
+/**
+ * @deprecated use globalEventEmmiter instead
+ */
 export const ColumnModalProvider = ({
   children,
 }: {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import type { Column } from "../../board";
+import type { Column } from "@/interfaces/board";
 
 interface UseColumnFormProps {
   editingColumn: Column | null;

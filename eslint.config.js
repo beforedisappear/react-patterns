@@ -32,6 +32,11 @@ export default tseslint.config(
     settings: {
       "boundaries/elements": [
         {
+          type: "router",
+          pattern: "router/**",
+          capture: ["router"],
+        },
+        {
           type: "modules",
           pattern: "modules/*",
           capture: ["module"],
@@ -40,6 +45,11 @@ export default tseslint.config(
           type: "ui",
           pattern: "ui/**",
           capture: ["ui"],
+        },
+        {
+          type: "interfaces",
+          pattern: "interfaces/**",
+          capture: ["interfaces"],
         },
       ],
       "import/resolver": {
@@ -58,11 +68,11 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["modules"],
+              target: ["router", "modules"],
               allow: "index.ts",
             },
             {
-              target: ["ui"],
+              target: ["ui", "interfaces"],
               allow: "**/*",
             },
           ],
@@ -75,10 +85,19 @@ export default tseslint.config(
           default: "allow",
           rules: [
             {
+              from: ["modules"],
+              disallow: ["router"],
+              message: `Modules must not import upper layers`,
+            },
+            {
               from: ["ui"],
-              disallow: ["modules"],
-
-              message: "Module can't import from ui",
+              disallow: ["modules", "router"],
+              message: `UI must not import upper layers`,
+            },
+            {
+              from: ["interfaces"],
+              disallow: ["ui", "router", "modules"],
+              message: `Interfaces must not import upper layers`,
             },
             {
               from: ["modules"],

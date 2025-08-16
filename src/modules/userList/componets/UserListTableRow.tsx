@@ -1,4 +1,4 @@
-import { User } from "../model/types";
+import { User } from "@/interfaces/user";
 
 type RenderCell = (user: User) => React.ReactNode;
 
@@ -12,8 +12,10 @@ export function UserListTableRow({ users, renderCell }: Props) {
     <>
       {users.map((user) => (
         <tr key={user.id} className="border-t">
-          {renderCell.map((cell) => (
-            <td className="px-6 py-4">{cell(user)}</td>
+          {renderCell.map((cell, index) => (
+            <td className="px-6 py-4" key={`${user.id}-${index}`}>
+              {cell(user)}
+            </td>
           ))}
         </tr>
       ))}

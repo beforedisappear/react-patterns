@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { User } from "@/modules/userList";
+import { User } from "@/interfaces/user";
 
 interface Props {
   editingUser: User | null;

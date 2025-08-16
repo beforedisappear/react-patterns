@@ -1,13 +1,10 @@
 import { Outlet } from "react-router";
+import { Header } from "./Header";
 
-interface LayoutProps {
-  header: React.ReactNode;
-}
-
-export function Layout({ header }: LayoutProps) {
+export function Layout() {
   return (
     <div className="min-h-screen bg-gray-100">
-      {header}
+      <Header />
       <div className="p-8">
         <Outlet />
       </div>

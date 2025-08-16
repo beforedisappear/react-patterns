@@ -1,8 +1,9 @@
 import { Modal } from "@/ui/Modal";
 import { SimpleForm } from "@/ui/SimpleForm";
 
-import { useCardModalContext } from "../hooks/useCardModalContext";
 import { useAddCardForm } from "../hooks/useAddCardForm";
+import { useCardModal } from "../hooks/useCardModal";
+import { useEvent } from "@/interfaces/eventEmitter";
 
 import { TextAreaField } from "@/ui/TextAreaField";
 
@@ -11,8 +12,14 @@ interface AddCardModalProps {
 }
 
 export const AddCardModal = ({ createCard }: AddCardModalProps) => {
-  const { isCardModalOpen, activeColumnId, onCloseAddCardModal } =
-    useCardModalContext();
+  const {
+    isCardModalOpen,
+    activeColumnId,
+    onCloseAddCardModal,
+    onOpenAddCardModal,
+  } = useCardModal();
+
+  useEvent("openAddCardModal", onOpenAddCardModal);
 
   const {
     cardTitle,

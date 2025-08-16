@@ -9,26 +9,16 @@ import { DragHandle } from "./DragHandle";
 import { ActionButtons } from "./ActionButtons";
 import { BoardColumnCard } from "./BoardColumnCard";
 import { Search } from "@/ui/Search";
-import {
-  AddCardModal,
-  EditCardModal,
-  useCardModalContext,
-} from "@/modules/cardModal";
-import {
-  AddColumnModal,
-  EditColumnModal,
-  useColumnModalContext,
-} from "@/modules/columnModal";
 import { BoardHeader } from "./BoardHeader";
+import { globalEventEmmiter } from "@/interfaces/eventEmitter";
 
 export function BoardView() {
-  const { cards, setCards, createCard, updateCard, deleteCard } = useCards();
+  const { cards, setCards, updateCard, deleteCard } = useCards();
 
-  const { columns, setColumns, createColumn, updateColumn, deleteColumn } =
-    useColumns({
-      cards,
-      setCards,
-    });
+  const { columns, setColumns, deleteColumn } = useColumns({
+    cards,
+    setCards,
+  });
 
   const {
     dragOverColumnId,
@@ -47,8 +37,6 @@ export function BoardView() {
     handleDragCardEnd,
   } = useDragCard({ cards, setCards, updateCard });
 
-  const { onOpenAddCardModal, onOpenEditCardModal } = useCardModalContext();
-
   const { showUnassigned, setShowUnassigned } = useUnassigned();
 
   const {
@@ -58,8 +46,6 @@ export function BoardView() {
     sortedColumns,
     getColumnCards,
   } = useFilter({ cards, columns });
-
-  const { onOpenEditColumnModal } = useColumnModalContext();
 
   const handleDragEnd = () => {
     handleDragCardEnd();
@@ -86,7 +72,7 @@ export function BoardView() {
             onDragEnd={handleDragEnd}
             onDragCardOver={(e) => handleCardDragOver(e, column.id)}
             onDragCardDrop={(e) => handleCardDrop(e, column.id)}
-            onAdd={() => onOpenAddCardModal(column.id)}
+            onAdd={() => globalEventEmmiter.emit("openAddCardModal", column.id)}
             dragOverColumnId={dragOverColumnId}
             dragHandle={<DragHandle />}
             cards={getColumnCards(column.id)}
@@ -105,7 +91,9 @@ export function BoardView() {
                 actionButtons={
                   <ActionButtons
                     onDelete={() => deleteCard(card.id)}
-                    onEdit={() => onOpenEditCardModal(card)}
+                    onEdit={() =>
+                      globalEventEmmiter.emit("openEditCardModal", card)
+                    }
                   />
                 }
               />
@@ -120,7 +108,9 @@ export function BoardView() {
             actionButtons={
               <ActionButtons
                 onDelete={() => deleteColumn(column.id)}
-                onEdit={() => onOpenEditColumnModal(column)}
+                onEdit={() =>
+                  globalEventEmmiter.emit("openEditColumnModal", column)
+                }
               />
             }
           />
@@ -149,7 +139,9 @@ export function BoardView() {
                 onDragEnd={handleDragEnd}
                 actionButtons={
                   <ActionButtons
-                    onEdit={() => onOpenEditCardModal(card)}
+                    onEdit={() =>
+                      globalEventEmmiter.emit("openEditCardModal", card)
+                    }
                     onDelete={() => deleteCard(card.id)}
                   />
                 }
@@ -158,11 +150,6 @@ export function BoardView() {
           />
         )}
       </div>
-
-      <AddCardModal createCard={createCard} />
-      <EditCardModal columns={columns} updateCard={updateCard} />
-      <AddColumnModal createColumn={createColumn} />
-      <EditColumnModal updateColumn={updateColumn} />
     </>
   );
 }

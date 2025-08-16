@@ -1,6 +1,9 @@
 import { useCardModal } from "../hooks/useCardModal";
 import { CardModalContext } from "./CardModalContext";
 
+/**
+ * @deprecated use globalEventEmmiter instead
+ */
 export const CardModalProvider = ({
   children,
 }: {

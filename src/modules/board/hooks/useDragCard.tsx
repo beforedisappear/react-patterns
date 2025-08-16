@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card } from "../model/types";
+import { Card } from "@/interfaces/board";
 
 interface Props {
   cards: Card[];

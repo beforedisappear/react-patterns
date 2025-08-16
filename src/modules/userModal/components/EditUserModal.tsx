@@ -1,7 +1,7 @@
 import { Modal } from "@/ui/Modal";
 import { SimpleForm } from "@/ui/SimpleForm";
 import { Input } from "@/ui/Input";
-import { User } from "@/modules/userList";
+import { User } from "@/interfaces/user";
 
 import { useUserModalContext } from "../hooks/useUserModalContext";
 import { useEditUserForm } from "../hooks/useEditUserForm";

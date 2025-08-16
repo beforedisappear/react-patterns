@@ -1,2 +1,4 @@
 export { UserList } from "./componets/UserList";
-export type { User } from "./model/types";
+export { UserListApiProvider } from "./model/UsetListApiProvider";
+export { userListApi } from "./api/userList.api";
+export { useUserList } from "./hooks/useUserList";
