@@ -5,7 +5,7 @@ import { UserListTableHeadRow } from "./UserListTableHeadRow";
 import { UserListTableRow } from "./UserListTableRow";
 import { UserListTableRowActions } from "./UserListTableRowActions";
 
-import { useUserList } from "../hooks/useUserList";
+import { useUserList } from "@/services/user";
 import { useFilter } from "../hooks/useFilter";
 
 import { globalEventEmmiter } from "@/interfaces/event";

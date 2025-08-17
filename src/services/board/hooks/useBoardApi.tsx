@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { BoardApiContext } from "../model/BoardApiContext";
+import { BoardApiContext } from "../context/BoardApiContext";
 
 export const useBoardApi = () => {
   const context = useContext(BoardApiContext);

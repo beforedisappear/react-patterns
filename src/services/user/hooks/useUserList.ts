@@ -1,26 +1,13 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { User } from "@/interfaces/user";
 import { userListApi } from "../api/userList.api";
+import { createStore } from "@/shared/store/createStore";
 
-const useUserListStore = {
-  value: [] as User[],
-  listeners: [] as (() => void)[],
-  getSnapshot: () => useUserListStore.value,
-  setValue: (users: User[]) => {
-    useUserListStore.value = users;
-    useUserListStore.listeners.forEach((callback) => callback());
-  },
-  subscribe: (callback: () => void) => {
-    useUserListStore.listeners.push(callback);
-    return () => {
-      useUserListStore.listeners = useUserListStore.listeners.filter(
-        (listener) => listener !== callback,
-      );
-    };
-  },
-};
+const useUserListStore = createStore<User[]>([]);
 
-export const useUserList = () => {
+export const useUserList = ({
+  shouldFetch = true,
+}: { shouldFetch?: boolean } = {}) => {
   const users = useSyncExternalStore(
     useUserListStore.subscribe,
     useUserListStore.getSnapshot,
@@ -32,8 +19,10 @@ export const useUserList = () => {
   };
 
   useEffect(() => {
+    if (!shouldFetch || users.length > 0) return;
+
     fetchUsers();
-  }, []);
+  }, [shouldFetch, users.length]);
 
   const createUser = async (user: User) => {
     await userListApi.createUser(user);

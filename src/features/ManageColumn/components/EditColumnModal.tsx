@@ -5,12 +5,16 @@ import { useColumnEditForm } from "../hooks/useColumnEditForm";
 import { useColumnModal } from "../hooks/useColumnModal";
 
 import { globalEventEmmiter } from "@/interfaces/event";
+import { useCards, useColumns } from "@/services/board";
 
-interface EditColumnModalProps {
-  updateColumn: (id: string, title: string, order: number) => void;
-}
+export const EditColumnModal = () => {
+  const { cards, setCards } = useCards({ shouldFetch: false });
+  const { updateColumn } = useColumns({
+    cards,
+    setCards,
+    shouldFetch: false,
+  });
 
-export const EditColumnModal = ({ updateColumn }: EditColumnModalProps) => {
   const {
     isColumnModalOpen,
     editingColumn,

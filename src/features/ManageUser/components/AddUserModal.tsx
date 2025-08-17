@@ -4,14 +4,11 @@ import { Input } from "@/shared/ui/Input";
 
 import { useAddUserForm } from "../hooks/useAddUserForm";
 import { useUserModalContext } from "../hooks/useUserModalContext";
+import { useUserList } from "@/services/user";
 
-import { User } from "@/interfaces/user";
+export function AddUserModal() {
+  const { createUser } = useUserList({ shouldFetch: false });
 
-interface Props {
-  createUser: (user: User) => void;
-}
-
-export function AddUserModal({ createUser }: Props) {
   const { isUserModalOpen, onCloseAddUserModal } = useUserModalContext();
 
   const {

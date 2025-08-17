@@ -5,17 +5,18 @@ import { SelectField } from "@/shared/ui/SelectField";
 
 import { useEditCardForm } from "../hooks/useEditCardForm";
 import { useCardModal } from "../hooks/useCardModal";
+import { useCards, useColumns } from "@/services/board";
 
 import { globalEventEmmiter } from "@/interfaces/event";
 
-import type { Card, Column } from "@/interfaces/board";
+export const EditCardModal = () => {
+  const { cards, setCards, updateCard } = useCards({ shouldFetch: false });
+  const { columns } = useColumns({
+    cards,
+    setCards,
+    shouldFetch: false,
+  });
 
-interface EditCardModalProps {
-  columns: Column[];
-  updateCard: (card: Card) => void;
-}
-
-export const EditCardModal = ({ columns, updateCard }: EditCardModalProps) => {
   const {
     isCardModalOpen,
     editingCard,

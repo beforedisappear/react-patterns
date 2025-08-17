@@ -5,12 +5,16 @@ import { useColumnAddForm } from "../hooks/useColumnAddForm";
 import { useColumnModal } from "../hooks/useColumnModal";
 
 import { globalEventEmmiter } from "@/interfaces/event";
+import { useCards, useColumns } from "@/services/board";
 
-interface AddColumnModalProps {
-  createColumn: (title: string) => void;
-}
+export const AddColumnModal = () => {
+  const { cards, setCards } = useCards({ shouldFetch: false });
+  const { createColumn } = useColumns({
+    cards,
+    setCards,
+    shouldFetch: false,
+  });
 
-export const AddColumnModal = ({ createColumn }: AddColumnModalProps) => {
   const { isColumnModalOpen, onCloseAddColumnModal, onOpenAddColumnModal } =
     useColumnModal();
 

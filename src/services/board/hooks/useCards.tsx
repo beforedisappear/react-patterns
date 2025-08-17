@@ -1,26 +1,9 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { Card } from "@/interfaces/board";
 import { useBoardApi } from "./useBoardApi";
+import { createStore } from "@/shared/store/createStore";
 
-const cardsStore = {
-  value: [] as Card[],
-  getSnapshot: () => cardsStore.value,
-  setCards: (value: Card[] | ((prevCards: Card[]) => Card[])) => {
-    const newValue =
-      typeof value === "function" ? value(cardsStore.value) : value;
-    cardsStore.value = newValue;
-    cardsStore.listeners.forEach((listener) => listener());
-  },
-  subscribe: (callback: () => void) => {
-    cardsStore.listeners.push(callback);
-    return () => {
-      cardsStore.listeners = cardsStore.listeners.filter(
-        (listener) => listener !== callback,
-      );
-    };
-  },
-  listeners: [] as (() => void)[],
-};
+const cardsStore = createStore<Card[]>([]);
 
 export const useCards = (args?: { shouldFetch?: boolean }) => {
   const { shouldFetch = true } = args ?? {};
@@ -34,7 +17,7 @@ export const useCards = (args?: { shouldFetch?: boolean }) => {
 
   const fetchCards = async () => {
     const fetchedCards = await api.getCards();
-    cardsStore.setCards(fetchedCards);
+    cardsStore.setValue(fetchedCards);
   };
 
   useEffect(() => {
@@ -61,22 +44,22 @@ export const useCards = (args?: { shouldFetch?: boolean }) => {
 
     await api.createCard(newCard);
 
-    cardsStore.setCards([...cards, newCard]);
+    cardsStore.setValue([...cards, newCard]);
   };
 
   const updateCard = async (card: Card) => {
     const updatedCard = await api.updateCard(card);
-    cardsStore.setCards(cards.map((c) => (c.id === card.id ? updatedCard : c)));
+    cardsStore.setValue(cards.map((c) => (c.id === card.id ? updatedCard : c)));
   };
 
   const deleteCard = async (id: string) => {
     await api.deleteCard(id);
-    cardsStore.setCards(cards.filter((card) => card.id !== id));
+    cardsStore.setValue(cards.filter((card) => card.id !== id));
   };
 
   return {
     cards,
-    setCards: cardsStore.setCards,
+    setCards: cardsStore.setValue,
     createCard,
     updateCard,
     deleteCard,

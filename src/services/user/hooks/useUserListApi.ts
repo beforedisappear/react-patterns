@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { UserListApiContext } from "../model/UserListApiContext";
+import { UserListApiContext } from "../context/UserListApiContext";
 
 export const useUserListApi = () => {
   const context = useContext(UserListApiContext);

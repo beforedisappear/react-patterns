@@ -1,4 +1,4 @@
-import { BoardApiProvider, boardApi } from "@/features/Board";
+import { BoardApiProvider, boardApi } from "@/services/board";
 
 export function BoardPageLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -5,8 +5,7 @@ import { ActionButtons } from "./ActionButtons";
 import { BoardColumnCard } from "./BoardColumnCard";
 import { BoardHeader } from "./BoardHeader";
 
-import { useCards } from "../hooks/useCards";
-import { useColumns } from "../hooks/useColumns";
+import { useCards, useColumns } from "@/services/board";
 import { useDragColumn } from "../hooks/useDragColumn";
 import { useDragCard } from "../hooks/useDragCard";
 import { useFilter } from "../hooks/useFilter";

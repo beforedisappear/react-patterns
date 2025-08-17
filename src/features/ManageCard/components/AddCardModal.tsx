@@ -3,15 +3,14 @@ import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { TextAreaField } from "@/shared/ui/TextAreaField";
 
 import { useAddCardForm } from "../hooks/useAddCardForm";
+import { useCards } from "@/services/board";
 import { useCardModal } from "../hooks/useCardModal";
 
 import { globalEventEmmiter } from "@/interfaces/event";
 
-interface AddCardModalProps {
-  createCard: (columnId: string, title: string, description: string) => void;
-}
+export const AddCardModal = () => {
+  const { createCard } = useCards({ shouldFetch: false });
 
-export const AddCardModal = ({ createCard }: AddCardModalProps) => {
   const {
     isCardModalOpen,
     activeColumnId,

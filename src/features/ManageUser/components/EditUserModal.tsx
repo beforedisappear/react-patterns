@@ -1,16 +1,14 @@
 import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { Input } from "@/shared/ui/Input";
-import { User } from "@/interfaces/user";
 
+import { useUserList } from "@/services/user";
 import { useUserModalContext } from "../hooks/useUserModalContext";
 import { useEditUserForm } from "../hooks/useEditUserForm";
 
-interface Props {
-  updateUser: (user: User) => void;
-}
+export function EditUserModal() {
+  const { updateUser } = useUserList({ shouldFetch: false });
 
-export function EditUserModal({ updateUser }: Props) {
   const { isUserModalOpen, onCloseEditUserModal, editingUser } =
     useUserModalContext();
 

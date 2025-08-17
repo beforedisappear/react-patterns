@@ -8,7 +8,8 @@ import {
   EditColumnModal,
   // ColumnModalProvider,
 } from "@/features/ManageColumn";
-import { Board, useCards, useColumns } from "@/features/Board";
+import { Board } from "@/features/Board";
+import { useCards, useColumns } from "@/services/board";
 
 export function BoardPageView() {
   const { createCard, updateCard, cards, setCards } = useCards({
