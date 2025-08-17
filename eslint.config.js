@@ -42,9 +42,9 @@ export default tseslint.config(
           capture: ["page"],
         },
         {
-          type: "widgets",
-          pattern: "widgets/*",
-          capture: ["widget"],
+          type: "features",
+          pattern: "features/*",
+          capture: ["feature"],
         },
         {
           type: "interfaces",
@@ -73,7 +73,7 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["pages", "widgets"],
+              target: ["pages", "features"],
               allow: "index.ts",
             },
             {
@@ -95,18 +95,18 @@ export default tseslint.config(
               message: `Pages must not import upper layers`,
             },
             {
-              from: ["widgets"],
+              from: ["features"],
               disallow: ["app", "pages"],
-              message: `Widgets must not import upper layers`,
+              message: `Features must not import upper layers`,
             },
             {
               from: ["interfaces"],
-              disallow: ["app", "pages", "widgets"],
+              disallow: ["app", "pages", "features"],
               message: `Interfaces must not import upper layers`,
             },
             {
               from: ["shared"],
-              disallow: ["app", "pages", "widgets", "interfaces"],
+              disallow: ["app", "pages", "features", "interfaces"],
               message: `Shared must not import upper layers`,
             },
             {
@@ -115,9 +115,9 @@ export default tseslint.config(
               message: "Page can't import other page",
             },
             {
-              from: ["widgets"],
-              disallow: [["widgets", { widget: "!${widget}" }]],
-              message: "Widget can't import other widget",
+              from: ["features"],
+              disallow: [["features", { feature: "!${feature}" }]],
+              message: "Feature can't import other feature",
             },
           ],
         },

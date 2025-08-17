@@ -1,10 +1,10 @@
-import { BoardApiProvider, boardApi } from "@/widgets/board";
 import { BoardPageView } from "./BoardPageView";
+import { BoardPageLayout } from "./BoardPageLayout";
 
 export function BoardPage() {
   return (
-    <BoardApiProvider value={boardApi}>
+    <BoardPageLayout>
       <BoardPageView />
-    </BoardApiProvider>
+    </BoardPageLayout>
   );
 }

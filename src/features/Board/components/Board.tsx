@@ -14,7 +14,7 @@ import { useUnassigned } from "../hooks/useUnassigned";
 
 import { globalEventEmmiter } from "@/interfaces/event";
 
-export function BoardView() {
+export function Board() {
   const { cards, setCards, updateCard, deleteCard } = useCards();
 
   const { columns, setColumns, deleteColumn } = useColumns({

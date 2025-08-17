@@ -1,14 +1,14 @@
-import { UserList } from "@/widgets/userList";
+import { UserList } from "@/features/UserList";
 import {
   UserListApiProvider,
   userListApi,
   useUserList,
-} from "@/widgets/userList";
+} from "@/features/UserList";
 import {
   AddUserModal,
   EditUserModal,
   UserModalProvider,
-} from "@/widgets/userModal";
+} from "@/features/ManageUser";
 
 export function UserListPage() {
   const { createUser, updateUser } = useUserList();
