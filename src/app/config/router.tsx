@@ -1,8 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import { Layout } from "../components/Layout";
-import { BoardPage } from "../components/BoardPage";
-import { UserListPage } from "../components/UserListPage";
-import { BoardApiProvider, boardApi } from "@/modules/board";
+import { BoardPage } from "@/pages/BoardPage";
+import { UserListPage } from "@/pages/UserListPage";
 
 export const router = createBrowserRouter([
   {
@@ -10,11 +9,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: (
-          <BoardApiProvider value={boardApi}>
-            <BoardPage />
-          </BoardApiProvider>
-        ),
+        element: <BoardPage />,
       },
       {
         path: "/users",

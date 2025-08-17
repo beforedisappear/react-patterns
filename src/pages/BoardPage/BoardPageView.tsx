@@ -2,15 +2,15 @@ import {
   AddCardModal,
   EditCardModal,
   // CardModalProvider,
-} from "@/modules/cardModal";
+} from "@/widgets/cardModal";
 import {
   AddColumnModal,
   EditColumnModal,
   // ColumnModalProvider,
-} from "@/modules/columnModal";
-import { Board, useCards, useColumns } from "@/modules/board";
+} from "@/widgets/columnModal";
+import { Board, useCards, useColumns } from "@/widgets/board";
 
-export function BoardPage() {
+export function BoardPageView() {
   const { createCard, updateCard, cards, setCards } = useCards({
     shouldFetch: false,
   });

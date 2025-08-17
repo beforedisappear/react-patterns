@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { CardModalContext } from "@/modules/cardModal/model/CardModalContext";
+import { CardModalContext } from "../model/CardModalContext";
 
 /**
  * @deprecated use globalEventEmmiter instead

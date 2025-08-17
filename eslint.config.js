@@ -37,9 +37,14 @@ export default tseslint.config(
           capture: ["app"],
         },
         {
-          type: "modules",
-          pattern: "modules/*",
-          capture: ["module"],
+          type: "pages",
+          pattern: "pages/*",
+          capture: ["page"],
+        },
+        {
+          type: "widgets",
+          pattern: "widgets/*",
+          capture: ["widget"],
         },
         {
           type: "interfaces",
@@ -68,7 +73,7 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["modules"],
+              target: ["pages", "widgets"],
               allow: "index.ts",
             },
             {
@@ -85,24 +90,34 @@ export default tseslint.config(
           default: "allow",
           rules: [
             {
-              from: ["modules"],
+              from: ["pages"],
               disallow: ["app"],
-              message: `Modules must not import upper layers`,
+              message: `Pages must not import upper layers`,
+            },
+            {
+              from: ["widgets"],
+              disallow: ["app", "pages"],
+              message: `Widgets must not import upper layers`,
             },
             {
               from: ["interfaces"],
-              disallow: ["app", "modules"],
+              disallow: ["app", "pages", "widgets"],
               message: `Interfaces must not import upper layers`,
             },
             {
               from: ["shared"],
-              disallow: ["app", "modules", "interfaces"],
+              disallow: ["app", "pages", "widgets", "interfaces"],
               message: `Shared must not import upper layers`,
             },
             {
-              from: ["modules"],
-              disallow: [["modules", { module: "!${module}" }]],
-              message: "Module can't import other module",
+              from: ["pages"],
+              disallow: [["pages", { page: "!${page}" }]],
+              message: "Page can't import other page",
+            },
+            {
+              from: ["widgets"],
+              disallow: [["widgets", { widget: "!${widget}" }]],
+              message: "Widget can't import other widget",
             },
           ],
         },
