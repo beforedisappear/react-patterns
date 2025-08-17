@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router";
-import { Layout } from "./components/Layout";
-import { BoardPage } from "./components/BoardPage";
-import { UserListPage } from "./components/UserListPage";
+import { Layout } from "../components/Layout";
+import { BoardPage } from "../components/BoardPage";
+import { UserListPage } from "../components/UserListPage";
 import { BoardApiProvider, boardApi } from "@/modules/board";
 
 export const router = createBrowserRouter([

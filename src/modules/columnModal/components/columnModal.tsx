@@ -1,5 +1,6 @@
-import { Modal } from "../../../ui/Modal";
-import { SimpleForm } from "../../../ui/SimpleForm";
+import { Modal } from "@/shared/ui/Modal";
+import { SimpleForm } from "@/shared/ui/SimpleForm";
+
 import { useColumnModalContext } from "../hooks/useColumnModalContext";
 import { useColumnForm } from "../hooks/useColumnForm";
 

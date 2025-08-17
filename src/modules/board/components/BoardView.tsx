@@ -1,16 +1,18 @@
+import { Search } from "@/shared/ui/Search";
+import { BoardColumn } from "./BoardColumn";
+import { DragHandle } from "./DragHandle";
+import { ActionButtons } from "./ActionButtons";
+import { BoardColumnCard } from "./BoardColumnCard";
+import { BoardHeader } from "./BoardHeader";
+
 import { useCards } from "../hooks/useCards";
 import { useColumns } from "../hooks/useColumns";
 import { useDragColumn } from "../hooks/useDragColumn";
 import { useDragCard } from "../hooks/useDragCard";
 import { useFilter } from "../hooks/useFilter";
 import { useUnassigned } from "../hooks/useUnassigned";
-import { BoardColumn } from "./BoardColumn";
-import { DragHandle } from "./DragHandle";
-import { ActionButtons } from "./ActionButtons";
-import { BoardColumnCard } from "./BoardColumnCard";
-import { Search } from "@/ui/Search";
-import { BoardHeader } from "./BoardHeader";
-import { globalEventEmmiter } from "@/interfaces/eventEmitter";
+
+import { globalEventEmmiter } from "@/interfaces/event";
 
 export function BoardView() {
   const { cards, setCards, updateCard, deleteCard } = useCards();

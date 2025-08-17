@@ -1,6 +1,6 @@
-import { Modal } from "@/ui/Modal";
-import { SimpleForm } from "@/ui/SimpleForm";
-import { Input } from "@/ui/Input";
+import { Modal } from "@/shared/ui/Modal";
+import { SimpleForm } from "@/shared/ui/SimpleForm";
+import { Input } from "@/shared/ui/Input";
 import { User } from "@/interfaces/user";
 
 import { useUserModalContext } from "../hooks/useUserModalContext";

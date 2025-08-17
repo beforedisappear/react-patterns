@@ -1,8 +1,10 @@
+import { Modal } from "@/shared/ui/Modal";
+import { SimpleForm } from "@/shared/ui/SimpleForm";
+
 import { useCardModalContext } from "../hooks/useCardModalContext";
-import { Modal } from "../../../ui/Modal";
-import { SimpleForm } from "../../../ui/SimpleForm";
-import type { Card, Column } from "@/interfaces/board";
 import { useCardForm } from "../hooks/useCardForm";
+
+import type { Card, Column } from "@/interfaces/board";
 
 interface CardModalProps {
   columns: Column[];

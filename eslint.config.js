@@ -32,9 +32,9 @@ export default tseslint.config(
     settings: {
       "boundaries/elements": [
         {
-          type: "router",
-          pattern: "router/**",
-          capture: ["router"],
+          type: "app",
+          pattern: "app/*",
+          capture: ["app"],
         },
         {
           type: "modules",
@@ -42,14 +42,14 @@ export default tseslint.config(
           capture: ["module"],
         },
         {
-          type: "ui",
-          pattern: "ui/**",
-          capture: ["ui"],
-        },
-        {
           type: "interfaces",
           pattern: "interfaces/**",
           capture: ["interfaces"],
+        },
+        {
+          type: "shared",
+          pattern: "shared/*",
+          capture: ["shared"],
         },
       ],
       "import/resolver": {
@@ -68,11 +68,11 @@ export default tseslint.config(
           default: "disallow",
           rules: [
             {
-              target: ["router", "modules"],
+              target: ["modules"],
               allow: "index.ts",
             },
             {
-              target: ["ui", "interfaces"],
+              target: ["app", "interfaces", "shared"],
               allow: "**/*",
             },
           ],
@@ -86,18 +86,18 @@ export default tseslint.config(
           rules: [
             {
               from: ["modules"],
-              disallow: ["router"],
+              disallow: ["app"],
               message: `Modules must not import upper layers`,
             },
             {
-              from: ["ui"],
-              disallow: ["modules", "router"],
-              message: `UI must not import upper layers`,
+              from: ["interfaces"],
+              disallow: ["app", "modules"],
+              message: `Interfaces must not import upper layers`,
             },
             {
-              from: ["interfaces"],
-              disallow: ["ui", "router", "modules"],
-              message: `Interfaces must not import upper layers`,
+              from: ["shared"],
+              disallow: ["app", "modules", "interfaces"],
+              message: `Shared must not import upper layers`,
             },
             {
               from: ["modules"],

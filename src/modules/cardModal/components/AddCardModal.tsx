@@ -1,11 +1,11 @@
-import { Modal } from "@/ui/Modal";
-import { SimpleForm } from "@/ui/SimpleForm";
+import { Modal } from "@/shared/ui/Modal";
+import { SimpleForm } from "@/shared/ui/SimpleForm";
+import { TextAreaField } from "@/shared/ui/TextAreaField";
 
 import { useAddCardForm } from "../hooks/useAddCardForm";
 import { useCardModal } from "../hooks/useCardModal";
-import { useEvent } from "@/interfaces/eventEmitter";
 
-import { TextAreaField } from "@/ui/TextAreaField";
+import { globalEventEmmiter } from "@/interfaces/event";
 
 interface AddCardModalProps {
   createCard: (columnId: string, title: string, description: string) => void;
@@ -19,7 +19,7 @@ export const AddCardModal = ({ createCard }: AddCardModalProps) => {
     onOpenAddCardModal,
   } = useCardModal();
 
-  useEvent("openAddCardModal", onOpenAddCardModal);
+  globalEventEmmiter.useEvent("openAddCardModal", onOpenAddCardModal);
 
   const {
     cardTitle,

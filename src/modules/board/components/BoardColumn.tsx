@@ -1,5 +1,6 @@
-import { Card, Column } from "../model/types";
 import { useState } from "react";
+
+import type { Card, Column } from "@/interfaces/board";
 
 interface Props {
   onDragStart?: (e: React.DragEvent) => void;

@@ -1,12 +1,12 @@
-import { Modal } from "@/ui/Modal";
-import { SimpleForm } from "@/ui/SimpleForm";
+import { Modal } from "@/shared/ui/Modal";
+import { SimpleForm } from "@/shared/ui/SimpleForm";
+import { TextAreaField } from "@/shared/ui/TextAreaField";
+import { SelectField } from "@/shared/ui/SelectField";
 
 import { useEditCardForm } from "../hooks/useEditCardForm";
-import { useEvent } from "@/interfaces/eventEmitter";
 import { useCardModal } from "../hooks/useCardModal";
 
-import { TextAreaField } from "@/ui/TextAreaField";
-import { SelectField } from "@/ui/SelectField";
+import { globalEventEmmiter } from "@/interfaces/event";
 
 import type { Card, Column } from "@/interfaces/board";
 
@@ -23,7 +23,7 @@ export const EditCardModal = ({ columns, updateCard }: EditCardModalProps) => {
     onOpenEditCardModal,
   } = useCardModal();
 
-  useEvent("openEditCardModal", onOpenEditCardModal);
+  globalEventEmmiter.useEvent("openEditCardModal", onOpenEditCardModal);
 
   const {
     cardTitle,

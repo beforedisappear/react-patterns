@@ -1,12 +1,11 @@
 import { BoardApiContext, BoardApiContextType } from "./BoardApiContext";
 
-export function BoardApiProvider({
-  children,
-  value,
-}: {
+interface Props {
   children: React.ReactNode;
   value: BoardApiContextType;
-}) {
+}
+
+export function BoardApiProvider({ children, value }: Props) {
   return (
     <BoardApiContext.Provider value={value}>
       {children}

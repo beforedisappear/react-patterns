@@ -1,12 +1,14 @@
-import { useUserList } from "../hooks/useUserList";
-import { useFilter } from "../hooks/useFilter";
-import { Search } from "@/ui/Search";
-import { Button } from "@/ui/Button";
+import { Search } from "@/shared/ui/Search";
+import { Button } from "@/shared/ui/Button";
 import { UserListTable } from "./UserListTable";
 import { UserListTableHeadRow } from "./UserListTableHeadRow";
 import { UserListTableRow } from "./UserListTableRow";
 import { UserListTableRowActions } from "./UserListTableRowActions";
-import { globalEventEmmiter } from "@/interfaces/eventEmitter";
+
+import { useUserList } from "../hooks/useUserList";
+import { useFilter } from "../hooks/useFilter";
+
+import { globalEventEmmiter } from "@/interfaces/event";
 
 export function UserList() {
   const { users, deleteUser } = useUserList();
