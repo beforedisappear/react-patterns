@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { sortByOrder } from "@/shared/lib/sortByOrder";
-import { Card, Column } from "@/interfaces/board";
+import { Card, Column } from "@/kernel/board";
 
 interface Props {
   cards: Card[];

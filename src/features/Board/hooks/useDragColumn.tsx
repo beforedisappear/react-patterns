@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Column as ColumnType } from "@/interfaces/board";
+import { Column as ColumnType } from "@/kernel/board";
 import { API_BASE_URL } from "@/shared/constants";
 
 interface Props {

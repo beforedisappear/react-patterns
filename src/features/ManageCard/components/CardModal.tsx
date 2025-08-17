@@ -4,7 +4,7 @@ import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { useCardModalContext } from "../hooks/useCardModalContext";
 import { useCardForm } from "../hooks/useCardForm";
 
-import type { Card, Column } from "@/interfaces/board";
+import type { Card, Column } from "@/kernel/board";
 
 interface CardModalProps {
   columns: Column[];

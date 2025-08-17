@@ -1,7 +1,8 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, redirect } from "react-router";
 import { Layout } from "../components/Layout";
 import { BoardPage } from "@/pages/BoardPage";
 import { UserListPage } from "@/pages/UserListPage";
+import { routes } from "@/kernel/routes";
 
 export const router = createBrowserRouter([
   {
@@ -9,10 +10,14 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "/",
+        loader: () => redirect(routes.board),
+      },
+      {
+        path: routes.board,
         element: <BoardPage />,
       },
       {
-        path: "/users",
+        path: routes.userList,
         element: <UserListPage />,
       },
     ],

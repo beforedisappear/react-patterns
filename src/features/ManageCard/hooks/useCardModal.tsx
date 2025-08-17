@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Card } from "@/interfaces/board";
+import type { Card } from "@/kernel/board";
 
 export const useCardModal = () => {
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);

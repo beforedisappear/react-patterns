@@ -8,7 +8,7 @@ import { UserListTableRowActions } from "./UserListTableRowActions";
 import { useUserList } from "@/services/user";
 import { useFilter } from "../hooks/useFilter";
 
-import { globalEventEmmiter } from "@/interfaces/event";
+import { globalEventEmmiter } from "@/kernel/events";
 
 export function UserList() {
   const { users, deleteUser } = useUserList();

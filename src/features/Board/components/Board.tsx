@@ -11,7 +11,7 @@ import { useDragCard } from "../hooks/useDragCard";
 import { useFilter } from "../hooks/useFilter";
 import { useUnassigned } from "../hooks/useUnassigned";
 
-import { globalEventEmmiter } from "@/interfaces/event";
+import { globalEventEmmiter } from "@/kernel/events";
 
 export function Board() {
   const { cards, setCards, updateCard, deleteCard } = useCards();

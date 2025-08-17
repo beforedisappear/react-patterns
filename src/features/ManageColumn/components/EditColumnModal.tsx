@@ -4,7 +4,7 @@ import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { useColumnEditForm } from "../hooks/useColumnEditForm";
 import { useColumnModal } from "../hooks/useColumnModal";
 
-import { globalEventEmmiter } from "@/interfaces/event";
+import { globalEventEmmiter } from "@/kernel/events";
 import { useCards, useColumns } from "@/services/board";
 
 export const EditColumnModal = () => {

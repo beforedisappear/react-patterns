@@ -1,7 +1,7 @@
 import { Button } from "@/shared/ui/Button";
 import { Search } from "@/shared/ui/Search";
 
-import { globalEventEmmiter } from "@/interfaces/event";
+import { globalEventEmmiter } from "@/kernel/events";
 
 interface BoardHeaderProps {
   searchQuery: string;

@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router";
+import { routes } from "@/kernel/routes";
 
 export const Header = () => {
   const location = useLocation();
@@ -19,9 +20,9 @@ export const Header = () => {
           {/* Navigation */}
           <nav className="flex space-x-8">
             <Link
-              to="/"
+              to={routes.board}
               className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                isActive("/")
+                isActive(routes.board)
                   ? "bg-blue-100 text-blue-700"
                   : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
               }`}
@@ -29,9 +30,9 @@ export const Header = () => {
               Board
             </Link>
             <Link
-              to="/users"
+              to={routes.userList}
               className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                isActive("/users")
+                isActive(routes.userList)
                   ? "bg-blue-100 text-blue-700"
                   : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
               }`}

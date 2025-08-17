@@ -1,4 +1,4 @@
-import { User } from "@/interfaces/user";
+import { User } from "@/kernel/user";
 
 type RenderCell = (user: User) => React.ReactNode;
 

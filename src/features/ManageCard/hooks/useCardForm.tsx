@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import type { Card } from "@/interfaces/board";
+import type { Card } from "@/kernel/board";
 
 interface UseCardFormProps {
   editingCard: Card | null;

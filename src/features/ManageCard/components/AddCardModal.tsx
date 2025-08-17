@@ -6,7 +6,7 @@ import { useAddCardForm } from "../hooks/useAddCardForm";
 import { useCards } from "@/services/board";
 import { useCardModal } from "../hooks/useCardModal";
 
-import { globalEventEmmiter } from "@/interfaces/event";
+import { globalEventEmmiter } from "@/kernel/events";
 
 export const AddCardModal = () => {
   const { createCard } = useCards({ shouldFetch: false });

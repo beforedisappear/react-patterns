@@ -52,9 +52,9 @@ export default tseslint.config(
           capture: ["service"],
         },
         {
-          type: "interfaces",
-          pattern: "interfaces/**",
-          capture: ["interfaces"],
+          type: "kernel",
+          pattern: "kernel/**",
+          capture: ["kernel"],
         },
         {
           type: "shared",
@@ -82,7 +82,7 @@ export default tseslint.config(
               allow: "index.ts",
             },
             {
-              target: ["app", "interfaces", "shared"],
+              target: ["app", "kernel", "shared"],
               allow: "**/*",
             },
           ],
@@ -110,13 +110,13 @@ export default tseslint.config(
               message: `Services must not import upper layers`,
             },
             {
-              from: ["interfaces"],
+              from: ["kernel"],
               disallow: ["app", "pages", "features", "services"],
-              message: `Interfaces must not import upper layers`,
+              message: `Kernel must not import upper layers`,
             },
             {
               from: ["shared"],
-              disallow: ["app", "pages", "features", "services", "interfaces"],
+              disallow: ["app", "pages", "features", "services", "kernel"],
               message: `Shared must not import upper layers`,
             },
             {

@@ -1,4 +1,4 @@
-import type { Card } from "@/interfaces/board";
+import type { Card } from "@/kernel/board";
 
 export const BoardColumnCard = ({
   onDragStart,

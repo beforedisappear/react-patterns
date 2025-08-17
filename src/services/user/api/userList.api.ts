@@ -1,5 +1,5 @@
 import { API_BASE_URL } from "@/shared/constants";
-import { User } from "@/interfaces/user";
+import { User } from "@/kernel/user";
 
 export const userListApi = {
   getUsers: async () => {

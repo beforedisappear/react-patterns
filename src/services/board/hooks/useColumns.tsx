@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { Card, Column } from "@/interfaces/board";
+import { Card, Column } from "@/kernel/board";
 import { API_BASE_URL } from "@/shared/constants";
 import { createStore } from "@/shared/store/createStore";
 

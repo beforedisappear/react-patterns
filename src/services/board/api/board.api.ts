@@ -1,5 +1,5 @@
 import { API_BASE_URL } from "@/shared/constants";
-import { Card } from "@/interfaces/board";
+import { Card } from "@/kernel/board";
 
 export const boardApi = {
   getColumns: async () => {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { User } from "@/interfaces/user";
+import { User } from "@/kernel/user";
 
 export const useFilter = (users: User[]) => {
   const [searchQuery, setSearchQuery] = useState("");
