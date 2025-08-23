@@ -1,3 +1,3 @@
-export { useUserList } from "./hooks/useUserList";
-export { UserListApiProvider } from "./context/UserListApiProvider";
+export { useUserList } from "./model/useUserList";
+export { UserListApiProvider } from "./model/UserListApiProvider";
 export { userListApi } from "./api/userList.api";

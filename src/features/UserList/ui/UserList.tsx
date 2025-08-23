@@ -6,7 +6,7 @@ import { UserListTableRow } from "./UserListTableRow";
 import { UserListTableRowActions } from "./UserListTableRowActions";
 
 import { useUserList } from "@/services/user";
-import { useFilter } from "../hooks/useFilter";
+import { useFilter } from "../model/useFilter";
 
 import { globalEventEmmiter } from "@/kernel/events";
 

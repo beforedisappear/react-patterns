@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ColumnModalContext } from "../model/ColumnModalContext";
+import { ColumnModalContext } from "./ColumnModalContext";
 
 /**
  * @deprecated use globalEventEmmiter instead

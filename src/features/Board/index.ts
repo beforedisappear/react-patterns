@@ -1,1 +1,1 @@
-export { Board } from "./components/Board";
+export { Board } from "./ui/Board";

@@ -1,7 +1,9 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { User } from "@/kernel/user";
 import { userListApi } from "../api/userList.api";
+
 import { createStore } from "@/shared/store/createStore";
+
+import type { User } from "@/kernel/user";
 
 const useUserListStore = createStore<User[]>([]);
 

@@ -1,4 +1,4 @@
-import { useCardModal } from "../hooks/useCardModal";
+import { useCardModal } from "./useCardModal";
 import { CardModalContext } from "./CardModalContext";
 
 /**

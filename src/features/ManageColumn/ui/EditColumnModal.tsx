@@ -1,8 +1,8 @@
 import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 
-import { useColumnEditForm } from "../hooks/useColumnEditForm";
-import { useColumnModal } from "../hooks/useColumnModal";
+import { useColumnEditForm } from "../model/useColumnEditForm";
+import { useColumnModal } from "../model/useColumnModal";
 
 import { globalEventEmmiter } from "@/kernel/events";
 import { useCards, useColumns } from "@/services/board";

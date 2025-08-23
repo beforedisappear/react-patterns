@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import { useColumnModal } from "../hooks/useColumnModal";
+import { useColumnModal } from "./useColumnModal";
 
 type ColumnModalContextType = ReturnType<typeof useColumnModal>;
 

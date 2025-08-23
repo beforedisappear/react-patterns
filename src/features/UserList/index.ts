@@ -1,1 +1,1 @@
-export { UserList } from "./componets/UserList";
+export { UserList } from "./ui/UserList";

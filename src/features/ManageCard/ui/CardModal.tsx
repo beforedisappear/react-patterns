@@ -1,8 +1,8 @@
 import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 
-import { useCardModalContext } from "../hooks/useCardModalContext";
-import { useCardForm } from "../hooks/useCardForm";
+import { useCardModalContext } from "../model/useCardModalContext";
+import { useCardForm } from "../model/useCardForm";
 
 import type { Card, Column } from "@/kernel/board";
 

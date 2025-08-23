@@ -1,7 +1,10 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { Card, Column } from "@/kernel/board";
-import { API_BASE_URL } from "@/shared/constants";
+
 import { createStore } from "@/shared/store/createStore";
+
+import { API_BASE_URL } from "@/shared/constants";
+
+import type { Card, Column } from "@/kernel/board";
 
 interface Props {
   setCards: (cards: Card[]) => void;

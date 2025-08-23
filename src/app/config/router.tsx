@@ -1,5 +1,5 @@
 import { createBrowserRouter, redirect } from "react-router";
-import { Layout } from "../components/Layout";
+import { Layout } from "../ui/Layout";
 import { BoardPage } from "@/pages/BoardPage";
 import { UserListPage } from "@/pages/UserListPage";
 import { routes } from "@/kernel/routes";

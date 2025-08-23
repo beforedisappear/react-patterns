@@ -2,9 +2,9 @@ import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { TextAreaField } from "@/shared/ui/TextAreaField";
 
-import { useAddCardForm } from "../hooks/useAddCardForm";
+import { useAddCardForm } from "../model/useAddCardForm";
 import { useCards } from "@/services/board";
-import { useCardModal } from "../hooks/useCardModal";
+import { useCardModal } from "../model/useCardModal";
 
 import { globalEventEmmiter } from "@/kernel/events";
 

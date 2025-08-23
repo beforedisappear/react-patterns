@@ -1,4 +1,3 @@
-import { createContext } from "react";
 import type { Card, Column } from "@/kernel/board";
 
 export interface BoardApiContextType {
@@ -8,5 +7,3 @@ export interface BoardApiContextType {
   updateCard: (card: Card) => Promise<Card>;
   deleteCard: (id: string) => Promise<void>;
 }
-
-export const BoardApiContext = createContext<BoardApiContextType | null>(null);

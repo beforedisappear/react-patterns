@@ -1,7 +1,9 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { Card } from "@/kernel/board";
 import { useBoardApi } from "./useBoardApi";
+
 import { createStore } from "@/shared/store/createStore";
+
+import type { Card } from "@/kernel/board";
 
 const cardsStore = createStore<Card[]>([]);
 

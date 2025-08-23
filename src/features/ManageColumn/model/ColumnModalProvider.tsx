@@ -1,5 +1,5 @@
 import { ColumnModalContext } from "./ColumnModalContext";
-import { useColumnModal } from "../hooks/useColumnModal";
+import { useColumnModal } from "./useColumnModal";
 
 /**
  * @deprecated use globalEventEmmiter instead

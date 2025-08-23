@@ -1,5 +1,5 @@
-export { useCards } from "./hooks/useCards";
-export { useColumns } from "./hooks/useColumns";
-export { useBoardApi } from "./hooks/useBoardApi";
-export { BoardApiProvider } from "./context/BoardApiProvider";
-export { boardApi } from "./api/board.api";
+export { useCards } from "./model/useCards";
+export { useColumns } from "./model/useColumns";
+export { useBoardApi } from "./model/useBoardApi";
+export { BoardApiProvider } from "./model/BoardApiProvider";
+export { boardApi } from "./api/boardApi";

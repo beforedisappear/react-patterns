@@ -1,8 +1,8 @@
 import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 
-import { useColumnModalContext } from "../hooks/useColumnModalContext";
-import { useColumnForm } from "../hooks/useColumnForm";
+import { useColumnModalContext } from "../model/useColumnModalContext";
+import { useColumnForm } from "../model/useColumnForm";
 
 interface ColumnModalProps {
   createColumn: (title: string) => void;

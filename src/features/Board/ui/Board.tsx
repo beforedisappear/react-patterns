@@ -6,10 +6,10 @@ import { BoardColumnCard } from "./BoardColumnCard";
 import { BoardHeader } from "./BoardHeader";
 
 import { useCards, useColumns } from "@/services/board";
-import { useDragColumn } from "../hooks/useDragColumn";
-import { useDragCard } from "../hooks/useDragCard";
-import { useFilter } from "../hooks/useFilter";
-import { useUnassigned } from "../hooks/useUnassigned";
+import { useDragColumn } from "../model/useDragColumn";
+import { useDragCard } from "../model/useDragCard";
+import { useFilter } from "../model/useFilter";
+import { useUnassigned } from "../model/useUnassigned";
 
 import { globalEventEmmiter } from "@/kernel/events";
 

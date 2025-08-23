@@ -3,8 +3,8 @@ import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { TextAreaField } from "@/shared/ui/TextAreaField";
 import { SelectField } from "@/shared/ui/SelectField";
 
-import { useEditCardForm } from "../hooks/useEditCardForm";
-import { useCardModal } from "../hooks/useCardModal";
+import { useEditCardForm } from "../model/useEditCardForm";
+import { useCardModal } from "../model/useCardModal";
 import { useCards, useColumns } from "@/services/board";
 
 import { globalEventEmmiter } from "@/kernel/events";

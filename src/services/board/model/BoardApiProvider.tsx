@@ -1,4 +1,5 @@
-import { BoardApiContext, BoardApiContextType } from "./BoardApiContext";
+import { BoardApiContext } from "./BoardApiContext";
+import type { BoardApiContextType } from "./types";
 
 interface Props {
   children: React.ReactNode;

@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import { useCardModal } from "../hooks/useCardModal";
+import { useCardModal } from "./useCardModal";
 
 type CardModalContextType = ReturnType<typeof useCardModal>;
 
