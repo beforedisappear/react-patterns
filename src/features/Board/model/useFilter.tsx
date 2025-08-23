@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { sortByOrder } from "@/shared/lib/sortByOrder";
-import { Card, Column } from "@/kernel/board";
+import { filterCards } from "../domain/card";
+import { sortByOrder } from "../domain/common";
+
+import type { Card, Column } from "@/kernel/board";
 
 interface Props {
   cards: Card[];
@@ -10,11 +12,7 @@ interface Props {
 export const useFilter = ({ cards, columns }: Props) => {
   const [searchQuery, setSearchQuery] = useState("");
 
-  const allFilteredCards = cards.filter(
-    (card) =>
-      card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      card.description.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const allFilteredCards = filterCards(cards, searchQuery);
 
   const sortedColumns = sortByOrder(columns);
 

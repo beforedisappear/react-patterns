@@ -1,5 +1,5 @@
 import { UserModalContext } from "./UserModalContext";
-import { useUserModal } from "../hooks/useUserModal";
+import { useUserModal } from "../model/useUserModal";
 
 export const UserModalProvider = ({
   children,

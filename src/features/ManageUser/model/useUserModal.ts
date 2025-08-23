@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { User } from "@/kernel/user";
+import type { User } from "@/kernel/user";
 
 export const useUserModal = () => {
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);

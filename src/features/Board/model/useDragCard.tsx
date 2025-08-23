@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Card } from "@/kernel/board";
+import { getNewCardOrder } from "../domain/card";
+
+import type { Card } from "@/kernel/board";
 
 interface Props {
   cards: Card[];
   setCards: (cards: Card[] | ((prevCards: Card[]) => Card[])) => void;
-  updateCard: (card: Card) => void;
+  updateCard: (card: Card) => Promise<void>;
 }
 
 export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
@@ -61,38 +63,7 @@ export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
       return;
     }
 
-    const targetCards = cards.filter(
-      (card) => card.columnId === targetColumnId,
-    );
-    let newOrder: number;
-
-    if (targetCardId) {
-      const targetCard = cards.find((card) => card.id === targetCardId);
-      if (targetCard) {
-        newOrder = targetCard.order;
-        // Update orders of other cards in the column
-        await Promise.all(
-          cards
-            .filter(
-              (card) =>
-                card.columnId === targetColumnId &&
-                card.order >= newOrder &&
-                card.id !== draggedCard.id,
-            )
-            .map((card) =>
-              updateCard({
-                ...card,
-                order: card.order + 1,
-              }),
-            ),
-        );
-      } else {
-        newOrder = targetCards.length;
-      }
-    } else {
-      // When dropping in an empty column or at the end of a column
-      newOrder = targetCards.length;
-    }
+    const newOrder = getNewCardOrder(cards, targetColumnId, targetCardId);
 
     // Update the dragged card
     await updateCard({
@@ -119,10 +90,10 @@ export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
       return updatedCards;
     });
 
-    handleDragCardEnd();
+    handleCardDragEnd();
   };
 
-  const handleDragCardEnd = () => {
+  const handleCardDragEnd = () => {
     setDraggedCard(null);
     setDragOverCardId(null);
   };
@@ -133,6 +104,6 @@ export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
     handleCardDragStart,
     handleCardDragOver,
     handleCardDrop,
-    handleDragCardEnd,
+    handleCardDragEnd,
   };
 };

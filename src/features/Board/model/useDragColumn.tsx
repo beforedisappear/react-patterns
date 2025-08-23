@@ -1,17 +1,18 @@
 import { useState } from "react";
-import { Column as ColumnType } from "@/kernel/board";
 import { API_BASE_URL } from "@/shared/constants";
+import { getNewColumns } from "../domain/column";
+import type { Column } from "@/kernel/board";
 
 interface Props {
-  columns: ColumnType[];
-  setColumns: (columns: ColumnType[]) => void;
+  columns: Column[];
+  setColumns: (columns: Column[]) => void;
 }
 
 export const useDragColumn = ({ columns, setColumns }: Props) => {
-  const [draggedColumn, setDraggedColumn] = useState<ColumnType | null>(null);
+  const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
 
-  const handleColumnDragStart = (e: React.DragEvent, column: ColumnType) => {
+  const handleColumnDragStart = (e: React.DragEvent, column: Column) => {
     e.stopPropagation();
     setDraggedColumn(column);
     e.dataTransfer.effectAllowed = "move";
@@ -26,7 +27,7 @@ export const useDragColumn = ({ columns, setColumns }: Props) => {
     }
   };
 
-  const handleDragColumnEnd = () => {
+  const handleColumnDragEnd = () => {
     setDraggedColumn(null);
     setDragOverColumnId(null);
   };
@@ -39,25 +40,18 @@ export const useDragColumn = ({ columns, setColumns }: Props) => {
     e.stopPropagation();
 
     if (!draggedColumn || draggedColumn.id === targetColumnId) {
-      handleDragColumnEnd();
+      handleColumnDragEnd();
       return;
     }
 
-    const sourceIndex = columns.findIndex((col) => col.id === draggedColumn.id);
-    const targetIndex = columns.findIndex((col) => col.id === targetColumnId);
-
-    const newColumns = [...columns];
-    const [movedColumn] = newColumns.splice(sourceIndex, 1);
-    newColumns.splice(targetIndex, 0, movedColumn);
-
-    // Update orders
-    const updatedColumns = newColumns.map((col, index) => ({
-      ...col,
-      order: index,
-    }));
+    const updatedColumns = getNewColumns(
+      columns,
+      draggedColumn.id,
+      targetColumnId,
+    );
 
     setColumns(updatedColumns);
-    handleDragColumnEnd();
+    handleColumnDragEnd();
 
     // Update all columns in the backend
     await Promise.all(
@@ -77,6 +71,6 @@ export const useDragColumn = ({ columns, setColumns }: Props) => {
     handleColumnDragStart,
     handleColumnDragOver,
     handleColumnDrop,
-    handleDragColumnEnd,
+    handleColumnDragEnd,
   };
 };

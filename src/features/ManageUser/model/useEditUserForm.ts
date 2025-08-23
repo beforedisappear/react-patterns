@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { User } from "@/kernel/user";
+import type { User } from "@/kernel/user";
 
 interface Props {
   editingUser: User | null;
@@ -36,10 +36,10 @@ export const useEditUserForm = ({ editingUser }: Props) => {
 
   return {
     name,
-    handleNameChange,
     email,
-    handleEmailChange,
     role,
+    handleNameChange,
+    handleEmailChange,
     handleRoleChange,
     resetForm,
   };

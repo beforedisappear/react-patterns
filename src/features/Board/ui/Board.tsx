@@ -12,6 +12,7 @@ import { useFilter } from "../model/useFilter";
 import { useUnassigned } from "../model/useUnassigned";
 
 import { globalEventEmmiter } from "@/kernel/events";
+import { getUnassignedCards } from "../domain/card";
 
 export function Board() {
   const { cards, setCards, updateCard, deleteCard } = useCards();
@@ -26,7 +27,7 @@ export function Board() {
     handleColumnDragStart,
     handleColumnDragOver,
     handleColumnDrop,
-    handleDragColumnEnd,
+    handleColumnDragEnd,
   } = useDragColumn({ columns, setColumns });
 
   const {
@@ -35,7 +36,7 @@ export function Board() {
     handleCardDragStart,
     handleCardDragOver,
     handleCardDrop,
-    handleDragCardEnd,
+    handleCardDragEnd,
   } = useDragCard({ cards, setCards, updateCard });
 
   const { showUnassigned, setShowUnassigned } = useUnassigned();
@@ -49,8 +50,8 @@ export function Board() {
   } = useFilter({ cards, columns });
 
   const handleDragEnd = () => {
-    handleDragCardEnd();
-    handleDragColumnEnd();
+    handleCardDragEnd();
+    handleColumnDragEnd();
   };
 
   return (
@@ -120,11 +121,7 @@ export function Board() {
         {/* Unassigned Cards */}
         {showUnassigned && (
           <BoardColumn
-            cards={allFilteredCards.filter(
-              (card) =>
-                card.columnId === null ||
-                columns.every((col) => col.id !== card.columnId),
-            )}
+            cards={getUnassignedCards(allFilteredCards, columns)}
             length={allFilteredCards.length}
             column={{ id: "unassigned", title: "Unassigned Cards", order: 0 }}
             renderCard={(card) => (

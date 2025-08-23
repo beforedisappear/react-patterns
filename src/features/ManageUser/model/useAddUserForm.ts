@@ -25,10 +25,10 @@ export const useAddUserForm = () => {
 
   return {
     name,
-    handleNameChange,
     email,
-    handleEmailChange,
     role,
+    handleNameChange,
+    handleEmailChange,
     handleRoleChange,
     resetForm,
   };
