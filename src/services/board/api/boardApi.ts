@@ -1,5 +1,5 @@
 import { API_BASE_URL } from "@/shared/constants";
-import { Card } from "@/kernel/board";
+import { Card, Column } from "@/kernel/board";
 
 export const boardApi = {
   getColumns: async () => {
@@ -53,6 +53,7 @@ export const boardApi = {
       throw error;
     }
   },
+
   updateCard: async (card: Card) => {
     try {
       const response = await fetch(`${API_BASE_URL}/cards/${card.id}`, {
@@ -73,6 +74,7 @@ export const boardApi = {
       throw error;
     }
   },
+
   deleteCard: async (id: string) => {
     try {
       const response = await fetch(`${API_BASE_URL}/cards/${id}`, {
@@ -88,6 +90,27 @@ export const boardApi = {
       return data;
     } catch (error) {
       console.error("Error deleting card:", error);
+      throw error;
+    }
+  },
+
+  updateColumn: async (column: Column) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/columns/${column.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order: column.order }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to update column");
+      }
+
+      const data = await response.json();
+
+      return data;
+    } catch (error) {
+      console.error("Error updating column:", error);
       throw error;
     }
   },

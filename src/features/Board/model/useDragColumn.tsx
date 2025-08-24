@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { API_BASE_URL } from "@/shared/constants";
+import { useBoardApi } from "@/services/board";
+
 import { getNewColumns } from "../domain/column";
+
 import type { Column } from "@/kernel/board";
 
 interface Props {
@@ -9,6 +11,7 @@ interface Props {
 }
 
 export const useDragColumn = ({ columns, setColumns }: Props) => {
+  const api = useBoardApi();
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
 
@@ -54,15 +57,7 @@ export const useDragColumn = ({ columns, setColumns }: Props) => {
     handleColumnDragEnd();
 
     // Update all columns in the backend
-    await Promise.all(
-      updatedColumns.map((col) =>
-        fetch(`${API_BASE_URL}/columns/${col.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order: col.order }),
-        }),
-      ),
-    );
+    await Promise.all(updatedColumns.map((col) => api.updateColumn(col)));
   };
 
   return {

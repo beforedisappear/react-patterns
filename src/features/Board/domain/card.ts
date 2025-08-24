@@ -42,3 +42,34 @@ export const getUnassignedCards = (cards: Card[], columns: Column[]) => {
       columns.every((col) => col.id !== card.columnId),
   );
 };
+
+export const updateDraggedCardOrder = (
+  cards: Card[],
+  cardId: string,
+  newOrder: number,
+) => {
+  return cards.map((card) => {
+    if (card.id === cardId) {
+      return { ...card, order: newOrder };
+    }
+    return card;
+  });
+};
+
+export const updateCardsOrder = (
+  cards: Card[],
+  targetColumnId: string,
+  draggedCardId: string,
+  newOrder: number,
+) => {
+  return cards.map((card) => {
+    if (
+      card.columnId === targetColumnId &&
+      card.order >= newOrder &&
+      card.id !== draggedCardId
+    ) {
+      return { ...card, order: card.order + 1 };
+    }
+    return card;
+  });
+};

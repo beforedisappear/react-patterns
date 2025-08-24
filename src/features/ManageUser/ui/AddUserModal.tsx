@@ -2,14 +2,19 @@ import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { Input } from "@/shared/ui/Input";
 
-import { useAddUserForm } from "../hooks/useAddUserForm";
-import { useUserModalContext } from "../hooks/useUserModalContext";
+import { useAddUserForm } from "../model/useAddUserForm";
 import { useUserList } from "@/services/user";
+
+import { globalEventEmmiter } from "@/kernel/events";
+import { useUserModal } from "../model/useUserModal";
 
 export function AddUserModal() {
   const { createUser } = useUserList({ shouldFetch: false });
 
-  const { isUserModalOpen, onCloseAddUserModal } = useUserModalContext();
+  const { onOpenAddUserModal, isUserModalOpen, onCloseAddUserModal } =
+    useUserModal();
+
+  globalEventEmmiter.useEvent("openAddUserModal", onOpenAddUserModal);
 
   const {
     name,

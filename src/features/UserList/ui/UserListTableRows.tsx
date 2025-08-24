@@ -7,7 +7,7 @@ interface Props {
   renderCell: RenderCell[];
 }
 
-export function UserListTableRow({ users, renderCell }: Props) {
+export function UserListTableRows({ users, renderCell }: Props) {
   return (
     <>
       {users.map((user) => (

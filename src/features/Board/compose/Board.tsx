@@ -1,9 +1,9 @@
 import { Search } from "@/shared/ui/Search";
-import { BoardColumn } from "./BoardColumn";
-import { DragHandle } from "./DragHandle";
-import { ActionButtons } from "./ActionButtons";
-import { BoardColumnCard } from "./BoardColumnCard";
-import { BoardHeader } from "./BoardHeader";
+import { BoardColumn } from "../ui/BoardColumn";
+import { DragHandle } from "../ui/DragHandle";
+import { ActionButtons } from "../ui/ActionButtons";
+import { BoardColumnCard } from "../ui/BoardColumnCard";
+import { BoardHeader } from "../ui/BoardHeader";
 
 import { useCards, useColumns } from "@/services/board";
 import { useDragColumn } from "../model/useDragColumn";

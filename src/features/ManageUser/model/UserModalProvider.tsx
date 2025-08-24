@@ -1,6 +1,9 @@
 import { UserModalContext } from "./UserModalContext";
 import { useUserModal } from "../model/useUserModal";
 
+/**
+ * @deprecated use globalEventEmmiter instead
+ */
 export const UserModalProvider = ({
   children,
 }: {

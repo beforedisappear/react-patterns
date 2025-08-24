@@ -1,9 +1,9 @@
-import { Search } from "@/shared/ui/Search";
-import { Button } from "@/shared/ui/Button";
-import { UserListTable } from "./UserListTable";
-import { UserListTableHeadRow } from "./UserListTableHeadRow";
-import { UserListTableRow } from "./UserListTableRow";
-import { UserListTableRowActions } from "./UserListTableRowActions";
+import { UserListTable } from "../ui/UserListTable";
+import { UserListTableHeadRow } from "../ui/UserListTableHeadRow";
+import { UserListTableRows } from "../ui/UserListTableRows";
+import { UserListTableRowActions } from "../ui/UserListTableRowActions";
+import { UserListHeader } from "../ui/UserListHeader";
+import { UserListLayout } from "../ui/UsetListLayout";
 
 import { useUserList } from "@/services/user";
 import { useFilter } from "../model/useFilter";
@@ -16,29 +16,20 @@ export function UserList() {
   const { searchQuery, setSearchQuery, filteredUsers } = useFilter(users);
 
   return (
-    <div className="container mx-auto p-4">
-      <div className="flex justify-between items-center mb-4">
-        <Search
-          value={searchQuery}
-          placeholder="Search users..."
-          className="!w-64 !h-10 !p-2 !border !rounded"
-          onChange={(e) => setSearchQuery(e.target.value)}
+    <UserListLayout
+      header={
+        <UserListHeader
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
         />
-
-        <Button
-          onClick={() => globalEventEmmiter.emit("openAddUserModal")}
-          variant="primary"
-        >
-          Add User
-        </Button>
-      </div>
-
+      }
+    >
       <UserListTable
         head={
           <UserListTableHeadRow rows={["Name", "Email", "Role", "Actions"]} />
         }
         body={
-          <UserListTableRow
+          <UserListTableRows
             users={filteredUsers}
             renderCell={[
               (user) => <>{user.name}</>,
@@ -56,6 +47,6 @@ export function UserList() {
           />
         }
       />
-    </div>
+    </UserListLayout>
   );
 }

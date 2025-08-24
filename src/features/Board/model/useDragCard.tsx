@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { getNewCardOrder } from "../domain/card";
+import {
+  getNewCardOrder,
+  updateCardsOrder,
+  updateDraggedCardOrder,
+} from "../domain/card";
 
 import type { Card } from "@/kernel/board";
 
@@ -74,19 +78,19 @@ export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
 
     // Update local state
     setCards((prevCards: Card[]) => {
-      const updatedCards = prevCards.map((card) => {
-        if (card.id === draggedCard.id) {
-          return { ...card, columnId: targetColumnId, order: newOrder };
-        }
-        if (
-          card.columnId === targetColumnId &&
-          card.order >= newOrder &&
-          card.id !== draggedCard.id
-        ) {
-          return { ...card, order: card.order + 1 };
-        }
-        return card;
-      });
+      let updatedCards = updateCardsOrder(
+        prevCards,
+        targetColumnId,
+        draggedCard.id,
+        newOrder,
+      );
+
+      updatedCards = updateDraggedCardOrder(
+        updatedCards,
+        draggedCard.id,
+        newOrder,
+      );
+
       return updatedCards;
     });
 

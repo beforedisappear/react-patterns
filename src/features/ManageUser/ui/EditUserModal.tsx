@@ -3,14 +3,22 @@ import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { Input } from "@/shared/ui/Input";
 
 import { useUserList } from "@/services/user";
-import { useUserModalContext } from "../hooks/useUserModalContext";
-import { useEditUserForm } from "../hooks/useEditUserForm";
+import { useUserModal } from "../model/useUserModal";
+import { useEditUserForm } from "../model/useEditUserForm";
+
+import { globalEventEmmiter } from "@/kernel/events";
 
 export function EditUserModal() {
   const { updateUser } = useUserList({ shouldFetch: false });
 
-  const { isUserModalOpen, onCloseEditUserModal, editingUser } =
-    useUserModalContext();
+  const {
+    onOpenEditUserModal,
+    isUserModalOpen,
+    onCloseEditUserModal,
+    editingUser,
+  } = useUserModal();
+
+  globalEventEmmiter.useEvent("openEditUserModal", onOpenEditUserModal);
 
   const {
     name,
