@@ -6,8 +6,8 @@ import { BoardColumnCard } from "../ui/BoardColumnCard";
 import { BoardHeader } from "../ui/BoardHeader";
 
 import { useCards, useColumns } from "@/services/board";
-import { useDragColumn } from "../model/useDragColumn";
-import { useDragCard } from "../model/useDragCard";
+import { useDragColumn } from "../viewModel/useDragColumn";
+import { useDragCard } from "../viewModel/useDragCard";
 import { useFilter } from "../model/useFilter";
 import { useUnassigned } from "../model/useUnassigned";
 

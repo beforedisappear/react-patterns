@@ -31,12 +31,12 @@ export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
     e.preventDefault();
     e.stopPropagation();
 
-    if (draggedCard) {
-      if (cardId && draggedCard.id !== cardId) {
-        setDragOverCardId(cardId);
-      }
-      e.dataTransfer.dropEffect = "move";
+    if (!draggedCard) return;
+
+    if (cardId && draggedCard.id !== cardId) {
+      setDragOverCardId(cardId);
     }
+    e.dataTransfer.dropEffect = "move";
   };
 
   const handleCardDrop = async (
