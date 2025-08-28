@@ -6,5 +6,7 @@ export interface BoardApiContextType {
   createCard: (card: Card) => Promise<void>;
   updateCard: (card: Card) => Promise<Card>;
   deleteCard: (id: string) => Promise<void>;
+  createColumn: (column: Column) => Promise<Column>;
   updateColumn: (column: Column) => Promise<Column>;
+  deleteColumn: (id: string) => Promise<void>;
 }

@@ -94,6 +94,27 @@ export const boardApi = {
     }
   },
 
+  createColumn: async (column: Column) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/columns`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(column),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to create column");
+      }
+
+      const data = await response.json();
+
+      return data;
+    } catch (error) {
+      console.error("Error creating column:", error);
+      throw error;
+    }
+  },
+
   updateColumn: async (column: Column) => {
     try {
       const response = await fetch(`${API_BASE_URL}/columns/${column.id}`, {

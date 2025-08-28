@@ -13,7 +13,7 @@ export const getNewColumns = (
   newColumns.splice(targetIndex, 0, movedColumn);
 
   // Update orders
-  const updatedColumns = newColumns.map((col, index) => ({
+  const updatedColumns: Column[] = newColumns.map((col, index) => ({
     ...col,
     order: index,
   }));

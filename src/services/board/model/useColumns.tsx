@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from "react";
 
 import { createStore } from "@/shared/store/createStore";
 
+import { useBoardApi } from "./useBoardApi";
 import { API_BASE_URL } from "@/shared/constants";
 
 import type { Card, Column } from "@/kernel/board";
@@ -20,6 +21,8 @@ export const useColumns = ({ setCards, cards, shouldFetch = true }: Props) => {
     columnsStore.getSnapshot,
   );
 
+  const api = useBoardApi();
+
   const fetchColumns = async () => {
     const response = await fetch(`${API_BASE_URL}/columns`);
     const data = await response.json();
@@ -35,35 +38,23 @@ export const useColumns = ({ setCards, cards, shouldFetch = true }: Props) => {
   }, [shouldFetch, columns.length]);
 
   const createColumn = async (title: string) => {
-    const newColumn = {
-      id: crypto.randomUUID(),
-      title,
-      order: columns.length,
-    };
+    const newColumn = { id: crypto.randomUUID(), title, order: columns.length };
 
-    await fetch(`${API_BASE_URL}/columns`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newColumn),
-    });
+    await api.createColumn(newColumn);
 
     columnsStore.setValue([...columns, newColumn]);
   };
 
-  const updateColumn = async (id: string, title: string, order: number) => {
-    const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, order }),
-    });
-    const updatedColumn = await response.json();
+  const updateColumn = async (column: Column) => {
+    const updatedColumn = await api.updateColumn(column);
+
     columnsStore.setValue(
-      columns.map((col) => (col.id === id ? updatedColumn : col)),
+      columns.map((col) => (col.id === column.id ? updatedColumn : col)),
     );
   };
 
   const deleteColumn = async (id: string) => {
-    await fetch(`${API_BASE_URL}/columns/${id}`, { method: "DELETE" });
+    await api.deleteColumn(id);
     columnsStore.setValue(columns.filter((col) => col.id !== id));
     setCards(
       cards.map((card) =>
@@ -72,11 +63,20 @@ export const useColumns = ({ setCards, cards, shouldFetch = true }: Props) => {
     );
   };
 
+  const updateColumns = async (columns: Column[]) => {
+    const columnPromises = columns.map((col) => updateColumn(col));
+
+    await Promise.all(columnPromises);
+
+    columnsStore.setValue(columns);
+  };
+
   return {
     columns,
+    // setColumns: columnsStore.setValue,
     createColumn,
     updateColumn,
     deleteColumn,
-    setColumns: columnsStore.setValue,
+    updateColumns,
   };
 };

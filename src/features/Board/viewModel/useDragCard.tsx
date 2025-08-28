@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useCards } from "@/services/board";
 import {
   getNewCardOrder,
   updateCardsOrder,
@@ -7,13 +8,9 @@ import {
 
 import type { Card } from "@/kernel/board";
 
-interface Props {
-  cards: Card[];
-  setCards: (cards: Card[] | ((prevCards: Card[]) => Card[])) => void;
-  updateCard: (card: Card) => Promise<void>;
-}
+export const useDragCard = () => {
+  const { cards, updateCards } = useCards({ shouldFetch: false });
 
-export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
 
@@ -70,14 +67,31 @@ export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
     const newOrder = getNewCardOrder(cards, targetColumnId, targetCardId);
 
     // Update the dragged card
-    await updateCard({
-      ...draggedCard,
-      columnId: targetColumnId,
-      order: newOrder,
-    });
+    // await updateCard({
+    //   ...draggedCard,
+    //   columnId: targetColumnId,
+    //   order: newOrder,
+    // });
 
-    // Update local state
-    setCards((prevCards: Card[]) => {
+    // // Update local state
+    // setCards((prevCards: Card[]) => {
+    //   let updatedCards = updateCardsOrder(
+    //     prevCards,
+    //     targetColumnId,
+    //     draggedCard.id,
+    //     newOrder,
+    //   );
+
+    //   updatedCards = updateDraggedCardOrder(
+    //     updatedCards,
+    //     draggedCard.id,
+    //     newOrder,
+    //   );
+
+    //   return updatedCards;
+    // });
+
+    const carsUpdater = (prevCards: Card[]) => {
       let updatedCards = updateCardsOrder(
         prevCards,
         targetColumnId,
@@ -92,7 +106,15 @@ export const useDragCard = ({ cards, setCards, updateCard }: Props) => {
       );
 
       return updatedCards;
-    });
+    };
+
+    const updatedDraggedCard = {
+      ...draggedCard,
+      columnId: targetColumnId,
+      order: newOrder,
+    };
+
+    updateCards(carsUpdater, updatedDraggedCard);
 
     handleCardDragEnd();
   };

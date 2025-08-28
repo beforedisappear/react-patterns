@@ -59,11 +59,21 @@ export const useCards = (args?: { shouldFetch?: boolean }) => {
     cardsStore.setValue(cards.filter((card) => card.id !== id));
   };
 
+  const updateCards = async (
+    cardsUpdater: (prevCards: Card[]) => Card[],
+    updatedDraggedCard: Card,
+  ) => {
+    updateCard(updatedDraggedCard);
+
+    cardsStore.setValue(cardsUpdater);
+  };
+
   return {
     cards,
     setCards: cardsStore.setValue,
     createCard,
     updateCard,
     deleteCard,
+    updateCards,
   };
 };

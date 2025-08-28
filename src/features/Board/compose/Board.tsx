@@ -15,12 +15,9 @@ import { globalEventEmmiter } from "@/kernel/events";
 import { getUnassignedCards } from "../domain/card";
 
 export function Board() {
-  const { cards, setCards, updateCard, deleteCard } = useCards();
+  const { cards, setCards, deleteCard } = useCards();
 
-  const { columns, setColumns, deleteColumn } = useColumns({
-    cards,
-    setCards,
-  });
+  const { columns, deleteColumn } = useColumns({ cards, setCards });
 
   const {
     dragOverColumnId,
@@ -28,7 +25,7 @@ export function Board() {
     handleColumnDragOver,
     handleColumnDrop,
     handleColumnDragEnd,
-  } = useDragColumn({ columns, setColumns });
+  } = useDragColumn();
 
   const {
     draggedCard,
@@ -37,7 +34,7 @@ export function Board() {
     handleCardDragOver,
     handleCardDrop,
     handleCardDragEnd,
-  } = useDragCard({ cards, setCards, updateCard });
+  } = useDragCard();
 
   const { showUnassigned, setShowUnassigned } = useUnassigned();
 

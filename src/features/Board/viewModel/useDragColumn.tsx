@@ -1,17 +1,19 @@
 import { useState } from "react";
-import { useBoardApi } from "@/services/board";
+import { useColumns, useCards } from "@/services/board";
 
 import { getNewColumns } from "../domain/column";
 
 import type { Column } from "@/kernel/board";
 
-interface Props {
-  columns: Column[];
-  setColumns: (columns: Column[]) => void;
-}
+export const useDragColumn = () => {
+  const { cards, setCards } = useCards({ shouldFetch: false });
 
-export const useDragColumn = ({ columns, setColumns }: Props) => {
-  const api = useBoardApi();
+  const { columns, updateColumns } = useColumns({
+    shouldFetch: false,
+    setCards,
+    cards,
+  });
+
   const [draggedColumn, setDraggedColumn] = useState<Column | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
 
@@ -53,11 +55,8 @@ export const useDragColumn = ({ columns, setColumns }: Props) => {
       targetColumnId,
     );
 
-    setColumns(updatedColumns);
+    updateColumns(updatedColumns);
     handleColumnDragEnd();
-
-    // Update all columns in the backend
-    await Promise.all(updatedColumns.map((col) => api.updateColumn(col)));
   };
 
   return {
