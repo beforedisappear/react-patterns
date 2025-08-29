@@ -66,31 +66,6 @@ export const useDragCard = () => {
 
     const newOrder = getNewCardOrder(cards, targetColumnId, targetCardId);
 
-    // Update the dragged card
-    // await updateCard({
-    //   ...draggedCard,
-    //   columnId: targetColumnId,
-    //   order: newOrder,
-    // });
-
-    // // Update local state
-    // setCards((prevCards: Card[]) => {
-    //   let updatedCards = updateCardsOrder(
-    //     prevCards,
-    //     targetColumnId,
-    //     draggedCard.id,
-    //     newOrder,
-    //   );
-
-    //   updatedCards = updateDraggedCardOrder(
-    //     updatedCards,
-    //     draggedCard.id,
-    //     newOrder,
-    //   );
-
-    //   return updatedCards;
-    // });
-
     const carsUpdater = (prevCards: Card[]) => {
       let updatedCards = updateCardsOrder(
         prevCards,
