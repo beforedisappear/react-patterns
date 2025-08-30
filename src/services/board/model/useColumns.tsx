@@ -3,19 +3,22 @@ import { useEffect, useSyncExternalStore } from "react";
 import { createStore } from "@/shared/store/createStore";
 
 import { useBoardApi } from "./useBoardApi";
+import { useCards } from "./useCards";
 import { API_BASE_URL } from "@/shared/constants";
 
-import type { Card, Column } from "@/kernel/board";
+import type { Column } from "@/kernel/board";
 
 interface Props {
-  setCards: (cards: Card[]) => void;
-  cards: Card[];
   shouldFetch?: boolean;
 }
 
 const columnsStore = createStore<Column[]>([]);
 
-export const useColumns = ({ setCards, cards, shouldFetch = true }: Props) => {
+export const useColumns = (args?: Props) => {
+  const { shouldFetch = true } = args ?? {};
+
+  const { cards, updateCardsOrder } = useCards({ shouldFetch: false });
+
   const columns = useSyncExternalStore(
     columnsStore.subscribe,
     columnsStore.getSnapshot,
@@ -56,11 +59,12 @@ export const useColumns = ({ setCards, cards, shouldFetch = true }: Props) => {
   const deleteColumn = async (id: string) => {
     await api.deleteColumn(id);
     columnsStore.setValue(columns.filter((col) => col.id !== id));
-    setCards(
-      cards.map((card) =>
-        card.columnId === id ? { ...card, columnId: null } : card,
-      ),
+
+    const updatedCards = cards.map((card) =>
+      card.columnId === id ? { ...card, columnId: null } : card,
     );
+
+    updateCardsOrder(updatedCards);
   };
 
   const updateColumns = async (columns: Column[]) => {

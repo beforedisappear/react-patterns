@@ -1,36 +1,36 @@
-import type { Card } from "@/kernel/board";
+import clsx from "clsx";
+import type { HTMLAttributes } from "react";
 
-export const BoardColumnCard = ({
-  onDragStart,
-  onDragOver,
-  onDrop,
-  onDragEnd,
-  actionButtons,
-  dragHandle,
-  draggedCard,
-  dragOverCardId,
-  card,
-}: {
-  onDragStart: (e: React.DragEvent) => void;
-  onDragOver: (e: React.DragEvent) => void;
-  onDrop: (e: React.DragEvent) => void;
-  onDragEnd: () => void;
-  draggedCard: Card | null;
-  card: Card;
-  dragOverCardId: string | null;
+interface Props {
+  title: string;
+  description: string;
   actionButtons: React.ReactNode;
   dragHandle: React.ReactNode;
-}) => {
+  dndProps?: HTMLAttributes<HTMLDivElement>;
+  isDragged: boolean;
+  isDragOver: boolean;
+}
+
+export const BoardColumnCard = (props: Props) => {
+  const {
+    title,
+    description,
+    actionButtons,
+    dragHandle,
+    dndProps,
+    isDragged,
+    isDragOver,
+  } = props;
+
   return (
     <div
       draggable
-      onDragStart={onDragStart}
-      onDragOver={onDragOver}
-      onDrop={onDrop}
-      onDragEnd={onDragEnd}
-      className={`bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px] ${
-        draggedCard?.id === card.id ? "opacity-50" : ""
-      } ${dragOverCardId === card.id ? "border-t-4 border-t-blue-500" : ""}`}
+      {...dndProps}
+      className={clsx(
+        "bg-gray-50 p-3 rounded border border-gray-200 max-w-[300px]",
+        isDragged && "opacity-50",
+        isDragOver && "border-t-4 border-t-blue-500",
+      )}
     >
       <div className="flex justify-between items-start">
         <div className="flex gap-2">
@@ -38,8 +38,8 @@ export const BoardColumnCard = ({
             {dragHandle}
           </div>
           <div>
-            <h3 className="font-medium">{card.title}</h3>
-            <p className="text-sm text-gray-600">{card.description}</p>
+            <h3 className="font-medium">{title}</h3>
+            <p className="text-sm text-gray-600">{description}</p>
           </div>
         </div>
         {actionButtons}

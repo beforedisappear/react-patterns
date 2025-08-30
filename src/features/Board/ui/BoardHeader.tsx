@@ -3,19 +3,17 @@ import { Search } from "@/shared/ui/Search";
 
 import { globalEventEmmiter } from "@/kernel/events";
 
-interface BoardHeaderProps {
+interface Props {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   showUnassigned: boolean;
   setShowUnassigned: (show: boolean) => void;
 }
 
-export function BoardHeader({
-  searchQuery,
-  setSearchQuery,
-  showUnassigned,
-  setShowUnassigned,
-}: BoardHeaderProps) {
+export function BoardHeader(props: Props) {
+  const { searchQuery, setSearchQuery, showUnassigned, setShowUnassigned } =
+    props;
+
   return (
     <div className="flex justify-between items-center mb-4">
       <div className="flex gap-4 items-center">

@@ -1,10 +1,16 @@
-import { BoardPageView } from "./BoardPageView";
-import { BoardPageLayout } from "./BoardPageLayout";
+import { AddCardModal, EditCardModal } from "@/features/ManageCard";
+import { AddColumnModal, EditColumnModal } from "@/features/ManageColumn";
+import { Board } from "@/features/Board";
+import { BoardApiProvider, boardApi } from "@/services/board";
 
 export function BoardPage() {
   return (
-    <BoardPageLayout>
-      <BoardPageView />
-    </BoardPageLayout>
+    <BoardApiProvider value={boardApi}>
+      <Board />
+      <AddCardModal />
+      <EditCardModal />
+      <AddColumnModal />
+      <EditColumnModal />
+    </BoardApiProvider>
   );
 }

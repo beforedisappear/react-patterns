@@ -9,7 +9,9 @@ interface Props {
   columns: Column[];
 }
 
-export const useFilter = ({ cards, columns }: Props) => {
+export const useFilter = (args: Props) => {
+  const { cards, columns } = args;
+
   const [searchQuery, setSearchQuery] = useState("");
 
   const allFilteredCards = filterCards(cards, searchQuery);

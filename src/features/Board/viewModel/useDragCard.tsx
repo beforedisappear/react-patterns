@@ -6,7 +6,8 @@ import {
   updateDraggedCardOrder,
 } from "../domain/card";
 
-import type { Card } from "@/kernel/board";
+import type { Card, Column } from "@/kernel/board";
+import type { DragEvent } from "react";
 
 export const useDragCard = () => {
   const { cards, updateCards } = useCards({ shouldFetch: false });
@@ -14,17 +15,13 @@ export const useDragCard = () => {
   const [draggedCard, setDraggedCard] = useState<Card | null>(null);
   const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
 
-  const handleCardDragStart = (e: React.DragEvent, card: Card) => {
+  const handleCardDragStart = (e: DragEvent, card: Card) => {
     e.stopPropagation();
     setDraggedCard(card);
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleCardDragOver = (
-    e: React.DragEvent,
-
-    cardId?: string,
-  ) => {
+  const handleCardDragOver = (e: DragEvent, cardId?: string) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -37,7 +34,7 @@ export const useDragCard = () => {
   };
 
   const handleCardDrop = async (
-    e: React.DragEvent,
+    e: DragEvent,
     targetColumnId: string,
     targetCardId?: string,
   ) => {
@@ -99,12 +96,23 @@ export const useDragCard = () => {
     setDragOverCardId(null);
   };
 
+  const getDragCardProps = (
+    card: Card,
+    column: Column,
+  ): React.ComponentProps<"div"> => {
+    return {
+      onDragStart: (e: DragEvent) => handleCardDragStart(e, card),
+      onDragOver: (e: DragEvent) => handleCardDragOver(e, card.id),
+      onDrop: (e: DragEvent) => handleCardDrop(e, column.id, card.id),
+    };
+  };
+
   return {
     draggedCard,
     dragOverCardId,
-    handleCardDragStart,
+    getDragCardProps,
+    handleCardDragEnd,
     handleCardDragOver,
     handleCardDrop,
-    handleCardDragEnd,
   };
 };

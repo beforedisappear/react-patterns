@@ -68,12 +68,17 @@ export const useCards = (args?: { shouldFetch?: boolean }) => {
     cardsStore.setValue(cardsUpdater);
   };
 
+  const updateCardsOrder = (cards: Card[]) => {
+    cardsStore.setValue(cards);
+  };
+
   return {
     cards,
-    setCards: cardsStore.setValue,
+    // setCards: cardsStore.setValue,
     createCard,
     updateCard,
     deleteCard,
     updateCards,
+    updateCardsOrder,
   };
 };

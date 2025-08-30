@@ -135,4 +135,23 @@ export const boardApi = {
       throw error;
     }
   },
+
+  deleteColumn: async (id: string) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/columns/${id}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to delete column");
+      }
+
+      const data = await response.json();
+
+      return data;
+    } catch (error) {
+      console.error("Error deleting column:", error);
+      throw error;
+    }
+  },
 };
