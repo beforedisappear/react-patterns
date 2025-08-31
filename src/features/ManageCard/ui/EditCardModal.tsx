@@ -10,12 +10,8 @@ import { useCards, useColumns } from "@/services/board";
 import { globalEventEmmiter } from "@/kernel/events";
 
 export const EditCardModal = () => {
-  const { cards, setCards, updateCard } = useCards({ shouldFetch: false });
-  const { columns } = useColumns({
-    cards,
-    setCards,
-    shouldFetch: false,
-  });
+  const { updateCard } = useCards({ shouldFetch: false });
+  const { columns } = useColumns({ shouldFetch: false });
 
   const {
     isCardModalOpen,

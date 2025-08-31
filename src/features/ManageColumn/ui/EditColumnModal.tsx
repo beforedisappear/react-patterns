@@ -5,15 +5,10 @@ import { useColumnEditForm } from "../model/useColumnEditForm";
 import { useColumnModal } from "../model/useColumnModal";
 
 import { globalEventEmmiter } from "@/kernel/events";
-import { useCards, useColumns } from "@/services/board";
+import { useColumns } from "@/services/board";
 
 export const EditColumnModal = () => {
-  const { cards, setCards } = useCards({ shouldFetch: false });
-  const { updateColumn } = useColumns({
-    cards,
-    setCards,
-    shouldFetch: false,
-  });
+  const { updateColumn } = useColumns({ shouldFetch: false });
 
   const {
     isColumnModalOpen,
@@ -32,7 +27,7 @@ export const EditColumnModal = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    updateColumn(editingColumn.id, columnTitle, editingColumn.order);
+    updateColumn({ ...editingColumn, title: columnTitle });
     onCloseEditColumnModal();
     resetForm();
   };
