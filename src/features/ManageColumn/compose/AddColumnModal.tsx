@@ -1,7 +1,7 @@
 import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 
-import { useColumnAddForm } from "../model/useColumnAddForm";
+import { useColumnAddForm } from "../view-model/useColumnAddForm";
 import { useColumnModal } from "../model/useColumnModal";
 
 import { globalEventEmmiter } from "@/kernel/events";

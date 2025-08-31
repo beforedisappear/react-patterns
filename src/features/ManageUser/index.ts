@@ -1,4 +1,4 @@
 export { UserModalProvider } from "./model/UserModalProvider";
-export { AddUserModal } from "./ui/AddUserModal";
+export { AddUserModal } from "./compose/AddUserModal";
 export { useUserModalContext } from "./model/useUserModalContext";
-export { EditUserModal } from "./ui/EditUserModal";
+export { EditUserModal } from "./compose/EditUserModal";

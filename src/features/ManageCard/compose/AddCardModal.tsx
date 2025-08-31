@@ -1,9 +1,7 @@
 import { Modal } from "@/shared/ui/Modal";
-import { SimpleForm } from "@/shared/ui/SimpleForm";
-import { TextAreaField } from "@/shared/ui/TextAreaField";
-import { SelectUserField } from "@/services/user";
+import { CardForm } from "../ui/CardForm";
 
-import { useAddCardForm } from "../model/useAddCardForm";
+import { useAddCardForm } from "../view-model/useAddCardForm";
 import { useCards } from "@/services/board";
 import { useCardModal } from "../model/useCardModal";
 import { useUserList } from "@/services/user";
@@ -51,25 +49,18 @@ export const AddCardModal = () => {
       title="Add Card"
       onClose={onCloseAddCardModal}
     >
-      <SimpleForm
+      <CardForm
+        formType="add"
+        title={cardTitle}
+        description={cardDescription}
+        assigneeId={cardAssigneeId}
+        users={users}
+        handleCardTitleChange={handleCardTitleChange}
+        handleCardDescriptionChange={handleCardDescriptionChange}
+        handleCardAssigneeIdChange={handleCardAssigneeIdChange}
         onSubmit={handleSubmit}
         onCancel={onCloseAddCardModal}
-        value={cardTitle}
-        onChange={handleCardTitleChange}
-        title="Add Card"
-      >
-        <TextAreaField
-          label="Description"
-          value={cardDescription}
-          onChange={handleCardDescriptionChange}
-        />
-
-        <SelectUserField
-          users={users}
-          cardAssigneeId={cardAssigneeId}
-          handleCardAssigneeIdChange={handleCardAssigneeIdChange}
-        />
-      </SimpleForm>
+      />
     </Modal>
   );
 };

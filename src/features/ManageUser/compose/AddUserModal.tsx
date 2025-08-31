@@ -1,12 +1,11 @@
 import { Modal } from "@/shared/ui/Modal";
-import { SimpleForm } from "@/shared/ui/SimpleForm";
-import { Input } from "@/shared/ui/Input";
 
-import { useAddUserForm } from "../model/useAddUserForm";
+import { useAddUserForm } from "../view-model/useAddUserForm";
 import { useUserList } from "@/services/user";
 
 import { globalEventEmmiter } from "@/kernel/events";
 import { useUserModal } from "../model/useUserModal";
+import { UserForm } from "../ui/UserForm";
 
 export function AddUserModal() {
   const { createUser } = useUserList({ shouldFetch: false });
@@ -43,26 +42,16 @@ export function AddUserModal() {
       isOpen={isUserModalOpen}
       onClose={onCloseAddUserModal}
     >
-      <SimpleForm onSubmit={handleSubmit} onCancel={onCloseAddUserModal}>
-        <Input
-          type="text"
-          placeholder="Name"
-          value={name}
-          onChange={handleNameChange}
-        />
-        <Input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={handleEmailChange}
-        />
-        <Input
-          type="text"
-          placeholder="Role"
-          value={role}
-          onChange={handleRoleChange}
-        />
-      </SimpleForm>
+      <UserForm
+        name={name}
+        email={email}
+        role={role}
+        handleNameChange={handleNameChange}
+        handleEmailChange={handleEmailChange}
+        handleRoleChange={handleRoleChange}
+        onSubmit={handleSubmit}
+        onCancel={onCloseAddUserModal}
+      />
     </Modal>
   );
 }

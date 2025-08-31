@@ -1,10 +1,8 @@
 import { Modal } from "@/shared/ui/Modal";
-import { SimpleForm } from "@/shared/ui/SimpleForm";
-import { TextAreaField } from "@/shared/ui/TextAreaField";
-import { SelectField } from "@/shared/ui/SelectField";
-import { SelectUserField, useUserList } from "@/services/user";
+import { CardForm } from "../ui/CardForm";
+import { useUserList } from "@/services/user";
 
-import { useEditCardForm } from "../model/useEditCardForm";
+import { useEditCardForm } from "../view-model/useEditCardForm";
 import { useCardModal } from "../model/useCardModal";
 import { useCards, useColumns } from "@/services/board";
 
@@ -56,36 +54,24 @@ export const EditCardModal = () => {
   return (
     <Modal
       isOpen={isCardModalOpen}
-      title={"Edit Card"}
+      title="Edit Card"
       onClose={onCloseEditCardModal}
     >
-      <SimpleForm
+      <CardForm
+        formType="edit"
+        title={cardTitle}
+        description={cardDescription}
+        columnId={cardColumnId}
+        assigneeId={cardAssigneeId}
+        users={users}
+        columns={columns}
+        handleCardTitleChange={handleCardTitleChange}
+        handleCardDescriptionChange={handleCardDescriptionChange}
+        handleCardColumnIdChange={handleCardColumnIdChange}
+        handleCardAssigneeIdChange={handleCardAssigneeIdChange}
         onSubmit={handleSubmit}
         onCancel={onCloseEditCardModal}
-        title="Edit Card"
-        value={cardTitle}
-        onChange={handleCardTitleChange}
-      >
-        <TextAreaField
-          label="Description"
-          value={cardDescription}
-          onChange={handleCardDescriptionChange}
-        />
-
-        <SelectField
-          label="Column"
-          value={cardColumnId}
-          onChange={handleCardColumnIdChange}
-          options={columns}
-          placeholder="No Column"
-        />
-
-        <SelectUserField
-          users={users}
-          cardAssigneeId={cardAssigneeId}
-          handleCardAssigneeIdChange={handleCardAssigneeIdChange}
-        />
-      </SimpleForm>
+      />
     </Modal>
   );
 };

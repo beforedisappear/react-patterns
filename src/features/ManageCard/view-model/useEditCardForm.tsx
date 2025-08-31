@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import type { Card } from "@/kernel/board";
 
-interface UseEditCardFormProps {
+interface Args {
   editingCard: Card | null;
 }
 
-export const useEditCardForm = ({ editingCard }: UseEditCardFormProps) => {
+export const useEditCardForm = ({ editingCard }: Args) => {
   const [cardTitle, setCardTitle] = useState(editingCard?.title || "");
   const [cardDescription, setCardDescription] = useState(
     editingCard?.description || "",
