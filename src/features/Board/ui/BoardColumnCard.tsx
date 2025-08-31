@@ -9,6 +9,7 @@ interface Props {
   dndProps?: HTMLAttributes<HTMLDivElement>;
   isDragged: boolean;
   isDragOver: boolean;
+  assignee?: React.ReactNode;
 }
 
 export const BoardColumnCard = (props: Props) => {
@@ -20,6 +21,7 @@ export const BoardColumnCard = (props: Props) => {
     dndProps,
     isDragged,
     isDragOver,
+    assignee,
   } = props;
 
   return (
@@ -40,6 +42,7 @@ export const BoardColumnCard = (props: Props) => {
           <div>
             <h3 className="font-medium">{title}</h3>
             <p className="text-sm text-gray-600">{description}</p>
+            {assignee}
           </div>
         </div>
         {actionButtons}

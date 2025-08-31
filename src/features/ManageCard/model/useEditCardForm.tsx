@@ -11,11 +11,15 @@ export const useEditCardForm = ({ editingCard }: UseEditCardFormProps) => {
     editingCard?.description || "",
   );
   const [cardColumnId, setCardColumnId] = useState(editingCard?.columnId || "");
+  const [cardAssigneeId, setCardAssigneeId] = useState(
+    editingCard?.assigneeId || "",
+  );
 
   useEffect(() => {
     setCardTitle(editingCard?.title || "");
     setCardDescription(editingCard?.description || "");
     setCardColumnId(editingCard?.columnId || "");
+    setCardAssigneeId(editingCard?.assigneeId || "");
   }, [editingCard]);
 
   const handleCardTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -34,10 +38,15 @@ export const useEditCardForm = ({ editingCard }: UseEditCardFormProps) => {
     setCardColumnId(e.target.value);
   };
 
+  const handleCardAssigneeIdChange = (assigneeId: string) => {
+    setCardAssigneeId(assigneeId);
+  };
+
   const resetForm = () => {
     setCardTitle("");
     setCardDescription("");
     setCardColumnId("");
+    setCardAssigneeId("");
   };
 
   return {
@@ -47,6 +56,8 @@ export const useEditCardForm = ({ editingCard }: UseEditCardFormProps) => {
     handleCardDescriptionChange,
     cardColumnId,
     handleCardColumnIdChange,
+    cardAssigneeId,
+    handleCardAssigneeIdChange,
     resetForm,
   };
 };

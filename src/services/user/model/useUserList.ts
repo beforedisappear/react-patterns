@@ -7,9 +7,13 @@ import type { User } from "@/kernel/user";
 
 const useUserListStore = createStore<User[]>([]);
 
-export const useUserList = ({
-  shouldFetch = true,
-}: { shouldFetch?: boolean } = {}) => {
+interface Args {
+  shouldFetch?: boolean;
+}
+
+export const useUserList = (args?: Args) => {
+  const { shouldFetch = true } = args ?? {};
+
   const users = useSyncExternalStore(
     useUserListStore.subscribe,
     useUserListStore.getSnapshot,

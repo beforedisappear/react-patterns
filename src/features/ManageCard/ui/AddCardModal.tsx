@@ -1,15 +1,19 @@
 import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { TextAreaField } from "@/shared/ui/TextAreaField";
+import { SelectUserField } from "@/services/user";
 
 import { useAddCardForm } from "../model/useAddCardForm";
 import { useCards } from "@/services/board";
 import { useCardModal } from "../model/useCardModal";
+import { useUserList } from "@/services/user";
 
 import { globalEventEmmiter } from "@/kernel/events";
 
 export const AddCardModal = () => {
   const { createCard } = useCards({ shouldFetch: false });
+
+  const { users } = useUserList({ shouldFetch: false });
 
   const {
     isCardModalOpen,
@@ -25,6 +29,8 @@ export const AddCardModal = () => {
     handleCardTitleChange,
     cardDescription,
     handleCardDescriptionChange,
+    handleCardAssigneeIdChange,
+    cardAssigneeId,
     resetForm,
   } = useAddCardForm();
 
@@ -33,7 +39,7 @@ export const AddCardModal = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    createCard(activeColumnId, cardTitle, cardDescription);
+    createCard(activeColumnId, cardTitle, cardDescription, cardAssigneeId);
 
     onCloseAddCardModal();
     resetForm();
@@ -56,6 +62,12 @@ export const AddCardModal = () => {
           label="Description"
           value={cardDescription}
           onChange={handleCardDescriptionChange}
+        />
+
+        <SelectUserField
+          users={users}
+          cardAssigneeId={cardAssigneeId}
+          handleCardAssigneeIdChange={handleCardAssigneeIdChange}
         />
       </SimpleForm>
     </Modal>

@@ -35,12 +35,14 @@ export const useCards = (args?: { shouldFetch?: boolean }) => {
     columnId: string,
     title: string,
     description: string,
+    assigneeId: string,
   ) => {
     const newCard = {
       id: crypto.randomUUID(),
       columnId,
       title,
       description,
+      assigneeId,
       order: cards.filter((card) => card.columnId === columnId).length,
     };
 

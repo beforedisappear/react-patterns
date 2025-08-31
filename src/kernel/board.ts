@@ -4,6 +4,7 @@ export interface Card {
   title: string;
   description: string;
   order: number;
+  assigneeId?: string | null;
 }
 
 export interface Column {

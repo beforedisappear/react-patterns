@@ -2,6 +2,7 @@ import { Modal } from "@/shared/ui/Modal";
 import { SimpleForm } from "@/shared/ui/SimpleForm";
 import { TextAreaField } from "@/shared/ui/TextAreaField";
 import { SelectField } from "@/shared/ui/SelectField";
+import { SelectUserField, useUserList } from "@/services/user";
 
 import { useEditCardForm } from "../model/useEditCardForm";
 import { useCardModal } from "../model/useCardModal";
@@ -12,6 +13,7 @@ import { globalEventEmmiter } from "@/kernel/events";
 export const EditCardModal = () => {
   const { updateCard } = useCards({ shouldFetch: false });
   const { columns } = useColumns({ shouldFetch: false });
+  const { users } = useUserList({ shouldFetch: false });
 
   const {
     isCardModalOpen,
@@ -30,6 +32,8 @@ export const EditCardModal = () => {
     cardColumnId,
     handleCardColumnIdChange,
     resetForm,
+    cardAssigneeId,
+    handleCardAssigneeIdChange,
   } = useEditCardForm({ editingCard });
 
   if (!editingCard) return null;
@@ -42,6 +46,7 @@ export const EditCardModal = () => {
       title: cardTitle,
       description: cardDescription,
       columnId: cardColumnId,
+      assigneeId: cardAssigneeId,
     });
 
     onCloseEditCardModal();
@@ -73,6 +78,12 @@ export const EditCardModal = () => {
           onChange={handleCardColumnIdChange}
           options={columns}
           placeholder="No Column"
+        />
+
+        <SelectUserField
+          users={users}
+          cardAssigneeId={cardAssigneeId}
+          handleCardAssigneeIdChange={handleCardAssigneeIdChange}
         />
       </SimpleForm>
     </Modal>

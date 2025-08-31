@@ -3,6 +3,7 @@ import { BoardColumn } from "../ui/BoardColumn";
 import { DragHandle } from "../ui/DragHandle";
 import { ActionButtons } from "../ui/ActionButtons";
 import { BoardColumnCard } from "../ui/BoardColumnCard";
+import { BoardColumnCardAssignee } from "../ui/BoardColumnCardAssignee";
 import { BoardHeader } from "../ui/BoardHeader";
 import { BoardLayout } from "../ui/BoardLayout";
 
@@ -10,6 +11,7 @@ import { useCards, useColumns } from "@/services/board";
 import { useDragColumn } from "../viewModel/useDragColumn";
 import { useDragCard } from "../viewModel/useDragCard";
 import { useFilter } from "../model/useFilter";
+import { useUserList } from "@/services/user";
 import { useUnassigned } from "../model/useUnassigned";
 
 import { globalEventEmmiter } from "@/kernel/events";
@@ -19,6 +21,8 @@ export function Board() {
   const { cards, deleteCard } = useCards();
 
   const { columns, deleteColumn } = useColumns({ shouldFetch: true });
+
+  const { users } = useUserList({ shouldFetch: true });
 
   const { dragOverColumnId, handleColumnDragEnd, getDragColumnProps } =
     useDragColumn();
@@ -93,6 +97,11 @@ export function Board() {
               isDragged={draggedCard?.id === card.id}
               isDragOver={dragOverCardId === card.id}
               dragHandle={<DragHandle />}
+              assignee={
+                <BoardColumnCardAssignee
+                  name={users.find((user) => user.id === card.assigneeId)?.name}
+                />
+              }
               actionButtons={
                 <ActionButtons
                   onDelete={() => deleteCard(card.id)}

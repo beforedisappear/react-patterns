@@ -1,48 +1,37 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
-import { API_BASE_URL } from "@/shared/constants";
-
-interface User {
-  id: string;
+interface Option {
   name: string;
-  email: string;
-  role: string;
+  value: string;
 }
 
-interface UserListSelectProps {
-  onSelect: (user: User) => void;
-  selectedUserId?: string;
+interface Props<T extends Option> {
+  options: Option[];
+  onFieldSelect?: (option: T["value"]) => void;
+  selectedOptionValue?: T["value"];
+  filtredProps?: (keyof T)[];
 }
 
-export function UserListSelect({
-  onSelect,
-  selectedUserId,
-}: UserListSelectProps) {
-  const [users, setUsers] = useState<User[]>([]);
+export function AdvancedSelect<T extends Option>(props: Props<T>) {
+  const { options, onFieldSelect, selectedOptionValue, filtredProps } = props;
+
   const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  useEffect(() => {
-    fetchUsers();
-  }, []);
+  const selectedOption = options.find(
+    (option) => option.value === selectedOptionValue,
+  );
 
-  const fetchUsers = async () => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/users`);
-      const data = await response.json();
-      setUsers(data);
-    } catch (error) {
-      console.error("Error fetching users:", error);
-    }
-  };
+  const filtredOptions = options.filter((option) =>
+    filtredProps?.some((prop) => {
+      const propValue = option[prop as keyof typeof option];
 
-  const selectedUser = users.find((user) => user.id === selectedUserId);
+      if (!propValue && typeof propValue !== "string") {
+        return false;
+      }
 
-  const filteredUsers = users.filter(
-    (user) =>
-      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.role.toLowerCase().includes(searchQuery.toLowerCase()),
+      return propValue.toLowerCase().includes(searchQuery.toLowerCase());
+    }),
   );
 
   return (
@@ -51,7 +40,7 @@ export function UserListSelect({
         className="border rounded p-2 cursor-pointer flex justify-between items-center"
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
       >
-        <span>{selectedUser ? selectedUser.name : "Select user"}</span>
+        <span>{selectedOption ? selectedOption.name : "Select option"}</span>
         <svg
           className={`w-4 h-4 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
           fill="none"
@@ -71,26 +60,26 @@ export function UserListSelect({
         <div className="absolute z-10 w-full mt-1 bg-white border rounded shadow-lg">
           <input
             type="text"
-            placeholder="Search users..."
+            placeholder="Search options..."
             className="w-full p-2 border-b"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onClick={(e) => e.stopPropagation()}
           />
           <div className="max-h-48 overflow-y-auto">
-            {filteredUsers.map((user) => (
+            {filtredOptions.map((option) => (
               <div
-                key={user.id}
+                key={option.value}
                 className={`p-2 cursor-pointer hover:bg-gray-100 ${
-                  selectedUserId === user.id ? "bg-blue-50" : ""
+                  selectedOptionValue === option.value ? "bg-blue-50" : ""
                 }`}
                 onClick={() => {
-                  onSelect(user);
+                  onFieldSelect?.(option.value);
                   setIsDropdownOpen(false);
                 }}
               >
-                <div className="font-medium">{user.name}</div>
-                <div className="text-sm text-gray-600">{user.email}</div>
+                <div className="font-medium">{option.name}</div>
+                <div className="text-sm text-gray-600">{option.value}</div>
               </div>
             ))}
           </div>
