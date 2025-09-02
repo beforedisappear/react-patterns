@@ -1,0 +1,131 @@
+import Search from "@/shared/components/Search.tsx";
+import { Card } from "@/entities/card/index.ts";
+import Header from "@/shared/components/Header";
+import DragNDropWrapper from "@/shared/components/DragNDropWrapper.tsx"
+import UnassignedColumnsList from "@/features/todo/UnassignedColumnsList.tsx";
+import { Column, ColumnsWrapper } from "@/entities/column";
+import {
+  getFilteredCards,
+  sortByOrder,
+} from "@/shared/helper.ts";
+import { useAppContext } from "@/store/AppContext.ts";
+import useUnassigned from "@/services/useUnassigned.ts";
+import { ModalAddCard, ModalUpdateCard, ModalAddColumn, ModalUpdateColumn } from "@/entities/modal";
+import { ModalType } from "@/consts.ts";
+import { useModalContext } from "@/services/AppModalContext.tsx";
+
+export const API_BASE_URL = "http://localhost:3001";
+
+function TodoList() {
+
+  const { dndStore, columnsCardsStore } = useAppContext()
+  const { handleCardDragStart } = dndStore();
+  const { createColumn, updateColumn, updateCard, createCard,
+    columns, cards, deleteColumn, sortedColumns, deleteCard, searchQuery, setSearchQuery } = columnsCardsStore()
+
+  const {
+    isModalOpen, modalType,
+    editingCard, cardColumnId, editingColumn,
+    activeColumnId, onModalClose, onModalOpen,
+  } = useModalContext()
+
+  const {showUnassigned, setShowUnassigned} = useUnassigned()
+
+  return (
+    <>
+      <Header
+        onAddColumn={onModalOpen}
+        setShowUnassigned={setShowUnassigned}
+        showUnassigned={showUnassigned}
+        search={
+          <Search
+            onSearch={(e) => setSearchQuery(e.target.value)}
+            id=""
+            placeHolder="Search cards..."
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        }
+      />
+      <ColumnsWrapper
+        columns={sortedColumns.map((column) => {
+          return (
+            <Column
+              key={column.id}
+              column={column}
+              cardElement={(card) => <Card card={card} onDeleteCard={deleteCard} onEditCard={onModalOpen} />}
+              deleteColumn={deleteColumn}
+              cards={cards}
+              searchQuery={searchQuery}
+              onEditCard={onModalOpen}
+              onDeleteCard={deleteCard}
+              onEditColumn={onModalOpen}
+              onCreatingCardModalOpen={onModalOpen}
+            />
+          );
+        })}
+        unassignedColumns={
+          showUnassigned && (
+            <UnassignedColumnsList
+              cards={sortByOrder(
+                getFilteredCards(cards, searchQuery).filter(
+                  (card) =>
+                    card.columnId === null ||
+                    columns.every((col) => col.id !== card.columnId),
+                ),
+              ).map((card) => (
+                <DragNDropWrapper
+                  key={card.id}
+                  className="bg-gray-50 p-3 rounded border border-gray-200"
+                  onDragStart={(e) =>
+                    handleCardDragStart(e, card)
+                  }
+                >
+                  <Card
+                    card={card}
+                    onDeleteCard={deleteCard}
+                    onEditCard={onModalOpen}
+                  />
+                </DragNDropWrapper>
+              ))}
+            />
+          )
+        }
+      />
+
+      {/* Modals */}
+      {isModalOpen && modalType === ModalType.MODAL_EDIT_COLUMN && (
+        <ModalUpdateColumn
+          editingColumn={editingColumn}
+          updateColumn={updateColumn}
+          onModalClose={onModalClose}
+        />
+      )}
+
+      {isModalOpen && modalType === ModalType.MODAL_ADD_COLUMN && (
+        <ModalAddColumn
+          createColumn={createColumn}
+          onModalClose={onModalClose}
+        />
+      )}
+
+      {isModalOpen && modalType === ModalType.MODAL_ADD_CARD && (
+        <ModalAddCard
+          createCard={createCard}
+          activeColumnId={activeColumnId}
+          onModalClose={onModalClose}
+        />
+      )}
+      {isModalOpen && modalType === ModalType.MODAL_EDIT_CARD && (
+        <ModalUpdateCard
+          activeColumnId={activeColumnId}
+          onModalClose={onModalClose}
+          updateCard={updateCard}
+          editingCard={editingCard}
+          cardColumnId={cardColumnId}
+        />
+      )}
+    </>
+  );
+}
+
+export default TodoList;

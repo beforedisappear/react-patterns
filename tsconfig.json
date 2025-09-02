@@ -2,8 +2,8 @@
   "files": [],
   "compilerOptions": {
     "paths": {
-      "@/*": ["src/*"],
-    }
+      "@/*": ["./src/*"],
+    },
   },
   "references": [
     { "path": "./tsconfig.app.json" },

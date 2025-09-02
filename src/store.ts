@@ -1,9 +1,9 @@
 import { create } from 'zustand'
-import useDragAndDrop from "./hooks/useDragAndDrop.ts";
+import useDragAndDrop from "./services/useDragAndDrop.ts";
 import { useMemo } from "react";
-import { useCards } from "./hooks/useCards.ts";
-import { useColumns } from "./hooks/useColumns.ts";
-import { ICard, IColumn } from "./modules/types.ts";
+import { useCards } from "./services/useCards.ts";
+import { useColumns } from "./services/useColumns.ts";
+import { ICard, IColumn } from "./shared/types.ts";
 
 type DragAndDropState = ReturnType<typeof useDragAndDrop>
 type CardsState = ReturnType<typeof useCards>
@@ -19,7 +19,7 @@ export const useDragAndDropStore = (
   }:{
     columns: IColumn[]
     cards: ICard[]
-    updateCard: (id: string, title: string, description: string, columnId: string | null, order: number) => Promise<void>
+    updateCard: (card: ICard) => Promise<void>
     setCards: React.Dispatch<React.SetStateAction<ICard[]>>
     setColumns: React.Dispatch<React.SetStateAction<IColumn[]>>
   }) => {
