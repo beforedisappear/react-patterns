@@ -1,63 +1,68 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import type { Card } from "@/kernel/board";
 
 interface Args {
   editingCard: Card | null;
 }
 
-export const useEditCardForm = ({ editingCard }: Args) => {
-  const [cardTitle, setCardTitle] = useState(editingCard?.title || "");
-  const [cardDescription, setCardDescription] = useState(
-    editingCard?.description || "",
-  );
-  const [cardColumnId, setCardColumnId] = useState(editingCard?.columnId || "");
-  const [cardAssigneeId, setCardAssigneeId] = useState(
-    editingCard?.assigneeId || "",
-  );
+const initialFormValues = {
+  title: "",
+  description: "",
+  columnId: "",
+  assigneeId: "",
+};
 
-  useEffect(() => {
-    setCardTitle(editingCard?.title || "");
-    setCardDescription(editingCard?.description || "");
-    setCardColumnId(editingCard?.columnId || "");
-    setCardAssigneeId(editingCard?.assigneeId || "");
-  }, [editingCard]);
+export const useEditCardForm = ({ editingCard }: Args) => {
+  const [formValues, setFormValues] = useState({});
+
+  const defaultFormValues = {
+    title: editingCard?.title || "",
+    description: editingCard?.description || "",
+    columnId: editingCard?.columnId || "",
+    assigneeId: editingCard?.assigneeId || "",
+  };
+
+  const formData = {
+    ...initialFormValues, // базовые значения
+    ...defaultFormValues, // значения по умолчанию
+    ...formValues, // значения из формы
+  };
 
   const handleCardTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCardTitle(e.target.value);
+    setFormValues({ ...formValues, title: e.target.value });
   };
 
   const handleCardDescriptionChange = (
     e: React.ChangeEvent<HTMLTextAreaElement>,
   ) => {
-    setCardDescription(e.target.value);
+    setFormValues({ ...formValues, description: e.target.value });
   };
 
   const handleCardColumnIdChange = (
     e: React.ChangeEvent<HTMLSelectElement>,
   ) => {
-    setCardColumnId(e.target.value);
+    setFormValues({ ...formValues, columnId: e.target.value });
   };
 
   const handleCardAssigneeIdChange = (assigneeId: string) => {
-    setCardAssigneeId(assigneeId);
+    setFormValues({ ...formValues, assigneeId });
   };
 
   const resetForm = () => {
-    setCardTitle("");
-    setCardDescription("");
-    setCardColumnId("");
-    setCardAssigneeId("");
+    setFormValues({ ...initialFormValues, ...defaultFormValues });
+  };
+
+  const clearFormValues = () => {
+    setFormValues({});
   };
 
   return {
-    cardTitle,
+    formData,
     handleCardTitleChange,
-    cardDescription,
     handleCardDescriptionChange,
-    cardColumnId,
     handleCardColumnIdChange,
-    cardAssigneeId,
     handleCardAssigneeIdChange,
     resetForm,
+    clearFormValues,
   };
 };

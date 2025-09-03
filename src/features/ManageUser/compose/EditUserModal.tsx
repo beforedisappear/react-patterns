@@ -20,12 +20,11 @@ export function EditUserModal() {
   globalEventEmmiter.useEvent("openEditUserModal", onOpenEditUserModal);
 
   const {
-    name,
-    email,
-    role,
+    formData,
     handleNameChange,
     handleEmailChange,
     handleRoleChange,
+    clearFormValues,
   } = useEditUserForm({ editingUser });
 
   if (!editingUser) return null;
@@ -34,12 +33,13 @@ export function EditUserModal() {
     e.preventDefault();
     updateUser({
       id: editingUser.id,
-      name,
-      email,
-      role,
+      name: formData.name,
+      email: formData.email,
+      role: formData.role,
     });
 
     onCloseEditUserModal();
+    clearFormValues();
   };
 
   return (
@@ -49,9 +49,9 @@ export function EditUserModal() {
       onClose={onCloseEditUserModal}
     >
       <UserForm
-        name={name}
-        email={email}
-        role={role}
+        name={formData.name}
+        email={formData.email}
+        role={formData.role}
         handleNameChange={handleNameChange}
         handleEmailChange={handleEmailChange}
         handleRoleChange={handleRoleChange}

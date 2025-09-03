@@ -23,15 +23,12 @@ export const EditCardModal = () => {
   globalEventEmmiter.useEvent("openEditCardModal", onOpenEditCardModal);
 
   const {
-    cardTitle,
+    formData,
     handleCardTitleChange,
-    cardDescription,
     handleCardDescriptionChange,
-    cardColumnId,
     handleCardColumnIdChange,
-    resetForm,
-    cardAssigneeId,
     handleCardAssigneeIdChange,
+    clearFormValues,
   } = useEditCardForm({ editingCard });
 
   if (!editingCard) return null;
@@ -39,16 +36,10 @@ export const EditCardModal = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    updateCard({
-      ...editingCard,
-      title: cardTitle,
-      description: cardDescription,
-      columnId: cardColumnId,
-      assigneeId: cardAssigneeId,
-    });
+    updateCard({ ...editingCard, ...formData });
 
     onCloseEditCardModal();
-    resetForm();
+    clearFormValues();
   };
 
   return (
@@ -59,10 +50,10 @@ export const EditCardModal = () => {
     >
       <CardForm
         formType="edit"
-        title={cardTitle}
-        description={cardDescription}
-        columnId={cardColumnId}
-        assigneeId={cardAssigneeId}
+        title={formData.title}
+        description={formData.description}
+        columnId={formData.columnId}
+        assigneeId={formData.assigneeId}
         users={users}
         columns={columns}
         handleCardTitleChange={handleCardTitleChange}

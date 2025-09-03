@@ -17,7 +17,7 @@
     },
     {
       "id": "cce51941-d106-41e4-9633-365a83891a30",
-      "title": "2",
+      "title": "233",
       "order": 2
     }
   ],
@@ -68,8 +68,9 @@
       "id": "card-7",
       "title": "Add Search Feature",
       "description": "Implement global search with filters and sorting",
-      "columnId": "cce51941-d106-41e4-9633-365a83891a30",
-      "order": 0
+      "columnId": "d50b7dfd-171c-4a11-a655-6d4efa140608",
+      "order": 0,
+      "assigneeId": ""
     },
     {
       "id": "card-8",
@@ -101,17 +102,19 @@
     },
     {
       "id": "card-16",
-      "title": "Security Audit",
-      "description": "Perform security audit and fix vulnerabilities",
+      "title": "New card1",
+      "description": "as;dlfjasdf\n",
       "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "order": 5
+      "order": 5,
+      "assigneeId": ""
     },
     {
       "id": "card-17",
-      "title": "Backup System",
-      "description": "Implement automated backup and recovery system",
+      "title": "Backup System12",
+      "description": "Implement automated backup and recovery system2",
       "columnId": "cce51941-d106-41e4-9633-365a83891a30",
-      "order": 0
+      "order": 0,
+      "assigneeId": "8f41"
     },
     {
       "id": "card-18",
@@ -136,10 +139,11 @@
     },
     {
       "id": "a29fb997-42a2-44ac-9849-295cd64382fd",
-      "columnId": "a3753891-fc07-4c79-960e-9ef86fb6fe22",
-      "title": "New card",
-      "description": "as;dlfjasdf\n",
-      "order": 5
+      "columnId": "d50b7dfd-171c-4a11-a655-6d4efa140608",
+      "title": "Card Titlt3333",
+      "description": "1321233213",
+      "order": 5,
+      "assigneeId": "350de5c7-8eab-407e-8e14-6649590a5785"
     },
     {
       "id": "eb822633-481c-4b68-9162-787360f871da",
@@ -225,15 +229,15 @@
   "users": [
     {
       "id": "8f41",
-      "name": "New user",
+      "name": "New user1",
       "email": "evgeny.paromov@gmail.com",
-      "role": "admin"
+      "role": "admin!"
     },
     {
       "id": "350de5c7-8eab-407e-8e14-6649590a5785",
-      "name": "Macan ХУЕСОС!",
+      "name": "Macan ХУЕСОС",
       "email": "macan@gmail.com",
-      "role": "123213444"
+      "role": "2222"
     }
   ]
 }

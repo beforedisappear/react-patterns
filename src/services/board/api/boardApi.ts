@@ -120,7 +120,7 @@ export const boardApi = {
       const response = await fetch(`${API_BASE_URL}/columns/${column.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ order: column.order }),
+        body: JSON.stringify({ order: column.order, title: column.title }),
       });
 
       if (!response.ok) {

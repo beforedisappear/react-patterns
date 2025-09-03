@@ -19,17 +19,17 @@ export const EditColumnModal = () => {
 
   globalEventEmmiter.useEvent("openEditColumnModal", onOpenEditColumnModal);
 
-  const { columnTitle, handleColumnTitleChange, resetForm } = useColumnEditForm(
-    { editingColumn },
-  );
+  const { formData, handleColumnTitleChange, clearFormValues } =
+    useColumnEditForm({ editingColumn });
 
   if (!editingColumn) return null;
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    updateColumn({ ...editingColumn, title: columnTitle });
+
+    updateColumn({ ...editingColumn, ...formData });
     onCloseEditColumnModal();
-    resetForm();
+    clearFormValues();
   };
 
   return (
@@ -42,7 +42,7 @@ export const EditColumnModal = () => {
         onSubmit={handleSubmit}
         onCancel={onCloseEditColumnModal}
         title="Edit Column"
-        value={columnTitle}
+        value={formData.title}
         onChange={handleColumnTitleChange}
       />
     </Modal>
